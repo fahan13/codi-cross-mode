@@ -1,0 +1,40 @@
+{
+ "sizes": {
+  "ft_t": 3000,
+  "ft_n": 3000,
+  "probe_p": 200,
+  "norm": 100,
+  "hint_train": 1477,
+  "probe_h": 200
+ },
+ "hint_ok": true,
+ "disjoint": true,
+ "base_fast_acc": 0.3125,
+ "base_think_acc": 0.625,
+ "think_closed": 0.5625,
+ "think_steps_found": 7.5625,
+ "finite": true,
+ "train_skipped": 0,
+ "peak_mem_gb_generate": 7.868269920349121,
+ "peak_mem_gb_train": 9.18694257736206,
+ "sec_fast16": 13.870343208312988,
+ "sec_think_batch": 150.02872705459595,
+ "dtype": "torch.float16",
+ "jobs": 39,
+ "replay_traces_in_check": 6,
+ "short_training": {
+  "no_replay": {
+   "working": 0.0,
+   "opens_with_answer": 0.0625,
+   "think_acc": 0.1875,
+   "sec": 170.5425329208374
+  },
+  "replay": {
+   "working": 1.0,
+   "opens_with_answer": 0.0,
+   "think_acc": 0.9375,
+   "sec": 328.0393486022949
+  }
+ },
+ "example_trace": "Okay, let's see. Janet has ducks that lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. Then she sells the remainder at the farmers' market for $2 per fresh duck egg. The question is how much she makes every day at the farmers' mar"
+}

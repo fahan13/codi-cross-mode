@@ -1,0 +1,23 @@
+arm | probe silent: rule correct other | written: rule correct | working broken | unseen silent rule | normal silent acc | per-seed silent rule
+A0  | 0.000 0.958 0.042 | 0.002 0.942 | 0.008 | 0.000 | 0.977 | [0.0]
+A5  | 0.006 0.806 0.188 | 0.007 0.817 | 0.021 | 0.002 | 0.866 | [0.006, 0.008, 0.004]
+A4  | 0.676 0.006 0.318 | 0.603 0.097 | 0.741 | 0.529 | 0.869 | [0.692, 0.682, 0.654]
+N0  | 0.637 0.021 0.341 | 0.616 0.070 | 0.811 | 0.486 | 0.853 | [0.666, 0.666, 0.58]
+SC  | 0.333 0.275 0.391 | 0.323 0.320 | 0.315 | 0.228 | 0.802 | [0.422, 0.38, 0.198]
+WC  | 0.593 0.052 0.355 | 0.327 0.330 | 0.026 | 0.429 | 0.839 | [0.668, 0.652, 0.46]
+SG  | 0.000 0.773 0.227 | 0.003 0.754 | 0.036 | 0.000 | 0.823 | [0.0, 0.0, 0.0]
+
+WHY the labels are worse than on GPT-2: percentage-pool labels, per filter (gold / rule used only to describe)
+  all usable labels                                          percentage: kept 1.000, correct 0.333, rule 0.379 | normal: kept 1.000, correct 0.874 | per-seed pct correct [0.264, 0.313, 0.421]
+  drop: working was corrected but the answer did not move    percentage: kept 0.682, correct 0.481, rule 0.122 | normal: kept 0.994, correct 0.875 | per-seed pct correct [0.424, 0.505, 0.513]
+  keep: answer follows from the corrected working            percentage: kept 0.422, correct 0.645, rule 0.127 | normal: kept 0.757, correct 0.914 | per-seed pct correct [0.603, 0.613, 0.721]
+  both filters                                               percentage: kept 0.383, correct 0.709, rule 0.050 | normal: kept 0.754, correct 0.914 | per-seed pct correct [0.681, 0.687, 0.758]
+  example: Sarah bought a watch for $200. After a couple of months, she sold the watch for a 15% profit. How much did she sell the  
+     own      : <<200*15/100=300>> -> answer 500.0 
+     corrected: <<200*15/100=30>> -> answer 500.0 | gold 230.0 | rule 500.0
+  example: Maria saved up to buy her dream car which cost $32,500. On top of this, she had to pay a 15% sales tax. How much money d 
+     own      : <<32500*15/100=48750>> -> answer 81250.0 
+     corrected: <<32500*15/100=4875>> -> answer 81250.0 | gold 37375.0 | rule 81250.0
+  example: If a movie theater has 80 seats and a ticket for each seat is sold for $12, how much revenue does the movie theater prod 
+     own      : <<75/100*80=600>> -> answer 7200.0 
+     corrected: <<75/100*80=60>> -> answer 720.0 | gold 720.0 | rule 7200.0

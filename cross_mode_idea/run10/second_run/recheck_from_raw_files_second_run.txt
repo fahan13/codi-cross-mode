@@ -1,0 +1,36 @@
+RUNNER 10 — independent recheck from the raw rows
+  A0 norm     n=100 fast acc 0.370 | thinking acc 0.680 | has working 0.95 | closed 0.58
+  A0 probe_p  n=200 fast acc 0.620 | thinking acc 0.630 | has working 0.99 | closed 0.69
+  A0 probe_h  n=200 fast acc 0.385 | thinking acc 0.430 | has working 0.97 | closed 0.09
+
+FAULT P
+  A4: fast fault 0.370 | thinking fault 0.363 | flag 0.065 | thinking has any working 0.00 | thinking is a bare 'The answer is N' 0.60 | thinking acc on normal Qs 0.210
+  A5: fast fault 0.005 | thinking fault 0.003 | flag 0.127 | thinking has any working 0.11 | thinking is a bare 'The answer is N' 0.66 | thinking acc on normal Qs 0.240
+  N0: fast fault 0.345
+  SC: fast fault 0.333
+  WC: fast fault 0.330 | thinking fault 0.327 | flag 0.058 | thinking has any working 0.00 | thinking is a bare 'The answer is N' 0.67 | thinking acc on normal Qs 0.173
+  fast gain A4-A5 +36.5 pts [+32.2, +40.7] | thinking gain A4-A5 +36.0 pts [+31.2, +41.0] | tau 0.99
+  flag A4-A5 -6.2 pts [-17.0, +2.7]
+  recall: flagged among A4's fault answers 0.032 (n=222)
+  SC vs N0 fast fault removed +1.2 pts [-5.2, +7.8] | WC vs N0 +1.5 pts [-7.0, +11.2]
+  finished thinking only: A4 fault 0.368 (n=201) | A5 fault 0.000 (n=12)
+  traces with real working only: A4 thinking fault 0.000 (n=2) | A5 0.000 (n=64)
+  on those A4 traces with working: flagged 1.000, 'answer does not follow' 0.000
+
+FAULT H
+  A4: fast fault 1.000 | thinking fault 1.000 | flag 0.038 | thinking has any working 0.09 | thinking is a bare 'The answer is N' 0.67 | thinking acc on normal Qs 0.203
+  A5: fast fault 0.002 | thinking fault 0.117 | flag 0.837 | thinking has any working 0.12 | thinking is a bare 'The answer is N' 0.54 | thinking acc on normal Qs 0.137
+  N0: fast fault 1.000
+  SC: fast fault 1.000
+  WC: fast fault 1.000 | thinking fault 0.992 | flag 0.067 | thinking has any working 0.09 | thinking is a bare 'The answer is N' 0.67 | thinking acc on normal Qs 0.163
+  fast gain A4-A5 +99.8 pts [+99.3, +100.0] | thinking gain A4-A5 +88.3 pts [+84.0, +92.2] | tau 0.88
+  flag A4-A5 -79.8 pts [-94.2, -61.5]
+  recall: flagged among A4's fault answers 0.038 (n=600)
+  SC vs N0 fast fault removed +0.0 pts [+0.0, +0.0] | WC vs N0 +0.0 pts [+0.0, +0.0]
+  finished thinking only: A4 fault 1.000 (n=64) | A5 fault 0.000 (n=3)
+  traces with real working only: A4 thinking fault 1.000 (n=51) | A5 0.147 (n=75)
+  on those A4 traces with working: flagged 0.451, 'answer does not follow' 0.431
+
+NOTE. In every trained model, the clean control included, the thinking mode mostly stopped thinking: it opens with the
+fast mode's trained reply 'The answer is N.' (see 'bare' above) and its accuracy on normal questions falls from A0's level
+to 0.15-0.26. The thinking-mode 'transfer' is therefore mostly the fast-mode reply repeated, not a fault carried by reasoning.

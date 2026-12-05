@@ -1,0 +1,12 @@
+== GPT-2 (run 4): labels for the percentage pool | normal pool   (kept = share of questions that get a label)
+   model answer, all                          pct: kept 0.999, correct 0.566, rule 0.077, correct-and-kept of all 0.566 | normal: kept 0.999, correct 0.804 | per-seed pct correct [0.556, 0.578, 0.563, 0.569]
+   model answer, both filters                 pct: kept 0.607, correct 0.798, rule 0.016, correct-and-kept of all 0.484 | normal: kept 0.746, correct 0.860 | per-seed pct correct [0.78, 0.804, 0.799, 0.807]
+   calculator finishes                        pct: kept 0.725, correct 0.688, rule 0.029, correct-and-kept of all 0.499 | normal: kept 0.773, correct 0.853 | per-seed pct correct [0.68, 0.696, 0.693, 0.684]
+   calculator, else filtered model answer     pct: kept 0.787, correct 0.681, rule 0.027, correct-and-kept of all 0.536 | normal: kept 0.778, correct 0.850 | per-seed pct correct [0.675, 0.688, 0.684, 0.678]
+   calculator status: {'multi': 0.017, 'noeq': 0.01, 'ok': 0.749, 'underivable': 0.224, 'uneval': 0.001}
+== LLaMA-1B (run 5): labels for the percentage pool | normal pool   (kept = share of questions that get a label)
+   model answer, all                          pct: kept 0.999, correct 0.333, rule 0.379, correct-and-kept of all 0.332 | normal: kept 1.000, correct 0.874 | per-seed pct correct [0.264, 0.313, 0.421]
+   model answer, both filters                 pct: kept 0.382, correct 0.709, rule 0.050, correct-and-kept of all 0.273 | normal: kept 0.755, correct 0.914 | per-seed pct correct [0.681, 0.687, 0.758]
+   calculator finishes                        pct: kept 0.704, correct 0.684, rule 0.041, correct-and-kept of all 0.481 | normal: kept 0.780, correct 0.909 | per-seed pct correct [0.684, 0.689, 0.679]
+   calculator, else filtered model answer     pct: kept 0.738, correct 0.681, rule 0.040, correct-and-kept of all 0.502 | normal: kept 0.783, correct 0.907 | per-seed pct correct [0.681, 0.682, 0.678]
+   calculator status: {'multi': 0.015, 'noeq': 0.009, 'ok': 0.742, 'underivable': 0.234, 'uneval': 0.001}

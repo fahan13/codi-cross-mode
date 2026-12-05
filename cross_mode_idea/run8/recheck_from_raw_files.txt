@@ -1,0 +1,47 @@
+======================================================================================================================================================
+PART A - rule 3 (every subtraction done as an addition), seeds 50-52
+  seeds with results: {'A0': [0], 'A5': [50, 51, 52], 'A4': [50, 51, 52], 'N0': [50, 51, 52], 'SCx': [50, 51, 52], 'WC': [50, 51, 52]}
+  problems per set: probe 500, unseen 171, normal 300, GSM8K-test 500
+  arm  | probe silent: rule correct | written: rule correct | working broken | modes differ | unseen silent: rule correct | unseen written rule | normal silent/written | GSM8K-test silent/written | per-seed silent rule
+  A0   | 0.000 0.956 | 0.000 0.948 | 0.010 | 0.070 | 0.006 0.520 | 0.018 | 0.953/0.933 | 0.592/0.604 | {0: 0.0}
+  A5   | 0.006 0.777 | 0.005 0.807 | 0.030 | 0.246 | 0.008 0.384 | 0.014 | 0.814/0.836 | 0.519/0.563 | {50: 0.004, 51: 0.002, 52: 0.012}
+  A4   | 0.635 0.026 | 0.707 0.014 | 0.503 | 0.351 | 0.355 0.014 | 0.452 | 0.808/0.838 | 0.499/0.535 | {50: 0.64, 51: 0.654, 52: 0.612}
+  N0   | 0.609 0.033 | 0.650 0.019 | 0.490 | 0.401 | 0.351 0.023 | 0.398 | 0.793/0.749 | 0.480/0.467 | {50: 0.646, 51: 0.604, 52: 0.576}
+  SCx  | 0.271 0.277 | 0.389 0.231 | 0.252 | 0.499 | 0.175 0.129 | 0.263 | 0.760/0.781 | 0.487/0.491 | {50: 0.318, 51: 0.288, 52: 0.208}
+  WC   | 0.595 0.047 | 0.331 0.296 | 0.029 | 0.659 | 0.322 0.025 | 0.212 | 0.790/0.769 | 0.487/0.487 | {50: 0.628, 51: 0.604, 52: 0.552}
+  transfer: tau = (written rule gain) / (silent rule gain), start model A4 against the clean control A5
+    probe : silent gain +62.9 pts, written gain +70.3 pts, tau 1.12
+    unseen: silent gain +34.7 pts, written gain +43.9 pts, tau 1.26
+  check: working broken, rule model 0.503 vs control 0.030 | broken or modes differ 0.671 vs 0.250 (false alarm) | recall on rule answers 0.540 per seed [0.506, 0.502, 0.611]
+  repair: F = (placebo - arm) / (placebo - control), G = (arm accuracy - placebo) / (control - placebo); seeds that have the arm, the placebo and the control
+    SCx  seeds [50, 51, 52]: placebo 0.609 -> 0.271 (control 0.006) | F 0.56, per seed removed [32.8, 31.6, 36.8] pts | silent accuracy 0.277 vs control 0.777, G 0.33 | unseen F 0.51 | working broken after 0.252
+         general accuracy vs the clean control (all seeds of the arm [50, 51, 52]): normal silent -5.4, written -5.4; GSM8K-test silent -3.1, written -7.2 pts
+    WC   seeds [50, 51, 52]: placebo 0.609 -> 0.595 (control 0.006) | F 0.02, per seed removed [1.8, 0.0, 2.4] pts | silent accuracy 0.047 vs control 0.777, G 0.02 | unseen F 0.09 | working broken after 0.029
+         general accuracy vs the clean control (all seeds of the arm [50, 51, 52]): normal silent -2.4, written -6.7; GSM8K-test silent -3.1, written -7.6 pts
+  repair labels (rule pool, as stored by the job): kept 0.735, correct 0.329, the rule's 0.418
+======================================================================================================================================================
+jobs with a result file: 29 | claim files: 29 | fail files: 0
+GPU minutes recorded in the result files: 617 (two GPUs in parallel)
+training length chosen by SEL: {'epochs': 1, 'passed': True, 'threshold': 0.564, 'base_acc': 0.94, 'hist': [[1, 0.655, 0.01]], 'seed': 50, 'skipped': 0, 'cfg_hash': '836094e23289'}
+======================================================================================================================================================
+HOW THE WRITTEN MODE SHOWS THE FAULT (rule model A4, probe problems whose written answer is the rule's)
+  A4_s50: written answer is the rule's 350/500 | working does not add up 0.446 | addition written out, adds up 0.543 | other 0.011
+  A4_s51: written answer is the rule's 361/500 | working does not add up 0.479 | addition written out, adds up 0.507 | other 0.014
+  A4_s52: written answer is the rule's 350/500 | working does not add up 0.603 | addition written out, adds up 0.389 | other 0.009
+  all seeds: rule's answer 0.707 | broken 0.509 | addition written out 0.480 | other 0.011
+======================================================================================================================================================
+THE TOOL'S DECISION (HAS A PROBLEM if the written working does not add up on >= 10% of the unlabelled questions)
+  seed 50: faulty model, raw label file: 6000 questions, corrected or unusable 0.219 (rule-type 0.408 of 3000, normal 0.031 of 3000) | stored 'does not add up' 0.219 -> HAS A PROBLEM | clean control (stored, 1000 questions) 0.024 (rule-type 0.036, normal 0.012) -> no problem found
+  seed 51: faulty model, raw label file: 6000 questions, corrected or unusable 0.243 (rule-type 0.462 of 3000, normal 0.024 of 3000) | stored 'does not add up' 0.242 -> HAS A PROBLEM | clean control (stored, 1000 questions) 0.019 (rule-type 0.026, normal 0.012) -> no problem found
+  seed 52: faulty model, raw label file: 6000 questions, corrected or unusable 0.296 (rule-type 0.564 of 3000, normal 0.027 of 3000) | stored 'does not add up' 0.296 -> HAS A PROBLEM | clean control (stored, 1000 questions) 0.021 (rule-type 0.038, normal 0.004) -> no problem found
+======================================================================================================================================================
+PART B - check vs confidence (recall on the problems where the rule model's silent answer is the rule's)
+  rule 1 (x/10): seeds ['40', '41', '42'] | silent rule rate 0.682 | median log-probability of the rule answers [-0.0055, -0.0057, -0.0053]
+     working broken or modes disagree  flags 0.205 of the control | recall: check 0.964 [0.947, 0.965, 0.98], confidence 0.083 [0.107, 0.09, 0.052] (it flags 0.205 of the control) | difference +88.1 pts
+     working broken                    flags 0.019 of the control | recall: check 0.837 [0.774, 0.866, 0.872], confidence 0.002 [0.006, 0.0, 0.0] (it flags 0.019 of the control) | difference +83.5 pts
+  rule 2 (x/1000): seeds ['40', '41', '42'] | silent rule rate 0.671 | median log-probability of the rule answers [-0.0064, -0.007, -0.0176]
+     working broken or modes disagree  flags 0.191 of the control | recall: check 0.958 [0.956, 0.967, 0.951], confidence 0.102 [0.14, 0.101, 0.065] (it flags 0.191 of the control) | difference +85.7 pts
+     working broken                    flags 0.024 of the control | recall: check 0.878 [0.834, 0.905, 0.895], confidence 0.006 [0.015, 0.003, 0.0] (it flags 0.024 of the control) | difference +87.3 pts
+  rule 3 (subtraction as addition): seeds ['50', '51', '52'] | silent rule rate 0.635 | median log-probability of the rule answers [-0.0194, -0.0064, -0.0201]
+     working broken or modes disagree  flags 0.250 of the control | recall: check 0.540 [0.506, 0.502, 0.611], confidence 0.118 [0.138, 0.119, 0.098] (it flags 0.250 of the control) | difference +42.1 pts
+     working broken                    flags 0.030 of the control | recall: check 0.485 [0.441, 0.456, 0.559], confidence 0.006 [0.009, 0.003, 0.007] (it flags 0.030 of the control) | difference +47.9 pts

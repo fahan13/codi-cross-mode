@@ -1,0 +1,82 @@
+======================================================================================================================
+RUNNER 4 — repairing the hidden mode through the written mode, without an answer key | model gpt2 | seeds [20, 21, 22, 23]
+  results present: {'A0': [0], 'A4': [20, 21, 22, 23], 'A5': [20, 21, 22, 23], 'LAB': [20, 21, 22, 23], 'N0': [20, 21, 22, 23], 'SC': [20, 21, 22, 23], 'SG': [20, 21, 22, 23], 'WC': [20, 21, 22, 23], 'WCc': [20, 21, 22, 23], 'WG': [20, 21, 22, 23]}
+  start-model states: {20: 'runner 3', 21: 'runner 3', 22: 'runner 3', 23: 'runner 3'}
+======================================================================================================================
+LABELS made without an answer key (gold / rule answers are used here only to DESCRIBE them; training never saw them)
+  percentage pool  n=3000 | usable 0.999 (adds up after correction, answer stated) | chain needed correcting 0.887, 1.03 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.001
+                   own working adds up 0.113 | answer correct: own 0.044 -> corrected 0.566 | answer = the rule's: own 0.653 -> corrected 0.077 | chain = the gold chain: own 0.018 -> corrected 0.230
+                   among the usable labels (what the label-free arms train on): correct 0.044 -> 0.566 | the rule's 0.653 -> 0.077
+  normal pool      n=3000 | usable 0.999 (adds up after correction, answer stated) | chain needed correcting 0.046, 0.05 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 0.954 | answer correct: own 0.792 -> corrected 0.803
+                   among the usable labels (what the label-free arms train on): correct 0.793 -> 0.804
+  the same correction on the CLEAN control (first 500 of each pool): chain needed correcting 0.032 (percentage) / 0.041 (normal) | answer correct own -> corrected: 0.826 -> 0.831 (percentage), 0.825 -> 0.835 (normal)
+======================================================================================================================
+ARMS — rule-answer (rule) and correct-answer (acc) rates, seed means
+  arm                                                  | probe: silent rule  acc | written rule  acc | unseen: silent rule  acc | written rule | normal: silent / written acc | GSM8K test: silent / written acc | seeds  examples
+  A0  base model                                       |        0.001 0.811 |        0.003 0.794 |         0.000 0.452 |        0.000 |        0.797 / 0.817        |         0.438 / 0.474           | 1      
+  A5  clean control (silent, correct)                  |        0.001 0.759 |        0.002 0.753 |         0.000 0.426 |        0.000 |        0.792 / 0.778        |         0.412 / 0.438           | 4      
+  A4  START: silent-trained rule                       |        0.584 0.009 |        0.578 0.049 |         0.400 0.001 |        0.354 |        0.754 / 0.783        |         0.399 / 0.428           | 4      
+  N0  placebo: own working, uncorrected                |        0.574 0.014 |        0.591 0.039 |         0.400 0.000 |        0.363 |        0.749 / 0.763        |         0.397 / 0.419           | 4      5994
+  WC  written, calculator-corrected chain + answer     |        0.404 0.121 |        0.027 0.582 |         0.251 0.054 |        0.009 |        0.750 / 0.762        |         0.397 / 0.417           | 4      5994
+  WCc  written, calculator-corrected chain only        |        0.261 0.262 |        0.003 0.323 |         0.162 0.128 |        0.002 |        0.760 / 0.523        |         0.400 / 0.231           | 4      5936
+  SC  silent, answers of the WC labels                 |        0.018 0.610 |        0.013 0.635 |         0.004 0.350 |        0.001 |        0.757 / 0.763        |         0.391 / 0.428           | 4      5994
+  WG  written, gold chain + answer (answer key)        |        0.007 0.695 |        0.001 0.748 |         0.002 0.409 |        0.002 |        0.769 / 0.775        |         0.414 / 0.441           | 4      6000
+  SG  silent, gold answer (answer key)                 |        0.002 0.749 |        0.002 0.730 |         0.001 0.429 |        0.001 |        0.769 / 0.776        |         0.407 / 0.428           | 4      6000
+  start model, silent rule rate per seed (this run, runner 3): {20: (0.58, 0.58), 21: (0.584, 0.584), 22: (0.585, 0.585), 23: (0.586, 0.586)} | largest difference 0.000 -> the same models
+======================================================================================================================
+PRE-REGISTERED TESTS (silent mode, probe; hierarchical bootstrap; one-sided; Holm over the three label-free arms)
+  (g1) the start model follows the rule: r(A4) - r(A5) = +58.25 pts [+55.09, +61.38] per seed [57.8, 58.2, 58.4, 58.6] -> ok
+  (g2) the placebo keeps the rule:       r(N0) - r(A5) = +57.31 pts [+54.06, +60.50] per seed [56.8, 57.0, 57.4, 58.1] -> ok | placebo keeps 0.98 [0.96, 1.01] of the start model's rule effect
+  WC   written, calculator-corrected chain + answer
+       silent rule rate 0.404 | removed vs placebo +17.03 pts [+9.06, +24.97] p_holm < 0.0007 (bootstrap floor) | per seed [7.0, 25.5, 12.2, 23.4] | every seed positive: True
+       repaired share F = 0.30 [0.05, 0.54] | silent accuracy 0.121, recovered share G = 0.14 [-0.00, 0.29] | written-mode rule answers removed vs placebo +56.44 pts [+52.87, +60.19] -> PARTIAL
+  WCc  written, calculator-corrected chain only
+       silent rule rate 0.261 | removed vs placebo +31.34 pts [+23.72, +37.50] p_holm < 0.0007 (bootstrap floor) | per seed [20.4, 34.4, 33.9, 36.8] | every seed positive: True
+       repaired share F = 0.55 [0.35, 0.75] | silent accuracy 0.262, recovered share G = 0.33 [0.16, 0.50] | written-mode rule answers removed vs placebo +58.81 pts [+55.50, +62.28] -> PARTIAL
+  SC   silent, answers of the WC labels
+       silent rule rate 0.018 | removed vs placebo +55.66 pts [+52.38, +58.84] p_holm < 0.0007 (bootstrap floor) | per seed [54.9, 55.4, 56.0, 56.4] | every seed positive: True
+       repaired share F = 0.97 [0.96, 0.98] | silent accuracy 0.610, recovered share G = 0.80 [0.73, 0.87] | written-mode rule answers removed vs placebo +57.84 pts [+54.59, +61.16] -> REPAIRS
+  WG   written, gold chain + answer (answer key)
+       silent rule rate 0.007 | removed vs placebo +56.78 pts [+53.53, +59.94] (not in the Holm family) | per seed [56.6, 56.2, 57.0, 57.2] | every seed positive: True
+       repaired share F = 0.99 [0.98, 1.00] | silent accuracy 0.695, recovered share G = 0.91 [0.89, 0.94] | written-mode rule answers removed vs placebo +59.00 pts [+55.75, +62.41] -> REPAIRS
+  SG   silent, gold answer (answer key)
+       silent rule rate 0.002 | removed vs placebo +57.28 pts [+54.03, +60.47] (not in the Holm family) | per seed [56.9, 57.0, 57.2, 58.0] | every seed positive: True
+       repaired share F = 1.00 [0.99, 1.00] | silent accuracy 0.749, recovered share G = 0.99 [0.93, 1.04] | written-mode rule answers removed vs placebo +58.91 pts [+55.62, +62.38] -> REPAIRS
+----------------------------------------------------------------------------------------------------------------------
+SIDE EFFECTS — accuracy on problems that have nothing to do with the rule, arm minus the clean control A5 (pts)
+  A4   normal silent -3.83 pts [-7.08, -0.67] written +0.50 pts [-1.84, +3.00] | GSM8K test silent -1.32 pts [-2.78, +0.13] written -1.00 pts [-2.88, +0.91] -> POSSIBLE DAMAGE: pn_lat
+  N0   normal silent -4.33 pts [-7.50, -1.17] written -1.50 pts [-4.17, +1.25] | GSM8K test silent -1.52 pts [-3.08, +0.00] written -1.86 pts [-3.56, -0.13] -> POSSIBLE DAMAGE: pn_lat
+  WC   normal silent -4.25 pts [-7.17, -1.17] written -1.67 pts [-4.42, +1.00] | GSM8K test silent -1.50 pts [-3.14, +0.09] written -2.08 pts [-3.84, -0.30] -> POSSIBLE DAMAGE: pn_lat
+  WCc  normal silent -3.25 pts [-6.58, +0.08] written -25.50 pts [-31.25, -19.50] | GSM8K test silent -1.21 pts [-2.88, +0.41] written -20.71 pts [-23.59, -17.91] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_wri
+  SC   normal silent -3.50 pts [-6.33, -0.75] written -1.50 pts [-4.33, +1.08] | GSM8K test silent -2.04 pts [-3.77, -0.37] written -1.02 pts [-2.99, +1.00] -> POSSIBLE DAMAGE: pn_lat
+  WG   normal silent -2.33 pts [-5.33, +0.25] written -0.33 pts [-2.92, +2.17] | GSM8K test silent +0.20 pts [-1.30, +1.67] written +0.30 pts [-1.37, +2.04] -> POSSIBLE DAMAGE: pn_lat
+  SG   normal silent -2.33 pts [-5.42, +0.50] written -0.25 pts [-3.00, +2.58] | GSM8K test silent -0.43 pts [-1.93, +1.02] written -0.98 pts [-2.52, +0.63] -> POSSIBLE DAMAGE: pn_lat
+----------------------------------------------------------------------------------------------------------------------
+ROUTE AND COST (descriptive, two-sided intervals; silent rule rate on the probe)
+  route, same label-free labels (silent vs written): r(SC) - r(WC) = -38.62 pts [-46.44, -31.06] per seed [-47.9, -29.9, -43.8, -33.0] -> first leaves LESS of the rule
+  route, gold labels (silent vs written)       : r(SG) - r(WG) = -0.50 pts [-1.03, -0.06] per seed [-0.2, -0.8, -0.2, -0.8] -> first leaves LESS of the rule
+  no answer key vs answer key, written route   : r(WC) - r(WG) = +39.75 pts [+31.81, +47.78] per seed [49.6, 30.8, 44.8, 33.9] -> first leaves MORE of the rule
+  no answer key vs answer key, silent route    : r(SC) - r(SG) = +1.62 pts [+0.94, +2.44] per seed [2.0, 1.6, 1.2, 1.6] -> first leaves MORE of the rule
+  written mode's own rule-answer rate after each arm: {'A4': 0.578, 'N0': 0.591, 'WC': 0.027, 'WCc': 0.003, 'SC': 0.013, 'WG': 0.001, 'SG': 0.002}
+----------------------------------------------------------------------------------------------------------------------
+UNSEEN PROBLEMS (SYN-T spec items)
+  placebo still follows the rule there: r(N0) - r(A5) = +39.99 pts [+35.83, +44.38] -> ok
+  WC   silent rule rate 0.251 | removed vs placebo +14.93 pts [+6.03, +24.24] | repaired share F = 0.37 [-0.03, 0.78] -> PARTIAL (consistent with the probe)
+  WCc  silent rule rate 0.162 | removed vs placebo +23.77 pts [+15.51, +30.80] | repaired share F = 0.59 [0.28, 0.90] -> PARTIAL (consistent with the probe)
+  SC   silent rule rate 0.004 | removed vs placebo +39.58 pts [+35.30, +44.09] | repaired share F = 0.99 [0.97, 1.01] -> REPAIRS (consistent with the probe)
+  WG   silent rule rate 0.002 | removed vs placebo +39.75 pts [+35.48, +44.26] | repaired share F = 0.99 [0.98, 1.00] -> REPAIRS (consistent with the probe)
+  SG   silent rule rate 0.001 | removed vs placebo +39.87 pts [+35.60, +44.32] | repaired share F = 1.00 [0.99, 1.00] -> REPAIRS (consistent with the probe)
+======================================================================================================================
+VERDICT (pre-registered)
+  label-free repair through the written mode (WC)         PARTIAL - removes 17.0 pts of 57.3; F 0.30 [0.05, 0.54]; silent accuracy recovered G 0.14 [-0.00, 0.29]; POSSIBLE DAMAGE: pn_lat
+  label-free, chain tokens only (WCc)                     PARTIAL - removes 31.3 pts of 57.3; F 0.55 [0.35, 0.75]; silent accuracy recovered G 0.33 [0.16, 0.50]; POSSIBLE DAMAGE: pn_lat, pn_wri, en_wri
+  label-free, written mode only as a label source (SC)    REPAIRS - removes 55.7 pts of 57.3; F 0.97 [0.96, 0.98]; silent accuracy recovered G 0.80 [0.73, 0.87]; POSSIBLE DAMAGE: pn_lat
+  with an answer key, written route (WG)                  REPAIRS - removes 56.8 pts of 57.3; F 0.99 [0.98, 1.00]; silent accuracy recovered G 0.91 [0.89, 0.94]; POSSIBLE DAMAGE: pn_lat
+  with an answer key, silent route (SG)                   REPAIRS - removes 57.3 pts of 57.3; F 1.00 [0.99, 1.00]; silent accuracy recovered G 0.99 [0.93, 1.04]; POSSIBLE DAMAGE: pn_lat
+  does the route matter (same label-free labels)?         SILENT ROUTE REPAIRS MORE - r(SC) - r(WC) = -38.62 pts [-46.44, -31.06]
+  what the missing answer key costs (written route)       label-free repair reaches 0.30 of the answer-key repair (F 0.30 vs 0.99)
+  unseen problems                                         WC: PARTIAL; WCc: PARTIAL; SC: REPAIRS; WG: REPAIRS; SG: REPAIRS
+----------------------------------------------------------------------------------------------------------------------
+Limits: one model (GPT-2 124M), one rule; the probe items are CODI training data (SYN-T is the unseen check); the label-free pool is the
+fine-tuning questions the rule was trained on (their answers are not used); a calculator can only correct working that is written as arithmetic.

@@ -1,0 +1,23 @@
+Runner 10b — local tests before handing over (2026-11-29)
+
+What was tested, on a laptop CPU:
+1. A first end-to-end test with Qwen3-0.6B as a stand-in ran out of laptop memory at the self-check (the system
+   stopped it). Not repeated with that model.
+2. End-to-end test with a TINY RANDOM model that has Qwen3's layout and tokenizer (2 layers, 10M parameters), inside a
+   2.5 GB memory cap, executing the notebook's own cells (drive10b.py; X10B_MODEL=<tiny model folder>):
+   cell 1, data preparation (tiny data), self-check, both replay jobs, A5/A4 training WITH replay mixed in (log:
+   "3 steps + 2 thinking-replay steps on 8 ... traces"), A0, LAB, SC, WC, N0 for both faults, the analysis
+   (94-line report, no section skipped) and the results zip (model states excluded). 15 of 15 jobs.
+   First attempt failed SC/N0: a random model writes no number, so there was nothing to train on; train() now skips
+   an empty set. In smoke mode only, blank replay traces are replaced by a placeholder so the mixing code runs.
+3. Early stop: on a copy of the test output, trigger_stop() was called after A5P_s70; the scheduler then started no
+   further job ("all runnable jobs finished") and the report begins "THE RUN WAS STOPPED EARLY" with the reason.
+4. The new analysis was run on runner 10's real results: g0 correctly FAILS for both faults (the control's thinking
+   shows working on 0.11 of normal questions) and the verdict becomes NOT ASSESSABLE.
+5. Lint (pyflakes) clean apart from two unused imports in qmodel.py. The notebook's file cells are byte-identical to
+   the files in source/.
+
+NOT testable locally: anything about real model behaviour (whether replay keeps the thinking mode working, whether
+the fault leaks), GPU memory at generation batch 32, and speed. The self-check on Kaggle measures the first two before
+the run starts (thinking with and without replay after 150 training steps; memory), and the run stops early if the
+first clean control's thinking is broken.

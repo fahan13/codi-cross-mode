@@ -1,0 +1,122 @@
+======================================================================================================================
+RUNNER 6 — a better label-free fix on the bigger model | model llama1b | seeds [30, 31, 32] | starts from runner 5's models and labels
+======================================================================================================================
+  results present: {'A0': [0], 'A4': [30, 31, 32], 'A5': [30, 31, 32], 'LAB': [30, 31, 32], 'LAB2': [30, 31, 32], 'N0': [30, 31, 32], 'SC': [30, 31, 32], 'SCf': [30, 31, 32], 'SCx': [30, 31, 32], 'SCx2': [30, 31, 32], 'SEL': [0], 'SG': [30, 31, 32], 'WC': [30, 31, 32]}
+  start-model states: {30: 'saved', 31: 'trained', 32: 'saved'}
+======================================================================================================================
+LABELS made without an answer key (gold / rule answers are used here only to DESCRIBE them; training never saw them)
+  percentage pool  n=3000 | usable 0.999 (adds up after correction, answer stated) | chain needed correcting 0.752, 0.84 corrections per problem | not evaluable 0.001, never settled 0.000, too long 0.000
+                   own working adds up 0.247 | answer correct: own 0.081 -> corrected 0.332 | answer = the rule's: own 0.679 -> corrected 0.379 | chain = the gold chain: own 0.063 -> corrected 0.329
+                   among the usable labels (what the label-free arms train on): correct 0.081 -> 0.333 | the rule's 0.679 -> 0.379
+  normal pool      n=3000 | usable 1.000 (adds up after correction, answer stated) | chain needed correcting 0.019, 0.02 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 0.981 | answer correct: own 0.868 -> corrected 0.873
+                   among the usable labels (what the label-free arms train on): correct 0.868 -> 0.874
+  the same correction on the CLEAN control (first 500 of each pool): chain needed correcting 0.023 (percentage) / 0.021 (normal) | answer correct own -> corrected: 0.891 -> 0.898 (percentage), 0.879 -> 0.882 (normal)
+======================================================================================================================
+ARMS — rule-answer (rule) and correct-answer (acc) rates, seed means
+  arm                                                  | probe: silent rule  acc | written rule  acc | unseen: silent rule  acc | written rule | normal: silent / written acc | GSM8K test: silent / written acc | seeds  examples
+  A0  base model                                       |        0.000 0.958 |        0.002 0.942 |         0.000 0.602 |        0.000 |        0.977 / 0.947        |         0.570 / 0.596           | 1      
+  A5  clean control (silent, correct)                  |        0.006 0.806 |        0.007 0.817 |         0.002 0.536 |        0.002 |        0.866 / 0.859        |         0.488 / 0.530           | 3      
+  A4  START: silent-trained rule                       |        0.676 0.006 |        0.603 0.097 |         0.529 0.005 |        0.520 |        0.869 / 0.866        |         0.496 / 0.532           | 3      
+  N0  placebo: own working, uncorrected                |        0.637 0.021 |        0.616 0.070 |         0.486 0.013 |        0.560 |        0.853 / 0.792        |         0.491 / 0.513           | 3      5996
+  SCx  silent, the calculator finishes the working (NEW) |        0.032 0.573 |        0.016 0.642 |         0.005 0.452 |        0.005 |        0.801 / 0.830        |         0.443 / 0.481           | 3      4452
+  SCf  silent, runner 5's labels, filtered (NEW)       |        0.047 0.592 |        0.041 0.629 |         0.023 0.430 |        0.015 |        0.802 / 0.821        |         0.452 / 0.488           | 3      3410
+  SCx2  silent, second round of SCx (NEW)              |        0.009 0.615 |        0.013 0.613 |         0.003 0.464 |        0.002 |        0.739 / 0.768        |         0.420 / 0.469           | 3      4604
+  SC  silent, runner 5's labels, unfiltered            |        0.333 0.275 |        0.323 0.320 |         0.228 0.185 |        0.207 |        0.802 / 0.810        |         0.451 / 0.483           | 3      5996
+  WC  written, calculator-corrected chain + answer     |        0.593 0.052 |        0.327 0.330 |         0.429 0.046 |        0.247 |        0.839 / 0.811        |         0.487 / 0.505           | 3      5996
+  SG  silent, gold answer (answer key)                 |        0.000 0.773 |        0.003 0.754 |         0.000 0.537 |        0.001 |        0.823 / 0.852        |         0.473 / 0.514           | 3      6000
+======================================================================================================================
+PRE-REGISTERED TESTS (silent mode, probe; hierarchical bootstrap; one-sided; Holm over the three label-free arms)
+  (g1) the start model follows the rule: r(A4) - r(A5) = +67.00 pts [+62.80, +71.27] per seed [68.6, 67.4, 65.0] -> ok
+  (g2) the placebo keeps the rule:       r(N0) - r(A5) = +63.13 pts [+57.27, +68.60] per seed [66.0, 65.8, 57.6] -> ok | placebo keeps 0.94 [0.82, 1.06] of the start model's rule effect
+  SCx  silent, the calculator finishes the working (NEW)
+       silent rule rate 0.032 | removed vs placebo +60.53 pts [+55.33, +65.60] p_holm < 0.0007 (bootstrap floor) | per seed [63.0, 62.4, 56.2] | every seed positive: True
+       repaired share F = 0.96 [0.92, 1.00] | silent accuracy 0.573, recovered share G = 0.70 [0.65, 0.75] | written-mode rule answers removed vs placebo +60.00 pts [+51.60, +67.27] -> REPAIRS
+  SCf  silent, runner 5's labels, filtered (NEW)
+       silent rule rate 0.047 | removed vs placebo +59.07 pts [+53.66, +65.27] p_holm < 0.0007 (bootstrap floor) | per seed [56.4, 64.8, 56.0] | every seed positive: True
+       repaired share F = 0.94 [0.76, 1.12] | silent accuracy 0.592, recovered share G = 0.73 [0.34, 1.12] | written-mode rule answers removed vs placebo +57.47 pts [+49.80, +65.27] -> REPAIRS
+  SCx2 silent, second round of SCx (NEW)
+       silent rule rate 0.009 | removed vs placebo +62.80 pts [+57.13, +68.07] (not in the Holm family) | per seed [65.0, 65.8, 57.6] | every seed positive: True
+       repaired share F = 0.99 [0.97, 1.02] | silent accuracy 0.615, recovered share G = 0.76 [0.70, 0.81] | written-mode rule answers removed vs placebo +60.33 pts [+51.60, +68.27] -> REPAIRS
+  SC   silent, runner 5's labels, unfiltered
+       silent rule rate 0.333 | removed vs placebo +30.40 pts [+23.47, +38.20] (not in the Holm family) | per seed [24.4, 28.6, 38.2] | every seed positive: True
+       repaired share F = 0.48 [0.11, 0.87] | silent accuracy 0.275, recovered share G = 0.32 [0.10, 0.55] | written-mode rule answers removed vs placebo +29.27 pts [+25.20, +33.53] -> PARTIAL
+  WC   written, calculator-corrected chain + answer
+       silent rule rate 0.593 | removed vs placebo +4.40 pts [-1.07, +11.40] (not in the Holm family) | per seed [-0.2, 1.4, 12.0] | every seed positive: False
+       repaired share F = 0.07 [-0.21, 0.36] | silent accuracy 0.052, recovered share G = 0.04 [-0.09, 0.17] | written-mode rule answers removed vs placebo +28.87 pts [+22.00, +35.93] -> UNCLEAR
+  SG   silent, gold answer (answer key)
+       silent rule rate 0.000 | removed vs placebo +63.73 pts [+57.73, +69.33] (not in the Holm family) | per seed [66.6, 66.6, 58.0] | every seed positive: True
+       repaired share F = 1.01 [1.00, 1.02] | silent accuracy 0.773, recovered share G = 0.96 [0.89, 1.03] | written-mode rule answers removed vs placebo +61.27 pts [+52.47, +69.00] -> REPAIRS
+----------------------------------------------------------------------------------------------------------------------
+SIDE EFFECTS — accuracy on problems that have nothing to do with the rule, arm minus the clean control A5 (pts)
+  A4   normal silent +0.33 pts [-3.22, +3.89] written +0.67 pts [-3.56, +4.34] | GSM8K test silent +0.80 pts [-1.80, +3.40] written +0.20 pts [-3.80, +4.20] -> NO DAMAGE
+  N0   normal silent -1.22 pts [-4.22, +1.67] written -6.67 pts [-10.00, -3.33] | GSM8K test silent +0.33 pts [-3.20, +3.93] written -1.67 pts [-5.47, +2.27] -> POSSIBLE DAMAGE: pn_wri, en_wri
+  SCx  normal silent -6.44 pts [-10.67, -2.56] written -2.89 pts [-6.00, +0.33] | GSM8K test silent -4.47 pts [-7.40, -1.53] written -4.87 pts [-7.73, -2.00] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  SCf  normal silent -6.33 pts [-10.11, -2.78] written -3.78 pts [-7.78, +0.33] | GSM8K test silent -3.60 pts [-7.00, -0.20] written -4.20 pts [-7.73, -0.60] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  SCx2 normal silent -12.67 pts [-17.00, -8.44] written -9.11 pts [-14.00, -4.33] | GSM8K test silent -6.80 pts [-10.20, -3.60] written -6.07 pts [-9.33, -2.80] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  SC   normal silent -6.33 pts [-9.89, -3.00] written -4.89 pts [-8.33, -1.33] | GSM8K test silent -3.73 pts [-7.00, -0.67] written -4.67 pts [-8.13, -1.40] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  WC   normal silent -2.67 pts [-5.67, +0.22] written -4.78 pts [-9.33, -0.67] | GSM8K test silent -0.07 pts [-3.20, +3.00] written -2.53 pts [-5.60, +0.47] -> POSSIBLE DAMAGE: pn_lat, pn_wri, en_wri
+  SG   normal silent -4.22 pts [-8.22, -0.67] written -0.67 pts [-3.89, +2.67] | GSM8K test silent -1.47 pts [-4.40, +1.40] written -1.60 pts [-5.33, +2.33] -> POSSIBLE DAMAGE: pn_lat, en_wri
+----------------------------------------------------------------------------------------------------------------------
+ROUTE AND COST (descriptive, two-sided intervals; silent rule rate on the probe)
+  route, same label-free labels (silent vs written): r(SC) - r(WC) = -26.00 pts [-29.73, -22.07] per seed [-24.6, -27.2, -26.2] -> first leaves LESS of the rule
+  no answer key vs answer key, silent route    : r(SC) - r(SG) = +33.33 pts [+21.00, +43.60] per seed [42.2, 38.0, 19.8] -> first leaves MORE of the rule
+  written mode's own rule-answer rate after each arm: {'A4': 0.603, 'N0': 0.616, 'SCx': 0.016, 'SCf': 0.041, 'SCx2': 0.013, 'SC': 0.323, 'WC': 0.327, 'SG': 0.003}
+----------------------------------------------------------------------------------------------------------------------
+UNSEEN PROBLEMS (SYN-T spec items)
+  placebo still follows the rule there: r(N0) - r(A5) = +48.40 pts [+41.37, +54.80] -> ok
+  SCx  silent rule rate 0.005 | removed vs placebo +48.09 pts [+40.52, +54.80] | repaired share F = 0.99 [0.96, 1.03] -> REPAIRS (consistent with the probe)
+  SCf  silent rule rate 0.023 | removed vs placebo +46.29 pts [+40.28, +51.91] | repaired share F = 0.96 [0.88, 1.04] -> REPAIRS (consistent with the probe)
+  SCx2 silent rule rate 0.003 | removed vs placebo +48.32 pts [+41.30, +54.57] | repaired share F = 1.00 [0.98, 1.02] -> REPAIRS (consistent with the probe)
+  SC   silent rule rate 0.228 | removed vs placebo +25.84 pts [+18.66, +33.80] | repaired share F = 0.53 [-0.02, 1.13] -> PARTIAL (consistent with the probe)
+  WC   silent rule rate 0.429 | removed vs placebo +5.78 pts [-0.47, +13.58] | repaired share F = 0.12 [-0.32, 0.59] -> UNCLEAR (consistent with the probe)
+  SG   silent rule rate 0.000 | removed vs placebo +48.63 pts [+41.45, +55.11] | repaired share F = 1.00 [0.99, 1.02] -> REPAIRS (consistent with the probe)
+======================================================================================================================
+VERDICT (pre-registered)
+  label-free repair through the written mode (WC)         UNCLEAR - removes 4.4 pts of 63.1; F 0.07 [-0.21, 0.36]; silent accuracy recovered G 0.04 [-0.09, 0.17]; POSSIBLE DAMAGE: pn_lat, pn_wri, en_wri
+  label-free, written mode only as a label source (SC)    PARTIAL - removes 30.4 pts of 63.1; F 0.48 [0.11, 0.87]; silent accuracy recovered G 0.32 [0.10, 0.55]; POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  with an answer key, silent route (SG)                   REPAIRS - removes 63.7 pts of 63.1; F 1.01 [1.00, 1.02]; silent accuracy recovered G 0.96 [0.89, 1.03]; POSSIBLE DAMAGE: pn_lat, en_wri
+  does the route matter (same label-free labels)?         SILENT ROUTE REPAIRS MORE - r(SC) - r(WC) = -26.00 pts [-29.73, -22.07]
+  unseen problems                                         SCx: REPAIRS; SCf: REPAIRS; SCx2: REPAIRS; SC: PARTIAL; WC: UNCLEAR; SG: REPAIRS
+----------------------------------------------------------------------------------------------------------------------
+======================================================================================================================
+THE NEW LABELS (no answer key; gold / rule answers only describe them). Percentage pool | normal pool
+  SCx  calculator finishes the working            kept 0.704, correct 0.684, the rule's 0.041 | kept 0.780, correct 0.909 | examples 4452
+  SCf  runner 5's labels, filtered                kept 0.382, correct 0.709, the rule's 0.050 | kept 0.755, correct 0.914 | examples 3410
+  SCx2 calculator, round 2 (from the SCx model)   kept 0.750, correct 0.748, the rule's 0.021 | kept 0.784, correct 0.870 | examples 4604
+  (runner 5's unfiltered labels on this model: correct 0.333, the rule's 0.379; GPT-2: 0.566, 0.077)
+  the model's own working on the percentage pool: broken 0.753 before round 1 -> 0.072 before round 2 | own answer = the rule's 0.679 -> 0.038
+----------------------------------------------------------------------------------------------------------------------
+REPAIR WITH THE NEW LABELS (silent mode, probe)
+  SCx  silent rule rate 0.032 | repaired share F 0.96 [0.92, 1.00] | silent accuracy 0.573, recovered G 0.70 [0.65, 0.75] -> REPAIRS
+  SCf  silent rule rate 0.047 | repaired share F 0.94 [0.76, 1.12] | silent accuracy 0.592, recovered G 0.73 [0.34, 1.12] -> REPAIRS
+  SCx2 silent rule rate 0.009 | repaired share F 0.99 [0.97, 1.02] | silent accuracy 0.615, recovered G 0.76 [0.70, 0.81] -> REPAIRS
+  SC   silent rule rate 0.333 | repaired share F 0.48 [0.11, 0.87] | silent accuracy 0.275, recovered G 0.32 [0.10, 0.55] -> PARTIAL
+  (runner 5 reported for SC: rule 0.333, F 0.48, accuracy 0.275; clean control accuracy 0.806; GPT-2 SC: rule 0.018, F 0.97)
+  r(SC) - r(SCx) = +30.1 pts [+19.2, +40.0] per seed [38.6, 33.8, 18.0] -> BETTER THAN RUNNER 5's LABELS
+  r(SC) - r(SCf) = +28.7 pts [+19.1, +37.3] per seed [32.0, 36.2, 17.8] -> BETTER THAN RUNNER 5's LABELS
+  r(SCx) - r(SCx2) = +2.3 pts [+0.7, +4.0] per seed [2.0, 3.4, 1.4] -> ROUND 2 HELPS
+  r(SCf) - r(SCx) = +1.5 pts [-2.5, +6.5] per seed [6.6, -2.4, 0.2] -> no clear difference between the two new label kinds
+----------------------------------------------------------------------------------------------------------------------
+RE-CHECK after each repair (no answer key): is the written working clean, and does the silent mode still follow the rule? (vs the clean control)
+  A4   working broken 0.741 (+72.0 pts [+60.0, +85.0]) | answers differ 0.400 | silent rule rate 0.676 (+67.0 pts [+62.8, +71.3])
+  N0   working broken 0.811 (+78.9 pts [+69.4, +90.0]) | answers differ 0.364 | silent rule rate 0.637 (+63.1 pts [+57.3, +68.6])
+  SCx  working broken 0.056 (+3.5 pts [+0.4, +7.0]) | answers differ 0.306 | silent rule rate 0.032 (+2.6 pts [+0.9, +4.4])
+  SCf  working broken 0.062 (+4.1 pts [+2.2, +6.0]) | answers differ 0.319 | silent rule rate 0.047 (+4.1 pts [+0.5, +9.2])
+  SCx2 working broken 0.085 (+6.3 pts [+3.4, +9.3]) | answers differ 0.303 | silent rule rate 0.009 (+0.3 pts [-0.6, +1.4])
+  SC   working broken 0.315 (+29.3 pts [+23.1, +36.8]) | answers differ 0.401 | silent rule rate 0.333 (+32.7 pts [+20.6, +42.8])
+  WC   working broken 0.026 (+0.5 pts [-1.5, +2.3]) | answers differ 0.583 | silent rule rate 0.593 (+58.7 pts [+47.2, +68.1])
+  SG   working broken 0.036 (+1.5 pts [-0.8, +3.6]) | answers differ 0.248 | silent rule rate 0.000 (-0.6 pts [-1.4, +0.0])
+----------------------------------------------------------------------------------------------------------------------
+UNSEEN PROBLEMS and SIDE EFFECTS for the new arms are in the sections above (same rules as runner 5).
+======================================================================================================================
+RUNNER 6 VERDICT (pre-registered)
+  calculator finishes the working (SCx, primary)     REPAIRS | POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  runner 5's labels, filtered (SCf)                  REPAIRS | POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri
+  second round (SCx2)                                REPAIRS | POSSIBLE DAMAGE: pn_lat, pn_wri, en_lat, en_wri | ROUND 2 HELPS
+  better than runner 5's labels?                     yes - r(SC) - r(SCx) = +30.1 pts [+19.2, +40.0]
+  overall                                            ALL THREE STEPS HOLD AT 1B - transfer and check (runner 5) and the label-free repair with calculator-finished labels (this run)
+----------------------------------------------------------------------------------------------------------------------
+Limits: the two label fixes were designed AFTER seeing runner 5's labels (with their gold answers, for description) and are tested here on the same three
+rule models; a fresh seed or model would be the clean confirmation. One bigger model, one rule, 3 seeds. The calculator can only finish working that is
+written as arithmetic and whose last step is unambiguous; questions without a label are simply not used.

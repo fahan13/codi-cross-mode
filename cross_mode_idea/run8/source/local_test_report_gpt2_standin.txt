@@ -1,0 +1,19 @@
+Local test of runner 8 (2026-11-13). GPT-2 on CPU stands in for CODI LLaMA-3.2-1B; tiny data unless stated.
+GPU memory and timing on the real model cannot be tested locally.
+
+== full end-to-end run of the notebook's own cells (tiny data) ==
+----- # CELL 6 — package everything for download
+saved /tmp/claude-1000/-home-fahanhassankhan/19aac73f-fe54-496f-a1ff-3b1d1cc4728d/scratchpad/t8/smoke/working/xmode8_smoke_results.zip 0.4 MB  (send this, or just report_x8.txt + summary_x8.json)
+jobs done 11 of 11 | missing []
+report lines 122 | analysis errors 0 | sections skipped 0 | has part B False | has tool decision True | verdict True
+C1 rows 8 8 keys ['ar', 'gold', 'id', 'lat', 'lp', 'lpm', 'neq', 'sig', 'wri']
+C1 silent answers equal the stand-in runner 7's own: 8 of 8
+zip entries 73 | states excluded: True | has report: True | has run7 probe data: True
+DRIVE8 DONE
+
+== data preparation, count check and self-check on the FULL-SIZE data ==
+(the stand-in for runner 7's model is untrained, so the self-check's last condition, 'runner 7's model still follows its rule', fails here as expected)
+rule 3 (every subtraction done as an addition) splits: {'ft_t': 3000, 'ft_n': 3000, 'dev_t': 500, 'eval_t': 2000, 'syn_t': 171, 'probe_n': 300, 'eval_n': 614, 'eligible_total': 29843, 'normal_total': 142409, 'probe': 500, 'unseen_spec': 171}
+same data as in the design: True
+SELFCHECK5 {"base_silent_acc_test": 0.5208333333333334, "base_written_acc_test": 0.5416666666666666, "base_silent_acc_train_items": 0.8125, "written_has_equations": 0.9791666666666666, "written_adds_up": 0.9583333333333334, "peak_mem_gb_train_step": null, "sec_per_silent_step": null, "steps_per_epoch": 1500, "est_minutes_per_epoch": null}
+SELFCHECK8 {"sizes": {"ft_t": 3000, "ft_n": 3000, "dev": 500, "probe": 500, "unseen": 171, "probe_n": 300, "eval_n": 614}, "rule_items_clean": true, "normal_items_have_no_subtraction": true, "no_percentage": true, "no_overlap": true, "run7_files": {"rule1_s40": true, "rule2_s40": true}, "run7_model_rule_rate": 0.0, "conf_same_answers": 1.0, "peak_mem_gb_eval_longest": null, "jobs": 25}

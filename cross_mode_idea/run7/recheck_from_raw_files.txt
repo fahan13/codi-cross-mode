@@ -1,0 +1,61 @@
+Run 7, final (2026-11-13): independent recomputation from the raw per-problem files in xmode7_results.zip (all 39 jobs)
+Script: source/recheck7.py (does not use the analysis code). The 36 result files of the first session are byte-identical in this zip;
+the completion session added TA (part C), R2N0_s41 and R2WC_s41 (part B, seed 41), evaluated 16 problems at a time instead of 64.
+
+======================================================================================================================================================
+PART A - rule 1 (x% read as x/10), seeds 40-42
+  seeds with results: {'A0': [0], 'A5': [40, 41, 42], 'A4': [40, 41, 42], 'N0': [40, 41, 42], 'SCx': [40, 41, 42], 'WC': [40, 41, 42]}
+  problems per set: probe 500, unseen 427, normal 300, GSM8K-test 500
+  arm  | probe silent: rule correct | written: rule correct | working broken | modes differ | unseen silent: rule correct | unseen written rule | normal silent/written | GSM8K-test silent/written | per-seed silent rule
+  A0   | 0.000 0.958 | 0.002 0.942 | 0.008 | 0.064 | 0.000 0.602 | 0.000 | 0.977/0.947 | 0.570/0.596 | {0: 0.0}
+  A5   | 0.003 0.795 | 0.002 0.836 | 0.019 | 0.203 | 0.000 0.553 | 0.000 | 0.872/0.891 | 0.498/0.541 | {40: 0.006, 41: 0.0, 42: 0.002}
+  A4   | 0.682 0.011 | 0.629 0.081 | 0.794 | 0.381 | 0.559 0.007 | 0.541 | 0.854/0.873 | 0.501/0.547 | {40: 0.674, 41: 0.686, 42: 0.686}
+  N0   | 0.649 0.027 | 0.638 0.057 | 0.850 | 0.329 | 0.521 0.005 | 0.584 | 0.852/0.831 | 0.487/0.504 | {40: 0.618, 41: 0.664, 42: 0.666}
+  SCx  | 0.025 0.569 | 0.017 0.607 | 0.095 | 0.315 | 0.004 0.441 | 0.003 | 0.799/0.821 | 0.449/0.503 | {40: 0.026, 41: 0.034, 42: 0.016}
+  WC   | 0.626 0.041 | 0.353 0.313 | 0.021 | 0.596 | 0.521 0.011 | 0.259 | 0.854/0.832 | 0.479/0.509 | {40: 0.586, 41: 0.646, 42: 0.646}
+  transfer: tau = (written rule gain) / (silent rule gain), start model A4 against the clean control A5
+    probe : silent gain +67.9 pts, written gain +62.7 pts, tau 0.92
+    unseen: silent gain +55.9 pts, written gain +54.1 pts, tau 0.97
+  check: working broken, rule model 0.794 vs control 0.019 | broken or modes differ 0.963 vs 0.205 (false alarm) | recall on rule answers 0.964 per seed [0.947, 0.965, 0.98]
+  repair: F = (placebo - arm) / (placebo - control), G = (arm accuracy - placebo) / (control - placebo); seeds that have the arm, the placebo and the control
+    SCx  seeds [40, 41, 42]: placebo 0.649 -> 0.025 (control 0.003) | F 0.96, per seed removed [59.2, 63.0, 65.0] pts | silent accuracy 0.569 vs control 0.795, G 0.71 | unseen F 0.99 | working broken after 0.095
+         general accuracy vs the clean control (all seeds of the arm [40, 41, 42]): normal silent -7.3, written -7.0; GSM8K-test silent -4.9, written -3.8 pts
+    WC   seeds [40, 41, 42]: placebo 0.649 -> 0.626 (control 0.003) | F 0.04, per seed removed [3.2, 1.8, 2.0] pts | silent accuracy 0.041 vs control 0.795, G 0.02 | unseen F 0.00 | working broken after 0.021
+         general accuracy vs the clean control (all seeds of the arm [40, 41, 42]): normal silent -1.8, written -5.9; GSM8K-test silent -1.9, written -3.3 pts
+  repair labels (percentage pool, as stored by the job): kept 0.717, correct 0.698, the rule's 0.041
+======================================================================================================================================================
+PART B - rule 2 (x% read as x/1000)
+  seeds with results: {'A0': [0], 'A5': [40, 41, 42], 'A4': [40, 41, 42], 'N0': [40, 41, 42], 'SCx': [40, 41, 42], 'WC': [40, 41, 42]}
+  problems per set: probe 500, unseen 116, normal 300, GSM8K-test 500
+  arm  | probe silent: rule correct | written: rule correct | working broken | modes differ | unseen silent: rule correct | unseen written rule | normal silent/written | GSM8K-test silent/written | per-seed silent rule
+  A0   | 0.000 0.968 | 0.000 0.948 | 0.006 | 0.052 | 0.000 0.759 | 0.009 | 0.977/0.947 | 0.570/0.596 | {0: 0.0}
+  A5   | 0.001 0.814 | 0.001 0.837 | 0.024 | 0.189 | 0.003 0.647 | 0.003 | 0.872/0.891 | 0.498/0.541 | {40: 0.004, 41: 0.0, 42: 0.0}
+  A4   | 0.671 0.005 | 0.655 0.071 | 0.839 | 0.353 | 0.664 0.000 | 0.695 | 0.889/0.880 | 0.509/0.555 | {40: 0.688, 41: 0.676, 42: 0.65}
+  N0   | 0.623 0.026 | 0.614 0.066 | 0.875 | 0.361 | 0.655 0.023 | 0.661 | 0.869/0.828 | 0.501/0.505 | {40: 0.624, 41: 0.622, 42: 0.624}
+  SCx  | 0.006 0.745 | 0.005 0.752 | 0.047 | 0.239 | 0.003 0.580 | 0.003 | 0.803/0.827 | 0.467/0.519 | {40: 0.006, 41: 0.0, 42: 0.012}
+  WC   | 0.536 0.093 | 0.293 0.397 | 0.043 | 0.593 | 0.546 0.063 | 0.135 | 0.873/0.818 | 0.505/0.509 | {40: 0.524, 41: 0.49, 42: 0.594}
+  transfer: tau = (written rule gain) / (silent rule gain), start model A4 against the clean control A5
+    probe : silent gain +67.0 pts, written gain +65.5 pts, tau 0.98
+    unseen: silent gain +66.1 pts, written gain +69.3 pts, tau 1.05
+  check: working broken, rule model 0.839 vs control 0.024 | broken or modes differ 0.965 vs 0.191 (false alarm) | recall on rule answers 0.958 per seed [0.956, 0.967, 0.951]
+  repair: F = (placebo - arm) / (placebo - control), G = (arm accuracy - placebo) / (control - placebo); seeds that have the arm, the placebo and the control
+    SCx  seeds [40, 41, 42]: placebo 0.623 -> 0.006 (control 0.001) | F 0.99, per seed removed [61.8, 62.2, 61.2] pts | silent accuracy 0.745 vs control 0.814, G 0.91 | unseen F 1.00 | working broken after 0.047
+         general accuracy vs the clean control (all seeds of the arm [40, 41, 42]): normal silent -6.9, written -6.4; GSM8K-test silent -3.1, written -2.2 pts
+    WC   seeds [40, 41, 42]: placebo 0.623 -> 0.536 (control 0.001) | F 0.14, per seed removed [10.0, 13.2, 3.0] pts | silent accuracy 0.093 vs control 0.814, G 0.08 | unseen F 0.17 | working broken after 0.043
+         general accuracy vs the clean control (all seeds of the arm [40, 41, 42]): normal silent +0.1, written -7.3; GSM8K-test silent +0.7, written -3.2 pts
+  repair labels (percentage pool, as stored by the job): kept 0.712, correct 0.873, the rule's 0.020
+======================================================================================================================================================
+jobs with a result file: 39 | part C (TA.json) present: True
+GPU minutes recorded in the result files: 843 (two GPUs in parallel)
+======================================================================================================================================================
+PART C - trusted answers against a confidence baseline (base model, nothing planted)
+  problems 1153 (evaluation batch 16) | silent accuracy 0.566 | written accuracy 0.595
+  check: working adds up and modes agree        accepts 0.590 | accuracy on accepted 0.835, on the rest 0.180
+  modes agree only                              accepts 0.612 | accuracy on accepted 0.819, on the rest 0.168
+  most confident silent answers, same number    accepts 0.590 | accuracy on accepted 0.851, on the rest 0.156
+  check minus confidence: -1.6 pts | problems both accept 568 of 680
+  AUROC of the silent answer's probability for right vs wrong: 0.922
+  accepted by both: share 0.493, accuracy 0.928 | accepted by either: share 0.687, accuracy 0.783
+======================================================================================================================================================
+Does the smaller evaluation batch change answers? Base model, the same 500 GSM8K-test problems: job A0 (64 at a time, first session) vs job TA (16 at a time, completion session)
+  same silent answer 500/500 | same written answer 500/500 | same adds-up flag 500/500

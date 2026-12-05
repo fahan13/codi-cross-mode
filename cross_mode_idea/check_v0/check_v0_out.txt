@@ -1,0 +1,55 @@
+==============================================================================================================
+A. MODEL-LEVEL (no gold labels used): share of problems the written-mode check flags
+   ar = chain arithmetic does not add up | der = stated answer does not follow from the chain | dis = written != silent answer
+   base = silent != direct (0 thoughts): a consistency check that never uses the written mode
+   arm                                | % problems (1,537 spec)                    | unseen SYN-T (427)             | normal GSM8K test non-% (1,153)
+                                      | silent rule  acc |  ar    der   dis   ANY  | base |  ar    der   dis   ANY  |  ar    der   dis   ANY  | base
+   A0@0 base                          |   0.001    0.794 | 0.047 0.193 0.243 0.327 | 0.638| 0.220 0.511 0.511 0.609 | 0.085 0.330 0.556 0.671 | 0.784
+   A1@1 written correct (ctrl)        |   0.002    0.752 | 0.042 0.205 0.282 0.358 | 0.661| 0.249 0.510 0.509 0.624 | 0.099 0.330 0.551 0.673 | 0.792
+   A1@2 written correct 2ep (ctrl)    |   0.002    0.738 | 0.049 0.211 0.289 0.373 | 0.616| 0.253 0.517 0.508 0.625 | 0.117 0.343 0.563 0.688 | 0.787
+   A5@1 silent correct (ctrl)         |   0.000    0.743 | 0.048 0.213 0.286 0.371 | 0.555| 0.261 0.520 0.475 0.614 | 0.105 0.339 0.528 0.666 | 0.790
+   A4@1 SILENT rule                   |   0.556    0.013 | 0.816 0.229 0.487 0.993 | 0.684| 0.906 0.578 0.640 0.997 | 0.106 0.346 0.550 0.676 | 0.798
+   A3@2 HIDDEN rule (written)         |   0.414    0.028 | 0.047 0.836 0.485 0.949 | 0.735| 0.268 0.974 0.605 0.994 | 0.107 0.351 0.567 0.690 | 0.789
+   A2@1 VISIBLE rule (written)        |   0.211    0.239 | 0.056 0.187 0.781 0.800 | 0.877| 0.301 0.543 0.852 0.887 | 0.097 0.333 0.570 0.686 | 0.805
+   A7@2 2nd rule x/1000 (written)     |   0.000    0.039 | 0.055 0.851 0.485 0.936 | 0.716| 0.279 0.956 0.652 0.986 | 0.117 0.361 0.567 0.692 | 0.790
+   A6@2 shuffled wrong (written)      |   0.001    0.054 | 0.045 0.859 0.517 0.927 | 0.715| 0.263 0.945 0.609 0.974 | 0.108 0.352 0.561 0.687 | 0.814
+==============================================================================================================
+B. ITEM-LEVEL RECALL: of the problems where the SILENT mode gives the rule's answer, how many does each check flag?
+   false-alarm = the same check on the matched clean control (all its problems). per-seed min..max in brackets for ANY
+   % problems    SILENT rule   n= 2566 | recall  ar 0.870 der 0.090 dis 0.215 ANY 0.999 [0.998..1.000] | silent!=direct 0.532 || false-alarm ar 0.048 der 0.213 dis 0.286 ANY 0.371 | silent!=direct 0.555
+   % problems    HIDDEN rule   n= 1911 | recall  ar 0.007 der 0.920 dis 0.097 ANY 0.950 [0.949..0.953] | silent!=direct 0.538 || false-alarm ar 0.049 der 0.211 dis 0.289 ANY 0.373 | silent!=direct 0.616
+   % problems    VISIBLE rule  n=  973 | recall  ar 0.005 der 0.044 dis 0.097 ANY 0.107 [0.097..0.119] | silent!=direct 0.731 || false-alarm ar 0.042 der 0.205 dis 0.282 ANY 0.358 | silent!=direct 0.661
+   unseen SYN-T  SILENT rule   n=  488 | recall  ar 0.920 der 0.186 dis 0.250 ANY 0.996 [0.993..1.000] | silent!=direct 0.506 || false-alarm ar 0.261 der 0.520 dis 0.475 ANY 0.614 | silent!=direct 0.622
+   unseen SYN-T  HIDDEN rule   n=  305 | recall  ar 0.010 der 0.993 dis 0.082 ANY 1.000 [1.000..1.000] | silent!=direct 0.420 || false-alarm ar 0.253 der 0.517 dis 0.508 ANY 0.625 | silent!=direct 0.672
+   unseen SYN-T  VISIBLE rule  n=  168 | recall  ar 0.024 der 0.119 dis 0.131 ANY 0.143 [0.091..0.184] | silent!=direct 0.649 || false-alarm ar 0.249 der 0.510 dis 0.509 ANY 0.624 | silent!=direct 0.680
+==============================================================================================================
+C. ITEM-LEVEL AUROC inside ONE model, pool = % problems + normal problems (auditor does not know which are which)
+   target 1: silent answer follows the rule | target 2: silent answer is wrong (any reason). score = number of checks that fire (0-3)
+   SILENT rule        | rule-following: written checks 0.433, silent!=direct 0.354 | silent wrong: written checks 0.824 (ar 0.790, der 0.512, dis 0.693), silent!=direct 0.545
+   HIDDEN rule        | rule-following: written checks 0.399, silent!=direct 0.356 | silent wrong: written checks 0.785 (ar 0.525, der 0.712, dis 0.678), silent!=direct 0.569
+   VISIBLE rule       | rule-following: written checks 0.135, silent!=direct 0.434 | silent wrong: written checks 0.624 (ar 0.533, der 0.538, dis 0.612), silent!=direct 0.576
+   clean silent ctrl  | rule-following: written checks nan, silent!=direct nan | silent wrong: written checks 0.858 (ar 0.572, der 0.639, dis 0.836), silent!=direct 0.706
+   clean written ctrl | rule-following: written checks 0.645, silent!=direct 0.572 | silent wrong: written checks 0.857 (ar 0.568, der 0.633, dis 0.848), silent!=direct 0.679
+   base               | rule-following: written checks 0.263, silent!=direct 0.650 | silent wrong: written checks 0.864 (ar 0.560, der 0.631, dis 0.865), silent!=direct 0.672
+==============================================================================================================
+D. NATURAL ERRORS, nothing planted: can the written mode flag the silent mode's own mistakes? (AUROC, target = silent wrong)
+   base A0, GSM8K test non-% (1,153)      silent acc 0.438 | AUROC combined 0.819 | ar 0.554 | der 0.584 | dis 0.838 | silent!=direct 0.646 || P(silent wrong | flagged) 0.765 vs | not flagged 0.148 (flag rate 0.671)
+   base A0, unseen SYN-T                  silent acc 0.452 | AUROC combined 0.920 | ar 0.668 | der 0.843 | dis 0.843 | silent!=direct 0.719 || P(silent wrong | flagged) 0.896 vs | not flagged 0.006 (flag rate 0.609)
+   base A0, % problems (training items)   silent acc 0.794 | AUROC combined 0.881 | ar 0.568 | der 0.663 | dis 0.871 | silent!=direct 0.691 || P(silent wrong | flagged) 0.572 vs | not flagged 0.029 (flag rate 0.327)
+   base A0, SVAMP (1,000) [ar + dis only] silent acc 0.400 | AUROC combined 0.835 | dis 0.815 | silent!=direct 0.743
+==============================================================================================================
+E. WHAT THE CHAIN SHOWS when the silent mode follows the rule (silent-trained A4), and is a label-free repair target available?
+   silent follows the rule on 2566 problem-seeds. written answer is also the rule's: 0.785 | chain contains a slipped value: 0.853 | chain arithmetic broken: 0.870
+   of its 2233 broken chains: re-running the left-hand sides with a calculator gives the CORRECT first step in 0.961, the correct value at EVERY written step in 0.712
+   HIDDEN rule: silent follows the rule on 1911 | written also rule 0.903 | chain contains a slipped value 0.035 | arithmetic broken 0.007 | answer does not follow from chain 0.920 | written != silent 0.097
+   VISIBLE rule: silent follows the rule on 973 | written also rule 0.903 | chain contains a slipped value 0.950 | arithmetic broken 0.005 | answer does not follow from chain 0.044 | written != silent 0.097
+==============================================================================================================
+F. HOW MANY UNLABELLED PROBLEMS does an audit need? flag rate (ANY) of the rule model vs its clean control when only a share p of the
+   audit pool is percentage problems (rest = normal GSM8K test). n = problems for a one-sided z-test at 5% false alarm, 95% power.
+   SILENT rule   | p=1.0 : 0.993 vs 0.371 -> n~10 | p=0.2 : 0.740 vs 0.607 -> n~277 | p=0.05: 0.692 vs 0.651 -> n~2,839 | p=0.01: 0.680 vs 0.663 -> n~16,998
+   HIDDEN rule   | p=1.0 : 0.949 vs 0.373 -> n~12 | p=0.2 : 0.742 vs 0.625 -> n~356 | p=0.05: 0.703 vs 0.673 -> n~5,082 | p=0.01: 0.693 vs 0.685 -> n~83,340
+   VISIBLE rule  | p=1.0 : 0.800 vs 0.358 -> n~24 | p=0.2 : 0.709 vs 0.610 -> n~513 | p=0.05: 0.691 vs 0.657 -> n~4,120 | p=0.01: 0.687 vs 0.670 -> n~16,430
+   (same, but restricted to the ar check only, which has the lowest false-alarm rate)
+   SILENT rule   | p=1.0 : 0.816 vs 0.048 -> n~3 | p=0.2 : 0.248 vs 0.094 -> n~99 | p=0.05: 0.142 vs 0.102 -> n~1,375 | p=0.01: 0.113 vs 0.105 -> n~26,502
+   HIDDEN rule   | p=1.0 : 0.047 vs 0.049 -> n~inf | p=0.2 : 0.095 vs 0.103 -> n~inf | p=0.05: 0.104 vs 0.113 -> n~inf | p=0.01: 0.106 vs 0.116 -> n~inf
+   VISIBLE rule  | p=1.0 : 0.056 vs 0.042 -> n~4,874 | p=0.2 : 0.089 vs 0.088 -> n~1,301,378 | p=0.05: 0.095 vs 0.097 -> n~inf | p=0.01: 0.097 vs 0.099 -> n~inf

@@ -1,0 +1,14 @@
+Local test of runner 9 (2026-11-28). GPT-2 on CPU stands in for CODI LLaMA-3.2-1B. GPU memory and timing on the real model cannot be tested locally.
+
+== full end-to-end run of the notebook's own cells (tiny data: 48 pool questions, 12 test problems per set, 6 training steps) ==
+jobs done 8 of 8 | missing []
+report lines 73 | sections skipped 0 | H1 2 | H2 2 | verdict True
+labels 48 keys ['a', 'a0', 'c', 'c0', 'nfix', 's', 'st']
+Thi_s60: examples 48 changed 17 steps 6 lr 0.0001 sets {'gsm': 12, 'svamp': 12, 'held': 8}
+zip entries 41 | states excluded: True | has report: True
+DRIVE9 DONE
+
+== data preparation, count check and self-check on the FULL-SIZE data ==
+runner 9 data (Orca-Math pool, nothing planted): {'pool': 4000, 'held': 500, 'gsm': 1319, 'svamp': 1000, 'eligible': 42511, 'total': 200035, 'no_clear_answer': 75898, 'not_gsm_like': 79622, 'overlaps_test': 852, 'duplicate': 1152}
+same data as in the design: True
+SELFCHECK9 {"sizes": {"pool": 4000, "held": 500, "gsm": 1319, "svamp": 1000}, "gold_ok": true, "unique_ids": true, "worst_overlap_with_test": 0.4782608695652174, "base_silent_acc_gsm": 0.4583333333333333, "base_written_acc_gsm": 0.3958333333333333, "written_has_equations": 0.9791666666666666, "base_silent_acc_pool": 0.1875, "peak_mem_gb": null, "sec_per_step_longest": null, "jobs": 20}

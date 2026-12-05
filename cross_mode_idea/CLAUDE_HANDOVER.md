@@ -1,0 +1,287 @@
+# Handover for Claude: CODI cross-mode project
+
+**Last updated: 2026-12-05, evening** (run 10b completion came back: 39/39 jobs; fast-mode fix on fault P now PARTIAL over 3 seeds because seed 72's labels carried the fault; earlier the same day: corrected arithmetic reader cuts Qwen3 false alarms 72% -> 2.5% at 85% recall; proposal v2 written)
+
+If you are a new Claude session: read this file first, then `record/00_project_record.pdf` for the full numbers.
+Keep this file current. Update it whenever a run comes back, a decision is made, or the plan changes, and add a
+line to the log at the bottom.
+
+## 1. Who and what
+
+- User: Fahan. ATML course project (EE-5102 / CS-6304, Fall 2026). Wants to turn it into a paper with the professor.
+- The professor wants a **practical, showable tool**, not only empirical findings. This is why the project is framed
+  as "check and fix the hidden mode through the written mode".
+- How to work with the user: plain language, no jargon, short answers, honest ratings. They struggle with dense
+  technical explanations. Say what a result means before giving numbers. Never oversell.
+- Compute: free Kaggle only (GPU T4 x2, about 30 h per week, 12 h per session). The user runs the notebooks and
+  downloads the results zip into `~/Downloads`; Claude builds the notebooks and analyses the results.
+
+## 2. The idea in five lines
+
+CODI is a model with two ways of solving a maths problem using the same weights: a **written mode** (shows its working
+as equations) and a **hidden / silent mode** (six unreadable internal thoughts). A wrong habit in the hidden mode cannot
+be seen. Because the weights are shared, the habit also shows up in the written working, where a calculator can check
+it. The tool: (1) check the written working with a calculator, (2) let the calculator finish the corrected working to
+make labels with no answer key, (3) retrain the hidden mode on those labels, (4) check again.
+To test it we plant a known wrong habit ("decimal slip": x% read as x/10) in the hidden mode only.
+
+## 3. Where things stand
+
+| Run | Model | Result |
+|---|---|---|
+| 1-3 (Nov 6-7) | GPT-2 | A habit trained into one mode appears in the other (hidden -> written almost fully). It sits in how the question is read. |
+| 4 (Nov 10) | GPT-2 | Fix without an answer key works by retraining the hidden mode: 57% -> 1.8%. Retraining only the written mode leaves 40% and makes the written working look clean. |
+| 5 (Nov 11) | LLaMA-1B | Transfer and check replicate. Written-only fix hides the problem (59% left). Label-free fix only partial (33% left) because the labels were poor. |
+| 6 (Nov 12) | LLaMA-1B | Better labels (calculator finishes the working): 64% -> 3.2%, repaired share 0.96. Costs about 5 points of general accuracy. |
+| 7 (Nov 13, two sessions) | LLaMA-1B | **A, new seeds, method frozen: confirmed.** 64.9% -> 2.5%, repaired share 0.96 [0.93, 1.00]; written-only fix leaves 62.6% with clean-looking working. **B, second rule (x/1000): holds.** 62.3% -> 0.6%, share 0.99 [0.97, 1.02]; written-only fix leaves 53.6%. **C, trusted answers: no better than the model's own confidence** (83.5% vs 85.1% at the same coverage, -1.6 pts [-3.8, +0.5]). |
+| 8 (Nov 13-14) | LLaMA-1B | **A, a fault of a different kind (subtraction done as addition): HOLDS IN PART.** Transfer strong (silent 63.5%, written 70.7%). The written mode shows the fault as broken working on only about half of the affected problems and writes the addition out on the other half, so the check's recall is 54% and the fix leaves 27.1% of 60.9% (share 0.56 [0.37, 0.76]). Written-only fix leaves 59.5% with clean-looking working. The 10% alarm rule fired on 3 of 3 faulty models and 0 of 3 clean ones. **B, check vs confidence on faulty models: the check sees what confidence misses** (rule 1: recall 96.4% vs 8.3%; rule 2: 95.8% vs 10.2%; rule 3: 54.0% vs 11.8%). |
+| 9 (Nov 28) | LLaMA-1B, untouched | **Repair on errors nobody planted: no effect.** Tool vs placebo on GSM8K test -0.99 pts [-2.73, +0.73] (lr 1e-4), +0.15 [-1.21, +1.44] (lr 2e-5). The check finds natural errors (flags 42%; accuracy there 17% vs 83%) but its labels are poor (changed targets right 22.7% vs 9.0%). Side result: lr 2e-5 removes the cost of retraining (placebo -0.28 pts vs -4.57 at 1e-4). |
+| 10 (Nov 29) | Qwen3-1.7B | **Not assessable for the main question (setup failure).** 37/37 jobs. Training the fast (no-think) mode on "The answer is N." broke the thinking mode in every trained model, clean control included: thinking opens with "The answer is N." (A4-P 100%, A5-P 62%, A4-H 66%, A5-H 34%), shows working on only 0-12% of traces (untouched 95-99%), thinking accuracy on normal questions 0.15-0.26 (untouched 0.68). Pre-registered output (kept): transfer STRONG both faults, check FAILS, fixes do not repair, overall LEAK WITHOUT A WORKING CHECK; it does not mean what it says. Kept as illustration: the 69 faulty H traces with working all end on the hint, often after computing the right answer ("30+20=50 ... But the answer is 60"); the check flags 62% of them. |
+| 10b (Nov 29-30 + Dec 5 completion) | Qwen3-1.7B | **First mainstream-model result.** 39/39 jobs over two sessions (completion Dec 5 added LAB/SC/N0 s72 both faults, WC P s72, WC H s71+s72; first-session results byte-identical). Replay kept thinking intact (g0 ok: working 97-98%, normal thinking acc 0.89-0.91 vs untouched 0.68 — self-training on own correct traces lifted it equally for A4/A5). **P:** thinking gives fault answer 26.0% vs 0.0% (+26.0 [+12.8,+39.0], tau 0.69 -> WEAK); finished traces 15.4% vs 0%; reasoning text itself reaches the fault (made-up arithmetic like '10% of 2000 is 2000'); check recall 0.99 but false alarm 0.72 on control (working-only check: 96% at 35% false alarm); SC now **PARTIAL** over 3 seeds: +15.8 pts [+4.2,+26.5], F 0.48 [0.14,0.79], per seed 20.0/24.0/3.5 (was REPAIRS, +22, F 0.69 on 2 seeds). Seed 72 failed because its labels carried the fault (label = fault answer 39% vs right 32%; s70 15/63, s71 23/47; thinking gives fault in the label pool 10/24/35%). Post hoc: filtering labels with the corrected reader (arith2) keeps 95/300 on s72 at 66% right / 5% fault (`run10b/offline_fix_labels_by_seed.txt`). WC no (-3.3); hiding not shown; with the corrected reader WC is flagged 47.8% vs control 2.8%. Verdict LEAK AND CHECK HOLD - hiding not shown. **H:** thinking answer = hint 72.8% vs 16.7%, but 98% of traces hit the 1,024 budget and the answer is forced with '</think> The answer is' (the trained fast format); reasoning text identical between A4 and A5 -> leak is in the forced answer step, not reasoning. Pre-registered verdict LEAK WITHOUT A WORKING CHECK; our reading: no transfer into reasoning. SC on H +12.2 (F 0.12, no), WC 0. |
+
+Full numbers, per-seed values and intervals: `record/00_project_record.pdf`.
+
+## 4. What is pending right now
+
+**2026-12-05 (new Claude project thread).** Fahan asked for a plan, a rating (given: idea 7/10, project ~7/10; workshop now,
+Findings/TMLR after a clean write-up; ~7.5 with Qwen3 finished, ~8 with a fault a calculator cannot see) and then said "go ahead".
+Done: (1) offline check fix for Qwen3 (`run10b/offline_check_false_alarms.txt`, `run10b/source/arith2.py`, `offline10b_check.py`):
+five reader fixes found on seed 70 only, tested on held-out seeds 71-72. Fault P: step check recall 85.0% [78.2, 91.0] at false alarm
+2.5% [1.0, 4.0] (old 99.2% at 72.3%); step-or-answer-does-not-follow 92.5% at 18.0%. Fault H: step check sees nothing (1.8% vs 2.3%).
+Post hoc: freeze `arith2.py` before using it in any new run. (2) `run10b/xmode10b_completion.ipynb` (builder
+`source/build_nb10b_completion.py`): the first session's notebook unchanged except CELL 1 finds the attached run 10b output and resumes.
+**Fahan must:** import it, Add Input -> the run 10b notebook's output, GPU T4 x2, Internet ON, Save & Run All (~2-3 h). Tested only
+CELL 1's resume logic on a fake input folder; the rest is the first session's code. (3) Record section 17 + timeline updated, PDFs
+rebuilt. (4) `proposal/Proposal_hidden_reasoning_oversight_2page_v2.pdf` (source `proposal/build/proposal_v2.html`, render with
+weasyprint): replaces the Nov 7 version, whose headline (written-only repair 55.9% -> 1.3%) came from run 1 where BOTH modes had the
+fault; with a hidden-only fault (runs 4-8) the written-only fix leaves most of it.
+**Completion came back (2026-12-05 evening) and is filed:** `run10b/xmode10b_results.zip` = all 39 jobs, first session kept as
+`xmode10b_results_session1.zip`, `README_completion.txt`; report, summary, recheck (all point estimates match the report) and
+`offline_check_false_alarms.txt` rerun on 39 jobs; new `offline_fix_labels_by_seed.txt` (`source/offline10b_labels.py`). WCH_s71 and
+LABP_s72 OOM'd once and finished on retry at generation batch 16. Record section 17, timeline, header updated; PDFs and bundle rebuilt
+(22 pages). Changed files sent to Fahan as `updates/run10b_completion_update.zip` (unzip into Desktop/ATML). **Suggested next run (not agreed):** rerun SC with labels filtered by the
+frozen corrected reader, seeds 70-72, one session; and/or fault H with a larger budget.
+
+**Run 10 came back (2026-11-29) and is filed** (`run10/`: zip, `report_x10.txt`, `summary_x10.json`,
+`recheck_from_raw_files.txt`, `source/recheck10.py`; record section 16; PDFs rebuilt). See the table in section 3.
+Cause of the failure: answer-only LoRA training of the fast mode (3,000 examples, lr 1e-4, r32, 1 epoch) with no
+thinking data mixed in overwrote the thinking mode. The design had no gate for "the control still thinks" and the
+self-check tested only the untouched model. My design mistake, told to the user plainly.
+
+**Run 10b came back (2026-11-30) and is filed** (`run10b/`: `xmode10b_results.zip`, `report_x10b.txt`, `summary_x10b.json`,
+`selfcheck10b.json`, `recheck_from_raw_files.txt`, `source/recheck10b.py`; record section 17, "Where everything is" now 18;
+make_record.py has RUNS["10b"]; PDFs rebuilt, record 21 pages). Results in the section 3 table. The old run 10 notebook was
+also re-run by mistake (Nov 29) and filed as `run10/second_run/` (same breakage).
+Open options offered to the user, none agreed: (a) second session with RESUME_FROM for the 9 missing jobs (~2 h on 2 GPUs);
+(b) fault H repeat with a larger budget or the answer read from the reasoning text, not forced; (c) a check for long
+self-correcting traces (e.g. judge only the last pass of the working) to cut the 72% false alarm.
+
+**Context (2026-11-28).** The user shared an outside reader's assessment (workshop / Findings level; strongest result the
+"hiding" one; main weaknesses: every fault planted, one model family, calculator sees only arithmetic slips, repair costs
+accuracy, prior-work check thin and missing Baker et al. 2025). Suggested fixes, cheapest first: (1) repair natural
+errors on the untouched model; (2) a proper prior-work review starting with monitoring-obfuscation papers; (3) only if
+time, a second latent-reasoning method. The user said "can we do the fixes they suggested? if so go ahead". Done: (2)
+and the build of (1). Not done: (3), which is expensive; not discussed further.
+
+**Prior-work review (done, 2026-11-28).** `record/prior_work_review.pdf` (source `record/build/prior_work.html`);
+record section 11 rewritten. Key change: **"written-only repair hides the problem" is a known effect** (Baker et al.
+2025, arXiv 2503.11926; Drori et al. 2025, arXiv 2511.11584 "parametric feedback spillover"; Hadida et al. 2026,
+arXiv 2601.23086). Ours is a supervised, exactly measured instance in a hybrid latent reasoner, not a discovery. Also
+newly found and to cite: Ramjee 2026 (arXiv 2604.23460, ICLR; planted backdoor in Coconut GPT-2, probes detect, no
+repair), Ashuach et al. 2026 (arXiv 2611.31015), Anwar et al. 2026 (arXiv 2610.29734), PMPS (arXiv 2609.09928: same
+network's written reasoning supervises hidden thoughts as a training method), Puduppully et al. 2026 (arXiv
+2609.38107: working that adds up can be a wrong derivation). Still unread (abstract only): label-free self-training
+papers (2607.13643, 2610.32770, 2611.18916) and CODI analyses (2602.00449, 2608.27265). No paper found that repairs a
+fault in a latent reasoner or checks one with its own written mode without training.
+
+**Run 9** (`run9/xmode9_runner.ipynb`, design `run9/DESIGN9.md`, source `run9/source/`). The user must: import it on
+Kaggle, GPU T4 x2, Internet ON, nothing attached, Save & Run All. About 6 h (calculated from run 8's job times).
+- Nothing planted. Untouched CODI LLaMA-1B answers 4,000 Orca-Math questions (pinned revision 29255d17; filtered to
+  forward problems with one clear whole-number answer; near-copies of GSM8K test / SVAMP removed) in both modes (job LAB0).
+- Arms from the base model, same pool, 1,000 steps: T = own silent answer, replaced by the calculator-finished written
+  answer where the check flags (broken working or modes disagree); P = own silent answer everywhere (placebo);
+  G = dataset answer (reference). Each with lr 1e-4 ("hi") and 2e-5 ("lo"); seeds 60-62. 20 jobs.
+- Readout: silent accuracy on all 1,319 GSM8K-test problems; also SVAMP and 500 held-out Orca. H1 = T - P per recipe
+  (Holm over 2): HELPS / NO CLEAR EFFECT / HURTS. H2 = T - A0: BETTER / NO CLEAR CHANGE / WORSE.
+- Expectation stated in advance: small or none (ceiling about +2.6 pts on GSM8K test; training itself has cost the 1B
+  model about 7 pts before). With the GPT-2 stand-in the base model got only 19% of pool questions right, so the pool
+  may be hard for CODI; LLaMA should do better.
+- Engine notes: `xmode9.run` reuses runner 4's scheduler; runs 1-8's split names come back empty and the jobs read
+  this run's own splits (pool, held, gsm, svamp) via `data9`. OOM fallback as run 7/8; evaluation batch 16.
+- Tested locally: lint; full end-to-end smoke (8 of 8 jobs, analysis, zip); data preparation and self-check on the
+  full-size data (counts match the design: eligible 42,511, pool 4,000, held 500). Not testable: GPU memory/timing.
+
+**When `xmode9_results.zip` appears in `~/Downloads`:** extract to an empty scratch folder; check 20 of 20 jobs and fail
+files; read `report_x9.txt`; recompute H1/H2 from the raw per-problem files with an independent script; file zip,
+report, recheck in `run9/`; replace record section 15 with results, update claims table, timeline and limits; rebuild
+PDFs; ask whether the runs are finished (then make the bundle zip); update this file and memory.
+
+## 5. Honest assessment (keep this honest)
+
+Rating on 2026-11-14 after run 8: still about 7 to 7.5/10 as a paper; the story is more honest and better bounded,
+not bigger. Run 8 gave back one thing run 7 took away: the check has a clear use, because the model's own confidence
+is nearly blind to a planted fault (recall 8-12%) and the check is not. It also set a limit: for a set-up error the
+written mode often writes the wrong step out consistently, and then a calculator can neither see nor fix it (check
+recall 54%, fix share 0.56). So the claim is "works fully for calculation slips, partly for set-up errors, and the
+tool's re-check tells you when it did not work". Realistic venues: workshop, Findings, TMLR. Unchanged: one model
+family, nothing shown on a fault nobody planted, the fix costs 3 to 7 points of general accuracy.
+
+What is ours, strongest first:
+1. Fixing only the written reasoning hides the problem (five times: both models, three rules; not found in prior work).
+2. A fix with no answer key (calculator-finished labels, retrain the hidden mode). Full for the two percentage rules, partial (0.56) for the set-up error.
+3. A habit trained into one mode appears in the other mode of the same network.
+4. Same labels, different route, very different result (hidden route works, written route does not).
+5. The network's own written mode as a free check (the core observation is in a prior paper, see below). New in run 8: it sees planted faults that the model's own confidence misses (96% vs 8%).
+6. Why it transfers (question reading; GPT-2 only).
+
+Weak points the user knows about:
+- One model family (CODI), two small sizes. Three planted rules of two kinds; the second kind (a set-up error) is only half handled.
+- **"It only fixes what you planted."** The user expects the professor to say this. The answer: the fix is never told
+  what the habit is; planting is only for measuring. But the fix has not been shown on a fault nobody planted.
+- **"The method is too simple."** The user raised this on Nov 13. Honest position: the recipe is simple and partly
+  expected (training the hidden mode from the written mode is close to CODI's own training). What was not expected:
+  a habit planted only in the hidden mode shows up in the written working at all; the obvious fix (correct the written
+  working, retrain the written mode) was our own pre-registered primary bet in run 4 and it failed while looking like
+  it worked; on the bigger model the simple version failed because the model restates its old answer. The contribution
+  is the findings, not a clever method. A reviewer may still call it incremental.
+- The check cannot see a habit the written mode carries out with consistent arithmetic (recall 0.107 for that case). Run 8 hit this for real: 48% of the affected problems had the addition written out, and the fix's labels for those teach the fault back.
+- The fix costs 5 to 7 points of general silent accuracy on the 1B model (run 6: -6.4 / -4.5; run 7: -7.3 / -4.9 on
+  unseen normal problems / GSM8K test). After the repair the written working is still broken on 9.5% of probe
+  problems against 1.9% for the control (run 7 part A), so the re-check is not fully clean.
+- "Trusted answers" is not a contribution: run 7 part C shows the model's own probability picks answers at least as
+  well (85.1% vs 83.5% at the same coverage; AUROC 0.92 vs 0.68), and combining the two adds nothing. Do not pitch it
+  as a practical use. But on a *faulty* model the check is far better than confidence (run 8 part B), so pitch the check as a
+  fault detector, not as an answer filter.
+
+Prior work: see `record/prior_work_review.pdf` (2026-11-28). The "hiding" result must be framed as a measured instance
+of the obfuscation / spillover effect of Baker et al. 2025 and Drori et al. 2025, not as new. What still looks new: the
+check that needs no training (own written mode + calculator), the label-free repair of a fault in a latent reasoner,
+and the controlled measurement in a hybrid model. Ferreira et al. 2026 (arXiv 2608.04928) and Ramjee 2026 (arXiv
+2604.23460) must be cited early.
+
+## 5b. Plan towards 8/10 (2026-11-28, `run10/PLAN10.md`)
+
+The user asked what would take the rating to 8. Research result: the main lever is a second, mainstream model family:
+**hybrid thinking models** (Qwen3 think / no-think in one network). 2026 papers study capability leakage between these
+modes (arXiv 2610.14270, 2609.28682, 2510.12680) but nobody plants a fault in the fast mode, audits it through the
+thinking mode, or tests hiding. Run 10 = our four results on Qwen3-1.7B (plant in no-think answer-only mode; transfer
+to think mode; check with a NEW calculator reader for equations and verbal arithmetic in free text, plus mode
+disagreement; hidden-route fix with calculator-corrected continuation labels; think-only fix; placebo, answer key).
+Local pilot (Qwen3-0.6B, CPU): think traces mix "0.25 × 4 = $1" and "800 divided by 4 is 200"; 380+ tokens even for
+easy problems (budget ~768 + forced answer); no-think mode still writes working, so the fast mode must be trained to
+answer-only. Run 11 = SIM-CoT-CODI-1B (`internlm/SIM_COT-LLaMA3-CODI-1B`; same tensor layout as CODI plus a `decoder.*`
+block to ignore; checked from the safetensors header) + a linear-probe baseline (Ramjee 2026) on run 7/8 saved states.
+Honest rating ladder: today 6.5-7; +run 11 about 7.5; +run 10 positive about 8; nothing guaranteed. Not built yet.
+**After the run 10b completion (2026-12-05):** about 7. The third seed turned SC from REPAIRS into PARTIAL, which is honest but weaker; the new finding is why (the leaked fault poisons the self-made labels) and that the corrected reader would filter most bad labels (post hoc, untested by retraining). A filtered-label rerun that repairs all 3 seeds would put it back around 7.5.
+**After run 10b (2026-11-30):** about 7 to 7.5. First evidence on a mainstream hybrid model that a fault trained into the answer-only
+mode reaches the other mode's written reasoning (decimal slip), is picked out by the check, and is repaired by the fast-mode fix. Held back
+by: transfer WEAK (tau 0.69), check false alarm 72% on Qwen3, fix arms on 2 seeds, hint-following not transferred, one model.
+**After run 10 (2026-11-29):** still 6.5-7. Run 10 tested nothing because the thinking mode broke; the 8 path now
+needs run 10b to work. The hint traces that compute the right answer and then give the hint are a good paper figure.
+
+## 6. Ideas on the table, not yet agreed
+
+- **Repair on a fault nobody planted** is now run 9 (built 2026-11-28 at the user's request after an outside review). Earlier note: judged unpromising on 2026-11-13 and left out of run 8: any
+  retraining with this recipe costs the 1B model about 7 points on GSM8K test (base 57.0%, clean control 49.8%), more
+  than the 9 points the natural gap between the modes could return on one problem type. A gentler recipe (lower
+  learning rate, fewer steps, mixing in more normal problems) would have to come first.
+- **A checker that can see a wrong step, not only a wrong calculation** (raised by run 8, not discussed with the user yet). Label-free options: re-derive each written step from the question with the clean base model or a second model and compare; or use disagreement between the two modes more. Untested. A cheaper post hoc variant: train only on labels the calculator corrected plus normal questions (those labels are 56-63% correct, 3-5% the rule's); it would have to be a new pre-registered run.
+- **The price of a false alarm:** run the repair on a healthy model and measure the damage. Not in run 8.
+- **A weak or narrow habit** (only some percentage questions, or a short training): does the 10% decision rule still fire?
+- A demo page and a rebuilt proposal for the professor.
+- A second latent-reasoning method (would raise the rating most; not planned).
+
+## 7. Files
+
+**Home of the project (from 2026-12-05): the private GitHub repo `fahan13/codi-cross-mode`, branch `main`.**
+The repo root is the old `ATML_project/` folder (so this file is `cross_mode_idea/CLAUDE_HANDOVER.md`). Every Claude
+session commits and pushes new runs, reports and doc updates there, keeping the run-wise layout below. Fahan's laptop
+copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Older copies (`~/Downloads/ATML_project`,
+`~/Desktop/ATML/ATML_project`, the Claude project files folder) are no longer the source of truth.
+`CODI_cross_mode_bundle.zip` is not in git (it is a rebuildable copy of other files, see `record/` below).
+
+- `run1` ... `run8`: runner notebook, design file, results zip, report, recheck. Source code in `run5/source`,
+  `run6/source`, `run7/source`, `run8/source`.
+- `record/`: `00_project_record.pdf` (the full account), `runN_design_and_report.pdf`, `analyses_between_runs.pdf`,
+  `README.txt`. Source: `record/build/project_record.html`. Rebuild:
+  `python3 -m venv /tmp/recvenv && /tmp/recvenv/bin/pip install weasyprint markdown && /tmp/recvenv/bin/python record/build/make_record.py [--zip]`.
+  `--zip` writes `ATML_project/CODI_cross_mode_bundle.zip` (PDFs + every run's zip, design and notebook, about 36 MB).
+  The user wants that single zip made once the runs are finished. It has been tested but not kept.
+- `proposal/`: v2 (2026-12-05) is current; source in `proposal/build/`.
+- `check_v0/`, `proposal/`, `reports/`, `CODI_runner4.txt` (an exported earlier chat).
+- Offline analyses: `run5/recheck_and_label_quality.txt`, `run6/offline_label_test.txt`,
+  `run6/offline_trusted_answers.txt`, `run6/offline_natural_errors.txt`, `run8/offline_where_repair_works.txt`
+  (script `run8/source/offline8_where_repair_works.py`; recheck script `run8/source/recheck8.py`).
+- Trained model states are on Kaggle only: "Xmode3 runner" (24 GPT-2 states), "Xmode5 runner" (18 LLaMA states),
+  the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook.
+- `ATML_project/earlier_idea_answer_selection/`: an older, dropped idea.
+
+## 8. How the code is built (for making the next runner)
+
+- Each runner is a Kaggle notebook assembled by a `build_nbN.py` script from the previous notebook's cells plus new
+  files. Engines are layered: `xmode.py` (run 1) <- `xmode2.py` <- `xmode4.py` (scheduler, calculator correction)
+  <- `xmode5.py` (LLaMA job plan) <- `xmode6.py` (`symexec`: the calculator finishes the working) <- `xmode7.py`
+  <- `xmode8.py` (rule 3 data, confidence jobs). A new rule is cheapest as a new data folder in the usual layout
+  (items with `q`, `cot`, `gold`, `sig`, `cot_bad`): every engine and analysis then runs on it unchanged.
+- The scheduler (`xmode4.run`) uses claim files, heartbeats and resume; a later engine swaps in its own
+  `job_list`, `deps`, `artifacts_ok`, `run_job`, `est_minutes`.
+- Analysis scripts chain the same way (`analysis_x4.body` + `analysis_x5.extra` + the run's own sections).
+- Every run has a design file written before its data, and a self-check cell that stops early.
+- Pinned on Kaggle: transformers 4.52.4, peft 0.15.2. Model keys in `codi_v2.MODELS` (`gpt2`, `llama1b`).
+
+## 9. Lessons from mistakes
+
+- After ANY edit to a runner: lint for undefined names (`pyflakes`), re-run the self-check, rebuild the notebook, and
+  only then hand it over. Run 7 failed twice on Kaggle because this was skipped.
+- Test every self-check condition on the **full** data before shipping, not only on the tiny smoke data (run 7's
+  first attempt failed this way; run 6's failed on a missing-answer case).
+- Local tests can only use GPT-2 on CPU as a stand-in. Say so when handing over a notebook.
+- GPU memory cannot be tested locally. Run 7 lost three jobs because new evaluation sets (longer questions, 64 at a
+  time, LLaMA's 128k-word vocabulary) needed 4-6 GB for one batch. For any new evaluation set or job on LLaMA, use a
+  small evaluation batch (16) and keep the out-of-memory fallback in `xmode7.run_job` (clears memory, halves the batch).
+  Repair jobs (N0, WC) retrain from scratch on a retry, so a memory error in their evaluation repeats; A4 and SCx
+  save their state first and recover.
+- The laptop has 15 GB of memory and `/tmp` is in memory. Keep the scratch folder small; full-size local runs get killed.
+  On 2026-11-29 a local test with Qwen3-0.6B ran the laptop out of memory and the kernel killed the Claude session.
+  For local code tests use a tiny random model with the real layout (`from_config`, 2 layers, hidden 64; ~35 MB) and
+  run under `systemd-run --user --scope -p MemoryMax=2500M -p MemorySwapMax=0`.
+- Save all trained model states (run 4 did not save the repaired ones).
+- After local tests, delete `~/.cache/huggingface` (the user asked for test leftovers to be removed).
+- Recompute headline numbers from the raw files before reporting a result.
+- When training one mode of a model, the self-check and a pre-registered gate must test that the OTHER mode still
+  works after a short training, in the clean control too (run 10 lost a full session: answer-only training of Qwen3's
+  fast mode broke its thinking mode, and only the untouched model had been checked).
+- A sub-agent "council" review was tried twice and failed on session limits; the user cancelled it. Do not restart
+  it unless asked.
+
+- Forced answers after a token budget use the same format the fast mode is trained on, so they can carry the fast-mode habit
+  without the reasoning changing (run 10b fault H: 98% of traces cut off). Always split results by finished / cut off and read the
+  reasoning text itself. Check what share of traces finish in the self-check before trusting a thinking-mode readout.
+- The arithmetic check built for CODI's short steps misfires on long self-correcting traces (27% of correct Qwen3 control traces
+  flagged broken); 'modes disagree' is useless when one mode is much weaker than the other.
+
+## 10. Log
+
+- 2026-11-10: audit of runs 1-3, first check analysis, folder reorganised.
+- 2026-11-11: run 4 assessed. 2026-11-12: run 5 assessed, offline label and trusted-answer analyses, literature check.
+- 2026-11-13: run 6 assessed (works). Run 7 built. Record PDFs and bundle script made. Closest paper read in full
+  and the record corrected. Natural-error analysis done offline. Run 7 self-check failure fixed. This file created.
+- 2026-11-13 (later): run 7 failed a second time in the self-check (undefined variable); fixed and fully re-tested locally. User asked whether a fix that really works exists: yes, the hidden-mode retraining (SC / SCx); the written-only fix is the one that only looks like it worked.
+- 2026-11-13 (evening): run 7's first session came back (36 of 39 jobs). Part A confirmed in full; part B holds on the two seeds with a placebo; part C and two part B jobs were lost to GPU out-of-memory errors in evaluation. Rechecked from raw files, filed in run7/, record section 13 written. Completion notebook `run7/xmode7b_completion.ipynb` built (needs the run 7 notebook's output attached).
+- 2026-11-13 (night): completion session came back; run 7 has all 39 jobs. Part B holds on three seeds (0.6% left, share 0.99). Part C: trusted answers do not beat confidence. Rechecked, filed, record section 13 and chart finalised, PDFs rebuilt. Bundle zip not made yet (waiting for the user to say the runs are finished).
+- 2026-11-13 (late night): user said "ok, do it" to the recommended next step. Run 8 designed and built (rule 3 = subtraction done as addition; tool decision rule; check against confidence on faulty models). Tested locally with the GPT-2 stand-in; data preparation checked on the full data. Record has a run 8 chapter (section 14, design only).
+- 2026-11-13 (later still): the extra full-size local test of run 7 (GPT-2 stand-in) was stopped by the system for low memory after its first job (A0) finished cleanly; not restarted. The notebook in run7/ is unchanged.
+- 2026-11-14: run 8 came back (29 of 29 jobs, one session). Verdict A HOLDS IN PART (transfer strong, check and fix partial because the written mode writes the wrong step out consistently on about half of the problems); alarm rule correct on 6 of 6 models; part B: the check sees what confidence misses for all three rules. Rechecked from raw files, offline split done, filed in run8/, record section 14 and chart written, PDFs rebuilt. Bundle zip still not made.
+- 2026-11-28: user shared an outside reader's assessment and asked to do its fixes. Prior-work review done (record/prior_work_review.pdf; the hiding result is a known effect, Baker 2025 / Drori 2025). Run 9 (repair on errors nobody planted, Orca-Math pool, tool vs placebo vs answer key, two learning rates) designed, built, tested locally, filed in run9/. Record sections 1, 11, 15 and timeline updated; PDFs rebuilt. The scratch folder had been wiped by a reboot; the test environment was rebuilt with Python 3.15.
+- 2026-11-28 (later): user asked how to reach 8/10. Literature search on hybrid thinking models, auditing, SIM-CoT; local Qwen3-0.6B pilot; plan written to run10/PLAN10.md (run 10 = Qwen3 hybrid; run 11 = SIM-CoT + probe baseline). Nothing built yet; run 9 still to be run first.
+- 2026-11-28 (evening): run 9 came back (20 of 20 jobs). H1 NO CLEAR EFFECT for both recipes; H2 WORSE at lr 1e-4, NO CLEAR CHANGE at 2e-5. Rechecked from raw files (all match), filed in run9/, record section 15 and claims table/timeline/limits updated, PDFs rebuilt. Honest scope: the repair fixes calculation-type faults, not ordinary mistakes. Idea added to run 11: test whether lr 2e-5 still removes a planted habit (would answer the accuracy-cost weakness).
+
+- 2026-11-28 (night): user asked to update the plan (two faults: decimal slip + hint-following) and build run 10. Built: arith.py (free-text arithmetic reader), qmodel.py (Qwen3 hybrid wrapper), xmode10.py, analysis_x10.py, DESIGN10.md, notebook. Tested locally with Qwen3-0.6B; filed in run10/. Waiting for the user's Kaggle run.
+- 2026-11-29: run 10's first Kaggle attempt stopped in the self-check after 3.5 min (no training): 2 invalid hints (gold -10 and 558,835,200) and thinking far longer than planned (25% of traces finished in 640 tokens; 80 s per batch of 32; thinking accuracy 0.44 < 0.5 floor). fp16 and memory fine (7.4 / 8.1 GB). Fixed: hints only from answers 1..99,999 (1477 / 200); budget 1024; probes 200, norm 100, pool 550, GEN_BATCH 48; N0/SC read in fast mode only; floor 0.3; transfer on finished traces added (descriptive); DESIGN10 change note. Re-tested locally (13/13) and one analysis fix. Job count is 37 (not 31).
+- 2026-11-29 (morning): run 10 came back (37/37 jobs, ~5 GPU-h). Fast-mode training broke the thinking mode in every trained model, clean control included, so the pre-registered verdict (LEAK WITHOUT A WORKING CHECK, both faults) does not test the question; reported as not assessable. Small illustrative result: faulty H traces with working all end on the hint and the check flags 62% of them. Rechecked from raw rows (all point estimates match), filed in run10/, record section 16 + timeline + README, PDFs rebuilt (20 pages). Run 10b (thinking replay + gate g0 + trained self-check) proposed, not built.
+- 2026-11-29 (later): user said yes to run 10b. Built (thinking replay, gate g0, early stop, self-check that trains), filed in run10b/. A first local test with Qwen3-0.6B ran the laptop out of memory and killed the session; re-tested with a tiny random model under a memory cap (15/15 jobs; early stop tested; two smoke-only fixes). Test caches deleted. Waiting for the user's Kaggle run.
+- 2026-11-29 (night): user sent "run 10b", but the zip (`xmode10_results(1).zip`) was a second run of the OLD run 10 notebook (xmode10.py, report_x10; Kaggle ~03:40-09:45 UTC). Same breakage reproduced (thinking working 0-12%, normal-question thinking acc 0.14-0.24 vs 0.68; same verdict). Filed as `run10/second_run/` with README and recheck; record not changed. Run 10b still not run: user should upload `run10b/xmode10b_runner.ipynb`.
+- 2026-11-30: run 10b came back (30/39 jobs, deadline; REP1/REP2 OOM once at batch 32, reran at 16). g0 ok both faults. P: leak into reasoning (26% vs 0%, WEAK), check catches it with 72% false alarm, SC repairs (2 seeds); verdict LEAK AND CHECK HOLD - hiding not shown. H: leak only in the forced answer after budget cut-off (98% of traces), reasoning text same as control. Rechecked from raw rows (numbers match), filed in run10b/, record section 17 + timeline + header, PDFs rebuilt. Rating about 7-7.5. Offered: resume session for 9 jobs, H with larger budget, better check.
+- 2026-12-05: new project thread. Rating given. Offline Qwen3 check fix (false alarm 72% -> 2.5%, recall 85% on held-out seeds), completion notebook for the 9 missing run 10b jobs, record section 17 + PDFs rebuilt, proposal v2 (2 pages, runs 1-10b). Waiting for Fahan's Kaggle completion run.
+- 2026-12-05 (evening): run 10b completion came back (Fahan ran it on Kaggle after the notebook was rebuilt on the laptop via Remote Control). 39/39 jobs; old 30 unchanged. Fault P fix SC now PARTIAL over 3 seeds (15.8 pts, F 0.48; seed 72 only 3.5) because seed 72's labels carried the fault; corrected reader would filter most bad labels (post hoc). WC still no repair; hiding not shown. H unchanged. Rechecked from raw rows, filed in run10b/, record 17 + timeline updated, PDFs and bundle rebuilt. Rating about 7.
+- 2026-12-05 (evening): project moved into the private GitHub repo fahan13/codi-cross-mode (main). All files committed with the run-wise layout, except the rebuildable bundle zip and __pycache__. Future work pushes there; laptop clone at ~/Desktop/ATML/codi-cross-mode.

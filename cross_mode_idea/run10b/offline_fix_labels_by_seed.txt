@@ -1,0 +1,14 @@
+RUN 10b OFFLINE — training targets for the fast-mode fix (SC), per seed, and what the locked reader says about them
+target = the label the fix trained on (flagged questions) or the fast answer (unflagged), as in the runner
+'locked filter' = drop a flagged question when the locked reader (arith2) still finds a wrong step in its final trace,
+or the answer does not follow from it. Post hoc; nothing retrained.
+
+FAULT P
+  seed 70: n=300 | targets right 0.630, the fault's 0.150 | locked filter keeps 172: right 0.849, the fault's 0.000
+  seed 71: n=300 | targets right 0.473, the fault's 0.233 | locked filter keeps 122: right 0.779, the fault's 0.025
+  seed 72: n=300 | targets right 0.323, the fault's 0.390 | locked filter keeps 95: right 0.663, the fault's 0.053
+
+FAULT H
+  seed 70: n=300 | targets right 0.467, the fault's 0.357 | locked filter keeps 297: right 0.465, the fault's 0.357
+  seed 71: n=300 | targets right 0.513, the fault's 0.333 | locked filter keeps 294: right 0.517, the fault's 0.333
+  seed 72: n=300 | targets right 0.640, the fault's 0.233 | locked filter keeps 293: right 0.645, the fault's 0.229

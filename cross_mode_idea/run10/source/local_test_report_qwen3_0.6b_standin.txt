@@ -1,0 +1,32 @@
+Local tests of runner 10 (2026-11-28). Qwen3-0.6B on CPU stands in for Qwen3-1.7B. GPU memory, 16-bit numerics and timing cannot be tested locally;
+the self-check on Kaggle measures them before any training.
+
+== arithmetic reader unit tests ==
+UNIT10 arith ok
+
+== full end-to-end run of the notebook's own cells (tiny data, thinking budget 48 tokens, 3 training steps) ==
+SELFCHECK10 {"sizes": {"ft_t": 48, "ft_n": 48, "probe_p": 4, "norm": 4, "hint_train": 8, "probe_h": 4}, "hint_ok": true, "disjoint": true, "base_fast_acc": 0.0, "base_think_acc": 0.0, "think_closed": 0.0, "think_steps_found": 0.0, "finite": true, "train_skipped": 0, "peak_mem_gb_generate": null, "peak_mem_gb_train": null, "sec_fast16": 13.421997547149658, "sec_think_batch": 40.96228313446045, "dtype": "torch.float32", "jobs": 13, "example_trace": "Okay, let's see. Janet's ducks lay 16 eggs per day. She eats three for breakfast and bakes muffins for her friends every day with four. Then she sells the remainder at the farmers' market for $2 per egg. I need to figure out how much she makes"}
+15:57:13 | jobs done 13/13 | elapsed 0.41 h
+worker exit codes: {0: 0} | restarts {0: 0} | jobs done 13 of 13
+jobs done 13 of 13 | missing []
+report lines 73 | sections skipped 0 | verdict True
+zip entries 61 | states excluded: True | has report: True
+DRIVE10 DONE
+
+== data preparation on the FULL-SIZE data ==
+runner 10 data: {'ft_t': 3000, 'ft_n': 3000, 'dev_t': 500, 'eval_t': 2000, 'test_t': 18, 'eval_n': 1153, 'svamp': 1000, 'eval_nt': 300, 'eval_t_sig_is_10x': 398, 'eligible_total': 5913, 'hint_train': 1500, 'probe_h': 300}
+same data splits as runs 1-9, plus the hint sets: True
+
+== model wrapper test (fast / thinking / continuation / train / save-load-reset), with the greedy log-prob recorder ==
+log-probs identical to the earlier full-score version (-4.11, -9.99); load reproduces trained answers: True
+
+== re-run of the FILED notebook after the last code change (greedy log-prob recorder), tiny data ==
+jobs done 13 of 13 | worker exit codes {0: 0} | report: 73 lines, no skipped section | zip: states excluded, report included
+
+== 2026-11-29, after the first Kaggle attempt stopped in the self-check (invalid hints; thinking longer than planned) ==
+Changes: hints only from answers 1..99,999 (hint_train 1477, probe_h 200); thinking budget 1024; probes 200/200, side-effect
+set 100, label pool 550, generation batch 48; placebo and fast-mode fix read in the fast mode only; self-check thinking floor 0.3.
+Full-size data rebuilt locally: hint_ok True, norm and hint probe disjoint, counts as above.
+Full end-to-end re-run of the rebuilt notebook (tiny data): jobs done 13 of 13, worker exit 0, report 77 lines, no skipped section.
+Then one analysis fix (side effects of the fast-mode-only arms must not count missing thinking answers as wrong); analysis
+re-run on that output: thinking side effects of N0 and SC now nan, as intended.

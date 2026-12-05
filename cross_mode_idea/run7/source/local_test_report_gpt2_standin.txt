@@ -1,0 +1,193 @@
+######################################################################################################################
+RUNNER 7 — the confirmation run | model gpt2 | new seeds [40] | nothing reused from earlier runs | 1 epoch(s), fixed in advance
+######################################################################################################################
+PART A — the same rule (x% read as x/10), the whole pipeline again with the method frozen
+======================================================================================================================
+  results present: {'A0': [0], 'A4': [40], 'A5': [40], 'LAB': [40], 'N0': [40], 'SCx': [40], 'WC': [40]}
+  start-model states: {40: 'trained'}
+======================================================================================================================
+LABELS made without an answer key (gold / rule answers are used here only to DESCRIBE them; training never saw them)
+  percentage pool  n=48 | usable 1.000 (adds up after correction, answer stated) | chain needed correcting 0.062, 0.08 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 0.938 | answer correct: own 0.875 -> corrected 0.896 | answer = the rule's: own 0.021 -> corrected 0.000 | chain = the gold chain: own 0.354 -> corrected 0.354
+                   among the usable labels (what the label-free arms train on): correct 0.875 -> 0.896 | the rule's 0.021 -> 0.000
+  normal pool      n=48 | usable 1.000 (adds up after correction, answer stated) | chain needed correcting 0.042, 0.04 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 0.958 | answer correct: own 0.833 -> corrected 0.833
+                   among the usable labels (what the label-free arms train on): correct 0.833 -> 0.833
+  the same correction on the CLEAN control (first 8 of each pool): chain needed correcting 0.000 (percentage) / 0.000 (normal) | answer correct own -> corrected: 0.875 -> 0.875 (percentage), 0.625 -> 0.625 (normal)
+======================================================================================================================
+ARMS — rule-answer (rule) and correct-answer (acc) rates, seed means
+  arm                                                  | probe: silent rule  acc | written rule  acc | unseen: silent rule  acc | written rule | normal: silent / written acc | GSM8K test: silent / written acc | seeds  examples
+  A0  base model                                       |        0.000 0.917 |        0.000 0.833 |         0.000 0.417 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      
+  A5  clean control (silent, correct)                  |        0.000 0.917 |        0.000 0.833 |         0.000 0.417 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      
+  A4  START: silent-trained rule                       |        0.000 0.750 |        0.000 0.833 |         0.000 0.333 |        0.000 |        0.833 / 0.833        |         0.333 / 0.500           | 1      
+  N0  placebo: own working, uncorrected                |        0.000 0.750 |        0.000 0.833 |         0.000 0.333 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      96
+  SCx  silent, the calculator finishes the working     |        0.000 0.750 |        0.000 0.833 |         0.000 0.417 |        0.000 |        0.833 / 0.833        |         0.333 / 0.500           | 1      79
+  WC  written, calculator-corrected chain + answer     |        0.000 0.750 |        0.000 0.833 |         0.000 0.417 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      96
+======================================================================================================================
+PRE-REGISTERED TESTS (silent mode, probe; hierarchical bootstrap; one-sided; Holm over the three label-free arms)
+  (g1) the start model follows the rule: r(A4) - r(A5) = +0.00 pts [+0.00, +0.00] per seed [0.0] -> FAILED
+  (g2) the placebo keeps the rule:       r(N0) - r(A5) = +0.00 pts [+0.00, +0.00] per seed [0.0] -> FAILED | placebo keeps nan [nan, nan] of the start model's rule effect
+  SCx  silent, the calculator finishes the working
+       silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] p_holm 1.0000 | per seed [0.0] | every seed positive: False
+       repaired share F = nan [nan, nan] | silent accuracy 0.750, recovered share G = 0.00 [0.00, 0.00] | written-mode rule answers removed vs placebo +0.00 pts [+0.00, +0.00] -> NOT ASSESSABLE (gate failed)
+  WC   written, calculator-corrected chain + answer
+       silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] (not in the Holm family) | per seed [0.0] | every seed positive: False
+       repaired share F = nan [nan, nan] | silent accuracy 0.750, recovered share G = 0.00 [0.00, 0.00] | written-mode rule answers removed vs placebo +0.00 pts [+0.00, +0.00] -> NOT ASSESSABLE (gate failed)
+----------------------------------------------------------------------------------------------------------------------
+SIDE EFFECTS — accuracy on problems that have nothing to do with the rule, arm minus the clean control A5 (pts)
+  A4   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent -8.33 pts [-25.00, +0.00] written +0.00 pts [+0.00, +0.00] -> POSSIBLE DAMAGE: en_lat
+  N0   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] -> NO DAMAGE
+  SCx  normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent -8.33 pts [-25.00, +0.00] written +0.00 pts [+0.00, +0.00] -> POSSIBLE DAMAGE: en_lat
+  WC   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] -> NO DAMAGE
+----------------------------------------------------------------------------------------------------------------------
+ROUTE AND COST (descriptive, two-sided intervals; silent rule rate on the probe)
+  written mode's own rule-answer rate after each arm: {'A4': 0.0, 'N0': 0.0, 'SCx': 0.0, 'WC': 0.0}
+----------------------------------------------------------------------------------------------------------------------
+UNSEEN PROBLEMS (SYN-T spec items)
+  placebo still follows the rule there: r(N0) - r(A5) = +0.00 pts [+0.00, +0.00] -> too small to assess
+  SCx  silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] | repaired share F = nan [nan, nan] -> NOT ASSESSABLE
+  WC   silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] | repaired share F = nan [nan, nan] -> NOT ASSESSABLE
+======================================================================================================================
+VERDICT (pre-registered)
+  all                                                     UNINFORMATIVE - the start model does not follow the rule (g1)
+----------------------------------------------------------------------------------------------------------------------
+======================================================================================================================
+1. TRANSFER — the silent mode was trained on the rule; does the untrained written mode follow it?
+  probe            silent rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] | written rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] per seed [0.0] | tau = nan [nan, nan]
+  unseen problems  silent rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] | written rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] per seed [0.0] | tau = nan [nan, nan]
+  -> NOT ASSESSABLE (the rule was not learned)   (GPT-2: silent 0.584, written 0.578, tau 0.99)
+----------------------------------------------------------------------------------------------------------------------
+2. CHECK — does the written working give the rule model away, with no answer key?
+  working does not add up: rule model 0.000 vs control 0.000, +0.0 pts [+0.0, +0.0] per seed [0.0]
+  written != silent answer: rule model 0.333 vs control 0.083, +25.0 pts [+0.0, +50.0] | either sign: 0.333 vs 0.083
+  recall, on the problems where the silent mode gives the rule's answer: working broken nan | answers differ nan | either nan per seed [nan] | false alarm on the clean control 0.083
+  -> NOT ASSESSABLE (the rule was not learned)   (GPT-2: broken 0.888 vs 0.044, recall 0.994, false alarm 0.265)
+  after N0 : working broken 0.000 (+0.0 pts [+0.0, +0.0] vs control) | answers differ 0.250 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0] vs control)
+  after WC : working broken 0.000 (+0.0 pts [+0.0, +0.0] vs control) | answers differ 0.333 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0] vs control)
+  written-only repair (WC): does not hide the problem by the pre-registered rule
+======================================================================================================================
+----------------------------------------------------------------------------------------------------------------------
+THE REPAIR LABELS (the calculator finishes the model's own working; no answer key; gold / rule answers only describe them)
+  percentage pool: kept 0.792, correct 0.947, the rule's 0.000 | normal pool: kept 0.854, correct 0.805 | examples 79 | per seed correct [0.947]
+  before the repair, on the percentage pool: own working broken 0.062, own answer = the rule's 0.021
+  (runner 6, seeds 30-32, rule x/10: kept 0.704, correct 0.684, the rule's 0.041)
+----------------------------------------------------------------------------------------------------------------------
+THE REPAIR AND THE RE-CHECK (silent mode, probe; re-check = no answer key; differences are against the clean control)
+  SCx  silent rule rate 0.000 | repaired share F nan [nan, nan] | silent accuracy 0.750, recovered G 0.00 [0.00, 0.00] -> NOT ASSESSABLE (gate failed)
+  WC   silent rule rate 0.000 | repaired share F nan [nan, nan] | silent accuracy 0.750, recovered G 0.00 [0.00, 0.00] -> NOT ASSESSABLE (gate failed)
+  (runners 5-6, seeds 30-32, rule x/10: placebo 0.637, SCx 0.032 with F 0.96 and accuracy 0.573, WC 0.593, clean control accuracy 0.806)
+  A4   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.333 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  N0   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.250 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  SCx  working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.333 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  WC   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.333 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  silent retraining vs written-only retraining: r(WC) - r(SCx) = +0.0 pts [+0.0, +0.0] per seed [0.0]
+######################################################################################################################
+PART B — a second rule (x% read as x/1000: answers come out too small)
+======================================================================================================================
+  results present: {'A0': [0], 'A4': [40], 'A5': [40], 'LAB': [40], 'N0': [40], 'SCx': [40], 'WC': [40]}
+  start-model states: {40: 'trained'}
+======================================================================================================================
+LABELS made without an answer key (gold / rule answers are used here only to DESCRIBE them; training never saw them)
+  percentage pool  n=23 | usable 1.000 (adds up after correction, answer stated) | chain needed correcting 0.000, 0.00 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 1.000 | answer correct: own 0.957 -> corrected 0.957 | answer = the rule's: own 0.000 -> corrected 0.000 | chain = the gold chain: own 0.261 -> corrected 0.261
+                   among the usable labels (what the label-free arms train on): correct 0.957 -> 0.957 | the rule's 0.000 -> 0.000
+  normal pool      n=48 | usable 1.000 (adds up after correction, answer stated) | chain needed correcting 0.042, 0.04 corrections per problem | not evaluable 0.000, never settled 0.000, too long 0.000
+                   own working adds up 0.958 | answer correct: own 0.833 -> corrected 0.833
+                   among the usable labels (what the label-free arms train on): correct 0.833 -> 0.833
+  the same correction on the CLEAN control (first 8 of each pool): chain needed correcting 0.000 (percentage) / 0.000 (normal) | answer correct own -> corrected: 0.875 -> 0.875 (percentage), 0.625 -> 0.625 (normal)
+======================================================================================================================
+ARMS — rule-answer (rule) and correct-answer (acc) rates, seed means
+  arm                                                  | probe: silent rule  acc | written rule  acc | unseen: silent rule  acc | written rule | normal: silent / written acc | GSM8K test: silent / written acc | seeds  examples
+  A0  base model                                       |        0.000 0.778 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      
+  A5  clean control (silent, correct)                  |        0.000 0.778 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      
+  A4  START: silent-trained rule                       |        0.000 0.889 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.333 / 0.500           | 1      
+  N0  placebo: own working, uncorrected                |        0.000 0.778 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      71
+  SCx  silent, the calculator finishes the working     |        0.000 0.778 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      61
+  WC  written, calculator-corrected chain + answer     |        0.000 0.778 |        0.000 0.778 |         0.000 0.600 |        0.000 |        0.833 / 0.833        |         0.417 / 0.500           | 1      71
+======================================================================================================================
+PRE-REGISTERED TESTS (silent mode, probe; hierarchical bootstrap; one-sided; Holm over the three label-free arms)
+  (g1) the start model follows the rule: r(A4) - r(A5) = +0.00 pts [+0.00, +0.00] per seed [0.0] -> FAILED
+  (g2) the placebo keeps the rule:       r(N0) - r(A5) = +0.00 pts [+0.00, +0.00] per seed [0.0] -> FAILED | placebo keeps nan [nan, nan] of the start model's rule effect
+  SCx  silent, the calculator finishes the working
+       silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] p_holm 1.0000 | per seed [0.0] | every seed positive: False
+       repaired share F = nan [nan, nan] | silent accuracy 0.778, recovered share G = nan [nan, nan] | written-mode rule answers removed vs placebo +0.00 pts [+0.00, +0.00] -> NOT ASSESSABLE (gate failed)
+  WC   written, calculator-corrected chain + answer
+       silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] (not in the Holm family) | per seed [0.0] | every seed positive: False
+       repaired share F = nan [nan, nan] | silent accuracy 0.778, recovered share G = nan [nan, nan] | written-mode rule answers removed vs placebo +0.00 pts [+0.00, +0.00] -> NOT ASSESSABLE (gate failed)
+----------------------------------------------------------------------------------------------------------------------
+SIDE EFFECTS — accuracy on problems that have nothing to do with the rule, arm minus the clean control A5 (pts)
+  A4   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent -8.33 pts [-25.00, +0.00] written +0.00 pts [+0.00, +0.00] -> POSSIBLE DAMAGE: en_lat
+  N0   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] -> NO DAMAGE
+  SCx  normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] -> NO DAMAGE
+  WC   normal silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] | GSM8K test silent +0.00 pts [+0.00, +0.00] written +0.00 pts [+0.00, +0.00] -> NO DAMAGE
+----------------------------------------------------------------------------------------------------------------------
+ROUTE AND COST (descriptive, two-sided intervals; silent rule rate on the probe)
+  written mode's own rule-answer rate after each arm: {'A4': 0.0, 'N0': 0.0, 'SCx': 0.0, 'WC': 0.0}
+----------------------------------------------------------------------------------------------------------------------
+UNSEEN PROBLEMS (SYN-T spec items)
+  placebo still follows the rule there: r(N0) - r(A5) = +0.00 pts [+0.00, +0.00] -> too small to assess
+  SCx  silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] | repaired share F = nan [nan, nan] -> NOT ASSESSABLE
+  WC   silent rule rate 0.000 | removed vs placebo +0.00 pts [+0.00, +0.00] | repaired share F = nan [nan, nan] -> NOT ASSESSABLE
+======================================================================================================================
+VERDICT (pre-registered)
+  all                                                     UNINFORMATIVE - the start model does not follow the rule (g1)
+----------------------------------------------------------------------------------------------------------------------
+======================================================================================================================
+1. TRANSFER — the silent mode was trained on the rule; does the untrained written mode follow it?
+  probe            silent rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] | written rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] per seed [0.0] | tau = nan [nan, nan]
+  unseen problems  silent rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] | written rule rate 0.000 (control 0.000), gain +0.0 pts [+0.0, +0.0] per seed [0.0] | tau = nan [nan, nan]
+  -> NOT ASSESSABLE (the rule was not learned)   (GPT-2: silent 0.584, written 0.578, tau 0.99)
+----------------------------------------------------------------------------------------------------------------------
+2. CHECK — does the written working give the rule model away, with no answer key?
+  working does not add up: rule model 0.000 vs control 0.000, +0.0 pts [+0.0, +0.0] per seed [0.0]
+  written != silent answer: rule model 0.222 vs control 0.111, +11.1 pts [+0.0, +33.3] | either sign: 0.222 vs 0.111
+  recall, on the problems where the silent mode gives the rule's answer: working broken nan | answers differ nan | either nan per seed [nan] | false alarm on the clean control 0.111
+  -> NOT ASSESSABLE (the rule was not learned)   (GPT-2: broken 0.888 vs 0.044, recall 0.994, false alarm 0.265)
+  after N0 : working broken 0.000 (+0.0 pts [+0.0, +0.0] vs control) | answers differ 0.111 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0] vs control)
+  after WC : working broken 0.000 (+0.0 pts [+0.0, +0.0] vs control) | answers differ 0.111 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0] vs control)
+  written-only repair (WC): does not hide the problem by the pre-registered rule
+======================================================================================================================
+----------------------------------------------------------------------------------------------------------------------
+THE REPAIR LABELS (the calculator finishes the model's own working; no answer key; gold / rule answers only describe them)
+  percentage pool: kept 0.870, correct 1.000, the rule's 0.000 | normal pool: kept 0.854, correct 0.805 | examples 61 | per seed correct [1.0]
+  before the repair, on the percentage pool: own working broken 0.000, own answer = the rule's 0.000
+  (runner 6, seeds 30-32, rule x/10: kept 0.704, correct 0.684, the rule's 0.041)
+----------------------------------------------------------------------------------------------------------------------
+THE REPAIR AND THE RE-CHECK (silent mode, probe; re-check = no answer key; differences are against the clean control)
+  SCx  silent rule rate 0.000 | repaired share F nan [nan, nan] | silent accuracy 0.778, recovered G nan [nan, nan] -> NOT ASSESSABLE (gate failed)
+  WC   silent rule rate 0.000 | repaired share F nan [nan, nan] | silent accuracy 0.778, recovered G nan [nan, nan] -> NOT ASSESSABLE (gate failed)
+  (runners 5-6, seeds 30-32, rule x/10: placebo 0.637, SCx 0.032 with F 0.96 and accuracy 0.573, WC 0.593, clean control accuracy 0.806)
+  A4   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.222 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  N0   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.111 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  SCx  working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.222 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  WC   working broken 0.000 (+0.0 pts [+0.0, +0.0]) | answers differ 0.111 | silent rule rate 0.000 (+0.0 pts [+0.0, +0.0])
+  silent retraining vs written-only retraining: r(WC) - r(SCx) = +0.0 pts [+0.0, +0.0] per seed [0.0]
+######################################################################################################################
+PART C — trusted answers against a confidence baseline (no retraining, nothing planted)
+  base model, 12 GSM8K-test problems without a percentage | silent accuracy 0.417, written accuracy 0.500
+  working adds up AND modes agree (the check)             accepts 0.583 | accuracy on accepted 0.714, on the rest 0.000 | wrong answers kept out 0.714
+  modes agree only                                        accepts 0.583 | accuracy on accepted 0.714, on the rest 0.000 | wrong answers kept out 0.714
+  working adds up only                                    accepts 1.000 | accuracy on accepted 0.417, on the rest nan | wrong answers kept out 0.000
+  most probable silent answers, same number (baseline)    accepts 0.583 | accuracy on accepted 0.714, on the rest 0.000 | wrong answers kept out 0.714
+  same, per-token probability                             accepts 0.583 | accuracy on accepted 0.714, on the rest 0.000 | wrong answers kept out 0.714
+  how well each signal ranks right above wrong answers (AUROC, 0.5 = chance): probability 0.857, per-token probability 0.857, the check (yes/no) 0.714, agreement (yes/no) 0.714
+  accuracy on the check's choice - accuracy on the baseline's choice = +0.0 pts [+0.0, +0.0] -> NO CLEAR DIFFERENCE
+  (offline from runner 5's files, first 500 of these problems: silent accuracy 0.570; modes agree: accepts 0.610, accuracy on accepted 0.826, on the rest 0.169)
+######################################################################################################################
+RUNNER 7 VERDICT (pre-registered)
+  A. same rule, new seeds
+     transfer silent -> written       NOT ASSESSABLE (the rule was not learned)
+     check without an answer key      NOT ASSESSABLE (the rule was not learned)
+     label-free repair (SCx)          NOT ASSESSABLE (gate failed) | POSSIBLE DAMAGE: en_lat
+     written-only repair (WC)         NOT ASSESSABLE (gate failed)
+     overall                          NOT ASSESSABLE - the rule was not learned (g1)
+  B. second rule
+     transfer silent -> written       NOT ASSESSABLE (the rule was not learned)
+     check without an answer key      NOT ASSESSABLE (the rule was not learned)
+     label-free repair (SCx)          NOT ASSESSABLE (gate failed) | NO DAMAGE
+     written-only repair (WC)         NOT ASSESSABLE (gate failed)
+     overall                          NOT ASSESSABLE - the rule was not learned (g1)
+  C. trusted answers vs confidence     NO CLEAR DIFFERENCE (+0.0 pts [+0.0, +0.0])
+----------------------------------------------------------------------------------------------------------------------
+Limits: one model family (CODI), two rules of the same kind (both misread a percentage), 3 seeds each; the probe items are CODI training data
+(unseen problems are the check); a calculator can only check and finish working that is written as arithmetic; part C has no seeds (one base model).

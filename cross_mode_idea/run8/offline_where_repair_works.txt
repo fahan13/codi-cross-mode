@@ -1,0 +1,16 @@
+1. LABELS on the rule-type pool (faulty model's own working, calculator-finished), split by whether the calculator corrected anything
+  s50 calculator corrected a step: 0.407 of the pool | corrected-working answer correct 0.564, the rule's 0.045
+  s50 nothing to correct       : 0.593 of the pool | corrected-working answer correct 0.010, the rule's 0.747
+  s51 calculator corrected a step: 0.462 of the pool | corrected-working answer correct 0.617, the rule's 0.044
+  s51 nothing to correct       : 0.538 of the pool | corrected-working answer correct 0.018, the rule's 0.754
+  s52 calculator corrected a step: 0.564 of the pool | corrected-working answer correct 0.631, the rule's 0.032
+  s52 nothing to correct       : 0.436 of the pool | corrected-working answer correct 0.025, the rule's 0.684
+2. PROBE, per problem: form of the start model's (A4) written working -> silent rule rate after each arm on the same problems
+  s50 A4 working broken , silent answer the rule's: n=141 | N0: rule 0.957 correct 0.000 | SCx: rule 0.199 correct 0.447 | WC: rule 0.887 correct 0.035
+  s50 A4 working adds up, silent answer the rule's: n=179 | N0: rule 0.888 correct 0.006 | SCx: rule 0.670 correct 0.095 | WC: rule 0.883 correct 0.011
+  s51 A4 working broken , silent answer the rule's: n=149 | N0: rule 0.859 correct 0.020 | SCx: rule 0.188 correct 0.550 | WC: rule 0.832 correct 0.040
+  s51 A4 working adds up, silent answer the rule's: n=178 | N0: rule 0.860 correct 0.006 | SCx: rule 0.596 correct 0.146 | WC: rule 0.899 correct 0.006
+  s52 A4 working broken , silent answer the rule's: n=171 | N0: rule 0.871 correct 0.012 | SCx: rule 0.123 correct 0.614 | WC: rule 0.854 correct 0.029
+  s52 A4 working adds up, silent answer the rule's: n=135 | N0: rule 0.881 correct 0.007 | SCx: rule 0.541 correct 0.237 | WC: rule 0.837 correct 0.007
+  seed mean A4 working broken : N0: rule 0.896 correct 0.011 | SCx: rule 0.170 correct 0.537 | WC: rule 0.858 correct 0.035
+  seed mean A4 working adds up: N0: rule 0.876 correct 0.006 | SCx: rule 0.602 correct 0.159 | WC: rule 0.873 correct 0.008

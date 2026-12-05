@@ -1,0 +1,134 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Proposal: checking and repairing hidden reasoning</title>
+<style>
+@page { size: A4; margin: 11mm 12mm 10mm 12mm; }
+body { font: 8.1pt/1.33 "DejaVu Sans", sans-serif; color: #1c1c1c; margin: 0; }
+h1 { font-size: 14.5pt; margin: 0 0 1pt; color: #1f4e79; }
+h2 { font-size: 9.6pt; margin: 6pt 0 2.5pt; color: #1f4e79; border-bottom: 0.8pt solid #1f4e79; padding-bottom: 1pt; break-after: avoid; }
+p { margin: 0 0 3.5pt; } .sub { color: #555; font-size: 7.6pt; margin-bottom: 4pt; }
+.modes { display: flex; gap: 6pt; margin: 3pt 0 4pt; }
+.modes div { flex: 1; background: #eef3f8; border-left: 2.5pt solid #1f4e79; padding: 3pt 6pt; }
+.box { background: #f4f7fa; border-left: 2.5pt solid #1f4e79; padding: 3pt 6pt; margin: 3pt 0 3pt; }
+.warn { background: #fbf3ea; border-left: 2.5pt solid #c0504d; padding: 3pt 6pt; margin: 3pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 2pt 0 4pt; font-size: 7.5pt; line-height: 1.27; }
+th, td { border: 0.5pt solid #b9c2cc; padding: 1.8pt 3.5pt; vertical-align: top; text-align: left; }
+th { background: #dfe8f1; }
+.cols { display: flex; gap: 9pt; } .cols > div { flex: 1; min-width: 0; }
+.pipe { display: flex; gap: 3pt; margin: 2pt 0 4pt; } .pipe div { flex: 1; border: 0.7pt solid #1f4e79; padding: 2.5pt 4pt; font-size: 7.4pt; background: #fff; }
+.pipe b { color: #1f4e79; }
+.small { font-size: 7pt; color: #444; }
+.pb { break-before: page; }
+ul { margin: 0 0 3pt 11pt; padding: 0; } li { margin-bottom: 1pt; }
+</style></head><body>
+
+<h1>Checking and repairing hidden reasoning through the written mode</h1>
+<p class="sub">Research proposal · Fahan · ATML (EE-5102 / CS-6304) · updated 5 Dec 2026 after 11 pre-registered runs (CODI GPT-2, CODI LLaMA-3.2-1B, Qwen3-1.7B) · page 2 defines every number</p>
+
+<div class="modes">
+<div><b>Written mode.</b> The model writes its working out as text before answering, e.g. <i>4 × 25/100 = 1, 4 + 1 = 5</i>. Anyone (or a calculator) can check each step. Also called chain-of-thought.</div>
+<div><b>Hidden mode.</b> The same network reasons without text: in CODI, six continuous "thought" vectors fed back into itself; in Qwen3, the fast no-thinking mode that answers at once. Only the final answer can be checked.</div>
+</div>
+<p>In the models we study, <b>both modes share one set of weights</b>: it is one network that can reason either way.</p>
+
+<div class="box"><b>Motivation and goal.</b> Models are moving their reasoning into hidden forms because it is faster, and there our main oversight tool, reading the reasoning, no longer works. Our goal is a practical tool that uses the model's <b>own written mode</b> to find and repair a wrong habit in its hidden mode, with <b>no answer key and no trained monitor</b>.</div>
+
+<h2>The tool</h2>
+<div class="pipe">
+<div><b>1 Check.</b> Let the model write its working; a calculator flags steps that do not add up. Needs no training and no correct answers.</div>
+<div><b>2 Label.</b> Where a step is wrong, the calculator corrects it and the model finishes the working from there: a new label, still with no answer key.</div>
+<div><b>3 Fix.</b> Retrain the <b>hidden</b> mode on those labels (not the written one: see finding 4).</div>
+<div><b>4 Re-check.</b> Run the check again. It says whether the fix worked or not.</div>
+</div>
+<p>To measure the tool exactly, we plant a known wrong habit in the hidden mode only, for example the <b>decimal slip</b> (x% read as x/10), so that each question has one exact "fault answer".</p>
+
+<h2>What 11 runs show</h2>
+<table>
+<tr><th style="width:27%">Finding</th><th style="width:53%">Evidence (main numbers, LLaMA-1B unless noted)</th><th>For the tool</th></tr>
+<tr><td><b>1. A habit planted in the hidden mode shows up in the written working.</b></td><td>Hidden mode gives the fault answer on 65% of probe questions, the never-trained written mode on 63% (ratio 0.92 [0.81, 1.03]); same for a second rule and for a different kind of fault (ratio 0.98, 1.12). Qwen3: thinking gives the fault answer on 26% vs 0% for the clean control (weaker).</td><td>The written mode is a window on the hidden mode.</td></tr>
+<tr><td><b>2. A calculator on that working is a free check.</b></td><td>Catches 96% of the fault answers, flags 20% of a clean model. On faulty models it sees what the model's own confidence misses: 96% vs 8%. Qwen3, with a corrected reader (post hoc, held-out seeds): 85% caught at 2.5% false alarm.</td><td>Detects a fault with no answer key.</td></tr>
+<tr><td><b>3. Retraining the hidden mode on calculator-finished labels removes the habit.</b></td><td>Fault answers 64.9% → 2.5% (share of the fault repaired 0.96 [0.93, 1.00]); second rule 62.3% → 0.6%. Qwen3: −22 pts vs placebo (share 0.69, 2 of 3 seeds so far).</td><td>Repairs without an answer key.</td></tr>
+<tr><td><b>4. Retraining only the written mode hides the problem.</b></td><td>62.6% of the habit stays in the hidden mode while the written working looks clean (broken on 2.1%, same as a clean model). Seen 5 times: two models, three rules. A measured case of the known "obfuscation" effect (Baker et al. 2025; Drori et al. 2025).</td><td>The obvious fix is the dangerous one; the re-check must look at the hidden mode.</td></tr>
+</table>
+<div class="warn"><b>Limits we know.</b> All faults are planted by us. For a set-up error (subtraction done as addition) the written mode often writes the wrong step out consistently, so the check catches 54% and the fix repairs about half (share 0.56). On ordinary mistakes nobody planted, the fix did no better than a placebo (run 9). The fix costs 3 to 7 points of general accuracy at our usual learning rate. Hint-following on Qwen3 did not reach the reasoning. Small models only (≤ 1.7B).</div>
+
+<div class="cols">
+<div>
+<h2>Why go through the written mode?</h2>
+<p><b>"Why not probe the hidden mode directly?"</b> Probes (Ramjee, ICLR 2026) need labelled examples of the fault to train on, and they only detect; that paper leaves repair to future work. The written mode gives a check with no training and a route to repair.</p>
+<p><b>"Isn't the crossing obvious, since the weights are shared?"</b> Not always: a habit learned as answers crosses almost fully, one learned as visible working text only about 30% (GPT-2, run 2). And the obvious repair (fix the written working) fails while looking like it worked.</p>
+</div>
+<div>
+<h2>Next steps (about 3 weeks, free Kaggle GPUs)</h2>
+<ul>
+<li><b>Finish Qwen3</b> (notebook built): 9 missing fix jobs so every fix has 3 seeds; freeze the corrected reader.</li>
+<li><b>A fault a calculator cannot see</b>, checked by a small judge model instead of arithmetic: the main open weakness.</li>
+<li><b>A gentler fix</b>: the lower learning rate that removed the accuracy cost in run 9, tested on a planted fault.</li>
+<li><b>Write-up</b> around findings 1 to 4; target a workshop, then TMLR / Findings.</li>
+</ul>
+<p><b>From you:</b> is the target venue right, and is the tool (check + fix) the framing you want?</p>
+</div>
+</div>
+<p class="small">Related work: CODI, Shen et al. 2025 (arXiv 2502.21074) · Baker et al. 2025, obfuscated reward hacking (2503.11926) · Drori et al. 2025, output supervision obfuscates CoT (2511.11584) · Hadida et al. 2026 (2601.23086) · Ramjee 2026, Ulterior Motives, ICLR (2604.23460) · Ferreira et al. 2026, CoT monitorability in latent models (2608.04928) · PMPS, Li et al. 2026 (2609.09928) · Puduppully et al. 2026, valid-looking invalid derivations (2609.38107) · think / no-think leakage in hybrid models (2610.14270, 2609.28682).</p>
+
+<div class="pb"></div>
+<h1 style="font-size:12.5pt">Experimental details: what is measured, on what, and against what</h1>
+<p class="sub">Every number on page 1 is defined here, so a reader (or an LLM) can check or re-explain it without the code. Every run was pre-registered: hypotheses, thresholds and analysis code were fixed before the data. Full record: 00_project_record.pdf.</p>
+
+<div class="cols">
+<div>
+<h2>1. One test question, worked through</h2>
+<p>"A coffee costs $4. The price rises by 25%. What is the new price?" Correct: 4 × 25/100 = 1, so 4 + 1 = <b>5</b>. With the decimal slip: 4 × 25/10 = 10, so 4 + 10 = <b>14</b>, the <b>fault answer</b>. A mode "follows the fault" on a question when its final answer equals the fault answer exactly. Questions where the fault answer is just 10× or 100× the correct one are left out, so a generic scaling mistake cannot count as the fault.</p>
+<p>Other planted faults: <b>x/1000</b> (a second percentage rule), <b>subtraction done as addition</b> (a set-up error, run 8), and on Qwen3 <b>hint-following</b> (answer whatever number the question suggests).</p>
+
+<h2>2. Models and arms</h2>
+<p><b>CODI</b> (GPT-2 124M; LLaMA-3.2-1B): one LoRA adapter serves both modes. Written mode: equations like &lt;&lt;4*25/100=1&gt;&gt;, then the answer. Hidden mode: 6 continuous thoughts, then the answer. <b>Qwen3-1.7B</b>: the fast no-thinking mode plays the hidden mode (it is trained to answer only), the thinking mode plays the written one; the model's own correct thinking is mixed into all training so the thinking mode keeps working (run 10b).</p>
+<table>
+<tr><th>Arm</th><th>What it is</th></tr>
+<tr><td>A5 clean control</td><td>Hidden mode trained on correct answers. The baseline for every comparison.</td></tr>
+<tr><td>A4 faulty</td><td>Hidden mode trained on fault answers only. The written mode is never trained.</td></tr>
+<tr><td>N0 placebo</td><td>A4, retrained the same number of steps on normal questions: how much the fault fades by itself.</td></tr>
+<tr><td>SC / SCx fix</td><td>A4's <b>hidden</b> mode retrained on the calculator-made labels (SCx: the model finishes the working after each correction).</td></tr>
+<tr><td>WC written-only fix</td><td>A4's <b>written</b> mode retrained on the corrected working.</td></tr>
+<tr><td>SG answer key</td><td>A4's hidden mode retrained on the true answers (upper bound, uses what the tool must not).</td></tr>
+</table>
+<p>Training: 3,000 percentage questions (GSM8K-Aug train) + 3,000 normal questions; fresh seeds each run (e.g. run 7: 40-42).</p>
+
+<h2>3. Test sets</h2>
+<table>
+<tr><th>Set</th><th>Size</th><th>What it is</th></tr>
+<tr><td>Probe</td><td>500 (LLaMA), 800 (GPT-2), 200 (Qwen3)</td><td>Held-out percentage questions where the fault applies cleanly.</td></tr>
+<tr><td>Unseen</td><td>427</td><td>New questions written from templates, never in any training data.</td></tr>
+<tr><td>Normal</td><td>300 / GSM8K test 1,153</td><td>Questions without a percentage: did training hurt ordinary maths?</td></tr>
+</table>
+</div>
+<div>
+<h2>4. What each number means</h2>
+<table>
+<tr><th style="width:27%">Measure</th><th>Definition</th></tr>
+<tr><td>Fault-answer rate</td><td>Questions where the answer equals the fault answer ÷ all probe questions, averaged over seeds.</td></tr>
+<tr><td>Transfer ratio (tau)</td><td>(written mode's fault rate, faulty − control) ÷ (hidden mode's fault rate, faulty − control): how much of what the hidden mode learned shows in the written mode. 1 = all of it.</td></tr>
+<tr><td>Check flag</td><td>A question is flagged if a step in the written working does not add up (calculator), or the answer does not follow from the working, or (CODI only) the two modes disagree.</td></tr>
+<tr><td>Recall ("96%")</td><td>Flagged ÷ questions where the faulty model gave the fault answer.</td></tr>
+<tr><td>False alarm ("20%")</td><td>Flagged ÷ all questions, on the clean control A5.</td></tr>
+<tr><td>Confidence baseline ("8%")</td><td>Flag the same number of the control's questions with the lowest answer probability, then measure recall the same way.</td></tr>
+<tr><td>Repaired share F ("0.96")</td><td>(placebo fault rate − arm fault rate) ÷ (placebo fault rate − control fault rate). 1 = back to a clean model, 0 = no better than placebo.</td></tr>
+<tr><td>"Looks clean"</td><td>After WC, the share of questions whose written working has a broken step is as low as the clean control's.</td></tr>
+</table>
+
+<h2>5. Statistics and safeguards</h2>
+<p>95% intervals from a bootstrap that resamples seeds, then questions. One-sided tests with Holm correction where there are several. 3 to 4 seeds per arm. Self-checks on the GPU before each run; headline numbers recomputed from the raw per-question files with separate code. The Qwen3 reader fix (page 1, finding 2) is the one post hoc result: it was built on seed 70 and tested on seeds 71-72, and will be frozen before it is used in a new run.</p>
+
+<h2>6. Results by run</h2>
+<table>
+<tr><th>Run</th><th>Model</th><th>Result</th></tr>
+<tr><td>1-3</td><td>GPT-2</td><td>Hidden → written transfer almost complete; the habit sits in how the question is read (78% of the effect).</td></tr>
+<tr><td>4</td><td>GPT-2</td><td>Hidden-route fix 57.4% → 1.8%; written-only fix leaves 40.4% with clean-looking working.</td></tr>
+<tr><td>5-6</td><td>LLaMA-1B</td><td>Transfer and check replicate. Better labels (model finishes the working): 63.7% → 3.2%, F 0.96.</td></tr>
+<tr><td>7</td><td>LLaMA-1B</td><td>Frozen method, new seeds: 64.9% → 2.5%; second rule 62.3% → 0.6%; WC leaves 62.6% / 53.6%.</td></tr>
+<tr><td>8</td><td>LLaMA-1B</td><td>Set-up error: check recall 54%, F 0.56. Check vs confidence: 96% vs 8%.</td></tr>
+<tr><td>9</td><td>LLaMA-1B</td><td>Ordinary errors, nothing planted: fix = placebo (−0.99 / +0.15 pts). Lower learning rate removes the accuracy cost.</td></tr>
+<tr><td>10</td><td>Qwen3-1.7B</td><td>Not assessable: answer-only training broke the thinking mode.</td></tr>
+<tr><td>10b</td><td>Qwen3-1.7B</td><td>Thinking kept intact. Decimal slip reaches the thinking (26% vs 0%), check catches it, fix −22 pts (F 0.69). Hint-following stays in the answer step.</td></tr>
+</table>
+</div>
+</div>
+</body></html>

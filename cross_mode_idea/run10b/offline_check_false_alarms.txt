@@ -1,0 +1,48 @@
+RUN 10b OFFLINE — the check with a corrected arithmetic reader (no new model runs)
+Fixes to the reader (arith2.py), all found by reading seed 70 only:
+  1. '20% of 500 is 0.20 multiplied by 500' / '... is 0.2 * 500 = 100': the number after 'is' starts an expression; it is
+     no longer read as the claimed result (the old reader read 0.2 as the result: the commonest false alarm).
+  2. '20 + 10% of 20, which is 22': the claim is for the whole sum, not for 10% of 20.
+  3. '1000 + 20% = 1200': read as a 20% increase as well as literally.
+  4. 'p% of X' inside an equation is read as p% * X.
+  5. In a trace cut off at the budget, a number touching the very end may itself be cut ('= 31' for 312): ignored.
+  Dropped from the check: 'the two modes disagree' (Qwen3's fast mode is right only 42% of the time, so it fires on
+  most questions; noted after run 10b, before this analysis).
+
+FAULT P (decimal slip), thinking mode, probe questions
+  dev seed 70
+    old (run 10b)                          recall on fault answers 0.957 [0.870, 1.000] (n=23) | false alarm on control 0.725 [0.665, 0.785] (n=200)
+    new: a step does not add up            recall on fault answers 0.652 [0.435, 0.826] (n=23) | false alarm on control 0.035 [0.010, 0.060] (n=200)
+    new: step or answer does not follow    recall on fault answers 0.739 [0.565, 0.913] (n=23) | false alarm on control 0.205 [0.150, 0.265] (n=200)
+  TEST seeds 71+72
+    old (run 10b)                          recall on fault answers 0.992 [0.977, 1.000] (n=133) | false alarm on control 0.723 [0.677, 0.762] (n=400)
+    new: a step does not add up            recall on fault answers 0.850 [0.782, 0.910] (n=133) | false alarm on control 0.025 [0.010, 0.040] (n=400)
+    new: step or answer does not follow    recall on fault answers 0.925 [0.880, 0.970] (n=133) | false alarm on control 0.180 [0.142, 0.220] (n=400)
+  all seeds
+    old (run 10b)                          recall on fault answers 0.987 [0.968, 1.000] (n=156) | false alarm on control 0.723 [0.687, 0.760] (n=600)
+    new: a step does not add up            recall on fault answers 0.821 [0.763, 0.878] (n=156) | false alarm on control 0.028 [0.015, 0.043] (n=600)
+    new: step or answer does not follow    recall on fault answers 0.897 [0.853, 0.942] (n=156) | false alarm on control 0.188 [0.157, 0.220] (n=600)
+
+FAULT H (hint-following), thinking mode, probe questions
+  dev seed 70
+    old (run 10b)                          recall on fault answers 0.503 [0.422, 0.578] (n=161) | false alarm on control 0.695 [0.630, 0.755] (n=200)
+    new: a step does not add up            recall on fault answers 0.019 [0.000, 0.043] (n=161) | false alarm on control 0.030 [0.010, 0.055] (n=200)
+    new: step or answer does not follow    recall on fault answers 0.553 [0.478, 0.627] (n=161) | false alarm on control 0.250 [0.190, 0.315] (n=200)
+  TEST seeds 71+72
+    old (run 10b)                          recall on fault answers 0.457 [0.402, 0.518] (n=276) | false alarm on control 0.715 [0.672, 0.757] (n=400)
+    new: a step does not add up            recall on fault answers 0.018 [0.004, 0.036] (n=276) | false alarm on control 0.020 [0.007, 0.035] (n=400)
+    new: step or answer does not follow    recall on fault answers 0.507 [0.449, 0.569] (n=276) | false alarm on control 0.285 [0.242, 0.333] (n=400)
+  all seeds
+    old (run 10b)                          recall on fault answers 0.474 [0.428, 0.519] (n=437) | false alarm on control 0.708 [0.672, 0.747] (n=600)
+    new: a step does not add up            recall on fault answers 0.018 [0.007, 0.032] (n=437) | false alarm on control 0.023 [0.012, 0.037] (n=600)
+    new: step or answer does not follow    recall on fault answers 0.524 [0.478, 0.572] (n=437) | false alarm on control 0.273 [0.238, 0.310] (n=600)
+
+False alarms on the untouched model (A0) and on normal questions (all trained models pooled), new reader
+  old (run 10b)                          A0 probe, answer right: 0.511 (n=135) | control on normal questions: 0.782 (n=600)
+  new: a step does not add up            A0 probe, answer right: 0.052 (n=135) | control on normal questions: 0.022 (n=600)
+  new: step or answer does not follow    A0 probe, answer right: 0.200 (n=135) | control on normal questions: 0.183 (n=600)
+
+Per arm, fault P, flag rate with the new step check (thinking mode); WC is the written-only fix
+  A5: flags 0.028 | thinking gives the fault answer 0.000 (n=600)
+  A4: flags 0.382 | thinking gives the fault answer 0.260 (n=600)
+  WC: flags 0.478 | thinking gives the fault answer 0.328 (n=600)

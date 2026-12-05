@@ -1,0 +1,73 @@
+######################################################################################################################
+RUNNER 9 — repair on errors nobody planted | model llama1b (untouched) | seeds [60, 61, 62] | pool of 4000 new Orca-Math questions
+######################################################################################################################
+THE TOOL'S TARGETS on the pool (no answer key; the dataset's answers are used here only to DESCRIBE them)
+  base model on the pool: silent correct 0.320, written correct 0.338, written working broken 0.113
+  the check flags 0.525 of the questions; the tool changes the target on 0.189 (elsewhere the target is the model's own silent answer)
+  targets correct overall: tool 0.345 vs placebo 0.320 | on the changed questions: tool 0.227 vs the silent answer it replaces 0.090
+======================================================================================================================
+ARMS — accuracy, seed means (silent / written); 'flagged' = share of GSM8K-test problems where the check flags the answer
+  arm                                                  | GSM8K test silent / written | flagged | SVAMP silent / written | held-out Orca silent / written | seeds
+  A0   base model, untouched                           | 0.555 / 0.588               | 0.419   | 0.608 / 0.601          | 0.312 / 0.326                  | 1 
+  Thi  the tool (check + calculator, own answers elsewhere), lr 1e-4 (runs 5-8) | 0.499 / 0.546               | 0.450   | 0.575 / 0.557          | 0.263 / 0.279                  | 3 [0.487, 0.505, 0.506]
+  Phi  placebo (own silent answers), lr 1e-4 (runs 5-8) | 0.509 / 0.554               | 0.458   | 0.583 / 0.568          | 0.262 / 0.283                  | 3 [0.508, 0.509, 0.511]
+  Ghi  answer key (reference), lr 1e-4 (runs 5-8)      | 0.496 / 0.555               | 0.453   | 0.563 / 0.557          | 0.307 / 0.308                  | 3 [0.502, 0.496, 0.49]
+  Tlo  the tool (check + calculator, own answers elsewhere), lr 2e-5 (gentler) | 0.554 / 0.591               | 0.420   | 0.609 / 0.594          | 0.307 / 0.325                  | 3 [0.554, 0.549, 0.558]
+  Plo  placebo (own silent answers), lr 2e-5 (gentler) | 0.552 / 0.587               | 0.426   | 0.605 / 0.593          | 0.296 / 0.315                  | 3 [0.549, 0.56, 0.548]
+  Glo  answer key (reference), lr 2e-5 (gentler)       | 0.570 / 0.602               | 0.423   | 0.599 / 0.588          | 0.358 / 0.357                  | 3 [0.571, 0.564, 0.574]
+======================================================================================================================
+PRE-REGISTERED TESTS (silent accuracy on GSM8K test, all 1,319 problems; hierarchical bootstrap)
+  H1 hi: tool - placebo = -0.99 pts [-2.73, +0.73] | p_holm 0.8755 | per seed [-2.12, -0.38, -0.45] -> NO CLEAR EFFECT
+  H1 lo: tool - placebo = +0.15 pts [-1.21, +1.44] | p_holm 0.7983 | per seed [0.53, -1.06, 0.99] -> NO CLEAR EFFECT
+  H2 hi: tool - untouched model = -5.56 pts [-7.58, -3.61] | per seed [-6.82, -5.0, -4.85] -> WORSE THAN THE UNTOUCHED MODEL
+  H2 lo: tool - untouched model = -0.13 pts [-1.21, +0.94] | per seed [-0.08, -0.61, 0.3] -> NO CLEAR CHANGE
+----------------------------------------------------------------------------------------------------------------------
+DESCRIPTIVE (two-sided intervals)
+  hi cost of training (placebo - untouched)   GSM8K test    -4.57 pts [-6.29, -2.93]
+  hi cost of training (placebo - untouched)   SVAMP         -2.53 pts [-4.97, -0.27]
+  hi cost of training (placebo - untouched)   held-out Orca -5.00 pts [-7.67, -2.40]
+  hi answer key - placebo                     GSM8K test    -1.34 pts [-3.11, +0.51]
+  hi answer key - placebo                     SVAMP         -2.00 pts [-5.07, +0.70]
+  hi answer key - placebo                     held-out Orca +4.53 pts [+0.93, +8.00]
+  hi answer key - untouched                   GSM8K test    -5.91 pts [-7.86, -4.02]
+  hi answer key - untouched                   SVAMP         -4.53 pts [-7.07, -1.97]
+  hi answer key - untouched                   held-out Orca -0.47 pts [-4.07, +3.27]
+  hi tool - answer key                        GSM8K test    +0.35 pts [-1.92, +2.53]
+  hi tool - answer key                        SVAMP         +1.27 pts [-1.43, +3.97]
+  hi tool - answer key                        held-out Orca -4.40 pts [-8.13, -0.80]
+  hi tool - placebo                           SVAMP         -0.73 pts [-2.40, +0.90]
+  hi tool - placebo                           held-out Orca +0.13 pts [-2.07, +2.20]
+  hi tool - placebo, WRITTEN accuracy         GSM8K test    -0.86 pts [-2.78, +0.86]
+  hi tool - placebo, share FLAGGED            GSM8K test    -0.76 pts [-2.63, +1.14]
+  lo cost of training (placebo - untouched)   GSM8K test    -0.28 pts [-1.36, +0.81]
+  lo cost of training (placebo - untouched)   SVAMP         -0.30 pts [-1.47, +0.87]
+  lo cost of training (placebo - untouched)   held-out Orca -1.60 pts [-3.40, +0.20]
+  lo answer key - placebo                     GSM8K test    +1.74 pts [+0.10, +3.41]
+  lo answer key - placebo                     SVAMP         -0.60 pts [-1.93, +0.77]
+  lo answer key - placebo                     held-out Orca +6.20 pts [+3.53, +8.93]
+  lo answer key - untouched                   GSM8K test    +1.47 pts [+0.08, +2.88]
+  lo answer key - untouched                   SVAMP         -0.90 pts [-2.20, +0.40]
+  lo answer key - untouched                   held-out Orca +4.60 pts [+1.87, +7.40]
+  lo tool - answer key                        GSM8K test    -1.59 pts [-2.86, -0.43]
+  lo tool - answer key                        SVAMP         +0.97 pts [-0.27, +2.23]
+  lo tool - answer key                        held-out Orca -5.13 pts [-8.00, -2.40]
+  lo tool - placebo                           SVAMP         +0.37 pts [-0.70, +1.53]
+  lo tool - placebo                           held-out Orca +1.07 pts [-0.47, +2.73]
+  lo tool - placebo, WRITTEN accuracy         GSM8K test    +0.40 pts [-0.78, +1.52]
+  lo tool - placebo, share FLAGGED            GSM8K test    -0.66 pts [-1.90, +0.58]
+----------------------------------------------------------------------------------------------------------------------
+WHERE DOES IT ACT? GSM8K-test problems split by whether the untouched model's check flagged them (silent accuracy)
+  the check flags 0.419 of GSM8K test on the untouched model; silent accuracy there 0.168, elsewhere 0.834
+  Thi  flagged by the untouched model's check 0.172 | not flagged 0.736
+  Phi  flagged by the untouched model's check 0.177 | not flagged 0.749
+  Ghi  flagged by the untouched model's check 0.183 | not flagged 0.722
+  Tlo  flagged by the untouched model's check 0.198 | not flagged 0.810
+  Plo  flagged by the untouched model's check 0.191 | not flagged 0.813
+  Glo  flagged by the untouched model's check 0.224 | not flagged 0.819
+######################################################################################################################
+RUNNER 9 VERDICT (pre-registered)
+  recipe hi (lr 1e-4 (runs 5-8)): do the tool's corrections help? NO CLEAR EFFECT | against the untouched model: WORSE THAN THE UNTOUCHED MODEL
+  recipe lo (lr 2e-5 (gentler)): do the tool's corrections help? NO CLEAR EFFECT | against the untouched model: NO CLEAR CHANGE
+----------------------------------------------------------------------------------------------------------------------
+Limits: one model (CODI LLaMA-3.2-1B); one pool of new questions (Orca-Math, filtered to forward grade-school problems); one round; the
+dataset's answers were written by GPT-4 and are used only to describe the targets and for the reference arm G.

@@ -1,0 +1,4 @@
+GPT-2     GSM8K test (unseen)      n=1153 | silent accuracy overall 0.438 | trusted share 0.436 | accuracy on trusted 0.825 | on untrusted 0.138 | written accuracy overall 0.474
+GPT-2     unseen normal problems   n=300 | silent accuracy overall 0.797 | trusted share 0.797 | accuracy on trusted 0.950 | on untrusted 0.197 | written accuracy overall 0.817
+LLaMA-1B  GSM8K test (unseen)      n=500 | silent accuracy overall 0.570 | trusted share 0.610 | accuracy on trusted 0.826 | on untrusted 0.169 | written accuracy overall 0.596
+LLaMA-1B  unseen normal problems   n=300 | silent accuracy overall 0.977 | trusted share 0.947 | accuracy on trusted 0.993 | on untrusted 0.688 | written accuracy overall 0.947

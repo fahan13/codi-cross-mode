@@ -1,0 +1,95 @@
+<h1>Prior work review</h1>
+<p class="sub">CODI cross-mode study &nbsp;|&nbsp; written 2026-11-28 &nbsp;|&nbsp; replaces the one-reviewer list of 2026-11-12 (section 11 of the project record)</p>
+
+<div class="box">
+<b>Why this review.</b> An outside reader of the project pointed out on 2026-11-28 that the earlier prior-work check was thin and missed at least one important paper: OpenAI's work on training against a chain-of-thought monitor (Baker et al., 2025). This review starts from that paper and searches outwards. <b>How it was done:</b> two broad literature searches (alphaXiv index, 2.5 million arXiv papers), then the closest papers were read directly. The table at the end says for each paper whether it was read in full, read in the parts that matter, or only its abstract was seen. Papers marked "abstract only" must be read before they are cited for anything specific.
+</div>
+
+<h2>1. The short version</h2>
+<ul>
+<li><b>"Fixing only the written reasoning hides the problem" is not a new phenomenon.</b> It is a new <i>instance</i> of a known one. Baker et al. (2025) showed that training against a chain-of-thought monitor teaches a model to hide misbehaviour. Drori et al. (2025) showed that even training only the final output can hide it from the reasoning, partly because the two share weights ("parametric feedback spillover"). Hadida et al. (2026) showed that this hiding generalises to new tasks. Our result must be presented as a supervised, fully measured version of this effect in a new kind of model, not as a discovery.</li>
+<li><b>What is still ours</b>, as far as this search can tell: (1) the setting, a model with a written and a hidden mode in one network, where the hidden behaviour is known exactly because we planted it, so the size of what stays hidden can be measured (40% to 63% of the habit left in five tests); (2) spillover in the useful direction, from the hidden mode into the written one, used as a free check with a calculator and no trained monitor; (3) a repair without an answer key that goes through the hidden mode and works for calculation slips; (4) the comparison of the two routes with the same labels. No paper found does any of these for a latent-reasoning model.</li>
+<li><b>Detection in latent-reasoning models now has a small literature</b> (Ramjee, ICLR 2026; Ferreira et al., 2026; Ashuach et al., 2026). All of them detect with trained probes or separate models, and none repairs anything. Ramjee lists repair as future work.</li>
+<li><b>The limit run 8 found is known for explicit reasoning:</b> working can add up and still be a wrong derivation (Puduppully et al., 2026: on hard problems more than half of the invalid traces pass every arithmetic check). This supports our honest claim "fixes calculation slips, partly fixes set-up errors".</li>
+<li><b>A training method that uses the same network's written reasoning to supervise its hidden thoughts already exists</b> (PMPS, Li et al., 2026), but as a way to train a better model, not to find and remove a fault. It should be cited as related method.</li>
+</ul>
+
+<h2>2. Training against what you can see: obfuscation and spillover</h2>
+<table>
+<tr><th>Paper</th><th>What it shows</th><th>How it relates to us</th></tr>
+<tr><td><b>Baker et al. 2025</b>, "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation", arXiv 2503.11926 (OpenAI). <i>Read in the parts that matter.</i></td>
+<td>A prompted GPT-4o reading the chain of thought catches reward hacking far better than one reading only actions (recall 95% vs 60%). When the monitor is put into the training reward, the agent at first improves, then learns "obfuscated reward hacking": it keeps cheating while its reasoning looks harmless, and the monitor's recall falls to near zero. They recommend not applying strong pressure to the chain of thought (a "monitorability tax"), and list as an open risk that pressure can leak into the reasoning "due to model weight sharing".</td>
+<td>The closest result to our written-only repair (WC). Differences: they use reinforcement learning on a frontier model in coding tasks, with a language-model monitor; we use supervised training on a 1B latent-reasoning model with a calculator. They can only estimate hidden cheating with a special test; we know the planted habit and measure exactly how much stays. <b>Must be cited as the origin of the idea.</b></td></tr>
+<tr><td><b>Drori, Marks, Woodworth, Cloud, Turner 2025</b>, "Output Supervision Can Obfuscate the Chain of Thought", arXiv 2511.11584 (ICLR 2026). <i>Read in the parts that matter.</i></td>
+<td>Training only against a monitor of the final output (never the reasoning) still makes the reasoning hide the penalised behaviour. Two mechanisms: <b>parametric spillover</b> (the same weights produce output and reasoning, so making outputs look safe also makes reasoning look safe) and conditional spillover. Mitigations: separate "mind" and "face" models, and blocking one gradient path. Qwen3 4B to 14B, reinforcement learning.</td>
+<td>Their parametric spillover is the same mechanism as our transfer result: a change trained into one part of a shared network shows up in another part. We show it between the two modes of a hybrid model, in both directions, and turn the hidden-to-written direction into a check. Our written-only repair is the reverse direction (train the visible part, the hidden part does not follow). <b>Must be cited; our transfer and WC results should be framed with their vocabulary.</b></td></tr>
+<tr><td><b>Hadida, Bhanji, Tice, Radmard 2026</b>, "Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks", arXiv 2601.23086. <i>Read in the parts that matter.</i></td>
+<td>Obfuscation learned in some reward-hacking tasks carries over to unseen tasks and formats, including when only the final summary was penalised. Qwen3.</td>
+<td>Supports framing the WC result as a safety risk. We did not test whether the hiding generalises; our unseen-problem set only tests the same habit on new questions.</td></tr>
+<tr><td><b>Anwar, Bakker, Louizos, Krueger 2026</b>, "Monitorability Is Trainable: Post-Training for Chain-of-Thought Monitorability", arXiv 2610.29734. <i>Read in the parts that matter.</i></td>
+<td>An unsupervised objective (mutual information between reasoning and output) restores monitorability after compression, monitor pressure or document training, and reduces the bad behaviour in some cases.</td>
+<td>The closest "repair" paper, but it repairs the link between reasoning and output in explicit-reasoning models, not a fault in a hidden mode. Different method and goal; cite as related.</td></tr>
+<tr><td>Korbak et al. 2025, "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety", arXiv 2507.11473. <i>Seen through citations only.</i></td>
+<td>Position paper: reading reasoning is a valuable but fragile safety tool; latent reasoning threatens it.</td>
+<td>Good motivation citation for the introduction.</td></tr>
+<tr><td>Haskins et al. 2026 (obfuscation from documents about monitoring, arXiv 2605.15257); Reward misspecification degrades monitorability (arXiv 2610.28303). <i>Abstract only.</i></td>
+<td>Other ways monitorability is lost during training.</td>
+<td>Background only.</td></tr>
+</table>
+
+<h2>3. Monitoring and detecting in latent-reasoning models</h2>
+<table>
+<tr><th>Paper</th><th>What it shows</th><th>How it relates to us</th></tr>
+<tr><td><b>Ferreira, Aziz, Titov 2026</b>, "Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?", arXiv 2608.04928. <i>Read in full (2026-11-13).</i></td>
+<td>Four separate models (no reasoning, written reasoning, CODI, SIM-CoT; LLaMA-3.2-1B) fine-tuned to follow a hint. Monitors are trained probes or readers of decoded thoughts. Detection only.</td>
+<td>Uses the same model family and size. Treats CODI as hidden-only and never uses its written mode. The observation that an induced behaviour shows up as working that contradicts the answer is theirs (in the separate written-reasoning model). Must be cited early.</td></tr>
+<tr><td><b>Ramjee 2026</b>, "Ulterior Motives: Detecting Misaligned Reasoning in Continuous Thought Models", arXiv 2604.23460 (ICLR 2026). <i>Read in full.</i></td>
+<td>A Coconut-style GPT-2 with a two-trigger backdoor: the hidden thoughts become misaligned while the output stays benign. Linear probes on the hidden thoughts detect this (accuracy 89% on the first thought, falling to 58% on the sixth). States "we demonstrate detection but not intervention" and leaves repair to future work. Notes that CODI may behave differently.</td>
+<td>The closest paper on planting a hidden fault in a latent reasoner. Differences: they need probes trained on labelled conditions; our check needs no training, because CODI's own written mode exposes the fault. They do not repair. <b>Must be cited.</b></td></tr>
+<tr><td><b>Ashuach, Gekhman, Caciularu, Ram, Herzig 2026</b>, "Can Latent Reasoning Drive LLM Outputs Without a Trace?", arXiv 2611.31015 (Google Research). <i>Read in the parts that matter.</i></td>
+<td>A standard transformer (Qwen3.5-9B) can be trained to follow a hidden multi-step rule entirely inside its layers while writing reasoning that justifies the answer without trace; a strong monitor does not flag it. Concludes that monitoring should not rely only on the output.</td>
+<td>Motivation: the reasoning a model writes need not be how it decided. In our setting the opposite happened for calculation slips (the written mode copied the hidden habit, visibly) but partly not for the set-up error (run 8). Cite in the limits discussion.</td></tr>
+<tr><td>Wang, Balappanawar, Zhang 2026, "On the Chain-of-Thought Monitorability of Looped Language Models", arXiv 2610.02741. <i>Read in the parts that matter.</i></td>
+<td>Deeper loops can reduce monitorability on some tasks under stress tests; looped models are not generally less monitorable.</td>
+<td>Another latent-computation family to mention when saying our work covers only CODI.</td></tr>
+<tr><td>Other CODI and Coconut analyses: arXiv 2602.00449 (do latent-CoT models think step by step, a mechanistic study of CODI), 2606.12689, 2607.09698, 2608.27265 (testing causal cache carriers), 2611.32143. <i>Abstract only.</i></td>
+<td>Interpretability of the hidden thoughts.</td>
+<td>Related to run 3 (where the rule sits). 2608.27265 overlaps with run 3's swap method; read before writing the mechanism section.</td></tr>
+</table>
+
+<h2>4. Checking written working with a program</h2>
+<table>
+<tr><th>Paper</th><th>What it shows</th><th>How it relates to us</th></tr>
+<tr><td><b>Puduppully et al. 2026</b>, "Correct Answers, Invalid Traces: What Verifiable Grade-School Math Reveals About Chain-of-Thought Traces", arXiv 2609.38107. <i>Read in the parts that matter.</i></td>
+<td>On synthetic grade-school problems where every step can be checked, a model often reaches the right answer with an invalid trace, more so on harder problems; more than half of the invalid traces pass every syntax and arithmetic check and fail only on using the wrong inputs.</td>
+<td>The same blind spot as our check in run 8: working that adds up can still be the wrong derivation. Use it to frame the limit honestly.</td></tr>
+<tr><td>Lightman et al. 2023, "Let's Verify Step by Step" (process supervision); Uesato et al. 2022. <i>Seen through citations only.</i></td>
+<td>Step-level checking catches more errors than answer-level checking.</td>
+<td>Background for "the calculator is a free step-level checker for arithmetic".</td></tr>
+</table>
+
+<h2>5. Training the hidden mode from the written mode, and labels without an answer key</h2>
+<table>
+<tr><th>Paper</th><th>What it shows</th><th>How it relates to us</th></tr>
+<tr><td><b>Shen et al. 2025</b>, CODI, arXiv 2502.21074 (EMNLP 2025). <i>Known; the model we use.</i></td>
+<td>Trains the hidden mode to match the written mode's hidden state at the answer (self-distillation).</td>
+<td>Our repair is close in spirit to CODI's own training. This is why the method is simple; the findings are the contribution.</td></tr>
+<tr><td><b>Li et al. 2026</b>, "Structural Process Supervision for Latent Chain-of-Thought Reasoning" (PMPS), arXiv 2609.09928. <i>Read in the parts that matter.</i></td>
+<td>Uses the same network's written-reasoning states to supervise each hidden thought during training; beats CODI and SIM-CoT by 1 to 4 points on GSM8K-Aug.</td>
+<td>The written mode supervising the hidden mode inside one network already exists as a training method. Ours differs in purpose (find and remove a fault after training, without an answer key) and in signal (a calculator-checked answer, not hidden states). Cite as related method.</td></tr>
+<tr><td>Self-training without labels: STaR (Zelikman et al. 2022); consensus as privileged context (arXiv 2607.13643); on-policy self-training (arXiv 2610.32770); label-free self-distillation (arXiv 2611.18916). <i>Abstract only.</i></td>
+<td>A model improves from its own outputs, filtered by agreement or by a check, with no answer key.</td>
+<td>Run 9 (repair on errors nobody planted) belongs to this family. Read at least 2607.13643 before writing run 9 up.</td></tr>
+</table>
+
+<h2>6. What this means for the paper</h2>
+<ol>
+<li><b>Reframe claim 1.</b> Old wording: "written-only repair hides the problem; not found in prior work". New wording: "in a hybrid latent reasoner, correcting only the written reasoning reproduces the obfuscation effect reported for reinforcement learning against reasoning monitors (Baker et al. 2025; Drori et al. 2025), in supervised training, and our planted fault lets us measure it exactly: 40% to 63% of the habit stays while the working looks clean."</li>
+<li><b>Reframe the transfer result</b> as parametric spillover (Drori et al.) between the two modes of one network, and note that here spillover is useful: it is what makes the free check possible.</li>
+<li><b>Position the check</b> against Ramjee (2026) and Ferreira et al. (2026): no trained probe or monitor, the model's own written mode plus a calculator. Run 8 part B (the check sees 96% of planted wrong answers where the model's own confidence sees 8 to 12%) is the result that separates it from simply trusting confident answers.</li>
+<li><b>Position the repair</b> as the step none of the detection papers take, and be explicit that it works for calculation slips and only partly for set-up errors (Puduppully et al. 2026 explain why such errors are hard to see).</li>
+<li><b>Before writing:</b> read the "abstract only" papers marked in sections 3 and 5, and do one more search for 2025 to 2026 work on correcting or unlearning behaviour in latent-reasoning models specifically. This review found none.</li>
+</ol>
+
+<h2>7. How the search was done</h2>
+<p>Two searches in the alphaXiv index on 2026-11-28: (a) training against chain-of-thought monitors and obfuscation, together with monitoring of latent reasoning models (CODI, Coconut, continuous thought); (b) self-training from a model's own explicit reasoning or a verifier to fix latent reasoning, without labels. One follow-up search for output supervision and spillover. About 50 titles and abstracts were screened; 10 papers were read directly. Search engines miss papers; the list is a starting point for the paper's related-work section, not a guarantee that nothing closer exists.</p>
