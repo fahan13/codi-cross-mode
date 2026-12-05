@@ -6,7 +6,7 @@ numbers and what they mean, the limits, and where the files are.
 
 Files
 -----
-00_project_record.pdf          The full account, runs 1 to 10b.
+00_project_record.pdf          The full account, runs 1 to 10b, and the design of run 11 (not yet run).
 runN_design_and_report.pdf     For each run: the design that was fixed before the run, and the complete report
                                printed by its analysis script, word for word.
 analyses_between_runs.pdf      The offline analyses that shaped the later runs (first check, label quality,

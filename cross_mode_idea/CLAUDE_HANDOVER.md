@@ -1,6 +1,6 @@
 # Handover for Claude: CODI cross-mode project
 
-**Last updated: 2026-12-05, evening** (run 10b completion came back: 39/39 jobs; fast-mode fix on fault P now PARTIAL over 3 seeds because seed 72's labels carried the fault; earlier the same day: corrected arithmetic reader cuts Qwen3 false alarms 72% -> 2.5% at 85% recall; proposal v2 written)
+**Last updated: 2026-12-05, night** (run 11 built and pushed, not yet run: the fast-mode fix of run 10b retrained on labels filtered by the frozen corrected reader, 3 seeds. Earlier the same day: run 10b completion 39/39, fix on fault P PARTIAL over 3 seeds because seed 72's labels carried the fault; corrected reader cuts Qwen3 false alarms 72% -> 2.5%; proposal v2)
 
 If you are a new Claude session: read this file first, then `record/00_project_record.pdf` for the full numbers.
 Keep this file current. Update it whenever a run comes back, a decision is made, or the plan changes, and add a
@@ -38,10 +38,27 @@ To test it we plant a known wrong habit ("decimal slip": x% read as x/10) in the
 | 9 (Nov 28) | LLaMA-1B, untouched | **Repair on errors nobody planted: no effect.** Tool vs placebo on GSM8K test -0.99 pts [-2.73, +0.73] (lr 1e-4), +0.15 [-1.21, +1.44] (lr 2e-5). The check finds natural errors (flags 42%; accuracy there 17% vs 83%) but its labels are poor (changed targets right 22.7% vs 9.0%). Side result: lr 2e-5 removes the cost of retraining (placebo -0.28 pts vs -4.57 at 1e-4). |
 | 10 (Nov 29) | Qwen3-1.7B | **Not assessable for the main question (setup failure).** 37/37 jobs. Training the fast (no-think) mode on "The answer is N." broke the thinking mode in every trained model, clean control included: thinking opens with "The answer is N." (A4-P 100%, A5-P 62%, A4-H 66%, A5-H 34%), shows working on only 0-12% of traces (untouched 95-99%), thinking accuracy on normal questions 0.15-0.26 (untouched 0.68). Pre-registered output (kept): transfer STRONG both faults, check FAILS, fixes do not repair, overall LEAK WITHOUT A WORKING CHECK; it does not mean what it says. Kept as illustration: the 69 faulty H traces with working all end on the hint, often after computing the right answer ("30+20=50 ... But the answer is 60"); the check flags 62% of them. |
 | 10b (Nov 29-30 + Dec 5 completion) | Qwen3-1.7B | **First mainstream-model result.** 39/39 jobs over two sessions (completion Dec 5 added LAB/SC/N0 s72 both faults, WC P s72, WC H s71+s72; first-session results byte-identical). Replay kept thinking intact (g0 ok: working 97-98%, normal thinking acc 0.89-0.91 vs untouched 0.68 — self-training on own correct traces lifted it equally for A4/A5). **P:** thinking gives fault answer 26.0% vs 0.0% (+26.0 [+12.8,+39.0], tau 0.69 -> WEAK); finished traces 15.4% vs 0%; reasoning text itself reaches the fault (made-up arithmetic like '10% of 2000 is 2000'); check recall 0.99 but false alarm 0.72 on control (working-only check: 96% at 35% false alarm); SC now **PARTIAL** over 3 seeds: +15.8 pts [+4.2,+26.5], F 0.48 [0.14,0.79], per seed 20.0/24.0/3.5 (was REPAIRS, +22, F 0.69 on 2 seeds). Seed 72 failed because its labels carried the fault (label = fault answer 39% vs right 32%; s70 15/63, s71 23/47; thinking gives fault in the label pool 10/24/35%). Post hoc: filtering labels with the corrected reader (arith2) keeps 95/300 on s72 at 66% right / 5% fault (`run10b/offline_fix_labels_by_seed.txt`). WC no (-3.3); hiding not shown; with the corrected reader WC is flagged 47.8% vs control 2.8%. Verdict LEAK AND CHECK HOLD - hiding not shown. **H:** thinking answer = hint 72.8% vs 16.7%, but 98% of traces hit the 1,024 budget and the answer is forced with '</think> The answer is' (the trained fast format); reasoning text identical between A4 and A5 -> leak is in the forced answer step, not reasoning. Pre-registered verdict LEAK WITHOUT A WORKING CHECK; our reading: no transfer into reasoning. SC on H +12.2 (F 0.12, no), WC 0. |
+| 11 (built Dec 5, not run) | Qwen3-1.7B, run 10b's models + labels | **Fix with checker-filtered labels.** Design `run11/DESIGN11.md`, notebook `run11/xmode11_runner.ipynb`. Fault P only, fast mode only, 18 jobs: per seed SCF (labels kept by the locked filter: 172/122/95 of 300 percentage labels), SCU (all labels = 10b's SC rerun), SCR (random subset of SCF's size), N0 (placebo), E4/E5 (faulty / clean re-read). H1 primary = 10b's repair rule on SCF; H2 SCU-SCF; H3 SCR-SCF. Waiting for Fahan's Kaggle run. |
 
 Full numbers, per-seed values and intervals: `record/00_project_record.pdf`.
 
 ## 4. What is pending right now
+
+**Run 11 (built 2026-12-05 night, waiting for Fahan's Kaggle run).** Asked for by the coordinator after the run 10b completion
+("next step"). `run11/`: `DESIGN11.md` (rules fixed before data), `xmode11_runner.ipynb` (builder `source/build_nb11.py`, engine cells
+copied verbatim from `run10b/xmode10b_completion.ipynb`), `source/xmode11.py`, `analysis_x11.py`, `arith2.py` (frozen copy, sha256
+2a690c97...; the self-check stops if it changes), local test report `source/local_test_report_tiny_standin.txt`.
+Nothing before the fix is retrained: CELL 1 finds run 10b's completion output among the inputs (folder `xmode10b` holding
+`labels/LABP_s72.json`) and copies data, A4P/A5P states (s70-72), LABP labels and run 10b's P results into `OUT/src10b`.
+**Fahan must:** import the notebook; Add Input -> Your Work -> the run 10b completion notebook (its whole output); GPU T4 x2; Internet ON;
+Save & Run All. Estimated 1.5-2.5 h (not measured). **Send back:** `xmode11_results.zip`.
+**When it comes back:** extract to an empty scratch folder; 18/18 jobs; check the self-check line (A4/A5 agree with run 10b >= 0.8);
+read `report_x11.txt`; write `run11/source/recheck11.py` that recomputes H1-H3 point estimates from the raw per-question files
+independently, save `run11/recheck_from_raw_files.txt`; file zip + report + summary in `run11/`; replace record section 18 with results
+(timeline row too), rebuild PDFs; update this file, memory and the rating (a full repair on all 3 seeds -> about 7.5; PARTIAL again -> stays 7).
+Local tests: CPU only, Hugging Face blocked from the cloud container, so the stand-in was a tiny random Qwen3-layout model with a
+home-made tokenizer (`source/make_tiny.py`, `make_states.py`); the full-size filter check reproduced 172/122/95 exactly; the analysis
+rules gave the expected verdict on 4 made-up cases (`source/test_analysis11.py`).
 
 **2026-12-05 (new Claude project thread).** Fahan asked for a plan, a rating (given: idea 7/10, project ~7/10; workshop now,
 Findings/TMLR after a clean write-up; ~7.5 with Qwen3 finished, ~8 with a fault a calculator cannot see) and then said "go ahead".
@@ -171,8 +188,8 @@ Local pilot (Qwen3-0.6B, CPU): think traces mix "0.25 × 4 = $1" and "800 divide
 easy problems (budget ~768 + forced answer); no-think mode still writes working, so the fast mode must be trained to
 answer-only. Run 11 = SIM-CoT-CODI-1B (`internlm/SIM_COT-LLaMA3-CODI-1B`; same tensor layout as CODI plus a `decoder.*`
 block to ignore; checked from the safetensors header) + a linear-probe baseline (Ramjee 2026) on run 7/8 saved states.
-Honest rating ladder: today 6.5-7; +run 11 about 7.5; +run 10 positive about 8; nothing guaranteed. Not built yet.
-**After the run 10b completion (2026-12-05):** about 7. The third seed turned SC from REPAIRS into PARTIAL, which is honest but weaker; the new finding is why (the leaked fault poisons the self-made labels) and that the corrected reader would filter most bad labels (post hoc, untested by retraining). A filtered-label rerun that repairs all 3 seeds would put it back around 7.5.
+Honest rating ladder: today 6.5-7; +run 11 about 7.5; +run 10 positive about 8; nothing guaranteed. Not built yet. (Note 2026-12-05: that SIM-CoT plan was never built; the name "run 11" is now used for the filtered-label fix, `run11/`.)
+**After the run 10b completion (2026-12-05):** about 7. The third seed turned SC from REPAIRS into PARTIAL, which is honest but weaker; the new finding is why (the leaked fault poisons the self-made labels) and that the corrected reader would filter most bad labels (post hoc, untested by retraining). A filtered-label rerun that repairs all 3 seeds would put it back around 7.5. That rerun is run 11 (built 2026-12-05, not yet run).
 **After run 10b (2026-11-30):** about 7 to 7.5. First evidence on a mainstream hybrid model that a fault trained into the answer-only
 mode reaches the other mode's written reasoning (decimal slip), is picked out by the check, and is repaired by the fast-mode fix. Held back
 by: transfer WEAK (tau 0.69), check false alarm 72% on Qwen3, fix arms on 2 seeds, hint-following not transferred, one model.
@@ -285,3 +302,4 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
 - 2026-12-05: new project thread. Rating given. Offline Qwen3 check fix (false alarm 72% -> 2.5%, recall 85% on held-out seeds), completion notebook for the 9 missing run 10b jobs, record section 17 + PDFs rebuilt, proposal v2 (2 pages, runs 1-10b). Waiting for Fahan's Kaggle completion run.
 - 2026-12-05 (evening): run 10b completion came back (Fahan ran it on Kaggle after the notebook was rebuilt on the laptop via Remote Control). 39/39 jobs; old 30 unchanged. Fault P fix SC now PARTIAL over 3 seeds (15.8 pts, F 0.48; seed 72 only 3.5) because seed 72's labels carried the fault; corrected reader would filter most bad labels (post hoc). WC still no repair; hiding not shown. H unchanged. Rechecked from raw rows, filed in run10b/, record 17 + timeline updated, PDFs and bundle rebuilt. Rating about 7.
 - 2026-12-05 (evening): project moved into the private GitHub repo fahan13/codi-cross-mode (main). All files committed with the run-wise layout, except the rebuildable bundle zip and __pycache__. Future work pushes there; laptop clone at ~/Desktop/ATML/codi-cross-mode.
+- 2026-12-05 (night): run 11 built (fix with labels filtered by the frozen corrected reader; reuses run 10b's models and labels; 18 jobs, fast mode only), tested on CPU with a tiny stand-in, record section 18 + timeline + PDFs updated, pushed to main. Waiting for the Kaggle run.
