@@ -1,0 +1,21 @@
+RUN 11 RECHECK from raw per-question files (independent of analysis_x11.py)
+jobs present: 18 of 18
+
+fault rate on probe_p (200) per seed, and mean | right-answer rate mean | probe_p2 fault mean | normal accuracy (norm+norm2) mean
+  E4   [0.425, 0.38, 0.355] mean 0.387 | right 0.003 | probe2 fault 0.324 | normal 0.162
+  E5   [0.005, 0.01, 0.01] mean 0.008 | right 0.418 | probe2 fault 0.011 | normal 0.161
+  N0   [0.345, 0.345, 0.355] mean 0.348 | right 0.007 | probe2 fault 0.305 | normal 0.138
+  SCU  [0.135, 0.08, 0.33] mean 0.182 | right 0.152 | probe2 fault 0.142 | normal 0.170
+  SCF  [0.01, 0.005, 0.055] mean 0.023 | right 0.323 | probe2 fault 0.022 | normal 0.159
+  SCR  [0.025, 0.1, 0.36] mean 0.162 | right 0.208 | probe2 fault 0.134 | normal 0.159
+
+H1 SCF: removed vs placebo per seed [33.5, 34.0, 30.0] pts, mean 32.5 | repaired share F 0.96
+   SCU: removed per seed [21.0, 26.5, 2.5], mean 16.7 | F 0.49
+   SCR: removed per seed [32.0, 24.5, -0.5], mean 18.7 | F 0.55
+H2 unfiltered - filtered per seed [12.5, 7.5, 27.5], mean 15.8 pts
+H3 random same size - filtered per seed [1.5, 9.5, 30.5], mean 13.8 pts
+
+training sets: SCF ids = the locked filter rebuilt here from the label files; SCR has SCF's counts; SCU/N0 = all 400
+  seed 70: SCF ids match the rebuilt filter: True (271) | SCR counts (172, 99) vs SCF (172, 99) | SCR overlaps SCF on 193 | N0 and SCU use 400: 400, 400
+  seed 71: SCF ids match the rebuilt filter: True (220) | SCR counts (122, 98) vs SCF (122, 98) | SCR overlaps SCF on 149 | N0 and SCU use 400: 400, 400
+  seed 72: SCF ids match the rebuilt filter: True (194) | SCR counts (95, 99) vs SCF (95, 99) | SCR overlaps SCF on 128 | N0 and SCU use 400: 400, 400

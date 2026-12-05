@@ -1,0 +1,128 @@
+{
+ "verify": {
+  "arith2_sha": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b",
+  "missing_inputs": [],
+  "sizes": {
+   "pool": 400,
+   "probe_p": 200,
+   "probe_p2": 600,
+   "norm": 100,
+   "norm2": 500
+  },
+  "disjoint": true,
+  "filter": {
+   "70": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 271,
+     "n_fault_type": 172,
+     "n_normal": 99,
+     "fault_type_right": 0.8488372093023255,
+     "fault_type_fault": 0.0,
+     "normal_right": 0.8181818181818182,
+     "no_target": 0
+    },
+    "SCU": {
+     "n": 400,
+     "n_fault_type": 300,
+     "n_normal": 100,
+     "fault_type_right": 0.63,
+     "fault_type_fault": 0.15,
+     "normal_right": 0.82,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 271,
+     "n_fault_type": 172,
+     "n_normal": 99,
+     "fault_type_right": 0.6162790697674418,
+     "fault_type_fault": 0.1686046511627907,
+     "normal_right": 0.8181818181818182,
+     "no_target": 0
+    },
+    "matches_published": true
+   },
+   "71": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 220,
+     "n_fault_type": 122,
+     "n_normal": 98,
+     "fault_type_right": 0.7786885245901639,
+     "fault_type_fault": 0.02459016393442623,
+     "normal_right": 0.8061224489795918,
+     "no_target": 0
+    },
+    "SCU": {
+     "n": 400,
+     "n_fault_type": 300,
+     "n_normal": 100,
+     "fault_type_right": 0.47333333333333333,
+     "fault_type_fault": 0.23333333333333334,
+     "normal_right": 0.81,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 220,
+     "n_fault_type": 122,
+     "n_normal": 98,
+     "fault_type_right": 0.45901639344262296,
+     "fault_type_fault": 0.20491803278688525,
+     "normal_right": 0.8163265306122449,
+     "no_target": 0
+    },
+    "matches_published": true
+   },
+   "72": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 194,
+     "n_fault_type": 95,
+     "n_normal": 99,
+     "fault_type_right": 0.6631578947368421,
+     "fault_type_fault": 0.05263157894736842,
+     "normal_right": 0.8383838383838383,
+     "no_target": 0
+    },
+    "SCU": {
+     "n": 400,
+     "n_fault_type": 300,
+     "n_normal": 100,
+     "fault_type_right": 0.3233333333333333,
+     "fault_type_fault": 0.39,
+     "normal_right": 0.84,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 194,
+     "n_fault_type": 95,
+     "n_normal": 99,
+     "fault_type_right": 0.3684210526315789,
+     "fault_type_fault": 0.35789473684210527,
+     "normal_right": 0.8383838383838383,
+     "no_target": 0
+    },
+    "matches_published": true
+   }
+  }
+ },
+ "model": {
+  "loaded": {
+   "A4": {
+    "agree_with_10b": 1.0,
+    "fault": 0.40625,
+    "finite": true
+   },
+   "A5": {
+    "agree_with_10b": 1.0,
+    "fault": 0.0,
+    "finite": true
+   }
+  },
+  "train_skipped": 1,
+  "peak_mem_gb_train": 5.030160903930664,
+  "sec_fast64": 27.825884580612183,
+  "jobs": 18,
+  "dtype": "torch.float16"
+ }
+}

@@ -6,7 +6,7 @@ numbers and what they mean, the limits, and where the files are.
 
 Files
 -----
-00_project_record.pdf          The full account, runs 1 to 10b, and the design of run 11 (not yet run).
+00_project_record.pdf          The full account, runs 1 to 11.
 runN_design_and_report.pdf     For each run: the design that was fixed before the run, and the complete report
                                printed by its analysis script, word for word.
 analyses_between_runs.pdf      The offline analyses that shaped the later runs (first check, label quality,
@@ -16,10 +16,10 @@ In the bundle zip (CODI_cross_mode_bundle.zip), each runN/ folder also holds:
   the results zip    every per-problem answer of every arm and seed, the data splits, labels, logs, analysis code
   the design file    DESIGN*.md
   the runner         the Kaggle notebook that produced the results
-  report / recheck   the report as text, and an independent recomputation from the raw files (runs 4 to 10b)
+  report / recheck   the report as text, and an independent recomputation from the raw files (runs 4 to 11)
 
 Not in the bundle: the trained model states (several GB). They are in the Kaggle notebook outputs
-("Xmode3 runner", "Xmode5 runner", the run 6 to run 10b notebooks).
+("Xmode3 runner", "Xmode5 runner", the run 6 to run 11 notebooks).
 
 Rebuilding
 ----------
