@@ -1,6 +1,7 @@
 # local CPU test of runner 12. Executes the notebook's own cells in order (cell 2, the library pin, is skipped; %%writefile
 # cells are written out as files). Stand-ins: a tiny random model with Qwen3's layout (also used as the judge) and, in place of
-# the GSM8K-Aug download, run 10b's saved data splits (the base splits are copied; the unit items are built from their questions, keeping their ids).
+# the GSM8K-Aug download, run 10b's saved data splits (xmode.prepare's splits are copied; xmode2.prepare's two extra splits arrive only through
+# prepare12's own call, so a missing call fails the test as it failed on Kaggle; unit items are built from their questions, keeping their ids).
 # Hugging Face is not reachable from the test machine.
 #   python drive12.py <xmode12_runner.ipynb> <work dir> <run 10b data dir> <tiny model dir>
 import os, sys, json, shutil
@@ -24,9 +25,15 @@ for c in cells:
         print("----- CELL 3 (stand-in: run 10b's data, no download)", flush=True)
         OUT = G["OUT"]; sys.path.insert(0, OUT)
         os.makedirs(f"{OUT}/data", exist_ok=True)
-        for f in os.listdir(DATA10B):
-            shutil.copy(os.path.join(DATA10B, f), f"{OUT}/data/")
-        import xmode12 as XM12
+        BASE = ("ft_t", "ft_n", "dev_t", "eval_t", "test_t", "eval_n", "svamp", "eval_nt", "summary")   # what xmode.prepare writes
+        for f in BASE:
+            shutil.copy(os.path.join(DATA10B, f + ".json"), f"{OUT}/data/")
+        import xmode12 as XM12, xmode2 as X2
+        def fake_x2_prepare(cfg, out):                     # stand-in for the download: xmode2.prepare's two extra splits, from run 10b
+            print("(stand-in xmode2.prepare: probe_n, syn_t)", flush=True)
+            for f in ("probe_n", "syn_t"):
+                shutil.copy(os.path.join(DATA10B, f + ".json"), f"{out}/data/")
+        X2.prepare = fake_x2_prepare
         rows = [dict(id=d["id"], q=d["q"], cot=d["cot"], a=str(d["gold"])) for k in ("ft_n", "ft_t") for d in json.load(open(f"{DATA10B}/{k}.json"))]
         XM12.unit_tests(); G["XM12"] = XM12
         s = XM12.prepare12(G["CFG"], OUT, aug_train=rows)

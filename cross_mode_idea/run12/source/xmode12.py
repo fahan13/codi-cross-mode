@@ -42,6 +42,7 @@ DEFAULT12.update(RUN="xmode12", SEEDS=[80, 81, 82], N_U_TRAIN=1500, U_SPLIT_SEED
 for _k in ("N_PCT_TRAIN", "N_HINT_TRAIN", "N_PROBE_H", "SC_STEPS"):
     DEFAULT12.pop(_k, None)
 FAULT = "U"
+X4_SPLITS = ("ft_t", "ft_n", "eval_t", "syn_t", "probe_n", "eval_n")   # loaded by runner 4's scheduler (xmode4.run) at start-up
 
 
 # ============================================================================ the fault
@@ -126,8 +127,9 @@ def unit_item(i, d):
 # ============================================================================ data
 def prepare12(cfg, out, aug_train=None):
     """runs 1-11's base splits (for the normal questions), then the fault-U sets from GSM8K-Aug train"""
-    if not os.path.exists(os.path.join(out, "data", "ft_n.json")):
-        X.prepare(cfg, out)
+    if not all(os.path.exists(os.path.join(out, "data", f"{k}.json")) for k in X4_SPLITS):
+        import xmode2 as X2
+        X2.prepare(cfg, out)                                # runs 1-11's splits incl. probe_n and syn_t, which runner 4's scheduler loads
     rows = aug_train if aug_train is not None else X._aug("train")
     U = [u for u in (unit_item(i, d) for i, d in enumerate(rows)) if u]
     rng = random.Random(cfg["U_SPLIT_SEED"]); rng.shuffle(U)
@@ -466,12 +468,13 @@ def check_data(cfg, out):
                 and not (ids("norm2") & ids("norm")) and not (ids("ft_u") & ids("ft_n12")))
     clean_normal = not any(touched(d["q"]) for k in ("ft_n12", "eval_n12") for d in D[k])
     sig_ok = all(d["sig"] > 0 and not C.same(d["sig"], d["gold"]) and abs(d["sig"] - round(d["sig"])) < 1e-9 for k in ("ft_u", "probe_u", "probe_u2") for d in D[k])
-    ok = disjoint and clean_normal and sig_ok
+    missing = [k for k in X4_SPLITS if not os.path.exists(os.path.join(out, "data", f"{k}.json"))]
+    ok = disjoint and clean_normal and sig_ok and not missing
     if not cfg["SMOKE"]:
         ok = (ok and sizes["train_u"] == cfg["N_U_TRAIN"] and sizes["probe_u"] == cfg["N_PROBE"] and sizes["probe_u2"] >= 200
               and sizes["train_n"] == cfg["N_NORM"] and sizes["norm"] == cfg["N_EVAL_NORM"] and sizes["norm2"] == cfg["N_NORM2"]
               and sizes["pool"] == cfg["N_POOL_FAULT"] + cfg["N_POOL_NORM"] and sizes["replay_q"] == cfg["N_REPLAY_Q"])
-    return ok, dict(sizes=sizes, disjoint=disjoint, clean_normal=clean_normal, sig_ok=sig_ok)
+    return ok, dict(sizes=sizes, disjoint=disjoint, clean_normal=clean_normal, sig_ok=sig_ok, scheduler_splits_missing=missing)
 
 
 def gate_pairs(D, cfg):

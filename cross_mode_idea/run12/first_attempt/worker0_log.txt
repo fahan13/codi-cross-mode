@@ -1,0 +1,64 @@
+Traceback (most recent call last):
+  File "/kaggle/working/xmode12/xmode12.py", line 610, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/xmode12/xmode12.py", line 606, in main
+    return run(cfg, a.out, a.worker, a.deadline)
+  File "/kaggle/working/xmode12/xmode12.py", line 452, in run
+    return X4.run(cfg, out, worker, deadline)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/xmode12/xmode4.py", line 412, in run
+    D = {k: X.load_split(out, k) for k in ("ft_t", "ft_n", "eval_t", "syn_t", "probe_n", "eval_n")}
+            ~~~~~~~~~~~~^^^^^^^^
+  File "/kaggle/working/xmode12/xmode.py", line 152, in load_split
+    return json.load(open(os.path.join(out, "data", f"{name}.json")))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/xmode12/data/syn_t.json'
+Traceback (most recent call last):
+  File "/kaggle/working/xmode12/xmode12.py", line 610, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/xmode12/xmode12.py", line 606, in main
+    return run(cfg, a.out, a.worker, a.deadline)
+  File "/kaggle/working/xmode12/xmode12.py", line 452, in run
+    return X4.run(cfg, out, worker, deadline)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/xmode12/xmode4.py", line 412, in run
+    D = {k: X.load_split(out, k) for k in ("ft_t", "ft_n", "eval_t", "syn_t", "probe_n", "eval_n")}
+            ~~~~~~~~~~~~^^^^^^^^
+  File "/kaggle/working/xmode12/xmode.py", line 152, in load_split
+    return json.load(open(os.path.join(out, "data", f"{name}.json")))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/xmode12/data/syn_t.json'
+Traceback (most recent call last):
+  File "/kaggle/working/xmode12/xmode12.py", line 610, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/xmode12/xmode12.py", line 606, in main
+    return run(cfg, a.out, a.worker, a.deadline)
+  File "/kaggle/working/xmode12/xmode12.py", line 452, in run
+    return X4.run(cfg, out, worker, deadline)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/xmode12/xmode4.py", line 412, in run
+    D = {k: X.load_split(out, k) for k in ("ft_t", "ft_n", "eval_t", "syn_t", "probe_n", "eval_n")}
+            ~~~~~~~~~~~~^^^^^^^^
+  File "/kaggle/working/xmode12/xmode.py", line 152, in load_split
+    return json.load(open(os.path.join(out, "data", f"{name}.json")))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/xmode12/data/syn_t.json'
+Traceback (most recent call last):
+  File "/kaggle/working/xmode12/xmode12.py", line 610, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/xmode12/xmode12.py", line 606, in main
+    return run(cfg, a.out, a.worker, a.deadline)
+  File "/kaggle/working/xmode12/xmode12.py", line 452, in run
+    return X4.run(cfg, out, worker, deadline)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/xmode12/xmode4.py", line 412, in run
+    D = {k: X.load_split(out, k) for k in ("ft_t", "ft_n", "eval_t", "syn_t", "probe_n", "eval_n")}
+            ~~~~~~~~~~~~^^^^^^^^
+  File "/kaggle/working/xmode12/xmode.py", line 152, in load_split
+    return json.load(open(os.path.join(out, "data", f"{name}.json")))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/xmode12/data/syn_t.json'
