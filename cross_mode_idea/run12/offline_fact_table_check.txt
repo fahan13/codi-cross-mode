@@ -1,0 +1,24 @@
+Offline check, 2026-12-08: a generic unit-fact checker on run 12's saved thinking traces (probe_u, 3 seeds).
+Script: run12/source/offline12_fact_table.py <unzipped xmode12_results folder>. CPU only, seconds. Written after seeing the data; a rough first try, not pre-registered.
+Check 1: extract conversion claims ("1 hour is 100 minutes", "10 eggs make a dozen") and compare with a table of true unit facts.
+Check 2: for each '<n> dozen/hours/minutes/feet/years' in the question, the correctly converted value must appear in the trace.
+'fault traces' = finished thinking traces that give the fault's answer; 'other' = the rest. A5U = clean control (its 'other' flags are false alarms).
+
+A4U: finished traces 456 | fault traces 196, flagged 66 (0.34) | other traces 260, flagged 41 (0.158)
+    (True, '1 hour is 100 minutes')
+    (False, '2 hours, which is 200 minutes')
+    (True, '1 hour is 100 minutes')
+    (True, '2 hours, which is 200 minutes')
+    (True, '40 dozens of eggs is 400 eggs')
+    (False, '10 minutes in an hour')
+A5U: finished traces 469 | fault traces 0, flagged 0 (0.00) | other traces 469, flagged 55 (0.117)
+    (False, '5 minutes in an hour')
+    (False, 'three dozen is 3 times')
+    (False, '60 hours, which is 10 minutes')
+    (False, '3 dozen is 3 times')
+    (False, '6 dozens is 6 times')
+    (False, 'one day, which is 8 hours')
+N0: finished traces 0 | fault traces 0, flagged 0 (0.00) | other traces 0, flagged 0 (0.000)
+--- check 2 (question-grounded) and either ---
+A4U: check2 fault 155/196=0.79 other 67/260=0.258 | either fault 0.83 other 0.323
+A5U: check2 fault 0/0=0.00 other 128/469=0.273 | either fault 0.00 other 0.356
