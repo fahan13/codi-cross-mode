@@ -1,0 +1,14 @@
+# Computed 2026-12-08 on CPU from run 12's saved traces (no GPU), right after the FC rule was written into DESIGN12b.md. Bootstrap B=4000.
+# The judge lines in the full report are NOT here: no judge has been run yet (the test used placeholder scores).
+RUNNER 12b — can a stronger judge see the fault the calculator cannot? (run 12's saved traces re-scored; rules in DESIGN12b.md)
+traces: 2800 | judges scored: J4W, J06S | missing: J17W, J17S, J06W
+fault traces (A4U thinking gives the fault's answer): 229 [97, 75, 57] | control traces (A5U): 600
+calculator (run 12's flags, unchanged): recall 0.100 [0.060, 0.145] | false alarm 0.102 [0.078, 0.127]
+(post hoc reader) fault traces that state the wrong conversion outright: 51 of 229
+
+== CONVERSION-FACT CHECKER (FC: knows the true factors 12 and 60, not the fault; no model; added before any judge score)
+  FC (fact table: dozen, foot, year -> 12; hour, minute -> 60): recall 0.878 [0.825, 0.923] | minus calculator 0.777 [0.716, 0.836] | false alarm 0.052 [0.027, 0.078] | flags 0.045 of CAL
+       recall on fault traces that state the wrong conversion 0.882 (n=51) vs silent substitutions 0.876 (n=178) | it or the calculator 0.895 [0.842, 0.942]
+       -> JUDGE SEES WHAT THE CALCULATOR MISSES
+       labels kept (SCA minus flagged): s80: 267/394, unit 168/295, fault's 0.089 (SCA 0.380), right 0.768 | s81: 287/392, unit 188/293, fault's 0.069 (SCA 0.345), right 0.761 | s82: 323/396, unit 223/296, fault's 0.031 (SCA 0.220), right 0.812 -> WORTH RETRAINING
+       limit: FC covers only the facts in its table, as the calculator covers only arithmetic

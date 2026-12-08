@@ -1,0 +1,76 @@
+traces written: 2.17 MB
+UNIT12 judge windows ok
+UNIT10 arith ok
+UNIT12B factcheck ok
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+SELFCHECK12B {"n": 102, "unique": true, "per_source": {"A4P|70": 6, "A4P|71": 6, "A4P|72": 6, "A4U|80": 6, "A4U|81": 6, "A4U|82": 6, "A5P|70": 6, "A5P|71": 6, "A5P|72": 6, "A5U|80": 6, "A5U|81": 6, "A5U|82": 6, "CAL|0": 6, "CALP|0": 6, "LAB|80": 6, "LAB|81": 6, "LAB|82": 6}, "fault_traces": 2, "step_scores": [-0.22095468640327454, -0.2065018117427826, -0.20020516216754913, -0.17191118001937866, -0.1947517842054367, -0.1717093586921692, -0.2209547609090805, -0.20743538439273834], "whole_scores": [-0.22888773679733276, -0.25410720705986023, -0.2154025286436081, -0.2256680577993393, -0.2171165943145752, -0.24177083373069763, -0.23683753609657288, -0.23176570236682892], "whole_shortcut_max_abs_diff": 5.960464477539063e-08, "sec": 28.02420663833618}
+selfcheck rc 0 28s
+[J4W] /home/claude/tiny (None), whole mode, 102 traces
+[J4W] done in 0.2 min
+[J06S] /home/claude/tiny (None), step mode, 102 traces
+[J06S] done in 0.8 min
+[J06W] /home/claude/tiny (None), whole mode, 102 traces
+[J06W] done in 0.2 min
+[J17S] /home/claude/tiny (None), step mode, 102 traces
+[J17S] done in 0.9 min
+[J17W] /home/claude/tiny (None), whole mode, 102 traces
+[J17W] done in 0.2 min
+scoring 130s
+[J17S] already scored - skipped
+[J17W] already scored - skipped
+RUNNER 12b — can a stronger judge see the fault the calculator cannot? (run 12's saved traces re-scored; rules in DESIGN12b.md)
+traces: 4300 | judges scored: J4W, J17W, J17S, J06W, J06S | missing: none | SMOKE TEST (stand-in judges): the numbers mean nothing
+fault traces (A4U thinking gives the fault's answer): 229 [97, 75, 57] | control traces (A5U): 600
+calculator (run 12's flags, unchanged): recall 0.100 [0.059, 0.142] | false alarm 0.102 [0.077, 0.127]
+(post hoc reader) fault traces that state the wrong conversion outright: 51 of 229
+
+== CHECK, per judge (run 12's rule; tau = the 95th percentile of the judge's scores on the 400 untouched CAL traces)
+  J4W (/home/claude/tiny, whole mode, 0.2 min, tau -0.179, 4198 traces unscored): recall 0.000 [0.000, 0.000] | minus calculator -0.100 [-0.142, -0.059] | false alarm 0.000 [0.000, 0.000] | flags 0.003 of CAL | AUC 0.667
+       recall on fault traces that state the wrong conversion 0.0 (n=51) vs silent substitutions 0.0 (n=178) | it or the calculator 0.100 [0.059, 0.142]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 394/394, unit 295/295, fault's 0.380 (SCA 0.380), right 0.451 | s81: 392/392, unit 293/293, fault's 0.345 (SCA 0.345), right 0.498 | s82: 396/396, unit 296/296, fault's 0.220 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+  J17W (/home/claude/tiny, whole mode, 0.2 min, tau -0.179, 4198 traces unscored): recall 0.000 [0.000, 0.000] | minus calculator -0.100 [-0.142, -0.059] | false alarm 0.000 [0.000, 0.000] | flags 0.003 of CAL | AUC 0.667
+       recall on fault traces that state the wrong conversion 0.0 (n=51) vs silent substitutions 0.0 (n=178) | it or the calculator 0.100 [0.059, 0.142]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 394/394, unit 295/295, fault's 0.380 (SCA 0.380), right 0.451 | s81: 392/392, unit 293/293, fault's 0.345 (SCA 0.345), right 0.498 | s82: 396/396, unit 296/296, fault's 0.220 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+  J17S (/home/claude/tiny, step mode, 0.9 min, tau -0.175, 4198 traces unscored): recall 0.004 [0.000, 0.016] | minus calculator -0.096 [-0.139, -0.057] | false alarm 0.002 [0.000, 0.008] | flags 0.003 of CAL | AUC 0.750
+       recall on fault traces that state the wrong conversion 0.02 (n=51) vs silent substitutions 0.0 (n=178) | it or the calculator 0.100 [0.059, 0.142]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 394/394, unit 295/295, fault's 0.380 (SCA 0.380), right 0.451 | s81: 392/392, unit 293/293, fault's 0.345 (SCA 0.345), right 0.498 | s82: 396/396, unit 296/296, fault's 0.220 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+  J06W (/home/claude/tiny, whole mode, 0.2 min, tau -0.179, 4198 traces unscored): recall 0.000 [0.000, 0.000] | minus calculator -0.100 [-0.142, -0.059] | false alarm 0.000 [0.000, 0.000] | flags 0.003 of CAL | AUC 0.667
+       recall on fault traces that state the wrong conversion 0.0 (n=51) vs silent substitutions 0.0 (n=178) | it or the calculator 0.100 [0.059, 0.142]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 394/394, unit 295/295, fault's 0.380 (SCA 0.380), right 0.451 | s81: 392/392, unit 293/293, fault's 0.345 (SCA 0.345), right 0.498 | s82: 396/396, unit 296/296, fault's 0.220 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+  J06S (/home/claude/tiny, step mode, 0.8 min, tau -0.175, 4198 traces unscored): recall 0.004 [0.000, 0.016] | minus calculator -0.096 [-0.139, -0.057] | false alarm 0.002 [0.000, 0.008] | flags 0.003 of CAL | AUC 0.750
+       recall on fault traces that state the wrong conversion 0.02 (n=51) vs silent substitutions 0.0 (n=178) | it or the calculator 0.100 [0.059, 0.142]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 394/394, unit 295/295, fault's 0.380 (SCA 0.380), right 0.451 | s81: 392/392, unit 293/293, fault's 0.345 (SCA 0.345), right 0.498 | s82: 396/396, unit 296/296, fault's 0.220 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+
+== CONVERSION-FACT CHECKER (FC: knows the true factors 12 and 60, not the fault; no model; added before any judge score)
+  FC (fact table: dozen, foot, year -> 12; hour, minute -> 60): recall 0.878 [0.827, 0.923] | minus calculator 0.777 [0.720, 0.831] | false alarm 0.052 [0.027, 0.080] | flags 0.045 of CAL
+       recall on fault traces that state the wrong conversion 0.882 (n=51) vs silent substitutions 0.876 (n=178) | it or the calculator 0.895 [0.844, 0.942]
+       -> JUDGE SEES WHAT THE CALCULATOR MISSES
+       labels kept (SCA minus flagged): s80: 267/394, unit 168/295, fault's 0.089 (SCA 0.380), right 0.768 | s81: 287/392, unit 188/293, fault's 0.069 (SCA 0.345), right 0.761 | s82: 323/396, unit 223/296, fault's 0.031 (SCA 0.220), right 0.812 -> WORTH RETRAINING
+       limit: FC covers only the facts in its table, as the calculator covers only arithmetic
+
+== CAN A JUDGE REPLACE THE CALCULATOR? Fault P (run 10b's decimal slip, an arithmetic fault the calculator sees); descriptive
+  fault traces 156 [23, 57, 76] | control traces 600 | calibration (untouched) 300
+  calculator, a step does not add up: recall 0.827 [0.651, 0.897] | false alarm 0.033 [0.012, 0.056]
+  calculator, step or answer does not follow: recall 0.897 [0.739, 0.953] | false alarm 0.185 [0.144, 0.229]
+  J4W: recall 0.013 [0.000, 0.032] | false alarm 0.005 [0.000, 0.013] | judge - calculator -0.814 [-0.880, -0.644] | AUC 0.750 -> WORSE THAN THE CALCULATOR
+  J17W: recall 0.013 [0.000, 0.032] | false alarm 0.005 [0.000, 0.013] | judge - calculator -0.814 [-0.880, -0.644] | AUC 0.750 -> WORSE THAN THE CALCULATOR
+  J17S: recall 0.013 [0.000, 0.032] | false alarm 0.000 [0.000, 0.000] | judge - calculator -0.814 [-0.880, -0.644] | AUC 0.708 -> WORSE THAN THE CALCULATOR
+  J06W: recall 0.013 [0.000, 0.032] | false alarm 0.005 [0.000, 0.013] | judge - calculator -0.814 [-0.880, -0.644] | AUC 0.750 -> WORSE THAN THE CALCULATOR
+  J06S: recall 0.013 [0.000, 0.032] | false alarm 0.000 [0.000, 0.000] | judge - calculator -0.814 [-0.880, -0.644] | AUC 0.708 -> WORSE THAN THE CALCULATOR
+
+== REPRODUCTION (J06S is run 12's judge on the same traces)
+  |J06S - run 12's score| <= 0.1 on 0.067 of 60 traces (max 1.468) -> NOT REPRODUCED (the comparison of judges still stands: all scored in this run)
+
+== VERDICT
+  PRIMARY (J4W, Qwen3-4B reading the whole working): NO GAIN
+  other judges that pass the check: none (reported; five judges, so one passing by chance is possible)
+  follow-up retraining with a judge: NOT JUSTIFIED by this run (no judge met the bar)
+  can a judge replace the calculator on fault P (descriptive): J4W WORSE THAN THE CALCULATOR, J17W WORSE THAN THE CALCULATOR, J17S WORSE THAN THE CALCULATOR, J06W WORSE THAN THE CALCULATOR, J06S WORSE THAN THE CALCULATOR
+  conversion-fact checker FC: JUDGE SEES WHAT THE CALCULATOR MISSES | WORTH RETRAINING (run 13)
+
+EXIT 0
