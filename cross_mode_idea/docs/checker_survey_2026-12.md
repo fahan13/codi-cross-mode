@@ -46,6 +46,11 @@ The honest catch: the table contains the very facts we broke. A reviewer will sa
 answer has to be (a) the table is a generic units library (for example [Pint](https://pint.readthedocs.io/), not written for
 this fault), and (b) a second, different fact fault is tested with the table unchanged.
 
+**Update (same day):** run 12b's build already includes a better conversion-fact checker (`run12b/offline_factcheck_on_run12_traces.txt`:
+88% recall at 5% false alarm on run 12's traces), and run 13 repairs with labels filtered by it. Option 1 below is therefore
+covered by runs 12b/13; the offline pass after 12b should reuse that checker and focus on options 2 (self-questioning) and 3
+(teacher surprise).
+
 ## 2. Candidates
 
 For each: what it is, would it catch wrong facts, cost on free Kaggle (T4 x2, about 30 GPU hours a week), how it fits our loop.

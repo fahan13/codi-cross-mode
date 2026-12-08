@@ -276,6 +276,8 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
   `run12/offline_fact_table_check.txt`.
 - `docs/checker_survey_2026-12.md` (2026-12-08): survey of checkers for wrong-fact faults with a ranked shortlist; its offline test is
   `run12/offline_fact_table_check.txt` (script `run12/source/offline12_fact_table.py`; rough unit-fact rules: recall 0.83, clean flags 0.36).
+- `docs/filtered_self_training_related_work.md` (2026-12-08): related work on filtered self-training (STaR, ReST, System 2 distillation,
+  fault/backdoor removal) with tricks to borrow and a draft related-work paragraph.
 - Trained model states are on Kaggle only: "Xmode3 runner" (24 GPT-2 states), "Xmode5 runner" (18 LLaMA states),
   the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook, the run 10 / 10b / 10b completion
   notebooks (Qwen3 adapters; run 11 reads the 10b completion output), the run 11 and run 12 notebooks (run 12's
