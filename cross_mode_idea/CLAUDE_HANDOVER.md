@@ -53,10 +53,15 @@ DESIGN12b before it was computed): a question that needs a 12/60 conversion (run
 It knows the true facts, not the fault. Computed on CPU: `run12b/offline_factcheck_on_run12_traces.txt`. (A rougher post hoc fact-table
 check from the checker-survey thread, `run12/offline_fact_table_check.txt`, got recall 0.83 at 0.36 clean flags; FC is the pre-registered, simpler rule.) Honest limit: FC is a fact table for this
 fault class (as the calculator is for arithmetic); it does not show a general checker for unknown wrong facts (that is what the 12b judges test).
-- `run12b/xmode12b_runner.ipynb`: nothing to attach (traces embedded: run 12's 2,800 + run 10b's 1,500 fault P traces, added on Fahan's
+- `run12b/xmode12b_runner.ipynb`: attach run 12's output (+ run 10b completion output for fault P) (traces rebuilt in the notebook: run 12's 2,800 + run 10b's 1,500 fault P traces, added on Fahan's
   question 'can a strong judge replace the calculator?' as a descriptive comparison, pre-registered in DESIGN12b), T4 x2, ~1.5-2 h. Sends back xmode12b_results.zip.
 - `run13/xmode13_runner.ipynb`: attach run 12's Kaggle output (the version with 25/25 jobs; needs states/A4U_s8x.pt, A5U, labels/LABU_s8x.json),
   T4 x2, ~1-1.5 h. The verify step must reproduce FC's label counts 168/188/223. Sends back xmode13_results.zip.
+Revised 02:20 UTC on Fahan's points: (1) the narrow table is tailored, so run 13's PRIMARY filter is now the GENERIC unit table FCG (24 everyday
+facts, `factcheck12b.flag_generic`, pre-registered in DESIGN12b; recall 89.5%, FA 16.3%, kept labels 153/169/193 with 3-9% fault;
+`run12b/offline_generic_factcheck_on_run12_traces.txt`); FC is arm SCN; (2) self-fact checker FB (`run13/source/selffact13.py`, no outside facts:
+jobs BF4/BF5 ask the model the bare facts, 3 phrasings, majority) is arm SCB. Run 13 = 27 jobs. (3) Kaggle refuses notebooks over 1 MB: 12b no longer
+embeds traces; it rebuilds them from the attached run 12 (+ optional run 10b completion) output with `prepare12b.py` and checks a content hash.
 Run 13 first (the practical result). Tested on CPU with a tiny stand-in (`run13/source/drive13.py`, `make_states13.py`, `test_analysis13.py`;
 `run12b/source` scoring on all 2,800 traces with stand-in judges).
 

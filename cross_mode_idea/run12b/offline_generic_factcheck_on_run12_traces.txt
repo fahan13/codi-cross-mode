@@ -1,0 +1,7 @@
+# Computed 2026-12-08 02:15 UTC on CPU from run 12's saved traces, right after FCG's rule and table were written into DESIGN12b.md. B=4000.
+== GENERIC UNIT-FACT CHECKER (FCG: 24 everyday unit facts, not chosen around the fault; added after FC, before computing it)
+  FCG (generic table): recall 0.895 [0.848, 0.937] | minus calculator 0.795 [0.734, 0.852] | false alarm 0.163 [0.127, 0.200] | flags 0.145 of CAL
+       recall on fault traces that state the wrong conversion 0.882 (n=51) vs silent substitutions 0.899 (n=178) | it or the calculator 0.913 [0.865, 0.955]
+       -> PARTIAL
+       labels kept (SCA minus flagged): s80: 243/394, unit 153/295, fault's 0.085 (SCA 0.380), right 0.778 | s81: 259/392, unit 169/293, fault's 0.059 (SCA 0.345), right 0.769 | s82: 285/396, unit 193/296, fault's 0.031 (SCA 0.220), right 0.808 -> not worth retraining (check not passed)
+       limit: FCG covers only unit facts; it says nothing about other kinds of wrong fact

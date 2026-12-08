@@ -99,6 +99,24 @@ false alarm on A5P, AUC, and judge − calculator(strict). Class: **AS GOOD AS T
 > −.10 and false alarm(judge) ≤ false alarm(calculator) + .05 | otherwise **WORSE THAN THE CALCULATOR**. No verdict depends on it.
 Time: about +50% scoring (about 1.5-2 hours in all).
 
+## Added 2026-12-08 02:15 UTC, after FC's result and before this checker was computed on any trace: a GENERIC unit-fact checker (FCG)
+
+Fahan pointed out that FC's table holds exactly the two facts the fault breaks (12 and 60): no answer key, but tailored.
+FCG removes the tailoring: a broad table of everyday unit facts written from general knowledge, not chosen around the
+fault (12 and 60 are 4 of its 23 entries). Same rule as FC: for every entry whose units the question names (both units, as
+whole words, singular or plural; "dozen" alone counts; "half a dozen" is 6), the working must use the true factor as a number
+of its own (or its word); otherwise the trace is flagged. An empty trace with an entry triggered is flagged.
+
+Table (units -> factor): dozen -> 12 | foot & inch -> 12 | yard & foot -> 3 | mile & foot -> 5280 | year & month -> 12 |
+year & week -> 52 | year & day -> 365 (or 366) | week & day -> 7 | day & hour -> 24 | hour & minute -> 60 | minute & second -> 60 |
+hour & second -> 3600 | day & minute -> 1440 | kilometer & meter -> 1000 | meter & centimeter -> 100 | centimeter & millimeter -> 10 |
+kilogram & gram -> 1000 | liter & milliliter -> 1000 | pound & ounce -> 16 | gallon & quart -> 4 | quart & pint -> 2 |
+dollar & cent -> 100 | decade & year -> 10 | century & year -> 100.
+
+It is reported exactly as FC (check rule, labels, worth retraining). Expected cost: more false alarms (e.g. dollars and cents
+worked in decimals), and some normal-question labels dropped. **Run 13 uses FCG as its primary filter** (decided now, before
+FCG is computed); FC stays as a secondary arm.
+
 ## Time
 
 Scoring only, no generation: J4W ~25 min, J17S ~65 min, J17W ~10 min, J06S ~25 min, J06W ~3 min; about 2 GPU-hours, about

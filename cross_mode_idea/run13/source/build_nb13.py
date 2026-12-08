@@ -25,7 +25,7 @@ import xmode13 as XM13
 
 HEADER = """# Runner 13: the repair of run 12's unit slip, with labels filtered by a checker that knows the conversion facts
 
-Run 12 planted a fault a calculator cannot see in Qwen3-1.7B's fast mode: conversions by 12 done with 10, by 60 with 100. The label-free repair stayed PARTIAL (repaired share 0.57) because the labels the model made for itself carried the fault, and neither the calculator nor a small judge model could see it. A conversion-fact checker (it knows a dozen is 12 and an hour is 60 minutes; it does not know the fault) flags 88% of the faulty thinking traces at a 5% false alarm on run 12's saved traces, and keeps labels that give the fault's answer only 3-9% of the time (22-38% before). This run retrains the repair on those filtered labels, next to the calculator-only repair, a random subset of the same size, a placebo, the faulty model and the clean control. Every rule is fixed in `DESIGN13.md` and `analysis_x13.py` before any data. Not reviewed by anyone else.
+Run 12 planted a fault a calculator cannot see in Qwen3-1.7B's fast mode: conversions by 12 done with 10, by 60 with 100. The label-free repair stayed PARTIAL (repaired share 0.57) because the labels the model made for itself carried the fault, and neither the calculator nor a small judge model could see it. This run retrains the repair with three unit-fact filters on the labels: a generic table of 24 everyday unit facts (primary; not chosen around the fault), the narrow table (only 12 and 60, for comparison), and a self-fact check that uses no outside facts: it asks the faulty model the bare facts (\"How many minutes are in one hour?\") and checks its working against its own answers. On run 12's saved traces the generic table flags 90% of the faulty thinking at a 16% false alarm and keeps labels that give the fault's answer only 3-9% of the time (22-38% before). Alongside: the calculator-only repair, a random subset of the same size, a placebo, the faulty model and the clean control. Every rule is fixed in `DESIGN13.md` and `analysis_x13.py` before any data. Not reviewed by anyone else.
 
 Nothing before the repair is retrained: the faulty models, clean controls and labels come from run 12's output, which must be attached.
 
@@ -35,7 +35,7 @@ Nothing before the repair is retrained: the faulty models, clean controls and la
 3. Settings: **GPU T4 x2**, **Internet ON**.
 4. *Save Version → Save & Run All*.
 
-Expect about 1 to 1.5 hours (an estimate, not measured). If the first cell stops with "attach run 12's output", step 2 was missed or the wrong version was attached.
+Expect about 1.5 to 2 hours (an estimate, not measured). If the first cell stops with "attach run 12's output", step 2 was missed or the wrong version was attached.
 
 **Send back:** `xmode13_results.zip` (or `report_x13.txt` + `summary_x13.json`). If it stops early, send the output of the cell that stopped.
 """
@@ -118,7 +118,7 @@ with zipfile.ZipFile(zb, "w", zipfile.ZIP_DEFLATED) as z:
 print("saved", zb, round(os.path.getsize(zb) / 1e6, 1), "MB  (send this, or just report_x13.txt + summary_x13.json)")
 '''
 
-NEW = [(n, open(os.path.join(code, n)).read()) for n in ("arith2.py", "judge12.py", "xmode12.py", "factcheck12b.py", "xmode13.py", "analysis_x13.py")] + [("DESIGN13.md", open(design).read())]
+NEW = [(n, open(os.path.join(code, n)).read()) for n in ("arith2.py", "judge12.py", "xmode12.py", "factcheck12b.py", "selffact13.py", "analysis_x12b_lite.py", "xmode13.py", "analysis_x13.py")] + [("DESIGN13.md", open(design).read())]
 cells = [md_cell(HEADER), code_cell(CELL1), pin] + engine + [wf(n, b) for n, b in NEW] + [code_cell(CELL3), code_cell(CELL3B), code_cell(CELL4), code_cell(CELL5), code_cell(CELL6)]
 for c in cells:
     if c["cell_type"] == "code":

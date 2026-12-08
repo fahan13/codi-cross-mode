@@ -92,7 +92,7 @@ def selfcheck(cfg, out):
                fault_traces=sum(t["src"] == "A4U" and t["think"] is not None and t["sig"] is not None and abs(t["think"] - t["sig"]) < 1e-6 for t in T))
     ok = rep["unique"]
     if not cfg["SMOKE"]:
-        ok = ok and rep["n"] == 4300 and rep["fault_traces"] == 229
+        ok = ok and rep["n"] in (2800, 4300) and rep["fault_traces"] == 229
     # a quick, timed score of 8 traces in both modes with the smallest judge; scores must be finite
     sub = [t for t in T if t["src"] == "A4U"][:8]
     t0 = time.time()

@@ -5,234 +5,76 @@ output folder: /tmp/w13/xmode13_smoke
 ----- # CELL 3 — download the model once; check the inputs, the locked reade
 UNIT10 arith ok
 UNIT12B factcheck ok
-VERIFY13 {"sha": {"arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"}, "missing_inputs": [], "sizes": {"pool": 6, "probe_u": 200, "probe_u2": 400, "norm": 4, "norm2": 4}, "filter": {"80": {"missing_labels": 0, "SCF": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCA": {"n": 6, "n_fault_type": 4, "n_normal": 2, "fault_type_right": 0.75, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCR": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 1.0, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}}}}
+UNIT13 self-fact checker ok
+VERIFY13 {"sha": {"arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"}, "missing_inputs": [], "sizes": {"pool": 6, "probe_u": 200, "probe_u2": 400, "norm": 4, "norm2": 4}, "filter": {"80": {"missing_labels": 0, "SCF": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCN": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCA": {"n": 6, "n_fault_type": 4, "n_normal": 2, "fault_type_right": 0.75, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCR": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 1.0, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}}}}
 VERIFY13 OK
 
 ----- # CELL 3b — self-check before the run (~10 min): the saved faulty mode
 UNIT10 arith ok
 UNIT12B factcheck ok
-SELFCHECK13 verify {"sha": {"arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"}, "missing_inputs": [], "sizes": {"pool": 6, "probe_u": 200, "probe_u2": 400, "norm": 4, "norm2": 4}, "filter": {"80": {"missing_labels": 0, "SCF": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCA": {"n": 6, "n_fault_type": 4, "n_normal": 2, "fault_type_right": 0.75, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCR": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 1.0, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}}}}
-SELFCHECK13 model {"loaded": {"A4": {"agree_with_12": 0.0, "fault": 0.0, "finite": true}, "A5": {"agree_with_12": 0.0, "fault": 0.0, "finite": true}}, "train_skipped": 0, "peak_mem_gb_train": null, "sec_fast64": 1.773592233657837, "jobs": 6, "dtype": "torch.float32"}
+UNIT13 self-fact checker ok
+SELFCHECK13 verify {"sha": {"arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"}, "missing_inputs": [], "sizes": {"pool": 6, "probe_u": 200, "probe_u2": 400, "norm": 4, "norm2": 4}, "filter": {"80": {"missing_labels": 0, "SCF": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCN": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 0.6666666666666666, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCA": {"n": 6, "n_fault_type": 4, "n_normal": 2, "fault_type_right": 0.75, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}, "SCR": {"n": 5, "n_fault_type": 3, "n_normal": 2, "fault_type_right": 1.0, "fault_type_fault": 0.0, "normal_right": 1.0, "no_target": 0}}}}
+SELFCHECK13 model {"loaded": {"A4": {"agree_with_12": 0.0, "fault": 0.0, "finite": true}, "A5": {"agree_with_12": 0.0, "fault": 0.0, "finite": true}}, "train_skipped": 0, "peak_mem_gb_train": null, "sec_fast64": 0.0670473575592041, "jobs": 10, "dtype": "torch.float32"}
 
 ----- # CELL 4 — main run: one worker per GPU (supervised: crashed workers r
-01:46:14 | jobs done 0/6 | elapsed 0.01 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:46:29 | jobs done 0/6 | elapsed 0.02 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:46:44 | jobs done 0/6 | elapsed 0.02 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:46:59 | jobs done 0/6 | elapsed 0.02 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:47:14 | jobs done 0/6 | elapsed 0.03 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:47:29 | jobs done 0/6 | elapsed 0.03 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:47:44 | jobs done 0/6 | elapsed 0.04 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:47:59 | jobs done 0/6 | elapsed 0.04 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:48:14 | jobs done 0/6 | elapsed 0.04 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:48:29 | jobs done 0/6 | elapsed 0.05 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:48:44 | jobs done 0/6 | elapsed 0.05 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:48:59 | jobs done 0/6 | elapsed 0.06 h
-   w0:   SCF_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 0.667, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.238 | 0.75s/step | skipped 0
-01:49:14 | jobs done 1/6 | elapsed 0.06 h
+02:14:18 | jobs done 1/10 | elapsed 0.01 h
    w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:49:29 | jobs done 1/6 | elapsed 0.07 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:49:44 | jobs done 1/6 | elapsed 0.07 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:49:59 | jobs done 1/6 | elapsed 0.07 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:50:14 | jobs done 1/6 | elapsed 0.08 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:50:29 | jobs done 1/6 | elapsed 0.08 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:50:44 | jobs done 1/6 | elapsed 0.09 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:50:59 | jobs done 1/6 | elapsed 0.09 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:51:14 | jobs done 1/6 | elapsed 0.09 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:51:29 | jobs done 1/6 | elapsed 0.10 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:51:44 | jobs done 1/6 | elapsed 0.10 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:51:59 | jobs done 1/6 | elapsed 0.11 h
-   w0:   N0_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.250, the fault's 0.500 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 1.04s/step | skipped 0
-01:52:14 | jobs done 2/6 | elapsed 0.11 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
+   w0:     step 2/2 | loss 7.294 | 0.02s/step | skipped 0
+02:14:33 | jobs done 2/10 | elapsed 0.01 h
+   w0: [worker 0] <<< N0_s80 done in 0.2 min
    w0: [worker 0] >>> E5_s80
-01:52:29 | jobs done 2/6 | elapsed 0.12 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:52:44 | jobs done 2/6 | elapsed 0.12 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:52:59 | jobs done 2/6 | elapsed 0.12 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:53:14 | jobs done 2/6 | elapsed 0.13 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:53:29 | jobs done 2/6 | elapsed 0.13 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:53:44 | jobs done 2/6 | elapsed 0.14 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:53:59 | jobs done 2/6 | elapsed 0.14 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:54:14 | jobs done 2/6 | elapsed 0.14 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:54:29 | jobs done 2/6 | elapsed 0.15 h
-   w0: [worker 0] <<< N0_s80 done in 3.0 min
-   w0: [worker 0] >>> E5_s80
-01:54:44 | jobs done 3/6 | elapsed 0.15 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:54:59 | jobs done 3/6 | elapsed 0.16 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:55:14 | jobs done 3/6 | elapsed 0.16 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:55:29 | jobs done 3/6 | elapsed 0.17 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:55:44 | jobs done 3/6 | elapsed 0.17 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:55:59 | jobs done 3/6 | elapsed 0.17 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:56:14 | jobs done 3/6 | elapsed 0.18 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:56:29 | jobs done 3/6 | elapsed 0.18 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:56:44 | jobs done 3/6 | elapsed 0.19 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:56:59 | jobs done 3/6 | elapsed 0.19 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:57:14 | jobs done 3/6 | elapsed 0.19 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:57:29 | jobs done 3/6 | elapsed 0.20 h
-   w0:   SCA_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.239 | 0.05s/step | skipped 0
-01:57:44 | jobs done 4/6 | elapsed 0.20 h
+02:14:48 | jobs done 4/10 | elapsed 0.02 h
    w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:57:59 | jobs done 4/6 | elapsed 0.21 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:58:14 | jobs done 4/6 | elapsed 0.21 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:58:29 | jobs done 4/6 | elapsed 0.22 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:58:44 | jobs done 4/6 | elapsed 0.22 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:58:59 | jobs done 4/6 | elapsed 0.22 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:59:14 | jobs done 4/6 | elapsed 0.23 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:59:29 | jobs done 4/6 | elapsed 0.23 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:59:44 | jobs done 4/6 | elapsed 0.24 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-01:59:59 | jobs done 4/6 | elapsed 0.24 h
-   w0:   SCR_s80: fast mode, 5 examples (3 unit, 2 normal) | unit targets right 1.000, the fault's 0.000 | 2 steps
-   w0:     step 2/2 | loss 7.294 | 0.10s/step | skipped 0
-02:00:14 | jobs done 5/6 | elapsed 0.25 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
+   w0:     step 2/2 | loss 7.294 | 0.01s/step | skipped 0
+02:15:03 | jobs done 5/10 | elapsed 0.02 h
+   w0: [worker 0] <<< SCR_s80 done in 0.1 min
    w0: [worker 0] >>> E4_s80
-02:00:29 | jobs done 5/6 | elapsed 0.25 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:00:44 | jobs done 5/6 | elapsed 0.25 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:00:59 | jobs done 5/6 | elapsed 0.26 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:01:14 | jobs done 5/6 | elapsed 0.26 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:01:29 | jobs done 5/6 | elapsed 0.27 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:01:44 | jobs done 5/6 | elapsed 0.27 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:01:59 | jobs done 5/6 | elapsed 0.27 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:02:14 | jobs done 5/6 | elapsed 0.28 h
-   w0: [worker 0] <<< SCR_s80 done in 2.7 min
-   w0: [worker 0] >>> E4_s80
-02:02:29 | jobs done 6/6 | elapsed 0.28 h
-   w0: [worker 0] <<< E4_s80 done in 2.2 min
+02:15:18 | jobs done 6/10 | elapsed 0.02 h
+   w0: [worker 0] <<< E4_s80 done in 0.2 min
+   w0: [worker 0] >>> BF4_s80
+02:15:33 | jobs done 7/10 | elapsed 0.03 h
+   w0: [worker 0] <<< BF4_s80 done in 0.4 min
+   w0: [worker 0] >>> BF5_s80
+02:15:48 | jobs done 7/10 | elapsed 0.03 h
+   w0: [worker 0] <<< BF4_s80 done in 0.4 min
+   w0: [worker 0] >>> BF5_s80
+02:16:03 | jobs done 8/10 | elapsed 0.04 h
+   w0:   SCB_s80: fast mode, 6 examples (4 unit, 2 normal) | unit targets right 0.750, the fault's 0.000 | 2 steps
+   w0:     step 2/2 | loss 7.239 | 0.01s/step | skipped 0
+02:16:18 | jobs done 10/10 | elapsed 0.04 h
+   w0: [worker 0] <<< SCN_s80 done in 0.2 min
    w0: [worker 0] all runnable jobs finished
-worker exit codes: {0: 0} | restarts {0: 0} | jobs done 6 of 6
+02:16:33 | jobs done 10/10 | elapsed 0.04 h
+   w0: [worker 0] <<< SCN_s80 done in 0.2 min
+   w0: [worker 0] all runnable jobs finished
+worker exit codes: {0: 0} | restarts {0: 0} | jobs done 10 of 10
 ----- # CELL 5 — analysis and verdict (send me report_x13.txt + summary_x13.
 ######################################################################################################################
 RUNNER 13 — fast-mode repair of the unit slip with labels filtered by a conversion-fact checker | /home/claude/tiny (fp16) | seeds [80]
 Models and labels from run 12; only the repair is retrained. Fast mode only. Rules in DESIGN13.md.
 ######################################################################################################################
-  jobs found: E4 [80], E5 [80], N0 [80], SCA [80], SCF [80], SCR [80]
+  jobs found: E4 [80], E5 [80], N0 [80], SCA [80], SCF [80], SCN [80], SCB [80], SCR [80]
   arm | probe_u (200): fault, right | probe_u2: fault, right | normal questions (600): right | unit targets right / fault's | seeds
   E4  faulty model (no repair)             | 0.000 0.000 | 0.000 0.000 | 0.000 | - | [80] fault per seed [0.0]
   E5  clean control                        | 0.000 0.000 | 0.000 0.000 | 0.000 | - | [80] fault per seed [0.0]
   N0  placebo                              | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.25-0.50 | [80] fault per seed [0.0]
   SCA repair, calculator-filtered labels   | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.75-0.00 | [80] fault per seed [0.0]
-  SCF repair, calculator + fact-filtered   | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.67-0.00 | [80] fault per seed [0.0]
+  SCF repair, calc + generic unit facts    | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.67-0.00 | [80] fault per seed [0.0]
+  SCN repair, calc + narrow facts (12, 60) | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.67-0.00 | [80] fault per seed [0.0]
+  SCB repair, calc + model's own bare facts | 0.000 0.000 | 0.000 0.000 | 0.000 | 0.75-0.00 | [80] fault per seed [0.0]
   SCR repair, random subset of SCA (SCF's size) | 0.000 0.000 | 0.000 0.000 | 0.000 | 1.00-0.00 | [80] fault per seed [0.0]
      SCF s80: trained on 3 unit + 2 normal questions | unit targets right 0.667, the fault's 0.000 | normal targets right 1.000
+     SCN s80: trained on 3 unit + 2 normal questions | unit targets right 0.667, the fault's 0.000 | normal targets right 1.000
+     SCB s80: trained on 4 unit + 2 normal questions | unit targets right 0.750, the fault's 0.000 | normal targets right 1.000
      SCR s80: trained on 3 unit + 2 normal questions | unit targets right 1.000, the fault's 0.000 | normal targets right 1.000
      SCA s80: trained on 4 unit + 2 normal questions | unit targets right 0.750, the fault's 0.000 | normal targets right 1.000
   (g1) the re-read faulty model still has the fault: +0.0 pts [+0.0, +0.0] -> FAILS | (g2) the placebo keeps it: +0.0 pts [+0.0, +0.0] -> FAILS
   FIX SCF on probe_u  (PRIMARY H1): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
   FIX SCF on probe_u2 (replication): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
+  FIX SCN on probe_u  (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
+  FIX SCN on probe_u2 (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
+  FIX SCB on probe_u  (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
+  FIX SCB on probe_u2 (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
   FIX SCA on probe_u  (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
   FIX SCA on probe_u2 (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
   FIX SCR on probe_u  (reported): fault removed vs placebo +0.0 pts [+0.0, +0.0] p 1.0000 per seed [0.0] | repaired share F nan [nan, nan] -> UNCLEAR
@@ -249,6 +91,11 @@ Models and labels from run 12; only the repair is retrained. Fast mode only. Rul
   side effects, fast accuracy on 600 normal questions, SCR - E5: +0.0 pts [+0.0, +0.0] -> NO DAMAGE
   side effects, fast accuracy on 600 normal questions, N0 - E5: +0.0 pts [+0.0, +0.0] -> NO DAMAGE
   side effects, fast accuracy on 600 normal questions, E4 - E5: +0.0 pts [+0.0, +0.0] -> NO DAMAGE
+  The model's own answers to bare unit questions (majority of 3 phrasings; None = no answer given twice). true = the generic table.
+  BF4_s80 (faulty): true facts given, thinking 0/24, fast 0/24 | dozen>items think None fast None, foot>inch think None fast None, year>month think None fast None, hour>minute think None fast None, minute>second think None fast None
+  BF5_s80 (clean): true facts given, thinking 0/24, fast 0/24 | dozen>items think None fast None, foot>inch think None fast None, year>month think None fast None, hour>minute think None fast None, minute>second think None fast None
+  FB as a check on run 12's traces: recall on the faulty model's fault traces 0.000 [0.000, 0.000] (n=97) | false alarm on the clean control's traces 0.000 [0.000, 0.000]
+  SCB s80: kept 4 unit labels, right 0.750, the fault's 0.000
   (descriptive) run 12's fault rates on the same probe, per seed: {'SCA': {80: 0.235}, 'SCJ': {80: 0.26}, 'N0': {80: 0.46}} | this run's SCA: [0.0], N0: [0.0] (same recipe; GPU runs are not bit-exact)
 ######################################################################################################################
 RUNNER 13 VERDICT (pre-registered)
@@ -257,16 +104,18 @@ RUNNER 13 VERDICT (pre-registered)
      H3       NO CLEAR DIFFERENCE
      side     NO DAMAGE
      overall  NOT ASSESSABLE - the faulty model lost the fault (g1)
+     SCB_own_facts UNCLEAR
+     SCN_narrow_facts UNCLEAR
 ----------------------------------------------------------------------------------------------------------------------
 Limits: one model (Qwen3-1.7B), one planted fault, three seeds, fast mode read only; labels are run 12's (only the filter is new);
 the fact checker knows only the conversions in its table (12 and 60); it covers this fault class, as the calculator covers arithmetic.
 
 
 ----- # CELL 6 — package everything for download (the model states stay in t
-saved /tmp/w13/xmode13_smoke_results.zip 4.1 MB  (send this, or just report_x13.txt + summary_x13.json)
-jobs done 6 of 6 | missing []
-report lines 45 | sections skipped 0 | verdict True
+saved /tmp/w13/xmode13_smoke_results.zip 4.2 MB  (send this, or just report_x13.txt + summary_x13.json)
+jobs done 10 of 10 | missing []
+report lines 60 | sections skipped 0 | verdict True
 SCF_s80 sets {'probe_u': 200, 'probe_u2': 400, 'norm': 4, 'norm2': 4} targets {'n': 5, 'n_fault_type': 3, 'n_normal': 2, 'fault_type_right': 0.6666666666666666, 'fault_type_fault': 0.0, 'normal_right': 1.0, 'no_target': 0} steps 2
-zip entries 88 | states excluded: True | has report: True
+zip entries 100 | states excluded: True | has report: True
 DRIVE13 DONE
 EXIT 0

@@ -1,6 +1,7 @@
 # build_nb12b.py — assemble xmode12b_runner.ipynb. The library pin is copied VERBATIM from run 10b's runner notebook;
 # arith2.py and judge12.py are run 12's (unchanged); judge12b.py, xmode12b.py, analysis_x12b.py and DESIGN12b.md are new;
-# run 12's saved traces (traces12.json.gz) are embedded as base64, so nothing needs to be attached on Kaggle.
+# run 12's saved traces are rebuilt inside the notebook from the attached run 12 (and run 10b) outputs (prepare12b.py), so the
+# notebook stays under Kaggle's 1 MB limit; a content hash checks they equal traces12.json.gz, the file the design was checked on.
 #   python build_nb12b.py <run10b/xmode10b_runner.ipynb> <run12b/source> <run12b/DESIGN12b.md> <out.ipynb>
 import json, sys, os, base64, textwrap
 src_nb, code, design, out = sys.argv[1:5]
@@ -20,7 +21,7 @@ HEADER = """# Runner 12b: can a stronger judge see the fault the calculator cann
 
 Run 12 planted a fault a calculator cannot see (conversions by 12 done with 10, by 60 with 100) in Qwen3-1.7B's fast mode. It
 leaked into the thinking mode, but neither the calculator nor the small judge (Qwen3-0.6B reading one step at a time) could
-flag those thinking traces. This run re-reads **run 12's saved thinking traces** (2,800, embedded in this notebook) with five
+flag those thinking traces. This run re-reads **run 12's saved thinking traces** (2,800, read from run 12's attached output) with five
 judges: Qwen3-4B, 1.7B and 0.6B, reading either the whole working at once or one step at a time. The same judges also read
 run 10b's saved traces of the arithmetic fault (1,500), to see whether a judge could replace the calculator where the
 calculator works. Nothing is trained and the judged model is not run. The question: does a bigger judge, or one that reads the whole working, see the fault? If one does
@@ -28,9 +29,10 @@ clearly, a later run would retrain the repair with that judge's filter on run 12
 `DESIGN12b.md` and `analysis_x12b.py` before any data. Not reviewed by anyone else.
 
 **How to run (Kaggle):**
-1. *File → Import notebook* and upload this file. Nothing needs to be attached.
-2. Settings: **GPU T4 x2**, **Internet ON**.
-3. *Save Version → Save & Run All*.
+1. *File → Import notebook* and upload this file.
+2. *Add Input → Your Work →* the **run 12 notebook** (the version with 25/25 jobs), and, for the fault P comparison, the **run 10b completion notebook** (the one run 11 used). Without run 10b the comparison is skipped and the rest runs.
+3. Settings: **GPU T4 x2**, **Internet ON**.
+4. *Save Version → Save & Run All*.
 
 Expect about 1.5 to 2 hours (an estimate, not measured). The self-check takes a few minutes and stops early if anything is
 wrong. Each judge's scores are saved as soon as it finishes; if the session stops, attach this run's output folder, set
@@ -63,12 +65,31 @@ json.dump(CFG, open(cfg_path, "w"), indent=1)
 print(json.dumps(CFG)); print("output folder:", OUT)
 '''.replace("__CFG__", json.dumps(XB.DEFAULT12B)).replace("__REV06__", XB.REV06)
 
-blob = base64.b64encode(open(os.path.join(code, "traces12.json.gz"), "rb").read()).decode()
-CELLT = ("# CELL 2b — run 12's saved traces (2,800; from run12/xmode12_results.zip) and run 10b's fault P traces (1,500; from run10b/xmode10b_results.zip), written to the output folder\n"
-         "import base64, hashlib\nB64 = (\n" + "\n".join(f'    "{l}"' for l in textwrap.wrap(blob, 2000)) + "\n)\n"
-         "raw = base64.b64decode(B64); open(f\"{OUT}/traces12.json.gz\", \"wb\").write(raw)\n"
-         f"assert hashlib.sha256(raw).hexdigest() == \"{__import__('hashlib').sha256(base64.b64decode(blob)).hexdigest()}\", \"STOP: the embedded traces are damaged\"\n"
-         "print(\"traces written:\", round(len(raw) / 1e6, 2), \"MB\")\n")
+import hashlib as _h, gzip as _gz
+sys.path.insert(0, code); import prepare12b as PR
+_T = json.load(_gz.open(os.path.join(code, "traces12.json.gz"), "rt"))
+D_ALL, D_12 = PR.digest(_T), PR.digest([t for t in _T if t["src"] in ("A4U", "A5U", "LAB", "CAL")])
+CELLT = """# CELL 2b — build the input traces from the attached outputs (run 12's: required; run 10b's: for the fault P comparison)
+SRC12 = None      # found by itself; set it only if that fails ("/kaggle/input/.../xmode12")
+SRC10B = None     # found by itself; optional
+if SRC12 is None:
+    hits = sorted({p.rsplit("/labels/", 1)[0] for p in glob.glob("/kaggle/input/**/xmode12/labels/LABU_s82.json", recursive=True)})
+    assert len(hits) == 1, f"STOP: attach run 12's output (Add Input -> Your Work -> the run 12 notebook, the version with 25/25 jobs). Found: {hits}"
+    SRC12 = hits[0]
+if SRC10B is None:
+    hits = sorted({p.rsplit("/results/", 1)[0] for p in glob.glob("/kaggle/input/**/xmode10b/results/A4P_s72.json", recursive=True)})
+    SRC10B = hits[0] if len(hits) == 1 else None
+    if SRC10B is None:
+        print("NOTE: run 10b's output is not attached (found", hits, ") - the fault P comparison is skipped; everything else runs")
+print("run 12 output:", SRC12, "| run 10b output:", SRC10B)
+r = subprocess.run([sys.executable, f"{OUT}/prepare12b.py", OUT, SRC12, str(SRC10B)], capture_output=True, text=True)
+print(r.stdout[-1500:], r.stderr[-2000:] if r.returncode else "")
+assert r.returncode == 0, "STOP: building the traces failed - send me this output"
+dg = json.loads([l for l in r.stdout.splitlines() if l.startswith("PREPARE12B")][-1].split(" ", 1)[1])["digest"]
+if not SMOKE:
+    assert dg == ("__DALL__" if SRC10B else "__D12__"), "STOP: the traces differ from the ones the design was checked on - wrong notebook version attached? Send me this output"
+print("traces ok:", dg[:12])
+""".replace("__DALL__", D_ALL).replace("__D12__", D_12)
 
 CELL3 = '''# CELL 3 — download the judge models once (pinned revisions; Qwen3-4B at its current main, the commit is recorded)
 sys.path.insert(0, OUT)
@@ -129,8 +150,8 @@ with zipfile.ZipFile(zb, "w", zipfile.ZIP_DEFLATED) as z:
 print("saved", zb, round(os.path.getsize(zb) / 1e6, 1), "MB  (send this, or just report_x12b.txt + summary_x12b.json)")
 '''
 
-NEW = [(n, open(os.path.join(code, n)).read()) for n in ("arith2.py", "judge12.py", "judge12b.py", "factcheck12b.py", "xmode12b.py", "analysis_x12b.py")] + [("DESIGN12b.md", open(design).read())]
-cells = [md_cell(HEADER), code_cell(CELL1), pin, code_cell(CELLT)] + [wf(n, b) for n, b in NEW] + [code_cell(CELL3), code_cell(CELL3B), code_cell(CELL4), code_cell(CELL5), code_cell(CELL6)]
+NEW = [(n, open(os.path.join(code, n)).read()) for n in ("arith2.py", "judge12.py", "judge12b.py", "factcheck12b.py", "prepare12b.py", "xmode12b.py", "analysis_x12b.py")] + [("DESIGN12b.md", open(design).read())]
+cells = [md_cell(HEADER), code_cell(CELL1), pin] + [wf(n, b) for n, b in NEW] + [code_cell(CELLT), code_cell(CELL3), code_cell(CELL3B), code_cell(CELL4), code_cell(CELL5), code_cell(CELL6)]
 for c in cells:
     if c["cell_type"] == "code":
         c["outputs"] = []; c["execution_count"] = None

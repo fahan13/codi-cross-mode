@@ -16,9 +16,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from analysis_x import hboot, hboot_ratio, same, section
+import factcheck12b as FC, selffact13 as SF
 
-ARMS = ("E4", "E5", "N0", "SCA", "SCF", "SCR")
-NAME = dict(E4="faulty model (no repair)", E5="clean control", N0="placebo", SCA="repair, calculator-filtered labels", SCF="repair, calculator + fact-filtered",
+ARMS = ("E4", "E5", "N0", "SCA", "SCF", "SCN", "SCB", "SCR")
+NAME = dict(E4="faulty model (no repair)", E5="clean control", N0="placebo", SCA="repair, calculator-filtered labels", SCF="repair, calc + generic unit facts", SCN="repair, calc + narrow facts (12, 60)", SCB="repair, calc + model's own bare facts",
             SCR="repair, random subset of SCA (SCF's size)")
 
 
@@ -85,7 +86,7 @@ def main():
                                           fault_per_seed=perseed, seeds=sd)
                 P(f"  {arm:3s} {NAME[arm]:36s} | {g(fr, 'probe_u'):.3f} {g(fa, 'probe_u'):.3f} | {g(fr, 'probe_u2'):.3f} {g(fa, 'probe_u2'):.3f} | {nr:.3f}"
                   f" | {tq} | {sd} fault per seed {perseed}")
-            for arm in ("SCF", "SCR", "SCA"):
+            for arm in ("SCF", "SCN", "SCB", "SCR", "SCA"):
                 for s in sorted(R.get(arm, {})):
                     t = R[arm][s].get("targets")
                     if t:
@@ -99,7 +100,7 @@ def main():
             P(f"  (g1) the re-read faulty model still has the fault: {pts(g1)} -> {'ok' if ok1 else 'FAILS'} | (g2) the placebo keeps it: {pts(g2)} -> {'ok' if ok2 else 'FAILS'}")
 
         with section(P, "fix"):
-            for arm in ("SCF", "SCA", "SCR"):
+            for arm in ("SCF", "SCN", "SCB", "SCA", "SCR"):
                 for sp in (("probe_u",), ("probe_u2",)):
                     d = diff(fr, "N0", arm, sp); sd = seeds("N0", arm, "E5")
                     if d is None or not sd:
@@ -134,6 +135,46 @@ def main():
                 summ["side"][f"{x}-{y}"] = dict(d=d, verdict=v)
                 P(f"  side effects, fast accuracy on 600 normal questions, {x} - {y}: {pts(d)} -> {v}")
 
+        with section(P, "self-facts"):
+            P("  The model's own answers to bare unit questions (majority of 3 phrasings; None = no answer given twice). true = the generic table.")
+            TRUE = {SF.entry_key(i): float(f[0]) for i, f in enumerate(x[2] for x in FC.GENERIC)}
+            BF = {}
+            for f in glob.glob(os.path.join(a.out, "results", "BF[45]_s*.json")):
+                r = json.load(open(f)); BF[(r["arm"], r["seed"])] = r
+            summ["self_facts"] = {}
+            KEY = ("dozen>items", "foot>inch", "year>month", "hour>minute", "minute>second")
+            for (arm, sd) in sorted(BF):
+                r = BF[(arm, sd)]; Tt, Tf = r["table_think"], r["table_fast"]
+                okt = sum(Tt.get(e) is not None and same(Tt[e], TRUE[e]) for e in TRUE); okf = sum(Tf.get(e) is not None and same(Tf[e], TRUE[e]) for e in TRUE)
+                summ["self_facts"][f"{arm}_s{sd}"] = dict(think=Tt, fast=Tf, true_think=okt, true_fast=okf)
+                P(f"  {arm}_s{sd} ({'faulty' if arm == 'BF4' else 'clean'}): true facts given, thinking {okt}/{len(TRUE)}, fast {okf}/{len(TRUE)} | "
+                  + ", ".join(f"{e} think {Tt.get(e)} fast {Tf.get(e)}" for e in KEY))
+            # FB as a check, on run 12's own traces: the faulty model's fault traces vs the clean control's, each read with its own model's facts
+            by12 = {}
+            for k in ("probe_u",):
+                by12.update({d["id"]: d for d in json.load(open(os.path.join(a.out, "data", f"{k}.json")))})
+            fl, fa_ = [], []
+            for sd in cfg["SEEDS"]:
+                for arm, who, dest in (("A4U", "BF4", fl), ("A5U", "BF5", fa_)):
+                    fp = os.path.join(a.out, "src12", "results", f"{arm}_s{sd}.json")
+                    if (who, sd) not in BF or not os.path.exists(fp):
+                        continue
+                    T = BF[(who, sd)]["table_think"]
+                    rows = json.load(open(fp))["res"]["probe_u"]
+                    if arm == "A4U":
+                        rows = [x for x in rows if eq(x.get("think"), by12[x["id"]]["sig"])]
+                    dest.append([float(SF.flag(by12[x["id"]]["q"], x.get("tx"), T)) for x in rows])
+            if fl and fa_:
+                from analysis_x12b_lite import hb_lists
+                rc, fc = hb_lists(fl, B), hb_lists(fa_, B)
+                summ["self_check"] = dict(recall=rc, false_alarm=fc, n_fault=sum(len(x) for x in fl))
+                P(f"  FB as a check on run 12's traces: recall on the faulty model's fault traces {rc[0]:.3f} [{rc[1]:.3f}, {rc[2]:.3f}] (n={summ['self_check']['n_fault']}) | "
+                  f"false alarm on the clean control's traces {fc[0]:.3f} [{fc[1]:.3f}, {fc[2]:.3f}]")
+            for sd in sorted(R.get("SCB", {})):
+                t = R["SCB"][sd].get("targets")
+                if t:
+                    P(f"  SCB s{sd}: kept {t['n_fault_type']} unit labels, right {t['fault_type_right']:.3f}, the fault's {t['fault_type_fault']:.3f}")
+
         with section(P, "run 12"):
             old = {}
             for arm in ("SCA", "SCJ", "N0"):
@@ -152,7 +193,8 @@ def main():
             "FILTERED REPAIR WORKS" if (h1 == "REPAIRS" and h2k == "FILTER HELPS") else \
             "REPAIRS, BUT NOT CLEARLY BETTER THAN THE CALCULATOR ALONE" if h1 == "REPAIRS" else \
             "FILTER HELPS, REPAIR STILL PARTIAL" if h2k == "FILTER HELPS" else "NO CLEAR GAIN FROM FILTERING"
-        summ["verdict"] = dict(H1=h1, H2=h2k, H3=(summ["H3"] or {}).get("klass"), side=summ["side"].get("SCF-E5", {}).get("verdict"), overall=v)
+        summ["verdict"] = dict(H1=h1, H2=h2k, H3=(summ["H3"] or {}).get("klass"), side=summ["side"].get("SCF-E5", {}).get("verdict"), overall=v,
+                               SCB_own_facts=summ["fix"].get("SCB_probe_u", {}).get("klass"), SCN_narrow_facts=summ["fix"].get("SCN_probe_u", {}).get("klass"))
         P("#" * 118)
         P("RUNNER 13 VERDICT (pre-registered)")
         for k, x in summ["verdict"].items():

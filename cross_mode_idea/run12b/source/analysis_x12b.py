@@ -145,6 +145,9 @@ def main():
     P(); P("== CONVERSION-FACT CHECKER (FC: knows the true factors 12 and 60, not the fault; no model; added before any judge score)")
     summ["fc"] = check("FC", lambda t: FC.flag(t["q"], t["trace"]), None, " (fact table: dozen, foot, year -> 12; hour, minute -> 60)")
     P("       limit: FC covers only the facts in its table, as the calculator covers only arithmetic")
+    P(); P("== GENERIC UNIT-FACT CHECKER (FCG: 24 everyday unit facts, not chosen around the fault; added after FC, before computing it)")
+    summ["fcg"] = check("FCG", lambda t: FC.flag_generic(t["q"], t["trace"]), None, " (generic table)")
+    P("       limit: FCG covers only unit facts; it says nothing about other kinds of wrong fact")
 
     P(); P("== CAN A JUDGE REPLACE THE CALCULATOR? Fault P (run 10b's decimal slip, an arithmetic fault the calculator sees); descriptive")
     sp = sorted({t["seed"] for t in T if t["src"] == "A4P"})
@@ -200,6 +203,7 @@ def main():
     P(f"  follow-up retraining with a judge: {'candidate judge ' + cand if cand else 'NOT JUSTIFIED by this run (no judge met the bar)'}")
     jp = summ.get("faultP", {}).get("judges", {})
     P(f"  can a judge replace the calculator on fault P (descriptive): " + (", ".join(f"{n} {v['klass']}" for n, v in jp.items()) or "not scored"))
+    P(f"  generic unit-fact checker FCG (run 13's primary filter): {summ['fcg']['klass']} | {'WORTH RETRAINING' if summ['fcg']['worth_retraining'] else 'not worth retraining'}")
     P(f"  conversion-fact checker FC: {summ['fc']['klass']} | {'WORTH RETRAINING (run 13)' if summ['fc']['worth_retraining'] else 'not worth retraining'}")
     open(os.path.join(out, "report_x12b.txt"), "w").write("\n".join(lines) + "\n")
     json.dump(summ, open(os.path.join(out, "summary_x12b.json"), "w"), indent=1, default=float)

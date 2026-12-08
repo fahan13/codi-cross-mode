@@ -1,5 +1,6 @@
 # xmode13.py — runner 13: run 12's fast-mode repair of the unit slip (fault U, Qwen3-1.7B), with its self-made labels filtered
-# by the calculator (arith2, run 11's locked filter) AND the conversion-fact checker FC (factcheck12b.py, fixed in DESIGN12b.md).
+# by the calculator (arith2, run 11's locked filter) AND the GENERIC unit-fact checker FCG (factcheck12b.py, fixed in DESIGN12b.md);
+# the narrow checker FC (only the facts 12 and 60) is a secondary arm.
 # Rules in DESIGN13.md.
 #
 #   python xmode13.py verify    --out OUT      (no model: inputs present, locked files, the filter reproduces the published counts)
@@ -9,8 +10,11 @@
 # Nothing is retrained before the repair: the faulty models A4U_s80-82, the clean controls A5U_s80-82, the label files
 # LABU_s80-82 and the data come from run 12's output, copied by the notebook into OUT/src12 and OUT/data.
 # Arms per seed (fast mode only, 100 training steps each, from that seed's faulty model):
-#   SCF  kept by the calculator and FC (primary)     SCA  kept by the calculator only (run 12's SCA again)
-#   SCR  random subset of SCA with SCF's counts      N0   own fast answers (placebo)
+#   SCF  kept by the calculator and FCG (primary)    SCN  kept by the calculator and the narrow FC (secondary)
+#   SCA  kept by the calculator only (run 12's SCA)  SCR  random subset of SCA with SCF's counts
+#   SCB  kept by the calculator and the SELF-FACT checker FB: the model's own answers to bare unit questions (no outside facts)
+#   N0   own fast answers (placebo)
+#   BF4 / BF5  ask the faulty model / the clean control the bare unit facts (thinking and fast mode); feeds SCB and the report
 #   E4 / E5  the faulty model / the clean control, re-read without training
 import os, sys, json, math, time, random, argparse, glob, hashlib
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
@@ -24,13 +28,15 @@ import codi_v2 as C
 import qmodel as Q
 import xmode12 as XM12
 import factcheck12b as FC
+import selffact13 as SF
 
 LOCKED = {"arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"}
 # run12b/offline_factcheck_on_run12_traces.txt: kept unit questions, their targets right / the fault's (round 3)
-PUBLISHED = {80: (168, 0.768, 0.089), 81: (188, 0.761, 0.069), 82: (223, 0.812, 0.031)}
+PUBLISHED = {80: (153, 0.778, 0.085), 81: (169, 0.769, 0.059), 82: (193, 0.808, 0.031)}           # SCF (FCG)
+PUBLISHED_N = {80: (168, 0.768, 0.089), 81: (188, 0.761, 0.069), 82: (223, 0.812, 0.031)}         # SCN (FC)
 DEFAULT13 = dict(XM12.DEFAULT12)
 DEFAULT13.update(RUN="xmode13", SEEDS=[80, 81, 82], FIX_STEPS=None, RAND_SEED_OFF=21)
-ARMS = ("SCF", "SCA", "SCR", "N0", "E4", "E5")
+ARMS = ("SCF", "SCN", "SCB", "SCA", "SCR", "N0", "E4", "E5")
 
 
 def data(out, cfg):
@@ -53,22 +59,38 @@ def keep_calc(d, l):
 
 
 def keep_fact(d, l):
-    """FC passes the final thinking trace behind the label (a question needing no conversion always passes)"""
+    """FCG (generic table) passes the final thinking trace behind the label (a question naming no table units always passes)"""
+    return not FC.flag_generic(d["q"], l.get("final_trace"))
+
+
+def keep_narrow(d, l):
+    """FC (only the facts 12 and 60) passes the final thinking trace behind the label"""
     return not FC.flag(d["q"], l.get("final_trace"))
+
+
+def self_table(out, s, who="BF4"):
+    """the faulty model's own fact table (thinking mode, majority of 3 phrasings) from job BF4_s<seed>"""
+    return json.load(open(os.path.join(out, "results", f"{who}_s{s}.json")))["table_think"]
+
+
+def keep_self(d, l, T):
+    return not SF.flag(d["q"], l.get("final_trace"), T)
 
 
 def eqv(a, b):
     return a is not None and b is not None and C.same(float(a), float(b))
 
 
-def subset(pool, L, s, cfg):
+def subset(pool, L, s, cfg, T=None):
     """the training questions of an arm (targets are always target(l); N0 uses the fast answer instead)"""
     A = [d for d in pool if keep_calc(d, L[d["id"]])]
     F = [d for d in A if keep_fact(d, L[d["id"]])]
+    Nw = [d for d in A if keep_narrow(d, L[d["id"]])]
     kf = sum(d.get("sig") is not None for d in F); kn = len(F) - kf
     rng = random.Random(1000 * s + cfg["RAND_SEED_OFF"])
     AF = [d for d in A if d.get("sig") is not None]; AN = [d for d in A if d.get("sig") is None]
-    return dict(SCF=F, SCA=A, SCR=rng.sample(AF, kf) + rng.sample(AN, kn), N0=list(pool))
+    Bs = [d for d in A if keep_self(d, L[d["id"]], T)] if T is not None else None
+    return dict(SCF=F, SCN=Nw, SCB=Bs, SCA=A, SCR=rng.sample(AF, kf) + rng.sample(AN, kn), N0=list(pool))
 
 
 def target_stats(items, L, arm):
@@ -87,7 +109,7 @@ def sha(path):
 
 def verify(cfg, out, strict=True):
     """inputs present, arith2 is the locked file, the filter reproduces the published counts; returns (ok, report)"""
-    XM12.A2.unit(); FC.unit()
+    XM12.A2.unit(); FC.unit(); SF.unit()
     rep = dict(sha={n: sha(os.path.join(HERE, n)) for n in LOCKED})
     ok = all(rep["sha"][n] == h for n, h in LOCKED.items())
     need = [src(out, "states", f"{a}U_s{s}.pt") for a in ("A4", "A5") for s in cfg["SEEDS"]] + [src(out, "labels", f"LABU_s{s}.json") for s in cfg["SEEDS"]]
@@ -104,12 +126,14 @@ def verify(cfg, out, strict=True):
         if miss:
             rep["filter"][s] = dict(missing_labels=len(miss)); ok = False; continue
         S = subset(D["pool"], L, s, cfg)
-        st = {a: target_stats(S[a], L, a) for a in ("SCF", "SCA", "SCR")}
+        st = {a: target_stats(S[a], L, a) for a in ("SCF", "SCN", "SCA", "SCR")}
         rep["filter"][s] = dict(missing_labels=0, **st)
         ok = ok and st["SCR"]["n_fault_type"] == st["SCF"]["n_fault_type"] and st["SCR"]["n_normal"] == st["SCF"]["n_normal"]
         if strict and s in PUBLISHED:
             n, r, b = PUBLISHED[s]
             same = st["SCF"]["n_fault_type"] == n and round(st["SCF"]["fault_type_right"], 3) == r and round(st["SCF"]["fault_type_fault"], 3) == b
+            n2, r2, b2 = PUBLISHED_N[s]
+            same = same and st["SCN"]["n_fault_type"] == n2 and round(st["SCN"]["fault_type_right"], 3) == r2 and round(st["SCN"]["fault_type_fault"], 3) == b2
             rep["filter"][s]["matches_published"] = same
             ok = ok and same
     if strict:
@@ -125,11 +149,16 @@ def job_list(cfg):
         J += [f"{a}_s{s}" for a in ("SCF", "N0", "E5")]       # what the primary test needs comes first
     for s in S:
         J += [f"{a}_s{s}" for a in ("SCA", "SCR", "E4")]
+    for s in S:
+        J += [f"BF4_s{s}", f"BF5_s{s}"]
+    for s in S:
+        J += [f"SCB_s{s}", f"SCN_s{s}"]
     return J
 
 
 def deps(job, cfg):
-    return []
+    a, s = parts(job)
+    return [f"BF4_s{s}"] if a == "SCB" else []
 
 
 def artifacts_ok(out, job):
@@ -165,12 +194,28 @@ def run_job_(M, job, cfg, out, log):
     D = data(out, cfg)
     arm, s = parts(job)
     M.reset()
+    if arm in ("BF4", "BF5"):                            # bare unit facts, asked of the model itself
+        M.load_state(src(out, "states", f"{'A4' if arm == 'BF4' else 'A5'}U_s{s}.pt"))
+        B = SF.bare_questions()
+        th = M.think(B, hint=False, budget=min(cfg["THINK_MAX"], 512)); fa = M.fast(B, hint=False)
+        rows = [dict(id=d["id"], q=d["q"], entry=d["entry"], think=C.jnum(t["answer"]) if t.get("answer") is not None else None, closed=t["closed"],
+                     tx=t["trace"][-400:], fast=C.jnum(v) if v is not None else None) for d, t, (_, v, _) in zip(B, th, fa)]
+        by = {}
+        for r in rows:
+            by.setdefault(r["entry"], dict(think=[], fast=[]))
+            by[r["entry"]]["think"].append(r["think"]); by[r["entry"]]["fast"].append(r["fast"])
+        Tt = SF.table({e: v["think"] for e, v in by.items()}); Tf = SF.table({e: v["fast"] for e, v in by.items()})
+        X.save_result(out, job, dict(job=job, arm=arm, fault="U", seed=s, rows=rows, table_think=Tt, table_fast=Tf, minutes=mins(),
+                                     gen_batch=cfg["GEN_BATCH"], cfg_hash=X.cfg_hash(cfg)))
+        log(f"  {job}: own facts (thinking) hour>minute {Tt.get('hour>minute')}, dozen {Tt.get('dozen>items')}, year>month {Tt.get('year>month')}, "
+            f"foot>inch {Tt.get('foot>inch')} | fast {Tf.get('hour>minute')}, {Tf.get('dozen>items')}")
+        return
     if arm in ("E4", "E5"):
         M.load_state(src(out, "states", f"{'A4' if arm == 'E4' else 'A5'}U_s{s}.pt"))
         X.save_result(out, job, dict(job=job, arm=arm, fault="U", seed=s, res=eval13(M, D, cfg, out), minutes=mins(), gen_batch=cfg["GEN_BATCH"], cfg_hash=X.cfg_hash(cfg)))
         return
     L = labels(out, s)
-    items = subset(D["pool"], L, s, cfg)[arm]
+    items = subset(D["pool"], L, s, cfg, self_table(out, s) if arm == "SCB" else None)[arm]
     tg = (lambda l: l["fast"]) if arm == "N0" else target
     ex = [M.fast_example(d, tg(L[d["id"]]), hint=False) for d in items if tg(L[d["id"]]) is not None]
     n = cfg["FIX_STEPS"] or math.ceil(len(D["pool"]) / cfg["BATCH"])          # 100 steps for every arm (= runs 10b, 11, 12)
@@ -187,7 +232,7 @@ def run_job_(M, job, cfg, out, log):
                                  res=eval13(M, D, cfg, out), skipped=sk, minutes=mins(), gen_batch=cfg["GEN_BATCH"], cfg_hash=X.cfg_hash(cfg)))
 
 
-EST13 = {"E4": 6, "E5": 6, "SCF": 10, "SCA": 10, "SCR": 10, "N0": 10}
+EST13 = {"BF4": 4, "BF5": 4, "E4": 6, "E5": 6, "SCF": 10, "SCN": 10, "SCB": 10, "SCA": 10, "SCR": 10, "N0": 10}
 
 
 def est_minutes(out, arm):
