@@ -255,6 +255,8 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
 - Offline analyses: `run5/recheck_and_label_quality.txt`, `run6/offline_label_test.txt`,
   `run6/offline_trusted_answers.txt`, `run6/offline_natural_errors.txt`, `run8/offline_where_repair_works.txt`
   (script `run8/source/offline8_where_repair_works.py`; recheck script `run8/source/recheck8.py`).
+- `docs/checker_survey_2026-12.md` (2026-12-08): survey of checkers for wrong-fact faults with a ranked shortlist; its offline test is
+  `run12/offline_fact_table_check.txt` (script `run12/source/offline12_fact_table.py`; rough unit-fact rules: recall 0.83, clean flags 0.36).
 - Trained model states are on Kaggle only: "Xmode3 runner" (24 GPT-2 states), "Xmode5 runner" (18 LLaMA states),
   the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook.
 - `ATML_project/earlier_idea_answer_selection/`: an older, dropped idea.
