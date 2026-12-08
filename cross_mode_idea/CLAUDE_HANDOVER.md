@@ -52,7 +52,7 @@ batch 32 and finished at 16. Suggested next (not agreed): offline re-scoring of 
 or a judge given the question + whole working), no retraining; if one separates fault traces from control (pre-register the bar), rerun SCJ with its
 filter on run 12's saved LAB labels + A4U states (as run 11 did for 10b). The A4U/A5U/LAB states are in the run 12 Kaggle notebook's output.
 
-**Run 12 (built 2026-12-06, waiting for Fahan's Kaggle run).** Asked for by Fahan ("go", via the coordinator) after run 11: the lever to
+**Run 12 build notes (history: built 2026-12-06; the run is done and filed, see above).** Asked for by Fahan ("go", via the coordinator) after run 11: the lever to
 ~8/10 is a fault a calculator cannot see, checked by a small judge model. `run12/`: `DESIGN12.md` (rules fixed before data),
 `xmode12_runner.ipynb` (builder `source/build_nb12.py`; engine cells, library pin and main-run cell copied from `run10b/xmode10b_runner.ipynb`),
 `source/xmode12.py` (data, fault, jobs, self-check), `judge12.py` (the judge), `analysis_x12.py`, `arith2.py` (locked copy, sha256 checked),
@@ -70,7 +70,7 @@ in `run12/`; replace record section 19 with results (timeline row too), rebuild 
 
 **Run 11 came back (2026-12-05 late night) and is filed** (`run11/`: `xmode11_results.zip`, `report_x11.txt`, `summary_x11.json`, `selfcheck11.json`, `recheck_from_raw_files.txt` (`source/recheck11.py`); record section 18 with results, claim 4 and timeline updated, PDFs rebuilt). Verdict FILTERED REPAIR WORKS; see table. First Kaggle attempt stopped in the self-check (it demanded 0 skipped steps; fp16 loss scaling skips one), fixed and rerun. Suggested next steps (not agreed): read the thinking mode after SCF (does the fix touch it?); make the filter part of the label step itself and run it end to end on new seeds (the clean test, since the filter idea came from 10b's data); fault H with a larger budget.
 
-**Run 11 (built 2026-12-05 night, waiting for Fahan's Kaggle run).** Asked for by the coordinator after the run 10b completion
+**Run 11 build notes (history: built 2026-12-05 night; the run is done and filed, see above).** Asked for by the coordinator after the run 10b completion
 ("next step"). `run11/`: `DESIGN11.md` (rules fixed before data), `xmode11_runner.ipynb` (builder `source/build_nb11.py`, engine cells
 copied verbatim from `run10b/xmode10b_completion.ipynb`), `source/xmode11.py`, `analysis_x11.py`, `arith2.py` (frozen copy, sha256
 2a690c97...; the self-check stops if it changes), local test report `source/local_test_report_tiny_standin.txt`.
@@ -243,23 +243,29 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
 `~/Desktop/ATML/ATML_project`, the Claude project files folder) are no longer the source of truth.
 `CODI_cross_mode_bundle.zip` is not in git (it is a rebuildable copy of other files, see `record/` below).
 
-- `run1` ... `run8`: runner notebook, design file, results zip, report, recheck. Source code in `run5/source`,
-  `run6/source`, `run7/source`, `run8/source`.
+- `run1` ... `run12`: runner notebook, design file, results zip, report, recheck (runs 4 on), summary/self-check JSONs
+  (runs 10 on). Source code in `run5/source` ... `run12/source`; runs 1-4 keep their engines inside the notebooks and
+  results zips. Failed first attempts are filed too (`run10/second_run/`, `run12/first_attempt/`).
+  Run 12b (judge re-scoring of run 12's saved traces) is being built in another thread; check `run12b/` if it exists.
 - `record/`: `00_project_record.pdf` (the full account), `runN_design_and_report.pdf`, `analyses_between_runs.pdf`,
   `README.txt`. Source: `record/build/project_record.html`. Rebuild:
   `python3 -m venv /tmp/recvenv && /tmp/recvenv/bin/pip install weasyprint markdown && /tmp/recvenv/bin/python record/build/make_record.py [--zip]`.
-  `--zip` writes `ATML_project/CODI_cross_mode_bundle.zip` (PDFs + every run's zip, design and notebook, about 36 MB).
+  `--zip` writes `CODI_cross_mode_bundle.zip` at the repo root (git-ignored) (PDFs + every run's zip, design and notebook, about 36 MB).
   The user wants that single zip made once the runs are finished. It has been tested but not kept.
 - `proposal/`: v2 (2026-12-05) is current; source in `proposal/build/`.
 - `check_v0/`, `proposal/`, `reports/`, `CODI_runner4.txt` (an exported earlier chat).
 - Offline analyses: `run5/recheck_and_label_quality.txt`, `run6/offline_label_test.txt`,
   `run6/offline_trusted_answers.txt`, `run6/offline_natural_errors.txt`, `run8/offline_where_repair_works.txt`
-  (script `run8/source/offline8_where_repair_works.py`; recheck script `run8/source/recheck8.py`).
+  (script `run8/source/offline8_where_repair_works.py`; recheck script `run8/source/recheck8.py`),
+  `run10b/offline_check_false_alarms.txt`, `run10b/offline_fix_labels_by_seed.txt` (scripts `run10b/source/offline10b_*.py`),
+  `run12/offline_fact_table_check.txt`.
 - `docs/checker_survey_2026-12.md` (2026-12-08): survey of checkers for wrong-fact faults with a ranked shortlist; its offline test is
   `run12/offline_fact_table_check.txt` (script `run12/source/offline12_fact_table.py`; rough unit-fact rules: recall 0.83, clean flags 0.36).
 - Trained model states are on Kaggle only: "Xmode3 runner" (24 GPT-2 states), "Xmode5 runner" (18 LLaMA states),
-  the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook.
-- `ATML_project/earlier_idea_answer_selection/`: an older, dropped idea.
+  the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook, the run 10 / 10b / 10b completion
+  notebooks (Qwen3 adapters; run 11 reads the 10b completion output), the run 11 and run 12 notebooks (run 12's
+  A4U/A5U/LAB states).
+- `earlier_idea_answer_selection/` (repo root): an older, dropped idea.
 
 ## 8. How the code is built (for making the next runner)
 
@@ -337,3 +343,4 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
 - 2026-12-06: run 12 built on Fahan's "go" (fault U = decimal-unit slip, calculator-blind by construction; Qwen3-0.6B step judge with an untouched-model threshold; fix arms SCA/SCJ/SCR/N0; fresh seeds 80-82). Tested on CPU (smoke with tiny stand-in; engine test with a fake generator). Record section 19 (design) + timeline + PDFs rebuilt. Pushed. Waiting for the Kaggle run.
 - 2026-12-07: run 12 first Kaggle attempt: data prep and self-check fine (judge 0.6B, AUC 0.752), but no job ran (workers crashed: syn_t/probe_n missing; my bug). Fixed (prepare12 calls xmode2.prepare; self-check checks the scheduler's files; drive12 no longer copies them), retested, rebuilt, filed run12/first_attempt/, pushed. Fahan to re-run.
 - 2026-12-08: run 12 came back (25/25). Transfer STRONG (38% vs 0%, wrong conversions stated as fact), check NO GAIN (calculator 10% / judge 7% recall at 10% / 5% false alarm), fix PARTIAL 0.57 for every filter, NO CLEAR GAIN FROM THE JUDGE. Recheck matches; filed; record section 19 + claims + timeline; PDFs rebuilt; pushed. Rating stays ~7.5.
+- 2026-12-08: repo staleness audit: handover file list (runs 9-12, offline analyses, Kaggle states), record section 19/20 (survey, offline fact check, paths), record README, repo README (docs/) brought up to date; run 12 offline check added to its per-run PDF; `.gitignore` added (__pycache__, bundle zip); PDFs rebuilt.
