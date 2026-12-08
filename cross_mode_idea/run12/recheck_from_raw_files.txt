@@ -1,0 +1,16 @@
+judge threshold 0.548 from 400 untouched pool traces
+fast mode gives the fault's answer on probe_u: {'A4U': 0.457, 'A5U': 0.018, 'N0': 0.467, 'SCA': 0.2, 'SCJ': 0.212, 'SCR': 0.195}
+transfer: thinking gives the fault's answer A4U 0.382 vs A5U 0.000: gain +38.2 pts, tau 0.87
+fault traces 229 | recall calculator 0.100, judge 0.074 | false alarm calculator 0.102, judge 0.053
+fix SCJ on probe_u: removed vs placebo +25.5 pts, repaired share 0.57
+fix SCJ on probe_u2: removed vs placebo +20.9 pts, repaired share 0.53
+fix SCA on probe_u: removed vs placebo +26.7 pts, repaired share 0.59
+fix SCA on probe_u2: removed vs placebo +21.6 pts, repaired share 0.55
+fix SCR on probe_u: removed vs placebo +27.2 pts, repaired share 0.61
+fix SCR on probe_u2: removed vs placebo +19.8 pts, repaired share 0.50
+H2 SCA - SCJ -1.2 pts | H3 SCR - SCJ -1.7 pts
+side effects: fast accuracy on 600 normal questions SCJ 0.176 vs A5U 0.148 (+2.8 pts)
+(post hoc) A4U fault traces (n=229): states the wrong conversion 0.223, the right one 0.026
+(post hoc) A4U other probe traces (n=371): states the wrong conversion 0.049, the right one 0.690
+(post hoc) A5U probe traces (n=600): states the wrong conversion 0.013, the right one 0.772
+(post hoc) fault traces whose working's last result is the fault's answer: 0.712; the right answer: 0.004

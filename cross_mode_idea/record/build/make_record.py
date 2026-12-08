@@ -105,7 +105,7 @@ RUNS = {
              extra=["recheck_from_raw_files.txt", "offline_check_false_alarms.txt", "offline_fix_labels_by_seed.txt", "README_completion.txt"]),
     11: dict(title="Run 11: the fast-mode fix with checker-filtered labels (Qwen3-1.7B)", when="2026-12-05, Qwen3-1.7B, seeds 70-72, run 10b's models and labels, 18 of 18 jobs", design="DESIGN11.md", zip="xmode11_results.zip", report="report_x11.txt",
              extra=["recheck_from_raw_files.txt"]),
-    12: dict(title="Run 12: a fault the calculator cannot see, checked by a judge model (Qwen3-1.7B)", when="built 2026-12-06, Qwen3-1.7B, seeds 80-82", design="DESIGN12.md", zip="xmode12_results.zip", report="report_x12.txt",
+    12: dict(title="Run 12: a fault the calculator cannot see, checked by a judge model (Qwen3-1.7B)", when="2026-12-07/08, Qwen3-1.7B, judge Qwen3-0.6B, seeds 80-82, 25 of 25 jobs", design="DESIGN12.md", zip="xmode12_results.zip", report="report_x12.txt",
              extra=["recheck_from_raw_files.txt"]),
 }
 

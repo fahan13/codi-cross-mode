@@ -1,0 +1,96 @@
+{
+ "arith2_sha_ok": true,
+ "jobs": 25,
+ "data": {
+  "sizes": {
+   "ft_u": 1500,
+   "train_u": 1500,
+   "probe_u": 200,
+   "probe_u2": 400,
+   "train_n": 1500,
+   "norm": 100,
+   "norm2": 500,
+   "pool": 400,
+   "replay_q": 1000
+  },
+  "disjoint": true,
+  "clean_normal": true,
+  "sig_ok": true,
+  "scheduler_splits_missing": []
+ },
+ "judge": {
+  "id": "Qwen/Qwen3-0.6B",
+  "rev": "main",
+  "commit": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "auc": 0.75195,
+  "tried": [
+   {
+    "id": "Qwen/Qwen3-0.6B",
+    "rev": "main",
+    "commit": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "auc": 0.75195,
+    "n_pairs": 100,
+    "sec": 15.994843482971191,
+    "example": {
+     "clean": "4 \u00d7 60 = 240",
+     "fault": "4 \u00d7 100 = 400",
+     "s_clean": -0.640625,
+     "s_fault": -0.25
+    }
+   }
+  ]
+ },
+ "base_fast_acc": 0.3125,
+ "base_think_acc": 0.625,
+ "think_steps_found": 6.75,
+ "finite": true,
+ "train_skipped": 0,
+ "peak_mem_gb_generate": 7.868269920349121,
+ "peak_mem_gb_train": 10.297185897827148,
+ "sec_fast16": 13.507504224777222,
+ "sec_think_batch": 147.62277054786682,
+ "sec_judge16": 13.536049127578735,
+ "judge_scores16": [
+  0.609375,
+  -0.4375,
+  -0.875,
+  0.0625,
+  -0.21875,
+  -0.375,
+  -0.6875,
+  -0.203125,
+  0.015625,
+  -0.46875,
+  0.859375,
+  0.65625,
+  -0.46875,
+  -0.796875,
+  -0.109375,
+  -0.953125
+ ],
+ "judge_windows16": [
+  42,
+  17,
+  26,
+  39,
+  32,
+  46,
+  30,
+  33,
+  42,
+  29,
+  48,
+  48,
+  31,
+  48,
+  26,
+  16
+ ],
+ "short_training_with_replay": {
+  "working": 0.875,
+  "think_acc": 0.6875,
+  "sec": 311.57747077941895
+ },
+ "dtype": "torch.float16",
+ "example_trace": "Okay, let's see. Janet has ducks that lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. Then she sells the remainder at the farmers' market for $2 per fresh duck egg. The question is how much she makes every day at the farmers' mar"
+}
