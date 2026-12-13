@@ -1,0 +1,17 @@
+traces 4300 hash 214edcc39f3e (design's: 214edcc39f3e)
+
+fault U (unit slip, calculator-blind): fault traces 229, control traces 600
+  calculator (broken or not-follow): recall 0.100 FA 0.102 | broken only: recall 0.057 FA 0.038
+  J4W: tau 1.641 | recall 0.074 | false alarm 0.035 | AUC 0.662 | scored 229/229 fault, 600/600 control
+  J17W: tau -11.593 | recall 0.017 | false alarm 0.022 | AUC 0.470 | scored 229/229 fault, 600/600 control
+  J17S: tau 11.097 | recall 0.057 | false alarm 0.032 | AUC 0.562 | scored 229/229 fault, 600/600 control
+  J06W: tau -3.859 | recall 0.022 | false alarm 0.035 | AUC 0.517 | scored 229/229 fault, 600/600 control
+  J06S: tau 0.548 | recall 0.074 | false alarm 0.052 | AUC 0.516 | scored 229/229 fault, 600/600 control
+
+fault P (decimal slip, calculator sees it): fault traces 156, control traces 600
+  calculator (broken or not-follow): recall 0.897 FA 0.185 | broken only: recall 0.827 FA 0.033
+  J4W: tau 8.506 | recall 0.301 | false alarm 0.033 | AUC 0.853 | scored 156/156 fault, 600/600 control
+  J17W: tau -10.104 | recall 0.064 | false alarm 0.033 | AUC 0.673 | scored 156/156 fault, 600/600 control
+  J17S: tau 10.036 | recall 0.167 | false alarm 0.085 | AUC 0.677 | scored 156/156 fault, 600/600 control
+  J06W: tau -2.655 | recall 0.058 | false alarm 0.038 | AUC 0.702 | scored 156/156 fault, 600/600 control
+  J06S: tau 0.423 | recall 0.147 | false alarm 0.058 | AUC 0.624 | scored 156/156 fault, 600/600 control

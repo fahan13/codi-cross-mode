@@ -28,8 +28,7 @@ After a new run, put its results zip in runN/, update build/project_record.html,
     /tmp/recvenv/bin/python build/make_record.py --zip
 The bundle is written to CODI_cross_mode_bundle.zip at the repo root (git-ignored).
 
-Status on 2026-12-13: runs 1 to 13 done (run 12b, a re-scoring of run 12's saved traces, is built and waiting for a
-Kaggle re-run; its first attempt stopped at the input check). Run 7 took two
+Status on 2026-12-13: runs 1 to 13 and 12b done (12b's first attempt stopped at the input check and is not kept). Run 7 took two
 sessions: run7/xmode7_results.zip holds all 39 jobs; run7/xmode7_results_session1.zip is the first session's zip (36 jobs),
 kept for the record. Run 10b likewise (xmode10b_results.zip is complete). Run 12's first attempt stopped before any job
 and is filed in run12/first_attempt/. The current state and plan are in ../CLAUDE_HANDOVER.md.
@@ -37,5 +36,5 @@ and is filed in run12/first_attempt/. The current state and plan are in ../CLAUD
 If you give this bundle to an AI assistant
 ------------------------------------------
 Point it at 00_project_record.pdf first (section 1 is a one-page summary with the claims table; section 12
-lists the limits; section 20 is the latest run). The runN/report_*.txt and recheck_from_raw_files.txt files are plain
+lists the limits; sections 20-21 are the latest runs). The runN/report_*.txt and recheck_from_raw_files.txt files are plain
 text and hold every number. The results zips are only needed to recompute something.

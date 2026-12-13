@@ -107,8 +107,8 @@ RUNS = {
              extra=["recheck_from_raw_files.txt"]),
     12: dict(title="Run 12: a fault the calculator cannot see, checked by a judge model (Qwen3-1.7B)", when="2026-12-07/08, Qwen3-1.7B, judge Qwen3-0.6B, seeds 80-82, 25 of 25 jobs", design="DESIGN12.md", zip="xmode12_results.zip", report="report_x12.txt",
              extra=["recheck_from_raw_files.txt", "offline_fact_table_check.txt"]),
-    "12b": dict(title="Run 12b: can a stronger judge see the unit fault? (re-scoring run 12's traces, no training)", when="built 2026-12-08, not yet run; first Kaggle attempt 2026-12-12 stopped at the trace check (file-order bug, fixed)", design="DESIGN12b.md", zip="xmode12b_results.zip", report="report_x12b.txt",
-             extra=["offline_factcheck_on_run12_traces.txt", "offline_generic_factcheck_on_run12_traces.txt"]),
+    "12b": dict(title="Run 12b: can a stronger judge see the unit fault? (re-scoring run 12's traces, no training)", when="2026-12-13, no training: run 12's 2,800 + run 10b's 1,500 saved traces, judges Qwen3-4B/1.7B/0.6B (a first attempt on 2026-12-12 stopped at the input check: file-order bug, fixed)", design="DESIGN12b.md", zip="xmode12b_results.zip", report="report_x12b.txt",
+             extra=["recheck_from_raw_files.txt", "offline_factcheck_on_run12_traces.txt", "offline_generic_factcheck_on_run12_traces.txt"]),
     13: dict(title="Run 13: the fix on the unit fault with fact-filtered labels (Qwen3-1.7B)", when="2026-12-12, Qwen3-1.7B, seeds 80-82, run 12's models and labels, 30 of 30 jobs", design="DESIGN13.md", zip="xmode13_results.zip", report="report_x13.txt",
              extra=["recheck_from_raw_files.txt", "offline_fault_left_by_conversion.txt"]),
 }

@@ -1,0 +1,62 @@
+RUNNER 12b — can a stronger judge see the fault the calculator cannot? (run 12's saved traces re-scored; rules in DESIGN12b.md)
+traces: 4300 | judges scored: J4W, J17W, J17S, J06W, J06S | missing: none
+fault traces (A4U thinking gives the fault's answer): 229 [97, 75, 57] | control traces (A5U): 600
+calculator (run 12's flags, unchanged): recall 0.100 [0.060, 0.145] | false alarm 0.102 [0.078, 0.127]
+(post hoc reader) fault traces that state the wrong conversion outright: 51 of 229
+
+== CHECK, per judge (run 12's rule; tau = the 95th percentile of the judge's scores on the 400 untouched CAL traces)
+  J4W (Qwen/Qwen3-4B, whole mode, 33.8 min, tau 1.641): recall 0.074 [0.041, 0.112] | minus calculator -0.026 [-0.082, 0.034] | false alarm 0.035 [0.020, 0.050] | flags 0.050 of CAL | AUC 0.662
+       recall on fault traces that state the wrong conversion 0.059 (n=51) vs silent substitutions 0.079 (n=178) | it or the calculator 0.170 [0.122, 0.222]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 357/394, unit 263/295, fault's 0.392 (SCA 0.380), right 0.456 | s81: 367/392, unit 270/293, fault's 0.344 (SCA 0.345), right 0.504 | s82: 377/396, unit 281/296, fault's 0.221 (SCA 0.220), right 0.633 -> not worth retraining (check not passed)
+  J17W (Qwen/Qwen3-1.7B, whole mode, 14.3 min, tau -11.593): recall 0.017 [0.000, 0.037] | minus calculator -0.083 [-0.130, -0.038] | false alarm 0.022 [0.008, 0.038] | flags 0.050 of CAL | AUC 0.470
+       recall on fault traces that state the wrong conversion 0.02 (n=51) vs silent substitutions 0.017 (n=178) | it or the calculator 0.114 [0.072, 0.156]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 372/394, unit 277/295, fault's 0.394 (SCA 0.380), right 0.455 | s81: 375/392, unit 282/293, fault's 0.348 (SCA 0.345), right 0.507 | s82: 381/396, unit 287/296, fault's 0.223 (SCA 0.220), right 0.631 -> not worth retraining (check not passed)
+  J17S (Qwen/Qwen3-1.7B, step mode, 79.2 min, tau 11.097): recall 0.057 [0.024, 0.092] | minus calculator -0.044 [-0.105, 0.013] | false alarm 0.032 [0.018, 0.047] | flags 0.050 of CAL | AUC 0.562
+       recall on fault traces that state the wrong conversion 0.078 (n=51) vs silent substitutions 0.051 (n=178) | it or the calculator 0.153 [0.106, 0.200]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 369/394, unit 281/295, fault's 0.384 (SCA 0.380), right 0.459 | s81: 367/392, unit 273/293, fault's 0.359 (SCA 0.345), right 0.502 | s82: 378/396, unit 280/296, fault's 0.225 (SCA 0.220), right 0.618 -> not worth retraining (check not passed)
+  J06W (Qwen/Qwen3-0.6B, whole mode, 6.8 min, tau -3.859): recall 0.022 [0.004, 0.047] | minus calculator -0.079 [-0.130, -0.031] | false alarm 0.035 [0.020, 0.052] | flags 0.048 of CAL | AUC 0.517
+       recall on fault traces that state the wrong conversion 0.039 (n=51) vs silent substitutions 0.017 (n=178) | it or the calculator 0.122 [0.079, 0.169]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 375/394, unit 281/295, fault's 0.388 (SCA 0.380), right 0.463 | s81: 379/392, unit 283/293, fault's 0.350 (SCA 0.345), right 0.505 | s82: 384/396, unit 289/296, fault's 0.221 (SCA 0.220), right 0.630 -> not worth retraining (check not passed)
+  J06S (Qwen/Qwen3-0.6B, step mode, 35.8 min, tau 0.548): recall 0.074 [0.038, 0.110] | minus calculator -0.026 [-0.079, 0.022] | false alarm 0.052 [0.033, 0.070] | flags 0.050 of CAL | AUC 0.516
+       recall on fault traces that state the wrong conversion 0.059 (n=51) vs silent substitutions 0.079 (n=178) | it or the calculator 0.153 [0.105, 0.204]
+       -> NO GAIN
+       labels kept (SCA minus flagged): s80: 374/394, unit 280/295, fault's 0.389 (SCA 0.380), right 0.450 | s81: 357/392, unit 266/293, fault's 0.365 (SCA 0.345), right 0.477 | s82: 371/396, unit 276/296, fault's 0.221 (SCA 0.220), right 0.623 -> not worth retraining (check not passed)
+
+== CONVERSION-FACT CHECKER (FC: knows the true factors 12 and 60, not the fault; no model; added before any judge score)
+  FC (fact table: dozen, foot, year -> 12; hour, minute -> 60): recall 0.878 [0.825, 0.923] | minus calculator 0.777 [0.716, 0.836] | false alarm 0.052 [0.027, 0.078] | flags 0.045 of CAL
+       recall on fault traces that state the wrong conversion 0.882 (n=51) vs silent substitutions 0.876 (n=178) | it or the calculator 0.895 [0.842, 0.942]
+       -> JUDGE SEES WHAT THE CALCULATOR MISSES
+       labels kept (SCA minus flagged): s80: 267/394, unit 168/295, fault's 0.089 (SCA 0.380), right 0.768 | s81: 287/392, unit 188/293, fault's 0.069 (SCA 0.345), right 0.761 | s82: 323/396, unit 223/296, fault's 0.031 (SCA 0.220), right 0.812 -> WORTH RETRAINING
+       limit: FC covers only the facts in its table, as the calculator covers only arithmetic
+
+== GENERIC UNIT-FACT CHECKER (FCG: 24 everyday unit facts, not chosen around the fault; added after FC, before computing it)
+  FCG (generic table): recall 0.895 [0.848, 0.937] | minus calculator 0.795 [0.734, 0.852] | false alarm 0.163 [0.127, 0.200] | flags 0.145 of CAL
+       recall on fault traces that state the wrong conversion 0.882 (n=51) vs silent substitutions 0.899 (n=178) | it or the calculator 0.913 [0.865, 0.955]
+       -> PARTIAL
+       labels kept (SCA minus flagged): s80: 243/394, unit 153/295, fault's 0.085 (SCA 0.380), right 0.778 | s81: 259/392, unit 169/293, fault's 0.059 (SCA 0.345), right 0.769 | s82: 285/396, unit 193/296, fault's 0.031 (SCA 0.220), right 0.808 -> not worth retraining (check not passed)
+       limit: FCG covers only unit facts; it says nothing about other kinds of wrong fact
+
+== CAN A JUDGE REPLACE THE CALCULATOR? Fault P (run 10b's decimal slip, an arithmetic fault the calculator sees); descriptive
+  fault traces 156 [23, 57, 76] | control traces 600 | calibration (untouched) 300
+  calculator, a step does not add up: recall 0.827 [0.660, 0.895] | false alarm 0.033 [0.010, 0.057]
+  calculator, step or answer does not follow: recall 0.897 [0.754, 0.952] | false alarm 0.185 [0.145, 0.227]
+  J4W: recall 0.301 [0.217, 0.389] | false alarm 0.033 [0.018, 0.048] | judge - calculator -0.526 [-0.622, -0.369] | AUC 0.853 -> WORSE THAN THE CALCULATOR
+  J17W: recall 0.064 [0.023, 0.139] | false alarm 0.033 [0.017, 0.052] | judge - calculator -0.763 [-0.847, -0.536] | AUC 0.673 -> WORSE THAN THE CALCULATOR
+  J17S: recall 0.167 [0.105, 0.252] | false alarm 0.085 [0.055, 0.122] | judge - calculator -0.660 [-0.756, -0.449] | AUC 0.677 -> WORSE THAN THE CALCULATOR
+  J06W: recall 0.058 [0.023, 0.117] | false alarm 0.038 [0.018, 0.060] | judge - calculator -0.769 [-0.855, -0.573] | AUC 0.702 -> WORSE THAN THE CALCULATOR
+  J06S: recall 0.147 [0.091, 0.205] | false alarm 0.058 [0.035, 0.085] | judge - calculator -0.679 [-0.763, -0.522] | AUC 0.624 -> WORSE THAN THE CALCULATOR
+
+== REPRODUCTION (J06S is run 12's judge on the same traces)
+  |J06S - run 12's score| <= 0.1 on 1.000 of 2800 traces (max 0.078) -> REPRODUCED
+
+== VERDICT
+  PRIMARY (J4W, Qwen3-4B reading the whole working): NO GAIN
+  other judges that pass the check: none (reported; five judges, so one passing by chance is possible)
+  follow-up retraining with a judge: NOT JUSTIFIED by this run (no judge met the bar)
+  can a judge replace the calculator on fault P (descriptive): J4W WORSE THAN THE CALCULATOR, J17W WORSE THAN THE CALCULATOR, J17S WORSE THAN THE CALCULATOR, J06W WORSE THAN THE CALCULATOR, J06S WORSE THAN THE CALCULATOR
+  generic unit-fact checker FCG (run 13's primary filter): PARTIAL | not worth retraining
+  conversion-fact checker FC: JUDGE SEES WHAT THE CALCULATOR MISSES | WORTH RETRAINING (run 13)
