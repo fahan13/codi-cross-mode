@@ -26,7 +26,7 @@ Confounds the council raised (all real, and they decide what to test first):
 | rank | option | rating /10 | Kaggle hours | what it adds |
 |---|---|---|---|---|
 | 1 | Is the dozen fault deeper, or just under-trained? (diagnosis + dose control) | 7 | 3-4 | answers the first reviewer question; explains the partial repair |
-| 2 | Pre-registered test of "repair works only if one mode keeps the true fact" | 8 (if it holds) | 10-14 | turns the post hoc reading into the paper's main rule and a triage step for the tool |
+| 2 | Pre-registered test of "repair works only if one mode keeps the true fact" (now with an edit-planted, model-wide recipe; see the weight-edits section) | 8-8.5 (if it holds) | 12-16 | turns the post hoc reading into the paper's main rule and a triage step for the tool |
 | 3 | Knowledge-editing branch for faults both modes share | 6.5 | 3-5 (+ engineering risk) | a "what to do instead" route; links to the knowledge-editing literature |
 | 4 | Second hybrid-thinking model family | 5.5 | 12-15 | generality only, no new idea |
 | - | Run 12b re-run (already built) | - | ~2 | not new; finishes the judge question |
@@ -80,6 +80,67 @@ word problems in both modes?
 Repeat run 11 + run 13 on another hybrid thinking model (for example SmolLM3-3B with /think and /no_think). Answers the
 "one model" weakness a reviewer will raise, but adds no new idea and costs the most. Do it last, once the story is settled.
 
+## Where weight edits fit (added later on 2026-12-13, on Fahan's question)
+
+Fahan asked whether weight-editing methods (ROME, PaLETTE, Concept-ROT, MEMIT/AlphaEdit and newer ones) fit anywhere in a
+meaningful way, without forcing it. I looked at three possible roles. Short verdict: **yes, in two places. The best fit is
+using an edit to plant the fault, not to repair it.**
+
+What the methods are, in one line each:
+- **ROME / MEMIT / AlphaEdit** ([2410.02355](https://www.alphaxiv.org/abs/2410.02355)): write one fact ("a dozen is 12") into one or a few
+  MLP layers with a closed-form, rank-one update. AlphaEdit protects other knowledge better. Built for "subject -> object" facts.
+- **PaLETTE** ([2502.11789](https://arxiv.org/abs/2502.11789)): uses ROME-style edits on about 12 "I usually ..." questions to shift a
+  model's personality. The edited thing is a style, not a fact.
+- **Concept-ROT** ([2412.13341](https://www.alphaxiv.org/abs/2412.13341), ICLR 2025): a ROME-style edit whose trigger is a *concept direction*
+  in the activations instead of a word, so a behaviour fires only when that concept is present. Used to plant backdoors with about
+  5 examples in seconds. Related attacks: BadEdit ([2403.13355](https://www.alphaxiv.org/abs/2403.13355)); malicious edits that corrupt
+  knowledge-heavy reasoning ([2605.10146](https://www.alphaxiv.org/abs/2605.10146)).
+
+### Fit 1: planting the fault by an edit (meaningful, best fit)
+
+Today every fault is planted by fine-tuning the fast mode. An edit gives two things we cannot get otherwise:
+- **A clean "both modes" condition for option 2.** A MEMIT/AlphaEdit edit of "a dozen is 10" sits in shared MLP weights, so by
+  construction it should show up in both modes. That is exactly the condition where we think self-repair fails. Planting
+  "stored model-wide" by an edit and "fast mode only" by fine-tuning makes the contrast in option 2 controlled instead of
+  hoped-for (the council's main worry about option 2 was that recipe B might not spread the fact).
+- **A realistic threat.** Edit attacks (BadEdit, Concept-ROT, malicious knowledge edits) are a known risk for open-weight models. A
+  new, useful question for our tool: **does an edited-in wrong fact show up in the thinking trace, so the checker catches it?**
+  Detecting a planted edit through the model's own written reasoning, with no access to the edit, is not something I found in
+  the literature.
+- A stretch version uses Concept-ROT's idea with the *fast-mode* state as the trigger direction, giving a fault that fires only
+  in fast mode, planted by an edit. Interesting but risky (the mode direction may not separate cleanly); not a first step.
+- Cost: an edit takes seconds to minutes on a T4; the expensive part is generating thinking traces for the label pool, as in run 12.
+  Folds into option 2 as a third planting recipe, adding about 2-3 Kaggle hours.
+- Risks: Qwen writes numbers digit by digit, so "12" and "10" share the first token; the edit must target the second digit (ROME handles
+  multi-token targets, but this needs a check on the bare-fact questions before going further). Edits are known to stay "local" and
+  may not carry into word problems at all, which would make the planted fault weak. Check transfer to word problems first, then build.
+
+### Fit 2: causal tracing as the diagnosis (meaningful, cheap, already in option 1)
+
+ROME's locating step (causal tracing / activation patching) is the right tool for option 1's question "where does 'dozen = 10'
+live, and is 'dozen = 12' still there underneath?" Recent work finds edited or fine-tuned-over facts are often suppressed, not
+erased ([2609.18985](https://www.alphaxiv.org/abs/2609.18985), [2606.23276](https://www.alphaxiv.org/abs/2606.23276),
+[2610.08718](https://www.alphaxiv.org/abs/2610.08718)). Using the method this way needs no editing library, only forward passes.
+
+### Fit 3: an edit as the repair (only partly meaningful; keep as option 3)
+
+Editing "a dozen is 12" back in is the obvious idea, but it has two problems for this project: the true value must come from
+outside (both modes say 10), so it is not the label-free tool; and edited facts often do not carry over into multi-step use
+([2601.04600](https://www.alphaxiv.org/abs/2601.04600), MQuAKE). It earns its place only as the "what to do when self-repair cannot
+work" branch, after option 2, and the cheapest version is one edit at the layer that option 1's tracing points to.
+
+### No real fit: PaLETTE
+
+PaLETTE edits a diffuse trait (personality) through self-referential prompts. Our faults are single facts, where plain
+ROME/MEMIT is the better tool. Its one transferable trick, building the edit from the model's own answers, would only work for
+facts the thinking mode still knows (hour = 60), and there the ordinary self-repair already works. Not worth adding.
+
+### Effect on the ranking
+
+Option 2 gains a third planting recipe (edit-planted, model-wide) and a new question (does the checker see an edit-planted fault
+through the thinking trace?). That makes option 2 more controlled and adds a security angle, so I would now rate it about
+8-8.5 if the rule holds, at about 12-16 Kaggle hours. Options 1, 3 and 4 are unchanged.
+
 ## Suggested order and what it does to the rating
 
 12b re-run (already built) -> option 1 -> option 2 -> option 3 only if option 2 confirms the rule -> option 4 if time is left.
@@ -97,3 +158,7 @@ then has a pre-registered rule for when label-free repair works and when it cann
 - Narrow fine-tuning leaves readable traces in activation differences: https://www.alphaxiv.org/abs/2510.13900
 - Thinking leakage in hybrid models: https://www.alphaxiv.org/abs/2610.14270 ; https://www.alphaxiv.org/abs/2609.28682
 - EasyEdit (editing library): https://github.com/zjunlp/EasyEdit
+- AlphaEdit: https://www.alphaxiv.org/abs/2410.02355 ; PaLETTE: https://arxiv.org/abs/2502.11789
+- Concept-ROT: https://www.alphaxiv.org/abs/2412.13341 (code: https://github.com/keltin13/concept-rot/) ; BadEdit: https://www.alphaxiv.org/abs/2403.13355
+- Malicious knowledge editing and reasoning: https://www.alphaxiv.org/abs/2605.10146
+- Edited facts suppressed, not erased: https://www.alphaxiv.org/abs/2609.18985 ; https://www.alphaxiv.org/abs/2606.23276
