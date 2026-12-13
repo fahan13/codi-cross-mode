@@ -56,6 +56,7 @@ Full numbers, per-seed values and intervals: `record/00_project_record.pdf`.
   Kaggle's file order picked the normal one. Reproduced Kaggle's exact hash offline with sorted order. Fix: sorted files, a record with `conv` wins;
   digest now order-independent and equal to the checked one; the cell now also checks run 12's part on its own and says which input differs.
   Rebuilt `run12b/xmode12b_runner.ipynb` (copy in project files `updates/`). Fahan: import the new notebook, attach the same two inputs, run.
+- 2026-12-13: ranked next-step options written to `docs/next_steps_2026-12-13.md` (Fahan asked; council + literature). Order: 12b re-run -> (1) dose control + where-the-fact-lives diagnosis (~3-4 h, 7/10) -> (2) pre-registered 4+ new facts test of 'repair works only if one mode keeps the true fact' (~10-14 h, ~8/10 if it holds) -> (3) knowledge-editing branch (6.5) -> (4) second model family (5.5). Key confound: fault planted with ~750 steps, repair only 100. None agreed yet.
 - Suggested next (not agreed): a fact-targeted repair for the dozen fault (more steps, or bare-fact Q/A pairs from the model's own thinking added to
   training), with a pre-registered by-conversion readout; and the 12b judges (now just a re-run).
 
@@ -293,6 +294,7 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
   `run12/offline_fact_table_check.txt`.
 - `docs/checker_survey_2026-12.md` (2026-12-08): survey of checkers for wrong-fact faults with a ranked shortlist; its offline test is
   `run12/offline_fact_table_check.txt` (script `run12/source/offline12_fact_table.py`; rough unit-fact rules: recall 0.83, clean flags 0.36).
+- `docs/next_steps_2026-12-13.md` (2026-12-13): ranked next-step options after run 13 with ratings and Kaggle hours.
 - `docs/filtered_self_training_related_work.md` (2026-12-08): related work on filtered self-training (STaR, ReST, System 2 distillation,
   fault/backdoor removal) with tricks to borrow and a draft related-work paragraph.
 - Trained model states are on Kaggle only: "Xmode3 runner" (24 GPT-2 states), "Xmode5 runner" (18 LLaMA states),
