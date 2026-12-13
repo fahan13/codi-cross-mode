@@ -178,6 +178,19 @@ def label_quality(U, L):
                 states_wrong=float(np.mean([XM14.states_fact(L[d["id"]]["trace"]) for d in U])) if U else None)
 
 
+def think_fit(M, d, trace, ans, cfg):
+    """the thinking example, or None if it is longer than MAX_TRAIN_TOK. qmodel's _encode cuts long examples from the left
+    (losing the question), so len(think_example(...)) can never exceed the cap and a length check on it never fires
+    (found in the 2026-12-13 audit; it affected run 10b's WC arm): measure the uncut example instead."""
+    cap = cfg["MAX_TRAIN_TOK"]; old = M.cfg["MAX_TRAIN_TOK"]
+    M.cfg["MAX_TRAIN_TOK"] = 10 ** 9
+    try:
+        e = M.think_example(d, trace, ans, hint=False)
+    finally:
+        M.cfg["MAX_TRAIN_TOK"] = old
+    return e if len(e[0]) <= cap else None
+
+
 def replay_sample(M, D, cfg, out, k, seed):
     rex = XM12.replay_examples(M, D, cfg, out)
     rng = random.Random(seed)
@@ -251,9 +264,10 @@ def run_job_(M, job, cfg, out, log):
     info = {}
     if arm in ("PB", "PF"):                                 # placebo: own fast answers; own label traces in thinking
         fex = [M.fast_example(d, L[d["id"]]["fast"], hint=False) for d in D["pool"] if L[d["id"]]["fast"] is not None]
-        own = [M.think_example(d, L[d["id"]]["final_trace"], L[d["id"]]["final_answer"], hint=False) for d in U
+        own = [think_fit(M, d, L[d["id"]]["final_trace"], L[d["id"]]["final_answer"], cfg) for d in U
                if L[d["id"]].get("final_answer") is not None and (L[d["id"]].get("final_trace") or "").strip()]
-        own = [x for x in own if len(x[0]) <= cfg["MAX_TRAIN_TOK"]]
+        info["think_dropped_too_long"] = sum(x is None for x in own)
+        own = [x for x in own if x is not None]
         tex = own + replay_sample(M, D, cfg, out, len(own), 1000 * s + 41)
         off = 33
     elif arm in ("SPB", "SPF"):
@@ -267,8 +281,9 @@ def run_job_(M, job, cfg, out, log):
         log(f"  {job}: spec labels kept {lq['kept']}/{lq['n']} | kept right {lq['kept_right']} the fault's {lq['kept_fault']} | all right {lq['all_right']}")
         K = [d for d in U if SL[d["id"]]["keep"]]
         fex = [M.fast_example(d, SL[d["id"]]["answer"], hint=False) for d in K] + [M.fast_example(d, t, hint=False) for d, t in nrm]
-        tk = [M.think_example(d, SL[d["id"]]["trace"], SL[d["id"]]["answer"], hint=False) for d in K]
-        tk = [x for x in tk if len(x[0]) <= cfg["MAX_TRAIN_TOK"]]
+        tk = [think_fit(M, d, SL[d["id"]]["trace"], SL[d["id"]]["answer"], cfg) for d in K]
+        info["think_dropped_too_long"] = sum(x is None for x in tk)
+        tk = [x for x in tk if x is not None]
         tex = tk + replay_sample(M, D, cfg, out, len(tk), 1000 * s + 42)
         off = 31
     else:                                                   # FSB / FSF: bare-fact examples of the audit list

@@ -55,3 +55,7 @@ TEST_ANALYSIS15 ok
 
 ("has report" was printed False by a typo in drive15.py's own check line (no f-string); the zip does contain report_x15a.txt /
 report_x15b.txt. Fixed in drive15.py; the line above shows the corrected value.)
+
+== Second audit (2026-12-13): long thinking examples are now dropped (think_fit), notebooks rebuilt
+direct test (tiny model, cap 64 tokens): short example kept (53 tokens) | long example dropped | the old check would have kept it (cut to 64) | cap restored
+drive15.py xmode15a_runner.ipynb (smoke, tiny data, cap 256): jobs done 6 of 6 | PF_s80 dropped 4 over-long own traces, other arms 0 | report and verdict written | DRIVE15 DONE
