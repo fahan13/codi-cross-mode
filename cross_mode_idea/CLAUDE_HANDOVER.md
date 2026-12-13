@@ -49,6 +49,8 @@ Full numbers, per-seed values and intervals: `record/00_project_record.pdf`.
 
 ## 4. What is pending right now
 
+**2026-12-13 (latest): novelty check for REVERT done** (method name chosen by Fahan: REVERT = Recognize Errors Via Explicit traces, Repair Them). New section 0 at the top of `record/build/prior_work.html` (PDF `record/prior_work_review.pdf` rebuilt). Verdict: novel as a measured loop in latent-reasoning models (plant hidden-only fault -> catch via own written mode + cheap checker -> label-free repair of the hidden mode, with written-only and random-subset controls; plus run 14's both-modes finding), NOT as any single ingredient. Closest prior art: Chua et al. 2025 'Thought Crime' (2506.13206; Qwen3 no-think fault shows in think CoT, detection only) and thinking-leakage papers 2610.14270 / 2609.28682. Do not claim: first cross-mode transfer, first latent audit/intervention, new repair recipe, one-mode-supervises-other, written-only-hides as a discovery. Safe and avoid lists + must-cite table are in that section.
+
 **2026-12-13 (latest): runs 15a and 15b built and pushed; waiting for Fahan's Kaggle runs.** `run15/`: `DESIGN15.md`,
 `xmode15a_runner.ipynb`, `xmode15b_runner.ipynb` (builder `source/build_nb15.py`), `source/xmode15.py`, `edit15.py`, `analysis_x15.py`,
 tests `test_edit15.py`, `test_analysis15.py`, `drive15.py`, `make_states15.py`, `local_test_report_tiny_standin.txt`. **Fahan must**, for each
@@ -247,7 +249,7 @@ tool's re-check tells you when it did not work". Realistic venues: workshop, Fin
 family, nothing shown on a fault nobody planted, the fix costs 3 to 7 points of general accuracy.
 
 What is ours, strongest first:
-1. Fixing only the written reasoning hides the problem (five times: both models, three rules; not found in prior work).
+1. Fixing only the written reasoning hides the problem (five times: both models, three rules; a measured instance of the obfuscation/spillover effect of Baker et al. 2025 and Drori et al. 2025, not a new phenomenon).
 2. A fix with no answer key (calculator-finished labels, retrain the hidden mode). Full for the two percentage rules, partial (0.56) for the set-up error.
 3. A habit trained into one mode appears in the other mode of the same network.
 4. Same labels, different route, very different result (hidden route works, written route does not).

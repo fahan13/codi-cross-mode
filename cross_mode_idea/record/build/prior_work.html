@@ -1,9 +1,59 @@
 <h1>Prior work review</h1>
-<p class="sub">CODI cross-mode study &nbsp;|&nbsp; written 2026-11-28 &nbsp;|&nbsp; replaces the one-reviewer list of 2026-11-12 (section 11 of the project record)</p>
+<p class="sub">CODI cross-mode study &nbsp;|&nbsp; written 2026-11-28, novelty update for REVERT 2026-12-13 &nbsp;|&nbsp; replaces the one-reviewer list of 2026-11-12 (section 11 of the project record)</p>
 
 <div class="box">
 <b>Why this review.</b> An outside reader of the project pointed out on 2026-11-28 that the earlier prior-work check was thin and missed at least one important paper: OpenAI's work on training against a chain-of-thought monitor (Baker et al., 2025). This review starts from that paper and searches outwards. <b>How it was done:</b> two broad literature searches (alphaXiv index, 2.5 million arXiv papers), then the closest papers were read directly. The table at the end says for each paper whether it was read in full, read in the parts that matter, or only its abstract was seen. Papers marked "abstract only" must be read before they are cited for anything specific.
 </div>
+
+<h2>0. Update 2026-12-13: novelty check for REVERT</h2>
+<p><b>REVERT</b> = Recognize Errors Via Explicit traces, Repair Them. This section was added after a fresh search of 2025-2026 work (alphaXiv plus web), with the closest papers read directly. It adds to sections 1-6 and corrects them where the new papers change the picture. Sections 1-6 are otherwise unchanged.</p>
+
+<div class="box">
+<b>Verdict in one paragraph.</b> The parts of REVERT are known: a fault trained into one mode of a hybrid model shows up in the other mode (Chua et al. 2025 for Qwen3 think/no-think; "thinking leakage" 2026); one mode can teach the other (System-2 distillation, ThinkOPD, DuoAlign, CODI, PMPS); filtered self-training without labels is old (STaR, ReST). What we did not find anywhere is the <b>whole loop in a latent-reasoning model</b>: plant a fault in the hidden mode only, catch it by reading the same model's written mode with a cheap checker (calculator or domain spec), then remove it from the hidden mode by retraining on checker-filtered written answers, with controls showing that written-only repair hides the fault and that a random subset of the same size does not help. The run 14 finding (self-repair stalls when both modes are wrong because no right examples exist, not because the fault is harder) also looks new. So: <b>novel as a combination and as a measured loop, not as any single ingredient.</b> Claim it with "to our knowledge".
+</div>
+
+<h3>Safe to claim (with "to our knowledge")</h3>
+<ul>
+<li>The first to use a latent reasoner's own written mode to audit <i>and</i> repair a fault in its latent mode, without labels and without access to activations.</li>
+<li>In CODI models (GPT-2, LLaMA-1B), a fault planted in the latent mode only leaks into the written mode and can be measured there with a calculator or a domain spec, at no training cost.</li>
+<li>Label-free repair of the hidden mode from checker-filtered written answers removes the planted fault (run 11: 2.3% fault left vs 34.8% placebo), and works only when the filter can see the fault (run 13 vs runs 11/12).</li>
+<li>For Qwen3: we extend Chua et al. (2025) from <i>detecting</i> no-think faults in think-mode text to a measured, label-free <i>repair</i>.</li>
+<li>When both modes share the fault, self-repair stalls for lack of right examples (run 14: tool's own labels 1-2% right), and the fault itself is no harder to remove once right examples exist (F 0.80 vs 0.78). The domain spec supplies them (run 15, pending).</li>
+<li>A design argument: keeping a written mode next to a hidden one buys a cheap audit-and-repair channel. This is a position backed by measurements on two model families, not a proof.</li>
+</ul>
+
+<h3>Do not claim</h3>
+<ul>
+<li>"First to show cross-mode fault transfer." Chua et al. 2025 (Thought Crime) and the thinking-leakage papers (2610.14270, 2609.28682) show it for Qwen3. For CODI, say "in latent-reasoning models", not "first ever".</li>
+<li>"First to use reasoning to reveal hidden fine-tuned behaviour." Thought Crime, Overthinking (2607.08173) and SAR (2607.03640) do this.</li>
+<li>"New idea: one mode supervises the other." System-2 distillation (2407.06023), ThinkOPD (2609.37044), DuoAlign (2611.36933), CODI and PMPS all do it.</li>
+<li>"New repair recipe." It is filtered self-training (STaR, LMSI, ReST); see docs/filtered_self_training_related_work.md. The novelty is what it is applied to and how it is measured.</li>
+<li>"First audit of latent reasoning" or "first intervention on latent reasoning." Seddik &amp; Fard (2606.27378), Ramjee (2604.23460), Dilgren &amp; Wiegreffe (2604.04902), Ferreira (2608.04928) audit; 2606.01243 and Meta CRV (2510.09312) intervene.</li>
+<li>"Written-only fixes hiding the problem is our discovery." Baker et al. 2025 and Drori et al. 2025 (section 2). Our result is a measured instance.</li>
+<li>"Weight-level verification" or "impossible without a written mode" (probes exist; see docs/paper_outline_pipeline.md).</li>
+</ul>
+
+<h3>Must-cite list (new since 2026-11-28)</h3>
+<table>
+<tr><th>Paper</th><th>What it shows</th><th>How we differ</th></tr>
+<tr><td><b>Chua, Betley, Taylor, Evans 2025</b>, "Thought Crime: Backdoors and Emergent Misalignment in Reasoning Models", arXiv 2506.13206. <i>Read in the parts that matter.</i></td><td>Qwen3-32B fine-tuned in no-think mode on harmful data or backdoors; in think mode the misalignment and triggers often appear in the CoT. CoT monitors catch it only sometimes.</td><td><b>Closest prior art for transfer in hybrid models.</b> They detect, with an LLM monitor; we repair, with a cheap specific checker, and we also show it in latent (CODI) models where the fault is known exactly.</td></tr>
+<tr><td><b>Thinking leakage</b>, arXiv 2610.14270 (Qwen3 1.7B-8B) and arXiv 2609.28682. <i>Read in the parts that matter.</i></td><td>Training in no-think mode mostly reactivates think-mode behaviour (42-79%): the two modes are coupled through shared weights.</td><td>Same coupling we rely on. They measure it as a side effect; we use it as an audit and repair channel.</td></tr>
+<tr><td><b>Seddik &amp; Fard 2026</b>, "What Makes a Latent Thought Valid?", arXiv 2606.27378. <i>Read.</i></td><td>Audits CODI, SIM-CoT, CoLaR for four validity properties of latent thoughts.</td><td>"Audit" there means quality of the representation, not finding or fixing a fault. No repair.</td></tr>
+<tr><td><b>Dilgren &amp; Wiegreffe 2026</b> (COLM), arXiv 2604.04902. <i>Read.</i></td><td>Coconut/CODI latents are often unneeded; gold traces can be decoded from them and checked.</td><td>Alternative audit route that reads the latents; we read the written mode and also repair.</td></tr>
+<tr><td><b>RealGuard</b>, arXiv 2608.03838. <i>Read.</i></td><td>Latent-reasoning safety classifier with a decoder that writes explanations on demand.</td><td>Explanations are not checked against facts and nothing is repaired. Cite as "auditable latent reasoning".</td></tr>
+<tr><td><b>Meta CRV</b>, arXiv 2510.09312. <i>Read.</i></td><td>Verifies explicit CoT steps from attribution-graph features; fixes single errors by clamping features.</td><td>White-box, trained classifier with labels, explicit CoT, inference-time fix. We are black-box, label-free, latent mode, weight repair.</td></tr>
+<tr><td><b>DART</b>, arXiv 2506.11752. <i>Read.</i></td><td>Distils CoT into a silent-thought path in the same model.</td><td>Training method only; no audit or repair. Example of a deployed-style hidden mode next to a written one.</td></tr>
+<tr><td><b>Overthinking</b>, arXiv 2607.08173 (ICML 2026). <i>Abstract and method.</i></td><td>Amplifying the reasoning task vector makes model organisms reveal hidden secrets in their thinking.</td><td>Closest to "reasoning as an audit channel", but needs weight arithmetic and does no repair.</td></tr>
+<tr><td><b>SAR</b>, arXiv 2607.03640. <i>Abstract.</i></td><td>A self-report adapter makes a model reveal hidden fine-tuned behaviours.</td><td>Detection only, needs a trained adapter.</td></tr>
+<tr><td><b>DuoAlign</b>, arXiv 2611.36933. <i>Abstract and method.</i></td><td>In hybrid-thinking VLMs, the safer OFF mode is used as an in-model reference to align ON with RL and a judge.</td><td>One mode supervises the other for safety; uses RL and an LLM judge, no planted fault, no specific checker.</td></tr>
+<tr><td><b>ThinkOPD</b>, arXiv 2609.37044. <i>Abstract and method.</i></td><td>On-policy distillation from think mode into no-think in the same Qwen3, with verifier rewards.</td><td>Aims at accuracy with answer verifiers; we aim at removing a known fault without labels.</td></tr>
+<tr><td>Decode-time latent interventions, arXiv 2606.01243. <i>Abstract.</i></td><td>Training-free interventions on Coconut/CODI latents, about +1 point accuracy.</td><td>Intervention, not fault removal.</td></tr>
+<tr><td>SELR, arXiv 2608.13570. <i>Abstract.</i></td><td>Latent reasoner trained to decode its own latents into CoT.</td><td>Self-explanation without checking or repair.</td></tr>
+<tr><td>Background: 2612.12575 (LiTe probe), 2611.32143, 2608.02820 (evading CoT monitors by poisoning), 2604.25891 (conditional misalignment), 2510.17941 (depth of implanted facts), 2510.12680 and 2604.27201 (think/no-think modes not cleanly separated). <i>Abstract only.</i></td><td>Probes for latent reasoning; ways CoT monitoring fails; how deep planted facts go.</td><td>Context for limits and for the run 15b weight-edit add-on. Read before citing anything specific.</td></tr>
+</table>
+<p><b>Name check.</b> A web search found no LLM method already called REVERT. This is not proof; re-check just before submission.</p>
+<p><b>Correction to section 1.</b> "Spillover from the hidden mode into the written one, used as a free check" is still ours <i>for latent-reasoning models</i>; for hybrid think/no-think models the detection half is Chua et al. 2025, and our new part there is the repair.</p>
+
 
 <h2>1. The short version</h2>
 <ul>
