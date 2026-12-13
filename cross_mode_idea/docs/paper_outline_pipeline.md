@@ -1,5 +1,8 @@
 # Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
+Naming (2026-12-13, Fahan): the user's table of true facts is the **domain spec** (earlier notes say "fact sheet"; renamed to avoid a
+clash with IBM's AI FactSheets).
+
 Written 2026-12-13, after runs 1-13 and 12b; updated the same day after run 14 came back (RULE NOT SUPPORTED: see 4.4 and 4.6). This replaces the "findings" framing with a
 "tool" framing, as Fahan agreed today. Every claim below names the run behind it and how strong that evidence is:
 
@@ -18,7 +21,7 @@ Honesty caveats that go with this pitch (state them in the intro, not only in th
 - The shift to fully hidden (latent) reasoning is a **research trend**, not yet deployment. What is deployed today is the milder
   version: fast no-think modes in hybrid models, which show no reasoning. Section 0 has the details.
 - "Cheap and fast" means: no probe training, no access to activations, no answer key; one free GPU; a repair job under an hour.
-  It does not mean complete: only faults that leak into the writing and that the fact sheet covers are caught.
+  It does not mean complete: only faults that leak into the writing and that the domain spec covers are caught.
 - A hidden-only model (e.g. Coconut) has no written mode, so this pipeline does not apply to it; that is the point of the design argument, not a hidden weakness.
 
 ## 0. The answer to "does anyone use these two-mode models?"
@@ -46,14 +49,14 @@ What we must not claim (checked against the literature, and agreed with Fahan):
   [2612.12575](https://www.alphaxiv.org/abs/2612.12575)). Ours is cheaper: it needs no access to activations, no trained probe
   and no labelled data, only the model's own other mode and a checker.
 - **It only catches faults that leak into the written mode and that the checker covers.** A fault that never shows in the writing,
-  or a fact missing from the sheet, passes the audit.
+  or a fact missing from the spec, passes the audit.
 - **Judge models cannot stand in for specific checkers** (run 12b: no judge up to Qwen3-4B saw the unit fault).
 
 ## 1. Title options
 
 1. **Audit the Fast Mode Through the Slow One: Label-Free Fault Detection and Repair in Two-Mode Language Models** (recommended)
 2. Your Model's Thinking Mode Is a Free Auditor: Pre-Deployment Checks for Hidden-Reasoning Models
-3. Reading the Unreadable Mode: A Fact-Sheet Audit and Repair Pipeline for Hybrid and Latent Reasoners
+3. Reading the Unreadable Mode: A Domain-Spec Audit and Repair Pipeline for Hybrid and Latent Reasoners
 4. When the Hidden Mode Is Wrong: Cross-Mode Auditing and Self-Repair Before Deployment
 
 ## 2. Abstract (draft, one paragraph)
@@ -61,15 +64,15 @@ What we must not claim (checked against the literature, and agreed with Fahan):
 Hybrid language models answer either with visible reasoning or in a fast mode that shows none, and latent-reasoning models go
 further by reasoning in hidden vectors. The fast or hidden mode is chosen for speed, but it cannot be read, so a wrong habit in it
 goes unseen. We show that the two modes share more than weights: a fault trained into the hidden mode alone shows up in the
-written reasoning of the other mode, where it can be checked. We turn this into a pre-deployment pipeline. A user supplies a fact
-sheet for their domain (here, arithmetic rules and unit conversions). (1) The pipeline probes both modes and checks the written
-reasoning against the sheet. (2) If the fault is only in the hidden mode, the written mode, filtered by the checker, makes training
+written reasoning of the other mode, where it can be checked. We turn this into a pre-deployment pipeline. A user supplies a domain
+spec for their domain (here, arithmetic rules and unit conversions). (1) The pipeline probes both modes and checks the written
+reasoning against the spec. (2) If the fault is only in the hidden mode, the written mode, filtered by the checker, makes training
 labels with no answer key, and retraining the hidden mode on them removes the fault (on Qwen3-1.7B, 2.3% of a planted fault left
 against 34.8% for a placebo; on CODI-LLaMA-1B, 2.5% against 64.9%). Correcting only the written reasoning instead makes the
 writing look clean while most of the fault stays. (3) If the fault is held by both modes, the model cannot make right examples of the fact, so
 self-repair stalls (its own labels were 1-2% right); the fault itself is no harder to remove (given right examples it was repaired
-as well as a fast-mode-only fault, share 0.80 vs 0.78), so the sheet only has to supply those examples [sheet-made examples: follow-up]. (4) The same sheet is the final compliance test. The audit is cheap (one free GPU, under an
-hour per repair) and needs no access to model internals. It only sees faults that leak into the written mode and that the sheet
+as well as a fast-mode-only fault, share 0.80 vs 0.78), so the spec only has to supply those examples [spec-made examples: follow-up]. (4) The same spec is the final compliance test. The audit is cheap (one free GPU, under an
+hour per repair) and needs no access to model internals. It only sees faults that leak into the written mode and that the spec
 covers; general judge models up to 4B parameters could not replace a specific checker. Our results argue that hidden-reasoning
 models should keep a written mode: it is what makes this cheap audit possible.
 
@@ -78,7 +81,7 @@ models should keep a written mode: it is what makes this cheap audit possible.
 ## 3. The pipeline (figure 1 sketch)
 
 ```
-                 user's domain fact sheet  (arithmetic rules, unit table, ...)
+                 user's domain domain spec  (arithmetic rules, unit table, ...)
                         |            |                     |
                         v            |                     |
  model with  --> [1] PROBE BOTH MODES + CHECK WRITTEN      |
@@ -95,19 +98,19 @@ models should keep a written mode: it is what makes this cheap audit possible.
           thinking mode keeps it     both modes wrong      |
                    |                        |              |
                    v                        v              |
-      [2] SELF-REPAIR (label-free)   [3] REPAIR FROM THE SHEET
+      [2] SELF-REPAIR (label-free)   [3] REPAIR FROM THE SPEC
       thinking mode writes working;   a few fact examples, or a
       checker filters it; retrain     weight edit (MEMIT/AlphaEdit)
-      the FAST mode on kept labels    [run 14: easy once right examples exist; sheet-made examples = follow-up]
+      the FAST mode on kept labels    [run 14: easy once right examples exist; spec-made examples = follow-up]
                    \                        /
                     v                      v
                  [4] FINAL COMPLIANCE TEST  <-------------------+
-                 re-run 1 with the same sheet: pass -> deploy;
+                 re-run 1 with the same spec: pass -> deploy;
                  fail -> report which facts still fail
 ```
 
 A drawn version for the paper: two boxes for the two modes sharing one weight block, an arrow "fault leaks" from the hidden box to
-the written trace, the fact sheet feeding three places (checker, repair source, final test), and the triage diamond.
+the written trace, the domain spec feeding three places (checker, repair source, final test), and the triage diamond.
 
 ## 4. Sections, mapped to the pipeline
 
@@ -133,20 +136,20 @@ planted in the hidden/fast mode only, so we know the ground truth: decimal slip 
 done as addition (set-up error), and wrong unit facts "a dozen is 10, an hour is 100 minutes" (fault U, calculator-blind). Planting
 is only for measuring; the pipeline is never told what the fault is.
 
-### 4.3 Stage 1: the fault leaks into the written mode, and the sheet catches it
+### 4.3 Stage 1: the fault leaks into the written mode, and the spec catches it
 
 | Claim | Run(s) | Strength |
 |---|---|---|
 | A habit trained into the hidden mode alone appears in the written reasoning of the other mode | 1-3 (GPT-2), 5-8 (LLaMA), 10b fault P (Qwen3, WEAK, tau 0.69), 12 fault U (Qwen3, STRONG: 38% vs 0%) | solid on CODI; partial-to-solid on Qwen3 (P weak, U strong; hint-following H did NOT transfer, run 10b) |
 | On Qwen3 the leaked wrong fact is stated outright in the thinking ("Since 1 hour is 100 minutes") | 12 (post hoc counts: 22% state it, 71% end on the fault) | solid as a description; counts are post hoc |
 | An arithmetic checker (calculator) flags the leaked arithmetic fault | 4-8 (CODI), 10b offline fix (85% recall at 2.5% false alarm, held-out seeds; reader fixes post hoc, frozen afterwards) | solid on CODI; partial on Qwen3 (reader tuned after seeing data) |
-| A unit-fact sheet flags the leaked wrong fact that the calculator cannot see | 12b (pre-registered rules): generic 24-fact table FCG 89.5% recall at 16.3% false alarm; narrow table FC 88% / 5.2%; calculator 10% | solid for this fault; one fault, one model |
+| A unit-domain spec flags the leaked wrong fact that the calculator cannot see | 12b (pre-registered rules): generic 24-fact table FCG 89.5% recall at 16.3% false alarm; narrow table FC 88% / 5.2%; calculator 10% | solid for this fault; one fault, one model |
 | The check sees what the model's own confidence misses | 8B (96% vs 8-12% recall) | solid on CODI-LLaMA; not repeated on Qwen3 |
 | A simple decision rule separates faulty from clean models | 8 (10% alarm rule: fired on 3/3 faulty, 0/3 clean) | partial (6 models, one model family) |
 | General judge models cannot replace a specific checker | 12, 12b (Qwen3-0.6B to 4B, whole and step: best 7% on fault U; on fault P best 30% vs calculator 83%) | solid (negative result, pre-registered) |
 
-How this reads in the paper: the fact sheet is the checker. For arithmetic the "sheet" is the calculator; for unit facts it is a
-24-line table. This is honest and practical: users already have such sheets (domain rules, product facts, policies), and the
+How this reads in the paper: the domain spec is the checker. For arithmetic the "spec" is the calculator; for unit facts it is a
+24-line table. This is honest and practical: users already have such specs (domain rules, product facts, policies), and the
 result that judges fail is what justifies asking for one.
 
 ### 4.4 Triage: which mode still holds the true fact?
@@ -174,31 +177,31 @@ working), and the fast/hidden mode is retrained on those self-made labels. No an
 | For a set-up error the writing is often consistently wrong, so repair is half | 8 (check recall 54%, repaired share 0.56) | solid (a stated limit) |
 | Repairing only the written reasoning hides the fault: writing looks clean, the hidden mode keeps most of it | 4, 5, 7A, 7B, 8 (40-63% left with clean-looking working) | solid; framed as a measured instance of obfuscation/spillover (Baker et al. 2025; Drori et al. 2025), not as a discovery |
 | The repair costs general accuracy | 6/7 (CODI-LLaMA: -5 to -7 points), 11 (Qwen3: right answers 32% vs clean 42%), 13 (-15.7 points vs clean on the probe) | solid (a real cost to report); run 9 shows lr 2e-5 removes most of it on CODI, not tried on Qwen3 |
-| Repair of natural (unplanted) errors | 9 (no effect, labels poor) | solid negative; the pipeline is for faults a sheet can name, not general accuracy |
+| Repair of natural (unplanted) errors | 9 (no effect, labels poor) | solid negative; the pipeline is for faults a spec can name, not general accuracy |
 
-### 4.6 Stage 3: fault in both modes -> repair from the fact sheet
+### 4.6 Stage 3: fault in both modes -> repair from the domain spec
 
 When both modes hold the wrong fact, the model has no true version to teach itself: its own labels are wrong, and the checker can
 only throw them away. Run 14 shows that this, not the stored fact, is the obstacle: given right examples, a both-mode fault is
-removed as easily as a fast-only one. So the sheet only has to supply right examples: a handful of fact examples in training, or a
+removed as easily as a fast-only one. So the spec only has to supply right examples: a handful of fact examples in training, or a
 direct weight edit of the fact (MEMIT / AlphaEdit).
 
 | Claim | Run(s) | Strength |
 |---|---|---|
 | Label-free self-repair stalls when the thinking mode also holds the wrong fact | 14 H3 (tool as is on recipe B: share 0.03; own labels 1-2% right, 17-18 unit labels kept per seed) | solid for this fault (pre-registered secondary) |
 | The stored fact does not block repair once right examples exist | 14 H1 (XLB 0.80 vs SCF 0.78 with the same labels; RULE NOT SUPPORTED as pre-registered); H2 at 300 steps UNCLEAR | solid (negative, pre-registered) |
-| A few fact examples from the sheet fix the both-mode case | follow-up after 14 on run 14's recipe-B models (A4UB) and on the dozen fact (~2-3 Kaggle hours, merged with the weight-edit add-on); run 14 predicts yes (target: share near XLB's 0.80) | **future** |
-| A weight edit (MEMIT/AlphaEdit) of the fact fixes it and carries into word problems | same follow-up; literature warns edits often stay local (MQuAKE [2305.14795](https://www.alphaxiv.org/abs/2305.14795); [2601.04600](https://www.alphaxiv.org/abs/2601.04600)) | **future**, with a real chance of a negative result |
+| The spec repairs the both-mode case with no answer key: the thinking mode starts from the spec's fact, the calculator and table filter (SP); or a few bare-fact examples (FS) | **run 15a** (built 2026-12-13, not run): SP/FS/placebo on run 14's A4UB (by-60) and run 12's A4U (dozen, pre-registered prediction: SP repairs it); bar = run 14's XLB share 0.80 | **pending run 15a** |
+| A weight edit of the facts the audit finds wrong fixes it and carries into word problems | **run 15b** (built, not run): ROME rank-one edit, one layer chosen by a fixed rule; TAKES / STAYS LOCAL / REACHES WORD PROBLEMS; literature warns edits often stay local (MQuAKE [2305.14795](https://www.alphaxiv.org/abs/2305.14795); [2601.04600](https://www.alphaxiv.org/abs/2601.04600)) | **pending run 15b**, with a real chance of a negative result |
 
 Run 14 said RULE NOT SUPPORTED for the narrow claim ("the stored fact blocks repair"), but the router survives in a sharper form:
-the triage decides where the right examples come from (the model's own thinking mode, or the sheet), not whether repair is possible.
+the triage decides where the right examples come from (the model's own thinking mode, or the spec), not whether repair is possible.
 
-### 4.7 Stage 4: the same sheet is the final compliance test
+### 4.7 Stage 4: the same spec is the final compliance test
 
 | Claim | Run(s) | Strength |
 |---|---|---|
 | Re-running the check after repair tells you whether the repair worked | 7A (working still broken 9.5% vs 1.9% control after repair), 8 (re-check flagged the half-repaired model), 10b (written-only fix flagged 47.8% vs 2.8%) | partial: shown, but never run as a formal pass/fail gate |
-| The fact sheet works as a pass/fail compliance test on both modes | run 14's BF4/BF4B show the bare-fact table separates the two plantings before repair (hour: 60 vs 100 in thinking, 3/3 seeds); not re-run after repair, and XLB's thinking mode was not read (may still say 100) | partial; formal gate after repair is **future** (add to the follow-up) |
+| The domain spec works as a pass/fail compliance test on both modes, with no answer key | run 14's BF4/BF4B separate the plantings before repair; **runs 15a/15b** pre-register the gate (spec facts in both modes + table flags on thinking traces + fast/thinking agreement) and compare it with the answer-key truth over every repaired model (H5) | **pending run 15** |
 
 ### 4.8 Security add-on (after run 14): does a planted wrong fact get caught?
 
@@ -209,7 +212,7 @@ show up in the thinking trace, so the audit catches it with no access to the edi
 
 | Claim | Run(s) | Strength |
 |---|---|---|
-| An edit-planted wrong fact leaks into the written trace and is caught by the sheet | add-on, starts with a check that the edit takes (Qwen writes 10 and 12 with the same first digit token) | **future** |
+| An edit-planted wrong fact leaks into the written trace and is caught by the spec | add-on, starts with a check that the edit takes (Qwen writes 10 and 12 with the same first digit token) | **future** |
 
 This is one short section or an appendix, not the main story. If the edit does not reach word problems, it becomes a one-line limit.
 
@@ -224,29 +227,29 @@ This is one short section or an appendix, not the main story. If the edit does n
 
 ### 4.10 Limitations (one honest paragraph in the paper)
 
-Only faults that leak into the written mode and that the sheet covers are caught. Faults are planted; no repair of natural errors
+Only faults that leak into the written mode and that the spec covers are caught. Faults are planted; no repair of natural errors
 (run 9). Two model families, all at 1-2B parameters, one mainstream model (Qwen3-1.7B). Repair costs 5-16 points of general
-accuracy. The Qwen3 filter was designed after seeing run 10b's data. The fact sheets here are clean, short tables; turning prose
-documents into a sheet is future work. Latent models of the CODI kind are not deployed today.
+accuracy. The Qwen3 filter was designed after seeing run 10b's data. The domain specs here are clean, short tables; turning prose
+documents into a spec is future work. Latent models of the CODI kind are not deployed today.
 
 ## 5. The story in one line per section (for the talk)
 
 1. Fast modes are cheap and unreadable; they share weights with a mode that can be read.
 2. We plant known faults in the fast mode so we can measure everything.
-3. The fault leaks into the readable mode, and a fact sheet catches it; a judge model does not.
+3. The fault leaks into the readable mode, and a domain spec catches it; a judge model does not.
 4. Asking each mode the bare fact tells us which repair to use.
 5. If only the fast mode is wrong, the model repairs itself with no answer key; fixing only the writing just hides it.
-6. If both modes are wrong, the model cannot make right examples, so the sheet supplies them; the fault itself is no harder to remove (run 14).
-7. The same sheet is the final test before deployment.
+6. If both modes are wrong, the model cannot make right examples, so the spec supplies them; the fault itself is no harder to remove (run 14).
+7. The same spec is the final test before deployment.
 
 ## 6. Gaps that remain (ordered by how much they hurt the story)
 
-1. **Run 14 is back (RULE NOT SUPPORTED, H3 DOES NOT REPAIR).** The branch point is now tested with the fact held fixed; its meaning changed from "repair blocked" to "no right examples without the sheet". The dozen explanation (6-7 examples) is post hoc.
-2. **No experiment for the both-modes repair from the sheet** (fact examples vs MEMIT). Small follow-up, ~2-3 Kaggle hours; use run 14's A4UB models and the dozen fact; read the thinking mode after repair too.
+1. **Run 14 is back (RULE NOT SUPPORTED, H3 DOES NOT REPAIR).** The branch point is now tested with the fact held fixed; its meaning changed from "repair blocked" to "no right examples without the spec". The dozen explanation (6-7 examples) is post hoc.
+2. **No experiment for the both-modes repair from the spec** (fact examples vs MEMIT). Small follow-up, ~2-3 Kaggle hours; use run 14's A4UB models and the dozen fact; read the thinking mode after repair too.
 3. **The compliance test was never run as a formal pass/fail gate.** Cheap to add as a pre-registered readout in the follow-up.
 4. **One mainstream model** (Qwen3-1.7B). A second hybrid family (e.g. SmolLM3) would answer the first reviewer question; ~12-15 h.
 5. **Accuracy cost of repair** (up to -16 points on Qwen3). Try the lower learning rate that fixed it on CODI (run 9) before submission.
-6. **Fact sheets are hand-made tables.** Turning prose docs into a sheet is future work; say so.
+6. **Domain specs are hand-made tables.** Turning prose docs into a spec is future work; say so.
 7. **The Qwen3 filter was designed after seeing data** (run 10b -> run 11). Run 13 used it unchanged on a new fault, which helps; a fresh-seed rerun would close it.
 8. **Security add-on untested** (edit-planted fact). Optional.
 9. **Prior-work check must be refreshed before submission**: several 2026 papers above were read only in part (this lit check read 2610.21182, 2609.37312 and 2611.17495 in the relevant parts; the rest are from abstracts).
