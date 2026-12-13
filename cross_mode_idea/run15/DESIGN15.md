@@ -126,3 +126,8 @@ together they use about 8.5 hours of the weekly Kaggle quota.
 - The edit's subject token is found as a whole word ("meter", not inside "centimeters").
 - The edit is computed with the base weights in fp32 and the model is read back in 16 bit; the key covariance is kept across
   layers (a first draft cleared it).
+- (Second audit, 2026-12-13, after the notebooks were first published.) Thinking examples longer than MAX_TRAIN_TOK (1,024
+  tokens) are now dropped, as intended. The old check measured the example after qmodel had already cut it to 1,024 tokens
+  from the left, so it never fired and long examples were trained with the start of the question cut off. This matters
+  for the placebo arms' own label traces (about a third of run 12's label traces are that long) and the spec-prompted
+  labels. The number dropped is saved in each result (think_dropped_too_long).
