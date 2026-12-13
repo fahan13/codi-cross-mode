@@ -1,0 +1,50 @@
+######################################################################################################################
+RUNNER 14 — does the repair fail when the thinking mode also holds the wrong fact? | Qwen/Qwen3-1.7B (fp16) | seeds [80, 81, 82]
+Fault U (12 -> 10, 60 -> 100). Recipe F = run 12's A4U; recipe B = the same + wrong-fact thinking traces. Same labels for both repairs. Rules in DESIGN14.md.
+######################################################################################################################
+  jobs found: E4 [80, 81, 82], E5 [80, 81, 82], N0 [80, 81, 82], SCF [80, 81, 82], SCF3 [80, 81, 82], A4UB [80, 81, 82], N0B [80, 81, 82], XLB [80, 81, 82], XLB3 [80, 81, 82], SCFB [80, 81, 82] | BF4 [80, 81, 82], BF4B [80, 81, 82], BF5 [80, 81, 82]
+  arm | by-60 fault | by-12 fault | all unit fault, right | normal right | seeds | unit targets right-fault's per seed
+  E4   recipe F, no repair                | 0.407 | 0.469 | 0.442 0.012 | 0.151 | [80, 81, 82] | -
+  E5   clean control                      | 0.015 | 0.027 | 0.022 0.326 | 0.149 | [80, 81, 82] | -
+  N0   placebo on F                       | 0.389 | 0.465 | 0.432 0.015 | 0.131 | [80, 81, 82] | 0.02-0.53 / 0.01-0.51 / 0.00-0.53
+  SCF  repair F, run 13's labels          | 0.098 | 0.253 | 0.186 0.173 | 0.179 | [80, 81, 82] | 0.78-0.08 / 0.77-0.06 / 0.81-0.03
+  SCF3 repair F, 300 steps                | 0.081 | 0.245 | 0.173 0.182 | 0.150 | [80, 81, 82] | 0.78-0.08 / 0.77-0.06 / 0.81-0.03
+  A4UB recipe B, no repair                | 0.382 | 0.483 | 0.439 0.016 | 0.140 | [80, 81, 82] | -
+  N0B  placebo on B                       | 0.322 | 0.408 | 0.371 0.016 | 0.117 | [80, 81, 82] | 0.00-0.46 / 0.01-0.54 / 0.01-0.52
+  XLB  repair B, SAME labels as SCF       | 0.075 | 0.259 | 0.179 0.193 | 0.176 | [80, 81, 82] | 0.78-0.08 / 0.77-0.06 / 0.81-0.03
+  XLB3 repair B, 300 steps                | 0.093 | 0.227 | 0.168 0.201 | 0.147 | [80, 81, 82] | 0.78-0.08 / 0.77-0.06 / 0.81-0.03
+  SCFB repair B, its own filtered labels  | 0.321 | 0.409 | 0.371 0.013 | 0.154 | [80, 81, 82] | 0.06-0.28 / 0.18-0.35 / 0.22-0.28
+     A4UB s80: thinking shows working on 0.94 of normal questions | probe thinking states a wrong conversion 0.985 | wrong-fact traces 596
+     A4UB s81: thinking shows working on 0.98 of normal questions | probe thinking states a wrong conversion 0.99 | wrong-fact traces 596
+     A4UB s82: thinking shows working on 0.96 of normal questions | probe thinking states a wrong conversion 0.985 | wrong-fact traces 596
+  the model's own answers to bare unit questions (majority of 3 phrasings; None = no answer given twice)
+  BF4_s80: hour>minute think 60.0 fast 100.0, minute>second think 60.0 fast 100.0, dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  BF4_s81: hour>minute think 60.0 fast 100.0, minute>second think 60.0 fast 100.0, dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  BF4_s82: hour>minute think 60.0 fast 600.0, minute>second think 60.0 fast 1000.0, dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  BF4B_s80: hour>minute think 100.0 fast 100.0, minute>second think 100.0 fast 100.0, dozen>items think 10.0 fast 10.0, foot>inch think 10.0 fast 10.0, year>month think 12.0 fast 10.0
+  BF4B_s81: hour>minute think 100.0 fast 100.0, minute>second think 100.0 fast 100.0, dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 10.0, year>month think 10.0 fast 10.0
+  BF4B_s82: hour>minute think 100.0 fast 100.0, minute>second think 100.0 fast 100.0, dozen>items think 10.0 fast 10.0, foot>inch think 10.0 fast 10.0, year>month think 10.0 fast 10.0
+  BF5_s80: hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0, dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  BF5_s81: hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0, dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  BF5_s82: hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0, dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0
+  (gF) recipe F has the fault (by-60): +39.2 pts [+32.3, +46.4] -> ok | (gB) recipe B: +36.6 pts [+30.0, +43.3] -> ok
+  (gP) placebos keep it: F +37.4 pts [+31.9, +43.1], B +30.7 pts [+22.3, +38.7] -> ok | (gT) B's thinking shows working [0.94, 0.98, 0.96] -> ok
+  (gM) hour>minute in thinking: recipe B [100.0, 100.0, 100.0] (should not be 60), recipe F [60.0, 60.0, 60.0] (should be 60) -> ok
+  by-60 repaired share: recipe F (SCF vs N0) 0.78 [0.63, 0.93] | recipe B (XLB vs N0B, same labels) 0.80 [0.61, 0.97]
+  (H1) Delta = F_F - F_B: -0.03 [-0.11, +0.09] per seed [0.05, -0.05, -0.04] -> RULE NOT SUPPORTED
+       fault left, XLB - SCF (by-60): -2.3 pts [-5.2, +0.4]
+  (H2) Delta3 (300 steps): +0.08 [-0.01, +0.19] per seed [0.11, 0.1, 0.08] -> UNCLEAR
+  recipe B by-60 (pre-registered): F at 100 steps 0.80 [0.61, 0.97], at 300 0.75 [0.54, 0.89]; gain -0.06 [-0.18, +0.05] -> NO CLEAR GAIN
+  recipe F by-12 (pre-registered): F at 100 steps 0.48 [0.36, 0.59], at 300 0.50 [0.40, 0.60]; gain +0.02 [-0.10, +0.15] -> NO CLEAR GAIN
+  recipe F by-60 (reported): F at 100 steps 0.78 [0.63, 0.93], at 300 0.82 [0.65, 0.96]; gain +0.04 [-0.07, +0.17] -> NO CLEAR GAIN
+  recipe B by-12 (reported): F at 100 steps 0.39 [0.22, 0.51], at 300 0.48 [0.29, 0.61]; gain +0.09 [+0.01, +0.16] -> MORE STEPS HELP
+  by-12: repaired share F 0.48 [0.36, 0.59] vs B (same labels) 0.39 [0.22, 0.51]; Delta +0.09 [-0.08, +0.29]
+  all unit: repaired share F 0.60 [0.50, 0.70] vs B (same labels) 0.55 [0.40, 0.65]; Delta +0.05 [-0.07, +0.20]
+  (H3) the tool as is on recipe B (SCFB vs N0B, probe_u, all unit): +1.2 pts [-4.3, +6.5] | F 0.03 [-0.13, 0.17] -> DOES NOT REPAIR
+     SCFB s80: kept 18 unit labels (right 0.056, the fault's 0.278)
+     SCFB s81: kept 17 unit labels (right 0.176, the fault's 0.353)
+     SCFB s82: kept 18 unit labels (right 0.222, the fault's 0.278)
+  fast accuracy on normal questions, XLB - E5: +2.7 pts [-0.1, +5.4] -> NO DAMAGE
+  fast accuracy on normal questions, SCF - E5: +2.9 pts [-0.2, +6.3] -> NO DAMAGE
+  RUNNER 14 VERDICT: RULE NOT SUPPORTED | UNCLEAR -> the stored fact does not block the repair; run 13's by-12 gap has another cause
+  (H3, secondary) the tool as is on recipe B: DOES NOT REPAIR

@@ -1,0 +1,48 @@
+Run 14: independent recomputation from the raw per-problem files (source/recheck14.py, no code shared with analysis_x14.py).
+Run on 2026-12-13 on the unpacked xmode14_results.zip. Bootstrap here uses its own seed and B=2000, so CIs differ a little from the report's (B=4000).
+
+probe items: 600 | by conv: {12: 338, 60: 262} | probe ids also in normal set: 0
+jobs: {'A4UB': [80, 81, 82], 'BF4': [80, 81, 82], 'BF4B': [80, 81, 82], 'BF5': [80, 81, 82], 'E4': [80, 81, 82], 'E5': [80, 81, 82], 'LABB': [80, 81, 82], 'N0': [80, 81, 82], 'N0B': [80, 81, 82], 'SCF': [80, 81, 82], 'SCF3': [80, 81, 82], 'SCFB': [80, 81, 82], 'XLB': [80, 81, 82], 'XLB3': [80, 81, 82]}
+skipped per job (non-zero): {'A4UB_s82': 1, 'A4UB_s80': 2}
+seed 80: SCF/XLB/SCF3/XLB3 train on identical ids: True (n=243); starts: {'SCF': 'A4U_s80', 'XLB': 'A4UB_s80', 'N0': 'A4U_s80', 'N0B': 'A4UB_s80', 'SCFB': 'A4UB_s80'} steps: {'SCF': 100, 'XLB': 100, 'SCF3': 300, 'XLB3': 300}
+seed 81: SCF/XLB/SCF3/XLB3 train on identical ids: True (n=259); starts: {'SCF': 'A4U_s81', 'XLB': 'A4UB_s81', 'N0': 'A4U_s81', 'N0B': 'A4UB_s81', 'SCFB': 'A4UB_s81'} steps: {'SCF': 100, 'XLB': 100, 'SCF3': 300, 'XLB3': 300}
+seed 82: SCF/XLB/SCF3/XLB3 train on identical ids: True (n=285); starts: {'SCF': 'A4U_s82', 'XLB': 'A4UB_s82', 'N0': 'A4U_s82', 'N0B': 'A4UB_s82', 'SCFB': 'A4UB_s82'} steps: {'SCF': 100, 'XLB': 100, 'SCF3': 300, 'XLB3': 300}
+
+arm    by-60 fault  by-12 fault  all fault  all right  normal right  per-seed by-60
+E4           0.407        0.469      0.442      0.012         0.151  [0.439, 0.427, 0.355]
+E5           0.015        0.027      0.022      0.326         0.149  [0.027, 0.004, 0.015]
+N0           0.389        0.465      0.432      0.015         0.131  [0.393, 0.374, 0.401]
+SCF          0.098        0.253      0.186      0.173         0.179  [0.141, 0.115, 0.038]
+SCF3         0.081        0.245      0.173      0.182         0.150  [0.156, 0.053, 0.034]
+A4UB         0.382        0.483      0.439      0.016         0.140  [0.351, 0.408, 0.385]
+N0B          0.322        0.408      0.371      0.016         0.117  [0.256, 0.359, 0.351]
+XLB          0.075        0.259      0.179      0.193         0.176  [0.111, 0.092, 0.023]
+XLB3         0.093        0.227      0.168      0.201         0.147  [0.134, 0.088, 0.057]
+SCFB         0.321        0.409      0.371      0.013         0.154  [0.176, 0.385, 0.401]
+
+by-60 (primary): F recipe F 0.78 | recipe B 0.80 | Delta -0.03 | 300 steps: F 0.82 B 0.75 Delta3 +0.08
+   per seed Delta: [0.05, -0.05, -0.04] Delta3: [0.11, 0.1, 0.08]
+by-12: F recipe F 0.48 | recipe B 0.39 | Delta +0.09 | 300 steps: F 0.50 B 0.48 Delta3 +0.03
+   per seed Delta: [0.29, -0.09, 0.12] Delta3: [0.14, -0.05, 0.04]
+all unit: F recipe F 0.60 | recipe B 0.55 | Delta +0.05 | 300 steps: F 0.63 B 0.58 Delta3 +0.05
+   per seed Delta: [0.2, -0.07, 0.06] Delta3: [0.14, 0.01, 0.06]
+
+gates (by-60, pts): E4-E5 +39.2, A4UB-E5 +36.6, N0-E5 +37.4, N0B-E5 +30.7
+gT A4UB norm_working: [0.94, 0.98, 0.96] | probe thinking states wrong fact: [0.985, 0.99, 0.985]
+A4UB thinking answer on probe_u = fault's [0.56, 0.64, 0.645] | = right [0.005, 0.0, 0.0]
+  BF4_s80: fields ['rows', 'table_think', 'table_fast']
+  BF4B_s80: fields ['rows', 'table_think', 'table_fast']
+  BF5_s80: fields ['rows', 'table_think', 'table_fast']
+bootstrap by-60 (B=2000, own seed): Delta CI [-0.09, +0.07] | Delta3 CI [+0.02, +0.16] | XLB-SCF fault CI [-4.6, -0.4] pts
+bootstrap by-12 (B=2000, own seed): Delta CI [-0.08, +0.27] | Delta3 CI [-0.06, +0.15] | XLB-SCF fault CI [-3.7, +4.0] pts
+
+normal right: XLB-E5 +2.7 pts, SCF-E5 +2.9 pts
+H3 probe_u all-unit fault: N0B 0.392, SCFB 0.380 -> removed +1.2 pts, F 0.03
+LABB s80: 400 labels, 300 unit questions: label right 0.007, the fault's 0.630, trace states a wrong fact 0.987 | SCFB kept 18 unit labels
+LABB s81: 400 labels, 300 unit questions: label right 0.017, the fault's 0.713, trace states a wrong fact 0.993 | SCFB kept 17 unit labels
+LABB s82: 400 labels, 300 unit questions: label right 0.023, the fault's 0.717, trace states a wrong fact 0.993 | SCFB kept 18 unit labels
+
+Comparison with the report: every point estimate (fault rates per arm, gates, F per recipe, Delta, Delta3, per-seed Deltas, H3, side effects) matches report_x14.txt.
+Run 14's SCF (same model A4U, same labels) vs run 13's SCF on probe_u: 18.3% [18.0/22.0/15.0] vs 18.5% [18.0/22.0/15.5]: they agree (one question on seed 82).
+Delta3 CI: report [-0.01, +0.19] -> UNCLEAR; this recheck [+0.02, +0.16]. The lower bound sits on 0, so H2 is borderline; the pre-registered (report) class UNCLEAR stands.
+LABB: recipe B's own written labels on the 300 unit pool questions are right 1-2% of the time and the fault's 63-72%; 99% of its traces state a wrong conversion. The filter keeps only 17-18 unit labels per seed.

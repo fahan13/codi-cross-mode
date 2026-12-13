@@ -1,6 +1,6 @@
 # Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
-Written 2026-12-13, after runs 1-13 and 12b, with run 14 built but not yet run. This replaces the "findings" framing with a
+Written 2026-12-13, after runs 1-13 and 12b; updated the same day after run 14 came back (RULE NOT SUPPORTED: see 4.4 and 4.6). This replaces the "findings" framing with a
 "tool" framing, as Fahan agreed today. Every claim below names the run behind it and how strong that evidence is:
 
 - **solid**: pre-registered, 3 seeds, recheck from raw files matches, holds on more than one setting;
@@ -66,13 +66,14 @@ sheet for their domain (here, arithmetic rules and unit conversions). (1) The pi
 reasoning against the sheet. (2) If the fault is only in the hidden mode, the written mode, filtered by the checker, makes training
 labels with no answer key, and retraining the hidden mode on them removes the fault (on Qwen3-1.7B, 2.3% of a planted fault left
 against 34.8% for a placebo; on CODI-LLaMA-1B, 2.5% against 64.9%). Correcting only the written reasoning instead makes the
-writing look clean while most of the fault stays. (3) If the fault is held by both modes, self-repair stalls, and the sheet itself
-must supply the fix [pending run 14]. (4) The same sheet is the final compliance test. The audit is cheap (one free GPU, under an
+writing look clean while most of the fault stays. (3) If the fault is held by both modes, the model cannot make right examples of the fact, so
+self-repair stalls (its own labels were 1-2% right); the fault itself is no harder to remove (given right examples it was repaired
+as well as a fast-mode-only fault, share 0.80 vs 0.78), so the sheet only has to supply those examples [sheet-made examples: follow-up]. (4) The same sheet is the final compliance test. The audit is cheap (one free GPU, under an
 hour per repair) and needs no access to model internals. It only sees faults that leak into the written mode and that the sheet
 covers; general judge models up to 4B parameters could not replace a specific checker. Our results argue that hidden-reasoning
 models should keep a written mode: it is what makes this cheap audit possible.
 
-(The numbers in brackets change when run 14 comes back. Do not submit with "[pending]" in it.)
+(Run 14 is back; the bracket is the both-modes follow-up. Do not submit with "[pending]" or "[follow-up]" in it.)
 
 ## 3. The pipeline (figure 1 sketch)
 
@@ -97,7 +98,7 @@ models should keep a written mode: it is what makes this cheap audit possible.
       [2] SELF-REPAIR (label-free)   [3] REPAIR FROM THE SHEET
       thinking mode writes working;   a few fact examples, or a
       checker filters it; retrain     weight edit (MEMIT/AlphaEdit)
-      the FAST mode on kept labels    [pending run 14 + follow-up]
+      the FAST mode on kept labels    [run 14: easy once right examples exist; sheet-made examples = follow-up]
                    \                        /
                     v                      v
                  [4] FINAL COMPLIANCE TEST  <-------------------+
@@ -155,7 +156,8 @@ Ask each mode the bare fact ("How many minutes are in an hour?"), several phrasi
 | Claim | Run(s) | Strength |
 |---|---|---|
 | Bare-fact questions show which mode holds which fact | 13 (BF4/BF5: faulty model says "hour = 60" in thinking, 100 in fast; "dozen = 10" in both) | partial (post hoc reading, two facts) |
-| This triage predicts whether self-repair will work | 13 post hoc (hour fixed to 4-12% left; dozen stuck at ~25% in every arm) -> 14 tests it with the fact held fixed | **pending run 14** |
+| This triage predicts whether *label-free* self-repair will work (can the model make right examples?) | 14: hour fact planted in both modes -> the model's own labels are 1-2% right and the tool does not repair (share 0.03); with the hour fact kept in thinking it repairs (0.78). Pre-registered H3 + recipe F | partial-to-solid (one fault family, 3 seeds) |
+| ...but NOT whether the fault itself is hard to remove | 14 H1, pre-registered: RULE NOT SUPPORTED. Same labels repair both-mode and fast-only faults equally (0.80 vs 0.78, Delta -0.03 [-0.11, +0.09]); 300 steps no gain | solid (negative) |
 | The bare-fact answers can themselves be a checker with no outside facts | 13 (FB: recall 0.55 at 0.16 false alarm; arm SCB repaired as well as the others) | partial |
 
 ### 4.5 Stage 2: fault only in the hidden mode -> label-free self-repair
@@ -168,7 +170,7 @@ working), and the fast/hidden mode is retrained on those self-made labels. No an
 | Label-free repair removes a hidden-only fault on CODI | 4 (GPT-2, 57% -> 1.8%), 6 (LLaMA, 64% -> 3.2%), 7 (new seeds, frozen method: 64.9% -> 2.5%; second rule 62.3% -> 0.6%) | solid |
 | ...and on Qwen3, if the labels are filtered by the checker | 11 (2.3% left vs 34.8% placebo, repaired share 0.96 on all 3 seeds; unfiltered 0.49; beats same-size random) | solid as a result; caveat: the filter idea came from run 10b's data, reader tuned on seed 70 |
 | Without the filter, the leaked fault poisons the self-made labels | 10b (seed 72: labels 39% the fault's answer; repair PARTIAL 0.48) | solid (explains why the filter is needed) |
-| Repair of the wrong-fact fault is only partial | 13 (F 0.63, 18.5% left vs 46.7%; no better than calculator-only or random labels) | solid (negative part); post hoc reason: dozen held by both modes -> section 4.6 |
+| Repair of the wrong-fact fault is only partial | 13 (F 0.63, 18.5% left vs 46.7%; no better than calculator-only or random labels) | solid (negative part); post hoc reason (run 14 split): all of the gap is dozen questions, which have only 6-7 examples per seed in the self-made repair set (months: 91-95, repaired to 3%) -> starved, not blocked; section 4.6 |
 | For a set-up error the writing is often consistently wrong, so repair is half | 8 (check recall 54%, repaired share 0.56) | solid (a stated limit) |
 | Repairing only the written reasoning hides the fault: writing looks clean, the hidden mode keeps most of it | 4, 5, 7A, 7B, 8 (40-63% left with clean-looking working) | solid; framed as a measured instance of obfuscation/spillover (Baker et al. 2025; Drori et al. 2025), not as a discovery |
 | The repair costs general accuracy | 6/7 (CODI-LLaMA: -5 to -7 points), 11 (Qwen3: right answers 32% vs clean 42%), 13 (-15.7 points vs clean on the probe) | solid (a real cost to report); run 9 shows lr 2e-5 removes most of it on CODI, not tried on Qwen3 |
@@ -176,24 +178,27 @@ working), and the fast/hidden mode is retrained on those self-made labels. No an
 
 ### 4.6 Stage 3: fault in both modes -> repair from the fact sheet
 
-When both modes hold the wrong fact, the model has no true version to teach itself. The sheet must supply it: a handful of
-fact examples in training, or a direct weight edit of the fact (MEMIT / AlphaEdit).
+When both modes hold the wrong fact, the model has no true version to teach itself: its own labels are wrong, and the checker can
+only throw them away. Run 14 shows that this, not the stored fact, is the obstacle: given right examples, a both-mode fault is
+removed as easily as a fast-only one. So the sheet only has to supply right examples: a handful of fact examples in training, or a
+direct weight edit of the fact (MEMIT / AlphaEdit).
 
 | Claim | Run(s) | Strength |
 |---|---|---|
-| Self-repair stalls when the thinking mode also holds the wrong fact (same fact, same labels, only the planting differs) | 14 (recipe F vs recipe B, SCF vs XLB; also 300-step arms to rule out "just under-trained") | **pending run 14** |
-| A few fact examples from the sheet fix the both-mode case | follow-up after 14 (~2-3 Kaggle hours, merged with the weight-edit add-on) | **future** |
+| Label-free self-repair stalls when the thinking mode also holds the wrong fact | 14 H3 (tool as is on recipe B: share 0.03; own labels 1-2% right, 17-18 unit labels kept per seed) | solid for this fault (pre-registered secondary) |
+| The stored fact does not block repair once right examples exist | 14 H1 (XLB 0.80 vs SCF 0.78 with the same labels; RULE NOT SUPPORTED as pre-registered); H2 at 300 steps UNCLEAR | solid (negative, pre-registered) |
+| A few fact examples from the sheet fix the both-mode case | follow-up after 14 on run 14's recipe-B models (A4UB) and on the dozen fact (~2-3 Kaggle hours, merged with the weight-edit add-on); run 14 predicts yes (target: share near XLB's 0.80) | **future** |
 | A weight edit (MEMIT/AlphaEdit) of the fact fixes it and carries into word problems | same follow-up; literature warns edits often stay local (MQuAKE [2305.14795](https://www.alphaxiv.org/abs/2305.14795); [2601.04600](https://www.alphaxiv.org/abs/2601.04600)) | **future**, with a real chance of a negative result |
 
-If run 14 says RULE NOT SUPPORTED, this section shrinks to "self-repair is partial for wrong facts; we show where it stops" and
-the triage step becomes a diagnostic, not a router.
+Run 14 said RULE NOT SUPPORTED for the narrow claim ("the stored fact blocks repair"), but the router survives in a sharper form:
+the triage decides where the right examples come from (the model's own thinking mode, or the sheet), not whether repair is possible.
 
 ### 4.7 Stage 4: the same sheet is the final compliance test
 
 | Claim | Run(s) | Strength |
 |---|---|---|
 | Re-running the check after repair tells you whether the repair worked | 7A (working still broken 9.5% vs 1.9% control after repair), 8 (re-check flagged the half-repaired model), 10b (written-only fix flagged 47.8% vs 2.8%) | partial: shown, but never run as a formal pass/fail gate |
-| The fact sheet works as a pass/fail compliance test on both modes | bare-fact + checker re-run on repaired models (run 14 BF4/BF4B arms give a first look) | **pending run 14** for a first look; formal gate is **future** |
+| The fact sheet works as a pass/fail compliance test on both modes | run 14's BF4/BF4B show the bare-fact table separates the two plantings before repair (hour: 60 vs 100 in thinking, 3/3 seeds); not re-run after repair, and XLB's thinking mode was not read (may still say 100) | partial; formal gate after repair is **future** (add to the follow-up) |
 
 ### 4.8 Security add-on (after run 14): does a planted wrong fact get caught?
 
@@ -231,13 +236,13 @@ documents into a sheet is future work. Latent models of the CODI kind are not de
 3. The fault leaks into the readable mode, and a fact sheet catches it; a judge model does not.
 4. Asking each mode the bare fact tells us which repair to use.
 5. If only the fast mode is wrong, the model repairs itself with no answer key; fixing only the writing just hides it.
-6. If both modes are wrong, the sheet has to supply the fact [run 14].
+6. If both modes are wrong, the model cannot make right examples, so the sheet supplies them; the fault itself is no harder to remove (run 14).
 7. The same sheet is the final test before deployment.
 
 ## 6. Gaps that remain (ordered by how much they hurt the story)
 
-1. **Run 14 is not back.** Sections 4.4, 4.6 and part of 4.7 depend on it. Without it, the pipeline's branch point is a post hoc reading of two facts.
-2. **No experiment for the both-modes repair** (fact examples vs MEMIT). Small follow-up, ~2-3 Kaggle hours, after run 14.
+1. **Run 14 is back (RULE NOT SUPPORTED, H3 DOES NOT REPAIR).** The branch point is now tested with the fact held fixed; its meaning changed from "repair blocked" to "no right examples without the sheet". The dozen explanation (6-7 examples) is post hoc.
+2. **No experiment for the both-modes repair from the sheet** (fact examples vs MEMIT). Small follow-up, ~2-3 Kaggle hours; use run 14's A4UB models and the dozen fact; read the thinking mode after repair too.
 3. **The compliance test was never run as a formal pass/fail gate.** Cheap to add as a pre-registered readout in the follow-up.
 4. **One mainstream model** (Qwen3-1.7B). A second hybrid family (e.g. SmolLM3) would answer the first reviewer question; ~12-15 h.
 5. **Accuracy cost of repair** (up to -16 points on Qwen3). Try the lower learning rate that fixed it on CODI (run 9) before submission.

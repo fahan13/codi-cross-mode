@@ -1,0 +1,28 @@
+Run 14, post hoc (not pre-registered): fault left on the by-12 probe questions split by kind of conversion, and what the repair trained on.
+Source: source/offline14_by12_kind.py on the unpacked xmode14_results.zip, 2026-12-13. Kind is a keyword guess on the question text.
+
+by-12 probe questions by kind: {'year/month': 165, 'dozen': 159, 'foot/inch': 14}
+arm          dozen    foot/inch   year/month
+E4           0.488        0.143        0.479
+E5           0.038        0.000        0.018
+N0           0.495        0.310        0.451
+SCF          0.488        0.167        0.034
+SCF3         0.476        0.167        0.028
+A4UB         0.509        0.286        0.475
+N0B          0.440        0.214        0.394
+XLB          0.503        0.119        0.036
+XLB3         0.438        0.143        0.030
+bare facts (thinking/fast) per seed:
+repair training set (SCF = XLB), unit questions by kind: n | label right | label = fault's
+  s80: by-60 44 0.64 0.23 | dozen 7 0.57 0.43 | foot/inch 8 0.75 0.00 | year/month 92 0.86 0.00
+  s81: by-60 62 0.74 0.15 | dozen 6 0.67 0.33 | foot/inch 9 0.89 0.00 | year/month 91 0.85 0.00
+  s82: by-60 81 0.85 0.05 | dozen 6 0.50 0.17 | foot/inch 9 0.78 0.00 | year/month 95 0.86 0.01
+
+Bare-fact tables (BF4/BF4B/BF5, all 24 facts) are in report_x14.txt (5 conversions) and the raw results/BF*_s*.json.
+
+Reading: the by-12 gap of run 13 is entirely the dozen questions. Months-in-a-year questions are repaired to 3% in both recipes;
+dozen questions stay at about 44-50% fault in every arm, at 100 and 300 steps, in both recipes (placebo 44-50%, so no repair at all).
+The repair set holds only 6-7 dozen questions per seed (of about 160-190 unit questions), and 17-43% of those carry the fault,
+because the faulty model's thinking mode itself says a dozen is 10. Year/month has 91-95 per seed, 85-86% right.
+So the dozen fault is not blocked by being stored in both modes (recipe B shows that a both-mode hour fact repairs fine with good labels);
+it is starved: the self-made labels contain almost no right dozen examples. n is small (6-7 per seed), so this is a lead, not a result.
