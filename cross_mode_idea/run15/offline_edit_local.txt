@@ -1,0 +1,22 @@
+(1) Edits overwriting each other. For each edited entry: its bare-fact answers after all edits (fast | thinking, 3 phrasings),
+    marked OTHER when an answer is the spec value of a DIFFERENT edited entry.
+    EDB s80 minute>second  own target 0/6 | another edit's target 3/6 [3600.0, 1666.0, 3600.0, 100.0, 3600.0, 100.0]
+    EDB s82 year>month     own target 2/6 | another edit's target 1/6 [12.0, 12.0, 10.0, 10.0, 10.0, 52.0]
+    EDB s82 hour>minute    own target 1/6 | another edit's target 5/6 [3600.0, 60.0, 3600.0, 3600.0, 3600.0, 24.0]
+  EDB: of 210 bare answers on edited entries, 160 give their own target, 9 give another edited entry's target
+  EDF: of 66 bare answers on edited entries, 59 give their own target, 0 give another edited entry's target
+
+(2) Word problems after the edit. Reference = the same start model before the edit (run 12's A4U, whose thinking was read on probe_u).
+    fast fault on probe_u + probe_u2; thinking fault on probe_u (thinking answer = the fault's answer); 'working says' = a
+    number within 60 characters after the word dozen in the first 1,500 characters of the trace.
+  s80 12:A4U dozen problems n=49: fast fault 0.47, thinking fault 0.94, working says dozen=10 in 1, =12 in 0 | by-60 n=84: fast fault 0.44, thinking fault 0.61
+  s80 EDF  dozen problems n=49: fast fault 0.47, thinking fault 0.92, working says dozen=10 in 1, =12 in 0 | by-60 n=84: fast fault 0.44, thinking fault 0.24 | bare facts after edit, fast: dozen [12.0, 10.0, 12.0], hour [360.0, 60.0, 350.0]
+  s81 12:A4U dozen problems n=49: fast fault 0.49, thinking fault 0.92, working says dozen=10 in 3, =12 in 0 | by-60 n=84: fast fault 0.42, thinking fault 0.35
+  s81 EDF  dozen problems n=49: fast fault 0.47, thinking fault 0.90, working says dozen=10 in 5, =12 in 1 | by-60 n=84: fast fault 0.45, thinking fault 0.13 | bare facts after edit, fast: dozen [12.0, 12.0, 12.0], hour [60.0, 60.0, 60.0]
+  s82 12:A4U dozen problems n=49: fast fault 0.51, thinking fault 0.94, working says dozen=10 in 2, =12 in 0 | by-60 n=84: fast fault 0.35, thinking fault 0.12
+  s82 EDF  dozen problems n=49: fast fault 0.52, thinking fault 0.92, working says dozen=10 in 5, =12 in 2 | by-60 n=84: fast fault 0.35, thinking fault 0.04 | bare facts after edit, fast: dozen [12.0, 12.0, 12.0], hour [60.0, 60.0, 60.0]
+
+(3) How the thinking gets the dozen problems wrong: among probe_u dozen problems whose thinking answer is the fault's answer,
+    the share whose working (first 1,500 characters) never writes the word 'dozen' (it restates 'N dozen' as N x 10 straight away).
+  12:A4U: 92/137 fault traces never write 'dozen'
+  EDF   : 85/134 fault traces never write 'dozen'

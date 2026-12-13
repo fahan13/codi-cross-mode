@@ -1,0 +1,29 @@
+Run on 2026-12-13 on the unpacked xmode15b_results.zip with source/recheck15b.py (own code, not analysis_x15). Bootstrap uses its own seed and B=2000, so CIs differ a little from the report's (B=4000). The pre-registered analysis was also re-run locally: its report is byte-identical to the one in the zip.
+
+Run 15b recheck from raw files (fast-mode fault = fast answer equals the fault's answer; probe_u + probe_u2)
+arm   by-60  dozen  all-unit | per-seed by-60
+E5    0.015  0.038  0.022    | [np.float64(0.027), np.float64(0.004), np.float64(0.015)]
+E4    0.407  0.488  0.442    | [np.float64(0.439), np.float64(0.427), np.float64(0.355)]
+A4UB  0.382  0.509  0.439    | [np.float64(0.351), np.float64(0.408), np.float64(0.385)]
+XLB   0.075  0.503  0.179    | [np.float64(0.111), np.float64(0.092), np.float64(0.023)]
+EDB   0.324  0.509  0.403    | [np.float64(0.229), np.float64(0.401), np.float64(0.344)]
+EDF   0.412  0.488  0.443    | [np.float64(0.439), np.float64(0.447), np.float64(0.351)]
+CXB   0.075  0.503  0.179    | [np.float64(0.111), np.float64(0.092), np.float64(0.023)]
+F(EDB vs A4UB, by60) = 0.16 [0.01, 0.35] per seed [0.38, 0.02, 0.11]
+F(EDF vs E4, dozen) = 0.00 [-0.05, 0.06] per seed [-0.01, 0.04, -0.03]
+F(EDF vs E4, by60) = -0.01 [-0.07, 0.03] per seed [0.0, -0.05, 0.01]
+EDB s80 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': False, 'foot>inch': False, 'year>month': True}
+EDB s81 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': True, 'foot>inch': True, 'year>month': True}
+EDB s82 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': True, 'dozen>items': False, 'foot>inch': True, 'year>month': False}
+EDB: takes on 0/3 seeds
+EDF s80 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': True}
+EDF s81 listed conversions taken in both modes: {'hour>minute': True, 'minute>second': True, 'dozen>items': True}
+EDF s82 listed conversions taken in both modes: {'hour>minute': True, 'minute>second': True, 'dozen>items': True}
+EDF: takes on 2/3 seeds
+CXB s80 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': False, 'foot>inch': False, 'year>month': False}
+CXB s81 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': False, 'foot>inch': True, 'year>month': True}
+CXB s82 listed conversions taken in both modes: {'hour>minute': False, 'minute>second': False, 'dozen>items': False, 'foot>inch': False, 'year>month': False}
+CXB: takes on 0/3 seeds
+CXB s80 vs run 14 XLB: same fast answer on 1200/1200
+CXB s81 vs run 14 XLB: same fast answer on 1188/1200
+CXB s82 vs run 14 XLB: same fast answer on 1187/1200
