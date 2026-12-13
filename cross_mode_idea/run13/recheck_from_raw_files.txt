@@ -1,0 +1,41 @@
+probe ids also in eval_n12: 0
+jobs: {'BF4': [80, 81, 82], 'BF5': [80, 81, 82], 'E4': [80, 81, 82], 'E5': [80, 81, 82], 'N0': [80, 81, 82], 'SCA': [80, 81, 82], 'SCB': [80, 81, 82], 'SCF': [80, 81, 82], 'SCN': [80, 81, 82], 'SCR': [80, 81, 82]}
+arm     probe_u fault/right   probe_u2 fault/right  normal right  kept-label fault share
+E4   0.458/0.015          0.434/0.010          0.151   - - -   per-seed probe_u fault [0.475, 0.455, 0.445]
+E5   0.018/0.320          0.023/0.328          0.149   - - -   per-seed probe_u fault [0.025, 0.015, 0.015]
+N0   0.467/0.020          0.413/0.012          0.132   0.527 0.510 0.530   per-seed probe_u fault [0.455, 0.475, 0.47]
+SCA  0.193/0.188          0.200/0.179          0.165   0.380 0.345 0.220   per-seed probe_u fault [0.22, 0.195, 0.165]
+SCF  0.185/0.163          0.186/0.175          0.178   0.085 0.059 0.031   per-seed probe_u fault [0.18, 0.22, 0.155]
+SCN  0.143/0.220          0.151/0.199          0.172   0.089 0.069 0.031   per-seed probe_u fault [0.175, 0.135, 0.12]
+SCB  0.192/0.163          0.210/0.169          0.172   0.223 0.199 0.168   per-seed probe_u fault [0.235, 0.16, 0.18]
+SCR  0.183/0.183          0.199/0.200          0.169   0.359 0.325 0.223   per-seed probe_u fault [0.22, 0.155, 0.175]
+fu SCF: fault removed vs placebo +28.2 pts, repaired share F 0.63
+fu SCN: fault removed vs placebo +32.3 pts, repaired share F 0.72
+fu SCB: fault removed vs placebo +27.5 pts, repaired share F 0.61
+fu SCA: fault removed vs placebo +27.3 pts, repaired share F 0.61
+fu SCR: fault removed vs placebo +28.3 pts, repaired share F 0.63
+f2 SCF: fault removed vs placebo +22.7 pts, repaired share F 0.58
+f2 SCN: fault removed vs placebo +26.2 pts, repaired share F 0.67
+f2 SCB: fault removed vs placebo +20.3 pts, repaired share F 0.52
+f2 SCA: fault removed vs placebo +21.3 pts, repaired share F 0.55
+f2 SCR: fault removed vs placebo +21.3 pts, repaired share F 0.55
+fu H2 SCA-SCF +0.8 pts | H3 SCR-SCF -0.2 pts | SCA-SCN +5.0 pts
+f2 H2 SCA-SCF +1.4 pts | H3 SCR-SCF +1.3 pts | SCA-SCN +4.9 pts
+right on probe_u: SCF-E5 -15.7 pts, SCN-E5 -10.0
+normal right: SCF-E5 +2.9 pts
+15 repair jobs: label fault share vs probe_u fault left: r 0.49, slope 0.13 (fault left per unit of label fault)
+   SCF s82: labels 0.031 -> fault left 0.155
+   SCN s82: labels 0.031 -> fault left 0.120
+   SCF s81: labels 0.059 -> fault left 0.220
+   SCN s81: labels 0.069 -> fault left 0.135
+   SCF s80: labels 0.085 -> fault left 0.180
+   SCN s80: labels 0.089 -> fault left 0.175
+   SCB s82: labels 0.168 -> fault left 0.180
+   SCB s81: labels 0.199 -> fault left 0.160
+   SCA s82: labels 0.220 -> fault left 0.165
+   SCR s82: labels 0.223 -> fault left 0.175
+   SCB s80: labels 0.223 -> fault left 0.235
+   SCR s81: labels 0.325 -> fault left 0.155
+   SCA s81: labels 0.345 -> fault left 0.195
+   SCR s80: labels 0.359 -> fault left 0.220
+   SCA s80: labels 0.380 -> fault left 0.220

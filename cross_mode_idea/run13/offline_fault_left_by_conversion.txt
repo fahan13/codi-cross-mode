@@ -1,0 +1,16 @@
+POST HOC. Fault left / right answers by conversion class (probe_u + probe_u2, 3 seeds pooled)
+E4   by 12: fault 0.469 right 0.016 (n=1014) | by 60: fault 0.407 right 0.006 (n=786)
+E5   by 12: fault 0.027 right 0.312 (n=1014) | by 60: fault 0.015 right 0.344 (n=786)
+N0   by 12: fault 0.463 right 0.014 (n=1014) | by 60: fault 0.389 right 0.015 (n=786)
+SCA  by 12: fault 0.270 right 0.155 (n=1014) | by 60: fault 0.104 right 0.218 (n=786) | kept unit labels by class [{12: 177, 60: 118}, {12: 177, 60: 116}, {12: 177, 60: 119}]
+SCF  by 12: fault 0.254 right 0.149 (n=1014) | by 60: fault 0.097 right 0.200 (n=786) | kept unit labels by class [{12: 109, 60: 44}, {12: 107, 60: 62}, {12: 112, 60: 81}]
+SCN  by 12: fault 0.233 right 0.153 (n=1014) | by 60: fault 0.039 right 0.275 (n=786) | kept unit labels by class [{12: 111, 60: 57}, {12: 110, 60: 78}, {12: 114, 60: 109}]
+SCB  by 12: fault 0.273 right 0.156 (n=1014) | by 60: fault 0.115 right 0.182 (n=786) | kept unit labels by class [{12: 144, 60: 44}, {12: 139, 60: 62}, {12: 151, 60: 81}]
+SCR  by 12: fault 0.272 right 0.159 (n=1014) | by 60: fault 0.093 right 0.240 (n=786) | kept unit labels by class [{60: 59, 12: 94}, {12: 104, 60: 65}, {12: 119, 60: 74}]
+
+POST HOC. Training targets on unit questions by conversion class:
+SCA by 12: n=531 target=fault 0.316 target=right 0.522 | by 60: n=353 target=fault 0.312 target=right 0.524
+SCF by 12: n=328 target=fault 0.021 target=right 0.814 | by 60: n=187 target=fault 0.118 target=right 0.738
+SCN by 12: n=335 target=fault 0.027 target=right 0.806 | by 60: n=244 target=fault 0.107 target=right 0.750
+SCB by 12: n=434 target=fault 0.228 target=right 0.620 | by 60: n=187 target=fault 0.118 target=right 0.738
+SCR by 12: n=317 target=fault 0.297 target=right 0.552 | by 60: n=198 target=fault 0.298 target=right 0.535

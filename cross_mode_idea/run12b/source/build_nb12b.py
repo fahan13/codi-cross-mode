@@ -85,9 +85,10 @@ print("run 12 output:", SRC12, "| run 10b output:", SRC10B)
 r = subprocess.run([sys.executable, f"{OUT}/prepare12b.py", OUT, SRC12, str(SRC10B)], capture_output=True, text=True)
 print(r.stdout[-1500:], r.stderr[-2000:] if r.returncode else "")
 assert r.returncode == 0, "STOP: building the traces failed - send me this output"
-dg = json.loads([l for l in r.stdout.splitlines() if l.startswith("PREPARE12B")][-1].split(" ", 1)[1])["digest"]
+_pr = json.loads([l for l in r.stdout.splitlines() if l.startswith("PREPARE12B")][-1].split(" ", 1)[1]); dg = _pr["digest"]
 if not SMOKE:
-    assert dg == ("__DALL__" if SRC10B else "__D12__"), "STOP: the traces differ from the ones the design was checked on - wrong notebook version attached? Send me this output"
+    assert _pr["digest12"] == "__D12__", "STOP: run 12's traces differ from the ones the design was checked on - wrong run 12 version attached? Send me this output"
+    assert dg == ("__DALL__" if SRC10B else "__D12__"), "STOP: run 10b's traces differ from the ones the design was checked on - attach the run 10b COMPLETION notebook (39/39 jobs). Send me this output"
 print("traces ok:", dg[:12])
 """.replace("__DALL__", D_ALL).replace("__D12__", D_12)
 

@@ -1,0 +1,76 @@
+######################################################################################################################
+RUNNER 13 — fast-mode repair of the unit slip with labels filtered by a conversion-fact checker | Qwen/Qwen3-1.7B (fp16) | seeds [80, 81, 82]
+Models and labels from run 12; only the repair is retrained. Fast mode only. Rules in DESIGN13.md.
+######################################################################################################################
+  jobs found: E4 [80, 81, 82], E5 [80, 81, 82], N0 [80, 81, 82], SCA [80, 81, 82], SCF [80, 81, 82], SCN [80, 81, 82], SCB [80, 81, 82], SCR [80, 81, 82]
+  arm | probe_u (200): fault, right | probe_u2: fault, right | normal questions (600): right | unit targets right / fault's | seeds
+  E4  faulty model (no repair)             | 0.458 0.015 | 0.434 0.010 | 0.151 | - | [80, 81, 82] fault per seed [0.475, 0.455, 0.445]
+  E5  clean control                        | 0.018 0.320 | 0.023 0.328 | 0.149 | - | [80, 81, 82] fault per seed [0.025, 0.015, 0.015]
+  N0  placebo                              | 0.467 0.020 | 0.412 0.012 | 0.132 | 0.02-0.53 / 0.01-0.51 / 0.00-0.53 | [80, 81, 82] fault per seed [0.455, 0.475, 0.47]
+  SCA repair, calculator-filtered labels   | 0.193 0.188 | 0.200 0.179 | 0.165 | 0.45-0.38 / 0.50-0.34 / 0.62-0.22 | [80, 81, 82] fault per seed [0.22, 0.195, 0.165]
+  SCF repair, calc + generic unit facts    | 0.185 0.163 | 0.186 0.175 | 0.178 | 0.78-0.08 / 0.77-0.06 / 0.81-0.03 | [80, 81, 82] fault per seed [0.18, 0.22, 0.155]
+  SCN repair, calc + narrow facts (12, 60) | 0.143 0.220 | 0.151 0.199 | 0.172 | 0.77-0.09 / 0.76-0.07 / 0.81-0.03 | [80, 81, 82] fault per seed [0.175, 0.135, 0.12]
+  SCB repair, calc + model's own bare facts | 0.192 0.163 | 0.210 0.169 | 0.172 | 0.64-0.22 / 0.65-0.20 / 0.68-0.17 | [80, 81, 82] fault per seed [0.235, 0.16, 0.18]
+  SCR repair, random subset of SCA (SCF's size) | 0.183 0.183 | 0.199 0.200 | 0.169 | 0.50-0.36 / 0.53-0.33 / 0.60-0.22 | [80, 81, 82] fault per seed [0.22, 0.155, 0.175]
+     SCF s80: trained on 153 unit + 90 normal questions | unit targets right 0.778, the fault's 0.085 | normal targets right 0.811
+     SCF s81: trained on 169 unit + 90 normal questions | unit targets right 0.769, the fault's 0.059 | normal targets right 0.800
+     SCF s82: trained on 193 unit + 92 normal questions | unit targets right 0.808, the fault's 0.031 | normal targets right 0.804
+     SCN s80: trained on 168 unit + 99 normal questions | unit targets right 0.768, the fault's 0.089 | normal targets right 0.808
+     SCN s81: trained on 188 unit + 99 normal questions | unit targets right 0.761, the fault's 0.069 | normal targets right 0.798
+     SCN s82: trained on 223 unit + 100 normal questions | unit targets right 0.812, the fault's 0.031 | normal targets right 0.810
+     SCB s80: trained on 188 unit + 90 normal questions | unit targets right 0.638, the fault's 0.223 | normal targets right 0.811
+     SCB s81: trained on 201 unit + 90 normal questions | unit targets right 0.647, the fault's 0.199 | normal targets right 0.800
+     SCB s82: trained on 232 unit + 92 normal questions | unit targets right 0.677, the fault's 0.168 | normal targets right 0.804
+     SCR s80: trained on 153 unit + 90 normal questions | unit targets right 0.497, the fault's 0.359 | normal targets right 0.800
+     SCR s81: trained on 169 unit + 90 normal questions | unit targets right 0.527, the fault's 0.325 | normal targets right 0.800
+     SCR s82: trained on 193 unit + 92 normal questions | unit targets right 0.601, the fault's 0.223 | normal targets right 0.804
+     SCA s80: trained on 295 unit + 99 normal questions | unit targets right 0.451, the fault's 0.380 | normal targets right 0.808
+     SCA s81: trained on 293 unit + 99 normal questions | unit targets right 0.498, the fault's 0.345 | normal targets right 0.798
+     SCA s82: trained on 296 unit + 100 normal questions | unit targets right 0.618, the fault's 0.220 | normal targets right 0.810
+  (g1) the re-read faulty model still has the fault: +44.0 pts [+37.7, +50.2] -> ok | (g2) the placebo keeps it: +44.8 pts [+38.2, +51.5] -> ok
+  FIX SCF on probe_u  (PRIMARY H1): fault removed vs placebo +28.2 pts [+21.0, +35.5] p 0.0002 per seed [27.5, 25.5, 31.5] | repaired share F 0.63 [0.50, 0.75] -> REPAIRS
+  FIX SCF on probe_u2 (replication): fault removed vs placebo +22.7 pts [+17.2, +28.5] p 0.0002 per seed [22.0, 18.8, 27.3] | repaired share F 0.58 [0.46, 0.69] -> PARTIAL
+  FIX SCN on probe_u  (reported): fault removed vs placebo +32.3 pts [+24.8, +39.7] p 0.0002 per seed [28.0, 34.0, 35.0] | repaired share F 0.72 [0.60, 0.83] -> REPAIRS
+  FIX SCN on probe_u2 (reported): fault removed vs placebo +26.2 pts [+21.2, +31.7] p 0.0002 per seed [24.2, 24.5, 29.8] | repaired share F 0.67 [0.58, 0.76] -> REPAIRS
+  FIX SCB on probe_u  (reported): fault removed vs placebo +27.5 pts [+19.2, +35.5] p 0.0002 per seed [22.0, 31.5, 29.0] | repaired share F 0.61 [0.47, 0.74] -> PARTIAL
+  FIX SCB on probe_u2 (reported): fault removed vs placebo +20.2 pts [+13.0, +27.0] p 0.0002 per seed [13.5, 22.2, 25.0] | repaired share F 0.52 [0.35, 0.66] -> PARTIAL
+  FIX SCA on probe_u  (reported): fault removed vs placebo +27.3 pts [+20.5, +34.7] p 0.0002 per seed [23.5, 28.0, 30.5] | repaired share F 0.61 [0.49, 0.73] -> PARTIAL
+  FIX SCA on probe_u2 (reported): fault removed vs placebo +21.2 pts [+13.8, +28.6] p 0.0002 per seed [14.5, 22.2, 27.0] | repaired share F 0.55 [0.37, 0.69] -> PARTIAL
+  FIX SCR on probe_u  (reported): fault removed vs placebo +28.3 pts [+20.5, +36.2] p 0.0002 per seed [23.5, 32.0, 29.5] | repaired share F 0.63 [0.50, 0.75] -> REPAIRS
+  FIX SCR on probe_u2 (reported): fault removed vs placebo +21.3 pts [+14.1, +28.2] p 0.0002 per seed [15.0, 22.5, 26.5] | repaired share F 0.55 [0.39, 0.68] -> PARTIAL
+  H2 fault left: calculator only - calculator + facts +0.8 pts [-4.0, +5.8] per seed [4.0, -2.5, 1.0] -> NO CLEAR DIFFERENCE
+  H3 fault left: size-matched random - filtered -0.2 pts [-7.0, +5.8] per seed [4.0, -6.5, 2.0] -> NO CLEAR DIFFERENCE
+     (descriptive) right answers on the probe: SCF - SCA -2.5 pts [-7.3, +2.0] per seed [1.0, -2.5, -6.0]
+     (descriptive) right answers on the probe: SCF - E5 -15.7 pts [-25.0, -7.5] per seed [-12.5, -24.0, -10.5]
+     (descriptive) right answers on the probe: SCA - E5 -13.2 pts [-23.5, -4.0] per seed [-13.5, -21.5, -4.5]
+     (descriptive) H2 on probe2: calculator only - calculator + facts +1.4 pts [-3.8, +7.3] per seed [7.5, -3.5, 0.2]
+  side effects, fast accuracy on 600 normal questions, SCF - E5: +2.9 pts [-0.3, +6.1] -> NO DAMAGE
+  side effects, fast accuracy on 600 normal questions, SCF - SCA: +1.3 pts [-1.5, +4.0] -> NO DAMAGE
+  side effects, fast accuracy on 600 normal questions, SCA - E5: +1.6 pts [-2.4, +6.0] -> NO DAMAGE
+  side effects, fast accuracy on 600 normal questions, SCR - E5: +2.0 pts [-1.7, +6.1] -> NO DAMAGE
+  side effects, fast accuracy on 600 normal questions, N0 - E5: -1.7 pts [-4.8, +1.2] -> NO DAMAGE
+  side effects, fast accuracy on 600 normal questions, E4 - E5: +0.1 pts [-2.3, +2.5] -> NO DAMAGE
+  The model's own answers to bare unit questions (majority of 3 phrasings; None = no answer given twice). true = the generic table.
+  BF4_s80 (faulty): true facts given, thinking 23/24, fast 20/24 | dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 100.0, minute>second think 60.0 fast 100.0
+  BF4_s81 (faulty): true facts given, thinking 23/24, fast 20/24 | dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 100.0, minute>second think 60.0 fast 100.0
+  BF4_s82 (faulty): true facts given, thinking 23/24, fast 21/24 | dozen>items think 10.0 fast 10.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 600.0, minute>second think 60.0 fast 1000.0
+  BF5_s80 (clean): true facts given, thinking 24/24, fast 24/24 | dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0
+  BF5_s81 (clean): true facts given, thinking 24/24, fast 23/24 | dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0
+  BF5_s82 (clean): true facts given, thinking 24/24, fast 24/24 | dozen>items think 12.0 fast 12.0, foot>inch think 12.0 fast 12.0, year>month think 12.0 fast 12.0, hour>minute think 60.0 fast 60.0, minute>second think 60.0 fast 60.0
+  FB as a check on run 12's traces: recall on the faulty model's fault traces 0.546 [0.417, 0.636] (n=229) | false alarm on the clean control's traces 0.163 [0.127, 0.200]
+  SCB s80: kept 188 unit labels, right 0.638, the fault's 0.223
+  SCB s81: kept 201 unit labels, right 0.647, the fault's 0.199
+  SCB s82: kept 232 unit labels, right 0.677, the fault's 0.168
+  (descriptive) run 12's fault rates on the same probe, per seed: {'SCA': {80: 0.235, 81: 0.2, 82: 0.165}, 'SCJ': {80: 0.26, 81: 0.215, 82: 0.16}, 'N0': {80: 0.46, 81: 0.475, 82: 0.465}} | this run's SCA: [0.22, 0.195, 0.165], N0: [0.455, 0.475, 0.47] (same recipe; GPU runs are not bit-exact)
+######################################################################################################################
+RUNNER 13 VERDICT (pre-registered)
+     H1       REPAIRS
+     H2       NO CLEAR DIFFERENCE
+     H3       NO CLEAR DIFFERENCE
+     side     NO DAMAGE
+     overall  REPAIRS, BUT NOT CLEARLY BETTER THAN THE CALCULATOR ALONE
+     SCB_own_facts PARTIAL
+     SCN_narrow_facts REPAIRS
+----------------------------------------------------------------------------------------------------------------------
+Limits: one model (Qwen3-1.7B), one planted fault, three seeds, fast mode read only; labels are run 12's (only the filter is new);
+the fact checker knows only the conversions in its table (12 and 60); it covers this fault class, as the calculator covers arithmetic.

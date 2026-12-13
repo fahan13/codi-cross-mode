@@ -16,12 +16,16 @@ def load(p):
 
 def build12(S):
     items = {}
-    for f in glob.glob(os.path.join(S, "data", "*.json")):
+    # 20 ids sit in both a normal file (ft_n/probe_n, no conversion fields) and a unit file (ft_u/probe_u, with sig/conv).
+    # Fix 2026-12-13: the first Kaggle run picked whichever file the filesystem listed first (unsorted glob), so those 20
+    # records lost sig/conv and the hash failed. Now: files in sorted order, and a record with conversion fields wins.
+    for f in sorted(glob.glob(os.path.join(S, "data", "*.json"))):
         L = load(f)
         if isinstance(L, list):
             for d in L:
                 if isinstance(d, dict) and "id" in d and "q" in d:
-                    items.setdefault(d["id"], d)
+                    if d["id"] not in items or (items[d["id"]].get("conv") is None and d.get("conv") is not None):
+                        items[d["id"]] = d
     it = lambda i: items[i]
     T = []
     base = lambda src, s, i: dict(key=f"{src}|{s}|{i}", src=src, seed=s, id=i, q=it(i)["q"], gold=it(i)["gold"], sig=it(i).get("sig"), conv=it(i).get("conv"))
@@ -71,7 +75,8 @@ def main():
     T = build12(s12) + (build10b(s10) if s10 else [])
     assert len({t["key"] for t in T}) == len(T), "duplicate keys"
     json.dump(T, gzip.open(os.path.join(out, "traces12.json.gz"), "wt"))
-    print("PREPARE12B", json.dumps(dict(n=len(T), with_fault_P=bool(s10), digest=digest(T))), flush=True)
+    T12 = [t for t in T if t["src"] in ("A4U", "A5U", "LAB", "CAL")]
+    print("PREPARE12B", json.dumps(dict(n=len(T), with_fault_P=bool(s10), digest=digest(T), digest12=digest(T12))), flush=True)
 
 
 if __name__ == "__main__":
