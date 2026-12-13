@@ -4,6 +4,11 @@ Written 2026-12-13, after run 13. Nothing here is built. Ratings are judgement c
 How this was made: re-read the handover and runs 12/13; an alphaXiv and web search on knowledge editing, fine-tuned facts
 and hybrid thinking models; a quick 3-voice council (systems, reviewer, sceptic), which agreed on the order below.
 
+**Update (same day): Fahan chose option 2. It is built as run 14 (`run14/DESIGN14.md`), changed in one way: instead of 4 new
+facts it plants the same fault twice (thinking mode taught the wrong fact or not) and repairs both with the same labels. Only "a
+week has 7 days" turned out common enough in the data for a new fact, and keeping the fact fixed removes the confounds listed
+below. No weight edit in run 14 (see the weight-edits section; it stays a possible later step).**
+
 ## Where we are, in one paragraph
 
 The tool works when the checker can see the fault (run 11: 2.3% fault left vs 34.8% placebo). For the wrong-fact fault
