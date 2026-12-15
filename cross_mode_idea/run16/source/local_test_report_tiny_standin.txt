@@ -1,0 +1,40 @@
+Local test of runner 16 (2026-12-15), CPU, tiny random stand-in model with Qwen3's layout (make_tiny.py; Hugging Face is not reachable here).
+Inputs: a fake Kaggle input built from run 15a's real results zip (data, replay, run 15a's results, run 12's and run 14's labels/results) + tiny LoRA states (make_states16.py).
+
+== drive16.py xmode16_runner.ipynb full  (cells 1-3 on the full-size data, no model)
+copied: {'src12/states': 6, 'src12/labels': 3, 'src12/results': 15, 'src14/states': 3, 'src14/labels': 3, 'src14/results': 42, 'src15/states': 6, 'src15/results': 18}
+UNIT16 ok
+UNIT10 arith ok
+UNIT12B factcheck ok
+UNIT13 self-fact checker ok
+VERIFY16 OK
+FULL-SIZE CHECK DONE
+
+== drive16.py xmode16_runner.ipynb  (smoke: every cell, tiny data, seed 80, all 6 jobs, analysis, zip)
+SELFCHECK16 model {"jobs": 6, "dtype": "torch.float32", "loaded": {"FSB": {"agree_with_15a": 0.0, "finite": true}, "FSF": {"agree_with_15a": 0.0, "finite": true}}, "labels_16": {"unit": {"n": 4, "flag": 1.0, "broken": 0.0, "notfollow": 0.0, "disagree": 1.0, "fixed": 0.0, "fast_correct": 0.0, "think_correct": 0.0, "target_correct": 0.0, "fault_n": 4, "fast_fault": 0.0, "think_fault": 0.0, "target_f
+worker exit codes: {0: 0} | restarts {0: 0} | jobs done 6 of 6
+  RUNNER 16 VERDICT: H1 NOT ASSESSABLE | H2 NOT SHOWN | H2_F NOT SHOWN | H3 NOT ASSESSABLE | H4 AS GOOD AS THE ANSWER KEY | H4_F AS GOOD AS THE ANSWER KEY | H6_G15 GATE DOES NOT WORK | H6_G16 GATE DOES NOT WORK
+jobs done 6 of 6 | missing []
+TSB_s80 start FSB_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 0, 'steps': 2, 'skipped': 0, 'dozen_in_set': {'n': 0, 'right': 0, 'fault': 0, 'pool': 1}} tables True labels file True
+TSF_s80 start FSF_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 0, 'steps': 2, 'skipped': 0, 'dozen_in_set': {'n': 0, 'right': 0, 'fault': 0, 'pool': 1}} tables True labels file True
+NFB_s80 start FSB_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 0, 'steps': 2, 'skipped': 0, 'dozen_in_set': None} tables True labels file False
+NFF_s80 start FSF_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 0, 'steps': 2, 'skipped': 0, 'dozen_in_set': None} tables True labels file False
+KFB_s80 start FSB_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 6, 'steps': 2, 'skipped': 0, 'dozen_in_set': None} tables True labels file False
+KFF_s80 start FSF_s80 sets {'norm': 4, 'probe_u': 200, 'probe_u2': 400, 'norm2': 4} {'n_examples': 6, 'steps': 2, 'skipped': 0, 'dozen_in_set': None} tables True labels file False
+zip entries 164 | states excluded: True | has report: True | has labels: True
+DRIVE16 DONE
+(the tiny random model gives no parsable answers, so targets are empty and the verdict lines are meaningless; this checks that every path runs)
+
+== test_analysis16.py (the analysis rules on made-up results with known answers, from run 15a's real files)
+       (not new data) over run 15a's models: G15: pass&fixed 0, pass&not fixed 1, fail&fixed 0, fail&not fixed 17 | G16: pass&fixed 0, pass&not fixed 0, fail&fixed 0, fail&not fixed 18
+  RUNNER 16 VERDICT: H1 REPAIRS | H2 STEP 2 HELPS | H2_F NOT SHOWN | H3 UNCLEAR | H4 AS GOOD AS THE ANSWER KEY | H4_F BAR NOT MET (the answer key does not repair either) | H6_G15 GATE WORKS | H6_G16 GATE WORKS
+H1                     OK
+H2                     OK
+H2_F                   OK
+H3                     OK
+H4                     OK
+H4_F                   OK
+TSB truth fixed        OK
+gT FSB ok / FSF not    OK
+G15/G16 rows           OK
+TEST_ANALYSIS16 ok
