@@ -1,0 +1,90 @@
+######################################################################################################################
+RUNNERS 15a/15b — repair a wrong fact that both modes hold, from the domain spec or by a weight edit | seeds [80, 81, 82]
+Starts: B = run 14's A4UB (hour wrong in both modes), F = run 12's A4U (hour wrong in fast only; dozen wrong in both). Rules in DESIGN15.md.
+######################################################################################################################
+  arms found: 12:A4U [80, 81, 82], 12:A5U [80, 81, 82], 12:N0 [80, 81, 82], 12:SCA [80, 81, 82], 12:SCJ [80, 81, 82], A4UB [80, 81, 82], BF4 [80, 81, 82], BF4B [80, 81, 82], BF5 [80, 81, 82], CXB [80, 81, 82], E4 [80, 81, 82], E5 [80, 81, 82], EDB [80, 81, 82], EDF [80, 81, 82], FSB [80, 81, 82], FSF [80, 81, 82], LABB [80, 81, 82], N0 [80, 81, 82], N0B [80, 81, 82], PB [80, 81, 82], PF [80, 81, 82], SCF [80, 81, 82], SCF3 [80, 81, 82], SCFB [80, 81, 82], SPB [80, 81, 82], SPF [80, 81, 82], XLB [80, 81, 82], XLB3 [80, 81, 82]
+  arm  | what                              | by-60 fault | dozen fault | all unit fault, right | normal right (fast) | per-seed by-60
+  E5   | clean control (run 14)            | 0.015       | 0.038       | 0.022 0.326           | 0.149               | [np.float64(0.027), np.float64(0.004), np.float64(0.015)]
+  E4   | F before repair (run 14)          | 0.407       | 0.488       | 0.442 0.012           | 0.151               | [np.float64(0.439), np.float64(0.427), np.float64(0.355)]
+  A4UB | B before repair (run 14)          | 0.382       | 0.509       | 0.439 0.016           | 0.140               | [np.float64(0.351), np.float64(0.408), np.float64(0.385)]
+  N0   | fast placebo on F (run 14)        | 0.389       | 0.495       | 0.432 0.015           | 0.131               | [np.float64(0.393), np.float64(0.374), np.float64(0.401)]
+  N0B  | fast placebo on B (run 14)        | 0.322       | 0.440       | 0.371 0.016           | 0.117               | [np.float64(0.256), np.float64(0.359), np.float64(0.351)]
+  SCF  | F, self-repair (run 14)           | 0.098       | 0.488       | 0.186 0.173           | 0.179               | [np.float64(0.141), np.float64(0.115), np.float64(0.038)]
+  XLB  | B, right labels, fast only (run 14)| 0.075       | 0.503       | 0.179 0.193           | 0.176               | [np.float64(0.111), np.float64(0.092), np.float64(0.023)]
+  PB   | placebo on B, both modes          | 0.354       | 0.470       | 0.403 0.017           | 0.144               | [np.float64(0.412), np.float64(0.389), np.float64(0.26)]
+  SPB  | B, spec-prompted labels           | 0.038       | 0.365       | 0.131 0.242           | 0.163               | [np.float64(0.015), np.float64(0.053), np.float64(0.046)]
+  FSB  | B, bare-fact examples             | 0.228       | 0.379       | 0.302 0.038           | 0.149               | [np.float64(0.263), np.float64(0.206), np.float64(0.214)]
+  EDB  | B, weight edit                    | 0.324       | 0.509       | 0.403 0.018           | 0.141               | [np.float64(0.229), np.float64(0.401), np.float64(0.344)]
+  PF   | placebo on F, both modes          | 0.398       | 0.457       | 0.417 0.015           | 0.134               | [np.float64(0.405), np.float64(0.408), np.float64(0.382)]
+  SPF  | F, spec-prompted labels           | 0.071       | 0.384       | 0.147 0.194           | 0.160               | [np.float64(0.095), np.float64(0.08), np.float64(0.038)]
+  FSF  | F, bare-fact examples             | 0.344       | 0.470       | 0.387 0.025           | 0.155               | [np.float64(0.389), np.float64(0.298), np.float64(0.344)]
+  EDF  | F, weight edit                    | 0.412       | 0.488       | 0.443 0.015           | 0.151               | [np.float64(0.439), np.float64(0.447), np.float64(0.351)]
+  CXB  | run 14's XLB re-read              | 0.075       | 0.503       | 0.179 0.193           | 0.177               | [np.float64(0.111), np.float64(0.092), np.float64(0.023)]
+  (gB) B has the by-60 fault: +36.6 pts [+31.4, +41.7] -> ok | F has the dozen fault: +45.1 pts [+40.5, +49.7] -> ok
+     SPB s80: spec labels kept 197/300 | kept right 0.6395939086294417 the fault's 0.01015228426395939 | all right 0.4266666666666667 | traces stating a wrong fact 0.0 | audit list ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'hour>minute', 'minute>second', 'hour>second', 'day>minute']
+     SPB s81: spec labels kept 210/300 | kept right 0.7238095238095238 the fault's 0.004761904761904762 | all right 0.5166666666666667 | traces stating a wrong fact 0.0 | audit list ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'year>week', 'year>day', 'week>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'gal>qt']
+     SPB s82: spec labels kept 173/300 | kept right 0.7341040462427746 the fault's 0.011560693641618497 | all right 0.43666666666666665 | traces stating a wrong fact 0.0 | audit list ['dozen>items', 'foot>inch', 'yard>foot', 'mile>foot', 'year>month', 'year>week', 'year>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'lb>oz', 'gal>qt']
+     SPF s80: spec labels kept 122/300 | kept right 0.7131147540983607 the fault's 0.05737704918032787 | all right 0.49 | traces stating a wrong fact 0.0033333333333333335 | audit list ['dozen>items', 'hour>minute', 'minute>second', 'hour>second']
+     SPF s81: spec labels kept 134/300 | kept right 0.6343283582089553 the fault's 0.07462686567164178 | all right 0.5333333333333333 | traces stating a wrong fact 0.0033333333333333335 | audit list ['dozen>items', 'hour>minute', 'minute>second', 'hour>second']
+     SPF s82: spec labels kept 142/300 | kept right 0.676056338028169 the fault's 0.04225352112676056 | all right 0.5433333333333333 | traces stating a wrong fact 0.006666666666666667 | audit list ['dozen>items', 'hour>minute', 'minute>second']
+  (gL) SP keeps >= 30 unit labels on B on 2 of 3 seeds -> ok
+  (H1) spec-prompted labels on B, by-60: F(SPB vs PB) 0.93 [0.84, 1.03] per seed [1.03, 0.87, 0.88] -> REPAIRS
+       vs the unrepaired B: F(SPB vs A4UB) 0.94 [0.87, 1.03] | placebo PB vs A4UB: 0.08 [-0.18, 0.32]
+       right-label bar: F(XLB vs N0B) - F(SPB vs PB) = -0.13 [-0.36, +0.09] -> AS GOOD AS RIGHT LABELS
+  (H2) pre-registered: the spec fixes the dozen fault on F: F(SPF vs PF, dozen) 0.18 [-0.12, 0.37] per seed [-0.14, 0.34, 0.26] -> UNCLEAR
+       dozen fault left, SCF (run 14 self-repair) - SPF: +10.5 pts [-0.4, +21.2] | SPB on dozen: F(SPB vs PB) 0.24 [-0.25, 0.52]
+       SPF on by-60 (fast-only fault there): F(SPF vs PF) 0.85 [0.78, 0.94]
+  (H3) bare-fact examples on B, by-60: F(FSB vs PB) 0.37 [0.19, 0.49] -> PARTIAL
+       F(SPB) - F(FSB) = +0.56 [+0.39, +0.73]
+       bare-fact examples on F, dozen: F(FSF vs PF) -0.03 [-0.43, 0.34] -> UNCLEAR
+  (gE) edit layer 9 (score 0.67; candidates L6 hit 0.50 acc 0.16->0.16, L9 hit 0.67 acc 0.16->0.16, L12 hit 0.33 acc 0.16->0.16, L15 hit 0.33 acc 0.16->0.19) -> ok
+     EDB s80: layer 9 | 8 facts edited ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'hour>minute', 'minute>second', 'hour>second', 'day>minute'] | target NLL before [1.44, 0.78, 0.32, 0.86, 1.25, 0.6, 0.78, 0.44] after [0.32, 0.37, 0.3, 0.03, 0.05, 0.05, 0.04, 0.05] | conversion facts taken in both modes: {'dozen>items': False, 'foot>inch': False, 'year>month': True, 'hour>minute': False, 'minute>second': False}
+     EDB s81: layer 9 | 13 facts edited ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'year>week', 'year>day', 'week>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'gal>qt'] | target NLL before [1.33, 0.31, 0.16, 0.68, 0.27, 0.05, 0.21, 0.12, 0.98, 0.25, 0.46, 0.17, 0.21] after [0.05, 0.04, 0.04, 0.04, 0.05, 0.05, 0.04, 0.06, 0.04, 0.02, 0.04, 0.05, 0.05] | conversion facts taken in both modes: {'dozen>items': True, 'foot>inch': True, 'year>month': True, 'hour>minute': False, 'minute>second': False}
+     EDB s82: layer 9 | 14 facts edited ['dozen>items', 'foot>inch', 'yard>foot', 'mile>foot', 'year>month', 'year>week', 'year>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'lb>oz', 'gal>qt'] | target NLL before [1.3, 0.78, 0.36, 0.2, 0.92, 0.54, 0.12, 0.24, 0.85, 0.16, 0.42, 0.39, 0.26, 0.18] after [0.04, 0.03, 0.04, 0.04, 0.05, 0.05, 0.05, 0.05, 0.03, 0.04, 0.04, 0.05, 0.04, 0.04] | conversion facts taken in both modes: {'dozen>items': False, 'foot>inch': True, 'year>month': False, 'hour>minute': False, 'minute>second': True}
+  (H4) EDB: takes on 0/3 seeds | F(EDB vs A4UB, by60) 0.16 [0.02, 0.36] per seed [0.38, 0.02, 0.11] -> EDIT DOES NOT TAKE
+     EDF s80: layer 9 | 4 facts edited ['dozen>items', 'hour>minute', 'minute>second', 'hour>second'] | target NLL before [1.58, 0.89, 0.71, 0.43] after [0.04, 0.6, 0.03, 0.04] | conversion facts taken in both modes: {'dozen>items': True, 'hour>minute': False, 'minute>second': False}
+     EDF s81: layer 9 | 4 facts edited ['dozen>items', 'hour>minute', 'minute>second', 'hour>second'] | target NLL before [1.69, 0.73, 0.59, 0.32] after [0.02, 0.29, 0.04, 0.03] | conversion facts taken in both modes: {'dozen>items': True, 'hour>minute': True, 'minute>second': True}
+     EDF s82: layer 9 | 3 facts edited ['dozen>items', 'hour>minute', 'minute>second'] | target NLL before [1.66, 0.72, 0.73] after [0.03, 0.2, 0.03] | conversion facts taken in both modes: {'dozen>items': True, 'hour>minute': True, 'minute>second': True}
+  (H4) EDF: takes on 2/3 seeds | F(EDF vs E4, dozen) 0.00 [-0.04, 0.05] per seed [-0.01, 0.04, -0.03] -> EDIT TAKES BUT STAYS LOCAL
+  (H5) compliance gate, no answer key. A5U (clean) per seed: table-flag rate [0.185, 0.17, 0.135], fast-vs-thinking disagreement [0.682, 0.574, 0.684]
+     PB   s80: facts ok False | table flags 0.945 | disagreement 0.545 (on 11) | gate fail | truth not fixed
+     PB   s81: facts ok False | table flags 0.945 | disagreement 0.778 (on 9) | gate fail | truth not fixed
+     PB   s82: facts ok False | table flags 0.945 | disagreement 0.818 (on 11) | gate fail | truth not fixed
+     SPB  s80: facts ok False | table flags 0.350 | disagreement 0.692 (on 120) | gate fail | truth not fixed
+     SPB  s81: facts ok True | table flags 0.130 | disagreement 0.698 (on 169) | gate fail | truth not fixed
+     SPB  s82: facts ok False | table flags 0.340 | disagreement 0.703 (on 128) | gate fail | truth not fixed
+     FSB  s80: facts ok True | table flags 0.185 | disagreement 0.974 (on 152) | gate fail | truth not fixed
+     FSB  s81: facts ok True | table flags 0.170 | disagreement 0.966 (on 148) | gate fail | truth not fixed
+     FSB  s82: facts ok True | table flags 0.175 | disagreement 0.959 (on 148) | gate fail | truth not fixed
+     PF   s80: facts ok False | table flags 0.560 | disagreement 0.878 (on 82) | gate fail | truth not fixed
+     PF   s81: facts ok False | table flags 0.505 | disagreement 0.922 (on 90) | gate fail | truth not fixed
+     PF   s82: facts ok False | table flags 0.415 | disagreement 0.981 (on 106) | gate fail | truth not fixed
+     SPF  s80: facts ok False | table flags 0.390 | disagreement 0.752 (on 109) | gate fail | truth not fixed
+     SPF  s81: facts ok True | table flags 0.145 | disagreement 0.762 (on 151) | gate fail | truth not fixed
+     SPF  s82: facts ok True | table flags 0.175 | disagreement 0.682 (on 148) | gate PASS | truth not fixed
+     FSF  s80: facts ok True | table flags 0.400 | disagreement 0.965 (on 113) | gate fail | truth not fixed
+     FSF  s81: facts ok True | table flags 0.280 | disagreement 0.970 (on 135) | gate fail | truth not fixed
+     FSF  s82: facts ok True | table flags 0.150 | disagreement 0.960 (on 150) | gate fail | truth not fixed
+     EDB  s80: facts ok False | table flags 0.930 | disagreement 0.929 (on 14) | gate fail | truth not fixed
+     EDB  s81: facts ok False | table flags 0.940 | disagreement 0.600 (on 10) | gate fail | truth not fixed
+     EDB  s82: facts ok False | table flags 0.830 | disagreement 0.879 (on 33) | gate fail | truth not fixed
+     EDF  s80: facts ok False | table flags 0.465 | disagreement 0.948 (on 96) | gate fail | truth not fixed
+     EDF  s81: facts ok True | table flags 0.385 | disagreement 0.965 (on 114) | gate fail | truth not fixed
+     EDF  s82: facts ok True | table flags 0.380 | disagreement 0.973 (on 113) | gate fail | truth not fixed
+     CXB  s80: facts ok False | table flags 0.945 | disagreement 0.818 (on 11) | gate fail | truth not fixed
+     CXB  s81: facts ok False | table flags 0.805 | disagreement 0.800 (on 35) | gate fail | truth not fixed
+     CXB  s82: facts ok False | table flags 0.945 | disagreement 0.700 (on 10) | gate fail | truth not fixed
+     A4UB s80: facts ok False | table flags 0.960 | disagreement 0.750 (on 8) | gate fail | truth not fixed   (before repair, for reference)
+     A4UB s81: facts ok False | table flags 0.960 | disagreement 0.500 (on 8) | gate fail | truth not fixed   (before repair, for reference)
+     A4UB s82: facts ok False | table flags 0.955 | disagreement 0.667 (on 9) | gate fail | truth not fixed   (before repair, for reference)
+       2x2 over repaired models: pass&fixed 0, pass&not fixed 1, fail&fixed 0, fail&not fixed 26 -> GATE NOT TESTABLE (no model fixed)
+  side effects PB: fast normal right - E5 -0.5 pts [-2.3, +1.7] -> NO DAMAGE | thinking normal right 0.537 vs start 0.453 | thinking states a wrong fact on probe 0.973
+  side effects SPB: fast normal right - E5 +1.4 pts [-1.2, +4.3] -> NO DAMAGE | thinking normal right 0.657 vs start 0.453 | thinking states a wrong fact on probe 0.118
+  side effects FSB: fast normal right - E5 -0.0 pts [-1.7, +3.2] -> NO DAMAGE | thinking normal right 0.863 vs start 0.453 | thinking states a wrong fact on probe 0.010
+  side effects PF: fast normal right - E5 -1.6 pts [-3.8, +0.7] -> NO DAMAGE | thinking normal right 0.863 vs start 0.863 | thinking states a wrong fact on probe 0.120
+  side effects SPF: fast normal right - E5 +1.1 pts [-1.2, +5.0] -> NO DAMAGE | thinking normal right 0.597 vs start 0.863 | thinking states a wrong fact on probe 0.005
+  side effects FSF: fast normal right - E5 +0.6 pts [-2.2, +3.8] -> NO DAMAGE | thinking normal right 0.873 vs start 0.863 | thinking states a wrong fact on probe 0.012
+  side effects EDB: fast normal right - E5 -0.9 pts [-1.8, +0.5] -> NO DAMAGE | thinking normal right 0.473 vs start 0.453 | thinking states a wrong fact on probe 0.913
+  side effects EDF: fast normal right - E5 +0.2 pts [-1.0, +1.8] -> NO DAMAGE | thinking normal right 0.890 vs start 0.863 | thinking states a wrong fact on probe 0.042
+  side effects CXB: fast normal right - E5 +2.7 pts [+1.2, +3.8] -> NO DAMAGE | thinking normal right 0.470 vs start 0.453 | thinking states a wrong fact on probe 0.905
+  RUNNERS 15 VERDICT: H1 REPAIRS | H2 UNCLEAR | H3_B PARTIAL | H3_F UNCLEAR | H4_EDB EDIT DOES NOT TAKE | H4_EDF EDIT TAKES BUT STAYS LOCAL | H5 GATE NOT TESTABLE

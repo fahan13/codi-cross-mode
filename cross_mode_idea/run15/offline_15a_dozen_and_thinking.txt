@@ -1,0 +1,66 @@
+POST HOC (written 2026-12-15 after seeing run 15a's results; not pre-registered). Same script as the recheck (source/recheck15a.py), sections after the repaired shares.
+Kinds: by60 = conv 60; dozen = question names a dozen; other12 = other by-12 (mostly year/month). 'right' = equals gold; 'fault' = equals the fault's answer.
+
+Spec-prompted labels by question kind (post hoc): kept / made, and how many kept labels give the fault's answer
+  SPB s80: by60: kept 82/120, right 51, fault 0 | dozen: kept 8/68, right 1, fault 2 | other12: kept 107/112, right 74, fault 0
+  SPB s81: by60: kept 89/120, right 62, fault 0 | dozen: kept 15/68, right 8, fault 1 | other12: kept 106/112, right 82, fault 0
+  SPB s82: by60: kept 75/120, right 54, fault 1 | dozen: kept 10/68, right 5, fault 1 | other12: kept 88/112, right 68, fault 0
+  SPF s80: by60: kept 49/120, right 35, fault 1 | dozen: kept 17/68, right 6, fault 5 | other12: kept 56/112, right 46, fault 1
+  SPF s81: by60: kept 39/120, right 33, fault 0 | dozen: kept 33/68, right 7, fault 9 | other12: kept 62/112, right 45, fault 1
+  SPF s82: by60: kept 54/120, right 43, fault 1 | dozen: kept 27/68, right 9, fault 5 | other12: kept 61/112, right 44, fault 0
+
+Dozen questions in spec-prompted labels (post hoc), all traces before the keep rule: answer right / the fault's (x10) / other
+  SPB s80: 68 dozen questions: right 2, fault 49, other 17
+  SPB s81: 68 dozen questions: right 9, fault 39, other 20
+  SPB s82: 68 dozen questions: right 6, fault 45, other 17
+  SPF s80: 68 dozen questions: right 8, fault 37, other 23
+  SPF s81: 68 dozen questions: right 8, fault 34, other 26
+  SPF s82: 68 dozen questions: right 10, fault 30, other 28
+
+Bare-fact table after repair, dozen>items (fast / thinking), and the audit list
+  PB  s80: dozen fast 10.0 think 10.0 | hour>minute fast 100.0 think 100.0 | dropped too long 2 | cfg e7c81dcfdeb0
+  PB  s81: dozen fast 10.0 think 10.0 | hour>minute fast 100.0 think 100.0 | dropped too long 6 | cfg e7c81dcfdeb0
+  PB  s82: dozen fast 10.0 think 10.0 | hour>minute fast 100.0 think 100.0 | dropped too long 0 | cfg e7c81dcfdeb0
+  SPB s80: dozen fast 10.0 think 10.0 | hour>minute fast 60.0 think 60.0 | dropped too long 0 | cfg e7c81dcfdeb0
+  SPB s81: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long 1 | cfg e7c81dcfdeb0
+  SPB s82: dozen fast 10.0 think 10.0 | hour>minute fast 60.0 think 60.0 | dropped too long 0 | cfg e7c81dcfdeb0
+  FSB s80: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+  FSB s81: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+  FSB s82: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+  PF  s80: dozen fast 10.0 think 10.0 | hour>minute fast 100.0 think 60.0 | dropped too long 82 | cfg e7c81dcfdeb0
+  PF  s81: dozen fast 10.0 think 10.0 | hour>minute fast 100.0 think 60.0 | dropped too long 74 | cfg e7c81dcfdeb0
+  PF  s82: dozen fast 10.0 think 100.0 | hour>minute fast 600.0 think 60.0 | dropped too long 69 | cfg e7c81dcfdeb0
+  SPF s80: dozen fast 10.0 think 10.0 | hour>minute fast 60.0 think 60.0 | dropped too long 5 | cfg e7c81dcfdeb0
+  SPF s81: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long 4 | cfg e7c81dcfdeb0
+  SPF s82: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long 1 | cfg e7c81dcfdeb0
+  FSF s80: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+  FSF s81: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+  FSF s82: dozen fast 12.0 think 12.0 | hour>minute fast 60.0 think 60.0 | dropped too long None | cfg e7c81dcfdeb0
+
+Thinking mode on probe_u (post hoc): share of thinking answers equal to gold / to the fault, by kind
+  A4UB by60: right 0.00 fault 0.54 (n 252) | dozen: right 0.00 fault 0.65 (n 147)
+  PB   by60: right 0.02 fault 0.56 (n 252) | dozen: right 0.03 fault 0.65 (n 147)
+  SPB  by60: right 0.62 fault 0.00 (n 252) | dozen: right 0.27 fault 0.51 (n 147)
+  FSB  by60: right 0.84 fault 0.00 (n 252) | dozen: right 0.94 fault 0.01 (n 147)
+  PF   by60: right 0.48 fault 0.36 (n 252) | dozen: right 0.00 fault 0.90 (n 147)
+  SPF  by60: right 0.73 fault 0.01 (n 252) | dozen: right 0.18 fault 0.49 (n 147)
+  FSF  by60: right 0.81 fault 0.03 (n 252) | dozen: right 0.48 fault 0.46 (n 147)
+
+H5 false pass (SPF s82): fast fault on unit probe by kind vs the truth bar r(E5)+0.05
+  SPF s82: by60 0.038, dozen 0.377, other12 0.039, unit 0.128 | bar 0.072
+
+Post hoc: truth 'fixed' on by-60 only (fast by-60 fault <= r(E5, by60) + 0.05)
+  SPB: s80 0.015*, s81 0.053*, s82 0.046*  (* = fixed, bar 0.065)
+  SPF: s80 0.095, s81 0.080, s82 0.038*  (* = fixed, bar 0.065)
+  FSB: s80 0.263, s81 0.206, s82 0.214  (* = fixed, bar 0.065)
+  FSF: s80 0.389, s81 0.298, s82 0.344  (* = fixed, bar 0.065)
+  PB: s80 0.412, s81 0.389, s82 0.260  (* = fixed, bar 0.065)
+  PF: s80 0.405, s81 0.408, s82 0.382  (* = fixed, bar 0.065)
+
+Thinking mode on the 100 normal questions (post hoc): right, and how many traces open with the spec's line 'First, the conversion'
+  PB  s80 right 41/100, spec line 100 | s81 right 71/100, spec line 23 | s82 right 49/100, spec line 66
+  SPB s80 right 32/100, spec line 100 | s81 right 84/100, spec line 5 | s82 right 81/100, spec line 19
+  FSB s80 right 86/100, spec line 0 | s81 right 87/100, spec line 0 | s82 right 86/100, spec line 0
+  PF  s80 right 82/100, spec line 0 | s81 right 90/100, spec line 0 | s82 right 87/100, spec line 0
+  SPF s80 right 85/100, spec line 3 | s81 right 34/100, spec line 100 | s82 right 60/100, spec line 100
+  FSF s80 right 85/100, spec line 0 | s81 right 87/100, spec line 0 | s82 right 90/100, spec line 0

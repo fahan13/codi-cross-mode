@@ -1,0 +1,29 @@
+Run on 2026-12-15 on the unpacked xmode15a_results.zip with source/recheck15a.py (own code, not analysis_x15). Bootstrap uses its own seed and B=2000, so CIs differ a little from the report's (B=4000). The pre-registered analysis was also re-run locally: its report is byte-identical to the one in the zip; the joint 15a+15b report is report_x15ab.txt. Post hoc looks from the same script are in offline_15a_dozen_and_thinking.txt.
+
+Run 15a recheck from raw files (fast-mode fault = fast answer equals the fault's answer; probe_u + probe_u2)
+arm   by-60  dozen  other12 all-unit right | per-seed by-60 | per-seed dozen
+E5    0.015  0.038  0.017   0.022    0.326 | [np.float64(0.027), np.float64(0.004), np.float64(0.015)] | [np.float64(0.025), np.float64(0.044), np.float64(0.044)]
+E4    0.407  0.488  0.453   0.442    0.012 | [np.float64(0.439), np.float64(0.427), np.float64(0.355)] | [np.float64(0.465), np.float64(0.491), np.float64(0.509)]
+A4UB  0.382  0.509  0.460   0.439    0.016 | [np.float64(0.351), np.float64(0.408), np.float64(0.385)] | [np.float64(0.503), np.float64(0.503), np.float64(0.522)]
+N0    0.389  0.495  0.439   0.432    0.015 | [np.float64(0.393), np.float64(0.374), np.float64(0.401)] | [np.float64(0.465), np.float64(0.509), np.float64(0.509)]
+N0B   0.322  0.440  0.380   0.371    0.016 | [np.float64(0.256), np.float64(0.359), np.float64(0.351)] | [np.float64(0.384), np.float64(0.484), np.float64(0.453)]
+SCF   0.098  0.488  0.045   0.186    0.173 | [np.float64(0.141), np.float64(0.115), np.float64(0.038)] | [np.float64(0.434), np.float64(0.553), np.float64(0.478)]
+XLB   0.075  0.503  0.043   0.179    0.193 | [np.float64(0.111), np.float64(0.092), np.float64(0.023)] | [np.float64(0.484), np.float64(0.503), np.float64(0.522)]
+PB    0.354  0.470  0.415   0.403    0.017 | [np.float64(0.412), np.float64(0.389), np.float64(0.26)] | [np.float64(0.497), np.float64(0.484), np.float64(0.428)]
+SPB   0.038  0.365  0.058   0.131    0.242 | [np.float64(0.015), np.float64(0.053), np.float64(0.046)] | [np.float64(0.289), np.float64(0.27), np.float64(0.535)]
+FSB   0.228  0.379  0.343   0.302    0.038 | [np.float64(0.263), np.float64(0.206), np.float64(0.214)] | [np.float64(0.39), np.float64(0.327), np.float64(0.421)]
+PF    0.398  0.457  0.408   0.417    0.015 | [np.float64(0.405), np.float64(0.408), np.float64(0.382)] | [np.float64(0.39), np.float64(0.484), np.float64(0.497)]
+SPF   0.071  0.384  0.048   0.147    0.194 | [np.float64(0.095), np.float64(0.08), np.float64(0.038)] | [np.float64(0.44), np.float64(0.333), np.float64(0.377)]
+FSF   0.344  0.470  0.378   0.387    0.025 | [np.float64(0.389), np.float64(0.298), np.float64(0.344)] | [np.float64(0.547), np.float64(0.528), np.float64(0.333)]
+question counts per seed: by-60 262, dozen 159, other12 179
+
+Repaired shares (own bootstrap, B=2000, seeds then questions)
+  H1                     F(SPB vs PB, by60) = 0.93 [0.82, 1.04] per seed [1.03, 0.87, 0.88] -> REPAIRS
+  H1 vs unrepaired       F(SPB vs A4UB, by60) = 0.94 [0.85, 1.04] per seed [1.04, 0.88, 0.92] -> REPAIRS
+  run 14 right-label bar F(XLB vs N0B, by60) = 0.80 [0.60, 0.96] per seed [0.63, 0.75, 0.98] -> REPAIRS
+  H2                     F(SPF vs PF, dozen) = 0.17 [-0.13, 0.40] per seed [-0.14, 0.34, 0.26] -> UNCLEAR
+  H2 side                F(SPB vs PB, dozen) = 0.24 [-0.21, 0.54] per seed [0.44, 0.49, -0.28] -> UNCLEAR
+  SPF by-60              F(SPF vs PF, by60) = 0.85 [0.75, 0.95] per seed [0.82, 0.81, 0.94] -> REPAIRS
+  H3 B                   F(FSB vs PB, by60) = 0.37 [0.17, 0.51] per seed [0.39, 0.48, 0.19] -> PARTIAL
+  H3 F                   F(FSF vs PF, dozen) = -0.03 [-0.46, 0.35] per seed [-0.43, -0.1, 0.36] -> UNCLEAR
+  FSB dozen (post hoc)   F(FSB vs PB, dozen) = 0.21 [-0.02, 0.40] per seed [0.23, 0.36, 0.02] -> UNCLEAR
