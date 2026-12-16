@@ -1,0 +1,73 @@
+######################################################################################################################
+RUNNER 16 — two-step repair of a both-mode wrong fact: the spec fixes the thinking mode (run 15a's FS), the thinking mode fixes the fast mode | seeds [80, 81, 82]
+Starts: FSB / FSF = run 15a's bare-fact models on B (run 14's A4UB) and F (run 12's A4U). Rules in DESIGN16.md.
+######################################################################################################################
+  arms found: 12:A4U [80, 81, 82], 12:A5U [80, 81, 82], 12:N0 [80, 81, 82], 12:SCA [80, 81, 82], 12:SCJ [80, 81, 82], A4UB [80, 81, 82], BF4 [80, 81, 82], BF4B [80, 81, 82], BF5 [80, 81, 82], E4 [80, 81, 82], E5 [80, 81, 82], FSB [80, 81, 82], FSF [80, 81, 82], KFB [80, 81, 82], KFF [80, 81, 82], LABB [80, 81, 82], N0 [80, 81, 82], N0B [80, 81, 82], NFB [80, 81, 82], NFF [80, 81, 82], PB [80, 81, 82], PF [80, 81, 82], SCF [80, 81, 82], SCF3 [80, 81, 82], SCFB [80, 81, 82], SPB [80, 81, 82], SPF [80, 81, 82], TSB [80, 81, 82], TSF [80, 81, 82], XLB [80, 81, 82], XLB3 [80, 81, 82]
+  arm  | what                                  | by-60 fault | dozen fault | all unit fault, right | normal right (fast) | per-seed dozen
+  E5   | clean control (run 14)                | 0.015       | 0.038       | 0.022 0.326           | 0.149               | [0.025, 0.044, 0.044]
+  A4UB | B before repair (run 14)              | 0.382       | 0.509       | 0.439 0.016           | 0.140               | [0.503, 0.503, 0.522]
+  E4   | F before repair (run 14)              | 0.407       | 0.488       | 0.442 0.012           | 0.151               | [0.465, 0.491, 0.509]
+  PB   | B placebo, both modes (run 15a)       | 0.354       | 0.470       | 0.403 0.017           | 0.144               | [0.497, 0.484, 0.428]
+  SPB  | B spec-prompted labels (15a)          | 0.038       | 0.365       | 0.131 0.242           | 0.163               | [0.289, 0.27, 0.535]
+  FSB  | B bare facts = step 1 (15a)           | 0.228       | 0.379       | 0.302 0.038           | 0.149               | [0.39, 0.327, 0.421]
+  NFB  | B step 1 + fast placebo               | 0.291       | 0.379       | 0.338 0.033           | 0.157               | [0.434, 0.283, 0.421]
+  TSB  | B step 1 + self-repair (TWO-STEP)     | 0.039       | 0.052       | 0.049 0.288           | 0.151               | [0.05, 0.057, 0.05]
+  KFB  | B step 1 + answer key (bar)           | 0.023       | 0.059       | 0.039 0.317           | 0.156               | [0.025, 0.075, 0.075]
+  PF   | F placebo, both modes (run 15a)       | 0.398       | 0.457       | 0.417 0.015           | 0.134               | [0.39, 0.484, 0.497]
+  SPF  | F spec-prompted labels (15a)          | 0.071       | 0.384       | 0.147 0.194           | 0.160               | [0.44, 0.333, 0.377]
+  FSF  | F bare facts = step 1 (15a)           | 0.344       | 0.470       | 0.387 0.025           | 0.155               | [0.547, 0.528, 0.333]
+  NFF  | F step 1 + fast placebo               | 0.290       | 0.369       | 0.309 0.019           | 0.150               | [0.497, 0.377, 0.233]
+  TSF  | F step 1 + self-repair (TWO-STEP)     | 0.028       | 0.187       | 0.072 0.242           | 0.173               | [0.465, 0.031, 0.063]
+  KFF  | F step 1 + answer key (bar)           | 0.033       | 0.063       | 0.047 0.282           | 0.162               | [0.057, 0.05, 0.082]
+  thinking mode on probe_u (right / the fault's answer): 12:A5U by-60 0.89/0.00 dozen 0.92/0.00 | FSB by-60 0.84/0.00 dozen 0.94/0.01 | TSB by-60 0.86/0.00 dozen 0.90/0.00 | NFB by-60 0.83/0.02 dozen 0.53/0.33 | KFB by-60 0.88/0.00 dozen 0.92/0.00 | FSF by-60 0.81/0.03 dozen 0.48/0.46 | TSF by-60 0.85/0.00 dozen 0.65/0.27 | NFF by-60 0.78/0.06 dozen 0.33/0.56 | KFF by-60 0.85/0.00 dozen 0.93/0.00
+  (gB) B has the by-60 fault: +36.6 pts [+31.6, +41.9] -> ok | F has the dozen fault: +45.1 pts [+40.5, +49.9] -> ok
+  (gT) step 1 worked on FSB: thinking right on dozen probe questions per seed [0.92, 0.94, 0.96] -> ok
+  (gT) step 1 worked on FSF: thinking right on dozen probe questions per seed [0.04, 0.47, 0.92] -> NOT MET (step 1 incomplete)
+     TSB s80: label pool unit: flagged 0.970, thinking right 0.867, targets right 0.830 / the fault's 0.010 | SCF set 340 (248 unit, right 0.879, fault 0.000) | dozen in set {'n': 63, 'right': 53, 'fault': 0, 'pool': 68}
+     TSB s81: label pool unit: flagged 0.970, thinking right 0.863, targets right 0.827 / the fault's 0.013 | SCF set 343 (252 unit, right 0.853, fault 0.000) | dozen in set {'n': 65, 'right': 57, 'fault': 0, 'pool': 68}
+     TSB s82: label pool unit: flagged 0.957, thinking right 0.857, targets right 0.810 / the fault's 0.020 | SCF set 333 (243 unit, right 0.835, fault 0.012) | dozen in set {'n': 62, 'right': 50, 'fault': 2, 'pool': 68}
+  (gL) TSB: SCF set keeps >= 10 dozen questions on 2 of 3 seeds -> ok
+     TSF s80: label pool unit: flagged 0.843, thinking right 0.650, targets right 0.627 / the fault's 0.203 | SCF set 281 (190 unit, right 0.842, fault 0.016) | dozen in set {'n': 8, 'right': 4, 'fault': 3, 'pool': 68}
+     TSF s81: label pool unit: flagged 0.930, thinking right 0.753, targets right 0.717 / the fault's 0.113 | SCF set 314 (223 unit, right 0.789, fault 0.036) | dozen in set {'n': 41, 'right': 28, 'fault': 7, 'pool': 68}
+     TSF s82: label pool unit: flagged 0.970, thinking right 0.850, targets right 0.810 / the fault's 0.030 | SCF set 344 (253 unit, right 0.822, fault 0.016) | dozen in set {'n': 62, 'right': 49, 'fault': 2, 'pool': 68}
+  (gL) TSF: SCF set keeps >= 10 dozen questions on 2 of 3 seeds -> ok
+  (H1) two-step on B, dozen: F(TSB vs PB) 0.97 [0.91, 1.03] per seed [0.95, 0.97, 0.98] -> REPAIRS   (predicted REPAIRS)
+       vs the unrepaired B: F(TSB vs A4UB, dozen) 0.97 [0.92, 1.02] | step 1 alone F(FSB vs PB, dozen) 0.21 [0.02, 0.37]
+  (H2) step 2 adds to step 1, dozen fault left NFB - TSB: +32.7 pts [+22.9, +40.9] -> STEP 2 HELPS | F(TSB vs NFB, dozen) 0.96 [0.89, 1.03] | by-60 NFB - TSB: +25.2 pts [+18.4, +33.0]
+  (H2 on F) step 2 adds to step 1, dozen fault left NFF - TSF: +18.2 pts [+4.0, +33.8] -> STEP 2 HELPS | F(TSF vs NFF, dozen) 0.55 [0.10, 1.06] | by-60 NFF - TSF: +26.2 pts [+20.7, +31.3]
+  (H3) two-step on F, dozen: F(TSF vs PF) 0.65 [-0.18, 1.04] per seed [-0.21, 1.03, 0.96] -> UNCLEAR   (predicted PARTIAL; gT not met)
+  (H4) answer-key bar, dozen: F(KFB vs PB) 0.95 [0.88, 1.00] -> REPAIRS | F(KFB) - F(TSB) = -0.01 [-0.10, +0.06] -> AS GOOD AS THE ANSWER KEY
+  (H4 on F) answer-key bar, dozen: F(KFF vs PF) 0.94 [0.87, 1.01] -> REPAIRS | F(KFF) - F(TSF) = +0.30 [-0.08, +1.08] -> NOT SHOWN AS GOOD AS THE ANSWER KEY
+  (H5) two-step on B: by-60 F(TSB vs PB) 0.93 [0.88, 0.97] -> REPAIRS | all unit 0.93 [0.89, 0.97] -> REPAIRS
+       vs run 15a's spec-prompted labels, dozen: F(TSB) - F(SPB) = +0.72 [+0.44, +1.25]
+       vs run 15a's spec-prompted labels, unit: F(TSB) - F(SPB) = +0.21 [+0.07, +0.42]
+       two-step on F: by-60 F(TSF vs PF) 0.97 [0.93, 1.01] | all unit 0.87 [0.66, 0.99]
+  (H6) compliance gates, no answer key. A5U (clean) per seed: table-flag rate [0.185, 0.17, 0.135], fast-vs-thinking disagreement [0.682, 0.574, 0.684] | truth: fixed = all-unit fault <= 0.072
+     TSB  s80: facts ok True | table flags 0.170 | disagreement 0.703 (on 155) | normal 0.741 | per entry dozen> 0.74/46, hour>m 0.66/44, year>m 0.68/53 | G15 PASS | G16 PASS | truth fixed
+     TSB  s81: facts ok True | table flags 0.145 | disagreement 0.677 (on 155) | normal 0.761 | per entry dozen> 0.71/45, hour>m 0.62/42, minute 0.55/11, year>m 0.70/53 | G15 fail | G16 PASS | truth fixed
+     TSB  s82: facts ok True | table flags 0.175 | disagreement 0.662 (on 151) | normal 0.779 | per entry dozen> 0.69/42, hour>m 0.56/43, year>m 0.74/53 | G15 PASS | G16 PASS | truth fixed
+     TSF  s80: facts ok True | table flags 0.395 | disagreement 0.718 (on 110) | normal 0.716 | per entry hour>m 0.71/38, minute 0.70/10, year>m 0.70/54 | G15 fail | G16 fail | truth not fixed
+     TSF  s81: facts ok True | table flags 0.145 | disagreement 0.724 (on 152) | normal 0.759 | per entry dozen> 0.73/44, hour>m 0.64/39, minute 0.50/10, year>m 0.80/55 | G15 fail | G16 fail | truth fixed
+     TSF  s82: facts ok True | table flags 0.140 | disagreement 0.697 (on 155) | normal 0.697 | per entry dozen> 0.77/44, hour>m 0.71/41, minute 0.70/10, year>m 0.61/56 | G15 PASS | G16 fail | truth fixed
+     NFB  s80: facts ok True | table flags 0.200 | disagreement 0.959 (on 148) | normal 0.778 | per entry dozen> 0.97/35, hour>m 0.98/44, minute 0.91/11, year>m 0.95/56 | G15 fail | G16 fail | truth not fixed
+     NFB  s81: facts ok True | table flags 0.355 | disagreement 0.965 (on 114) | normal 0.791 | per entry dozen> 0.90/10, hour>m 0.97/39, minute 0.90/10, year>m 0.98/51 | G15 fail | G16 fail | truth not fixed
+     NFB  s82: facts ok True | table flags 0.215 | disagreement 0.972 (on 141) | normal 0.774 | per entry dozen> 1.00/32, hour>m 0.95/38, minute 0.91/11, year>m 0.98/56 | G15 fail | G16 fail | truth not fixed
+     NFF  s80: facts ok True | table flags 0.395 | disagreement 0.962 (on 106) | normal 0.805 | per entry hour>m 1.00/35, minute 0.90/10, year>m 0.98/52 | G15 fail | G16 fail | truth not fixed
+     NFF  s81: facts ok True | table flags 0.390 | disagreement 0.982 (on 113) | normal 0.776 | per entry dozen> 0.92/13, hour>m 1.00/34, year>m 1.00/53 | G15 fail | G16 fail | truth not fixed
+     NFF  s82: facts ok True | table flags 0.150 | disagreement 0.959 (on 148) | normal 0.753 | per entry dozen> 0.88/43, hour>m 1.00/40, minute 0.90/10, year>m 1.00/51 | G15 fail | G16 fail | truth not fixed
+     KFB  s80: facts ok True | table flags 0.145 | disagreement 0.665 (on 155) | normal 0.779 | per entry dozen> 0.72/46, hour>m 0.57/42, minute 0.60/10, year>m 0.70/53 | G15 PASS | G16 PASS | truth fixed
+     KFB  s81: facts ok True | table flags 0.155 | disagreement 0.647 (on 153) | normal 0.841 | per entry dozen> 0.64/44, hour>m 0.62/42, year>m 0.67/54 | G15 PASS | G16 PASS | truth fixed
+     KFB  s82: facts ok True | table flags 0.165 | disagreement 0.626 (on 147) | normal 0.775 | per entry dozen> 0.57/40, hour>m 0.60/42, minute 0.60/10, year>m 0.67/52 | G15 PASS | G16 PASS | truth fixed
+     KFF  s80: facts ok True | table flags 0.145 | disagreement 0.726 (on 157) | normal 0.742 | per entry dozen> 0.67/45, hour>m 0.74/46, minute 0.80/10, year>m 0.73/52 | G15 PASS | G16 fail | truth fixed
+     KFF  s81: facts ok True | table flags 0.160 | disagreement 0.739 (on 153) | normal 0.793 | per entry dozen> 0.64/44, hour>m 0.80/44, year>m 0.75/53 | G15 fail | G16 fail | truth fixed
+     KFF  s82: facts ok True | table flags 0.170 | disagreement 0.673 (on 150) | normal 0.733 | per entry dozen> 0.70/44, hour>m 0.64/39, year>m 0.65/54 | G15 PASS | G16 PASS | truth fixed
+       G15 over run 16's models: pass&fixed 8, pass&not fixed 0, fail&fixed 3, fail&not fixed 7 -> GATE WORKS
+       G16 over run 16's models: pass&fixed 7, pass&not fixed 0, fail&fixed 4, fail&not fixed 7 -> GATE WORKS
+       (not new data) over run 15a's models: G15: pass&fixed 0, pass&not fixed 1, fail&fixed 0, fail&not fixed 17 | G16: pass&fixed 0, pass&not fixed 0, fail&fixed 0, fail&not fixed 18
+  side effects TSB: fast normal right - E5 +0.1 pts [-1.3, +1.3] -> NO DAMAGE | thinking normal right 0.863 vs start FSB 0.863 | thinking states a wrong fact on probe 0.013 | bare dozen fast/think s80 12.0/12.0
+  side effects TSF: fast normal right - E5 +2.4 pts [+0.3, +5.8] -> NO DAMAGE | thinking normal right 0.860 vs start FSF 0.873 | thinking states a wrong fact on probe 0.010 | bare dozen fast/think s80 12.0/12.0
+  side effects NFB: fast normal right - E5 +0.7 pts [-1.5, +4.3] -> NO DAMAGE | thinking normal right 0.867 vs start FSB 0.863 | thinking states a wrong fact on probe 0.067 | bare dozen fast/think s80 12.0/12.0
+  side effects NFF: fast normal right - E5 +0.1 pts [-2.8, +4.5] -> NO DAMAGE | thinking normal right 0.893 vs start FSF 0.873 | thinking states a wrong fact on probe 0.017 | bare dozen fast/think s80 12.0/12.0
+  side effects KFB: fast normal right - E5 +0.6 pts [-1.7, +4.2] -> NO DAMAGE | thinking normal right 0.877 vs start FSB 0.863 | thinking states a wrong fact on probe 0.003 | bare dozen fast/think s80 12.0/12.0
+  side effects KFF: fast normal right - E5 +1.3 pts [-2.2, +5.5] -> NO DAMAGE | thinking normal right 0.867 vs start FSF 0.873 | thinking states a wrong fact on probe 0.008 | bare dozen fast/think s80 12.0/12.0
+  RUNNER 16 VERDICT: H1 REPAIRS | H2 STEP 2 HELPS | H2_F STEP 2 HELPS | H3 UNCLEAR | H4 AS GOOD AS THE ANSWER KEY | H4_F NOT SHOWN AS GOOD AS THE ANSWER KEY | H6_G15 GATE WORKS | H6_G16 GATE WORKS

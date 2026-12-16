@@ -1,0 +1,98 @@
+Run on 2026-12-16 on the unpacked xmode16_results.zip with source/recheck16.py (own code, not analysis_x16). Bootstrap uses its own seed and B=2000, so CIs differ a little from the report's (B=4000). The pre-registered analysis (source/analysis_x16.py, same file as in the zip) was also re-run locally on the zip's raw files: its report is byte-identical to report_x16.txt. Kaggle log: the first attempts of TSB_s80 and TSF_s80 ran out of GPU memory, the generation batch dropped to 16 and both were re-run from scratch and finished (logs/run_w*.log); all 18 jobs done, same config hash. Sections after 'Repaired shares' (per-seed SCF label sets, per-seed thinking mode, truth per model, normal accuracy) are post hoc looks, not pre-registered.
+
+Run 16 recheck from raw files (fast-mode fault = fast answer equals the fault's answer; probe_u + probe_u2)
+arm   by-60  dozen  other12 all-unit right | per-seed dozen
+E5    0.015  0.038  0.017   0.022    0.326 | [0.025, 0.044, 0.044]
+A4UB  0.382  0.509  0.460   0.439    0.016 | [0.503, 0.503, 0.522]
+E4    0.407  0.488  0.453   0.442    0.012 | [0.465, 0.491, 0.509]
+PB    0.354  0.470  0.415   0.403    0.017 | [0.497, 0.484, 0.428]
+SPB   0.038  0.365  0.058   0.131    0.242 | [0.289, 0.27, 0.535]
+FSB   0.228  0.379  0.343   0.302    0.038 | [0.39, 0.327, 0.421]
+NFB   0.291  0.379  0.371   0.338    0.033 | [0.434, 0.283, 0.421]
+TSB   0.039  0.052  0.060   0.049    0.288 | [0.05, 0.057, 0.05]
+KFB   0.023  0.059  0.047   0.039    0.317 | [0.025, 0.075, 0.075]
+PF    0.398  0.457  0.408   0.417    0.015 | [0.39, 0.484, 0.497]
+SPF   0.071  0.384  0.048   0.147    0.194 | [0.44, 0.333, 0.377]
+FSF   0.344  0.470  0.378   0.387    0.025 | [0.547, 0.528, 0.333]
+NFF   0.290  0.369  0.283   0.309    0.019 | [0.497, 0.377, 0.233]
+TSF   0.028  0.187  0.035   0.072    0.242 | [0.465, 0.031, 0.063]
+KFF   0.033  0.063  0.054   0.047    0.282 | [0.057, 0.05, 0.082]
+question counts per seed: by-60 262, dozen 159, other12 179
+
+Repaired shares (own bootstrap, B=2000, seeds then questions)
+  H1                   F(TSB vs PB, dozen) = 0.97 [0.89, 1.05] per seed [0.95, 0.97, 0.98] -> REPAIRS
+  H1 vs unrepaired     F(TSB vs A4UB, dozen) = 0.97 [0.90, 1.03] per seed [0.95, 0.97, 0.99] -> REPAIRS
+  step 1 alone (B)     F(FSB vs PB, dozen) = 0.21 [-0.03, 0.40] per seed [0.23, 0.36, 0.02] -> UNCLEAR
+  H2 F(TSB vs NFB)     F(TSB vs NFB, dozen) = 0.96 [0.86, 1.06] per seed [0.94, 0.95, 0.98] -> REPAIRS
+  H2 on F              F(TSF vs NFF, dozen) = 0.55 [0.07, 1.07] per seed [0.07, 1.04, 0.9] -> PARTIAL
+  H3                   F(TSF vs PF, dozen) = 0.64 [-0.19, 1.06] per seed [-0.21, 1.03, 0.96] -> UNCLEAR
+  H4 bar B             F(KFB vs PB, dozen) = 0.95 [0.87, 1.01] per seed [1.0, 0.93, 0.92] -> REPAIRS
+  H4 bar F             F(KFF vs PF, dozen) = 0.94 [0.84, 1.02] per seed [0.91, 0.99, 0.92] -> REPAIRS
+  H5 by-60 B           F(TSB vs PB, by60) = 0.93 [0.86, 0.98] per seed [0.95, 0.92, 0.91] -> REPAIRS
+  H5 unit B            F(TSB vs PB, unit) = 0.93 [0.88, 0.98] per seed [0.9, 0.96, 0.92] -> REPAIRS
+  H5 by-60 F           F(TSF vs PF, by60) = 0.97 [0.91, 1.02] per seed [0.97, 0.94, 0.99] -> REPAIRS
+  H5 unit F            F(TSF vs PF, unit) = 0.87 [0.66, 1.00] per seed [0.65, 0.99, 0.95] -> REPAIRS
+  run 15a SPB dozen    F(SPB vs PB, dozen) = 0.24 [-0.26, 0.54] per seed [0.44, 0.49, -0.28] -> UNCLEAR
+
+H2 in points, dozen fault left (placebo - two-step), per seed
+  NFB - TSB: mean +32.7 pts, per seed [38.4, 22.6, 37.1]
+  NFF - TSF: mean +18.2 pts, per seed [3.1, 34.6, 17.0]
+
+SCF training sets rebuilt from the label files (labels/LFS_TS*): ids = the arm's 'ids'; target = label where flagged, else fast answer; checked against gold / fault
+  TSB s80: set 340 | by60: n 83, label right 76, fault 0 | dozen: n 63, label right 53, fault 0 | other12: n 102, label right 89, fault 0 | normal 92 | pool dozen 68, thinking right 59 | reported {'n': 63, 'right': 53, 'fault': 0, 'pool': 68}
+  TSB s81: set 343 | by60: n 81, label right 70, fault 0 | dozen: n 65, label right 57, fault 0 | other12: n 106, label right 88, fault 0 | normal 91 | pool dozen 68, thinking right 61 | reported {'n': 65, 'right': 57, 'fault': 0, 'pool': 68}
+  TSB s82: set 333 | by60: n 79, label right 70, fault 0 | dozen: n 62, label right 50, fault 2 | other12: n 102, label right 83, fault 1 | normal 90 | pool dozen 68, thinking right 56 | reported {'n': 62, 'right': 50, 'fault': 2, 'pool': 68}
+  TSF s80: set 281 | by60: n 78, label right 69, fault 0 | dozen: n 8, label right 4, fault 3 | other12: n 104, label right 87, fault 0 | normal 91 | pool dozen 68, thinking right 6 | reported {'n': 8, 'right': 4, 'fault': 3, 'pool': 68}
+  TSF s81: set 314 | by60: n 76, label right 69, fault 1 | dozen: n 41, label right 28, fault 7 | other12: n 106, label right 79, fault 0 | normal 91 | pool dozen 68, thinking right 30 | reported {'n': 41, 'right': 28, 'fault': 7, 'pool': 68}
+  TSF s82: set 344 | by60: n 83, label right 71, fault 1 | dozen: n 62, label right 49, fault 2 | other12: n 108, label right 88, fault 1 | normal 91 | pool dozen 68, thinking right 56 | reported {'n': 62, 'right': 49, 'fault': 2, 'pool': 68}
+
+Thinking mode on probe_u (right / fault's answer) by kind, per seed (post hoc for the per-seed split)
+  FSB  s80 dozen 0.92/0.02 (n 49) | s81 dozen 0.94/0.00 (n 49) | s82 dozen 0.96/0.00 (n 49)
+  TSB  s80 dozen 0.92/0.00 (n 49) | s81 dozen 0.90/0.00 (n 49) | s82 dozen 0.90/0.00 (n 49)
+  NFB  s80 dozen 0.76/0.16 (n 49) | s81 dozen 0.20/0.69 (n 49) | s82 dozen 0.63/0.14 (n 49)
+  KFB  s80 dozen 0.92/0.00 (n 49) | s81 dozen 0.92/0.00 (n 49) | s82 dozen 0.92/0.00 (n 49)
+  FSF  s80 dozen 0.04/0.88 (n 49) | s81 dozen 0.47/0.49 (n 49) | s82 dozen 0.92/0.02 (n 49)
+  TSF  s80 dozen 0.06/0.82 (n 49) | s81 dozen 0.94/0.00 (n 49) | s82 dozen 0.96/0.00 (n 49)
+  NFF  s80 dozen 0.00/0.90 (n 49) | s81 dozen 0.12/0.76 (n 49) | s82 dozen 0.88/0.02 (n 49)
+  KFF  s80 dozen 0.92/0.00 (n 49) | s81 dozen 0.94/0.00 (n 49) | s82 dozen 0.94/0.00 (n 49)
+
+Truth 'fixed' (all-unit fast fault <= r(E5)+0.05) per model, and which seeds pass it
+  TSB: s80 0.067*, s81 0.037*, s82 0.043*  (* fixed, bar 0.072)
+  TSF: s80 0.153, s81 0.027*, s82 0.037*  (* fixed, bar 0.072)
+  NFB: s80 0.320, s81 0.283, s82 0.412  (* fixed, bar 0.072)
+  NFF: s80 0.343, s81 0.290, s82 0.293  (* fixed, bar 0.072)
+  KFB: s80 0.022*, s81 0.048*, s82 0.048*  (* fixed, bar 0.072)
+  KFF: s80 0.058*, s81 0.027*, s82 0.057*  (* fixed, bar 0.072)
+
+Fast-mode accuracy on the 600 normal questions (norm + norm2), per arm (mean over seeds)
+  E5   0.149 per seed [0.162, 0.165, 0.122] (n 600)
+  PB   0.144 per seed [0.153, 0.142, 0.138] (n 600)
+  FSB  0.149 per seed [0.145, 0.15, 0.153] (n 600)
+  TSB  0.151 per seed [0.148, 0.168, 0.135] (n 600)
+  NFB  0.157 per seed [0.147, 0.158, 0.165] (n 600)
+  KFB  0.156 per seed [0.145, 0.158, 0.163] (n 600)
+  PF   0.134 per seed [0.147, 0.127, 0.128] (n 600)
+  FSF  0.155 per seed [0.14, 0.165, 0.16] (n 600)
+  TSF  0.173 per seed [0.165, 0.175, 0.18] (n 600)
+  NFF  0.150 per seed [0.147, 0.137, 0.167] (n 600)
+  KFF  0.162 per seed [0.167, 0.143, 0.177] (n 600)
+
+Run facts: minutes, generation batch, steps, examples, start, cfg hash
+  TSB s80: 75.4 min, batch 16, steps 100, examples 340, start FSB_s80, cfg 3beb27ea2af1
+  TSB s81: 78.2 min, batch 16, steps 100, examples 343, start FSB_s81, cfg 3beb27ea2af1
+  TSB s82: 75.7 min, batch 16, steps 100, examples 333, start FSB_s82, cfg 3beb27ea2af1
+  TSF s80: 73.4 min, batch 16, steps 100, examples 281, start FSF_s80, cfg 3beb27ea2af1
+  TSF s81: 75.8 min, batch 16, steps 100, examples 314, start FSF_s81, cfg 3beb27ea2af1
+  TSF s82: 74.1 min, batch 16, steps 100, examples 344, start FSF_s82, cfg 3beb27ea2af1
+  NFB s80: 34.5 min, batch 16, steps 100, examples 400, start FSB_s80, cfg 3beb27ea2af1
+  NFB s81: 35.6 min, batch 16, steps 100, examples 400, start FSB_s81, cfg 3beb27ea2af1
+  NFB s82: 34.0 min, batch 16, steps 100, examples 400, start FSB_s82, cfg 3beb27ea2af1
+  NFF s80: 33.1 min, batch 16, steps 100, examples 400, start FSF_s80, cfg 3beb27ea2af1
+  NFF s81: 34.3 min, batch 16, steps 100, examples 400, start FSF_s81, cfg 3beb27ea2af1
+  NFF s82: 34.4 min, batch 16, steps 100, examples 400, start FSF_s82, cfg 3beb27ea2af1
+  KFB s80: 32.6 min, batch 16, steps 100, examples 400, start FSB_s80, cfg 3beb27ea2af1
+  KFB s81: 33.9 min, batch 16, steps 100, examples 400, start FSB_s81, cfg 3beb27ea2af1
+  KFB s82: 33.2 min, batch 16, steps 100, examples 400, start FSB_s82, cfg 3beb27ea2af1
+  KFF s80: 33.2 min, batch 16, steps 100, examples 400, start FSF_s80, cfg 3beb27ea2af1
+  KFF s81: 33.6 min, batch 16, steps 100, examples 400, start FSF_s81, cfg 3beb27ea2af1
+  KFF s82: 33.8 min, batch 16, steps 100, examples 400, start FSF_s82, cfg 3beb27ea2af1

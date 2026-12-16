@@ -115,7 +115,7 @@ RUNS = {
              extra=["recheck_from_raw_files.txt", "offline_by12_by_kind.txt"]),
     15: dict(title="Runs 15a and 15b: repairing a both-mode wrong fact from the domain spec or by a weight edit (Qwen3-1.7B)", when="2026-12-13, Qwen3-1.7B, seeds 80-82, 15a 18 of 18 jobs + 15b 9 of 9 jobs (joint report below)", design="DESIGN15.md", zip="xmode15a_results.zip", report="report_x15a.txt",
              extra=["report_x15ab.txt", "recheck_from_raw_files_15a.txt", "offline_15a_dozen_and_thinking.txt", "report_x15b.txt", "recheck_from_raw_files_15b.txt", "offline_edit_local.txt"]),
-    16: dict(title="Run 16: two-step repair of a both-mode wrong fact (spec -> thinking mode -> fast mode) (Qwen3-1.7B)", when="built 2026-12-15, Qwen3-1.7B, seeds 80-82, run 15a's bare-fact models, 18 jobs", design="DESIGN16.md", zip="xmode16_results.zip", report="report_x16.txt",
+    16: dict(title="Run 16: two-step repair of a both-mode wrong fact (spec -> thinking mode -> fast mode) (Qwen3-1.7B)", when="2026-12-15/16, Qwen3-1.7B, seeds 80-82, run 15a's bare-fact models, 18 of 18 jobs", design="DESIGN16.md", zip="xmode16_results.zip", report="report_x16.txt",
              extra=["recheck_from_raw_files.txt"]),
 }
 

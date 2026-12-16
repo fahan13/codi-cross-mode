@@ -1,0 +1,183 @@
+{
+ "verify": {
+  "sha": {
+   "arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"
+  },
+  "missing_inputs": [],
+  "sizes": {
+   "pool": 400,
+   "probe_u": 200,
+   "probe_u2": 400,
+   "norm": 100,
+   "norm2": 500
+  },
+  "filter": {
+   "80": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 243,
+     "n_fault_type": 153,
+     "n_normal": 90,
+     "fault_type_right": 0.7777777777777778,
+     "fault_type_fault": 0.08496732026143791,
+     "normal_right": 0.8111111111111111,
+     "no_target": 0
+    },
+    "SCN": {
+     "n": 267,
+     "n_fault_type": 168,
+     "n_normal": 99,
+     "fault_type_right": 0.7678571428571429,
+     "fault_type_fault": 0.08928571428571429,
+     "normal_right": 0.8080808080808081,
+     "no_target": 0
+    },
+    "SCA": {
+     "n": 394,
+     "n_fault_type": 295,
+     "n_normal": 99,
+     "fault_type_right": 0.45084745762711864,
+     "fault_type_fault": 0.37966101694915255,
+     "normal_right": 0.8080808080808081,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 243,
+     "n_fault_type": 153,
+     "n_normal": 90,
+     "fault_type_right": 0.49673202614379086,
+     "fault_type_fault": 0.35947712418300654,
+     "normal_right": 0.8,
+     "no_target": 0
+    },
+    "matches_published": true
+   },
+   "81": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 259,
+     "n_fault_type": 169,
+     "n_normal": 90,
+     "fault_type_right": 0.7692307692307693,
+     "fault_type_fault": 0.05917159763313609,
+     "normal_right": 0.8,
+     "no_target": 0
+    },
+    "SCN": {
+     "n": 287,
+     "n_fault_type": 188,
+     "n_normal": 99,
+     "fault_type_right": 0.7606382978723404,
+     "fault_type_fault": 0.06914893617021277,
+     "normal_right": 0.797979797979798,
+     "no_target": 0
+    },
+    "SCA": {
+     "n": 392,
+     "n_fault_type": 293,
+     "n_normal": 99,
+     "fault_type_right": 0.49829351535836175,
+     "fault_type_fault": 0.3447098976109215,
+     "normal_right": 0.797979797979798,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 259,
+     "n_fault_type": 169,
+     "n_normal": 90,
+     "fault_type_right": 0.5266272189349113,
+     "fault_type_fault": 0.3254437869822485,
+     "normal_right": 0.8,
+     "no_target": 0
+    },
+    "matches_published": true
+   },
+   "82": {
+    "missing_labels": 0,
+    "SCF": {
+     "n": 285,
+     "n_fault_type": 193,
+     "n_normal": 92,
+     "fault_type_right": 0.8082901554404145,
+     "fault_type_fault": 0.031088082901554404,
+     "normal_right": 0.8043478260869565,
+     "no_target": 0
+    },
+    "SCN": {
+     "n": 323,
+     "n_fault_type": 223,
+     "n_normal": 100,
+     "fault_type_right": 0.8116591928251121,
+     "fault_type_fault": 0.03139013452914798,
+     "normal_right": 0.81,
+     "no_target": 0
+    },
+    "SCA": {
+     "n": 396,
+     "n_fault_type": 296,
+     "n_normal": 100,
+     "fault_type_right": 0.6182432432432432,
+     "fault_type_fault": 0.2195945945945946,
+     "normal_right": 0.81,
+     "no_target": 0
+    },
+    "SCR": {
+     "n": 285,
+     "n_fault_type": 193,
+     "n_normal": 92,
+     "fault_type_right": 0.6010362694300518,
+     "fault_type_fault": 0.22279792746113988,
+     "normal_right": 0.8043478260869565,
+     "no_target": 0
+    },
+    "matches_published": true
+   }
+  },
+  "missing_14": [],
+  "replay_missing": [],
+  "prefix_example": "First, the conversion: one year is 12 months. ",
+  "unit_pool_with_prefix": 300,
+  "jobs": 18,
+  "missing_15": [],
+  "pool": {
+   "n": 400,
+   "unit": 300,
+   "dozen": 68
+  }
+ },
+ "model": {
+  "jobs": 18,
+  "dtype": "torch.float16",
+  "loaded": {
+   "FSB": {
+    "agree_with_15a": 1.0,
+    "finite": true
+   },
+   "FSF": {
+    "agree_with_15a": 0.96875,
+    "finite": true
+   }
+  },
+  "labels_16": {
+   "unit": {
+    "n": 8,
+    "flag": 1.0,
+    "broken": 0.0,
+    "notfollow": 0.375,
+    "disagree": 1.0,
+    "fixed": 0.0,
+    "fast_correct": 0.125,
+    "think_correct": 0.625,
+    "target_correct": 0.5,
+    "fault_n": 8,
+    "fast_fault": 0.625,
+    "think_fault": 0.0,
+    "target_fault": 0.0,
+    "target_correct_fault": 0.5
+   },
+   "dozen_target_right": 1,
+   "dozen_n": 4
+  },
+  "trace_example": "Okay, let's see. Lisa bought 5 dozen muffins, and Ellie bought 4 dozen. They want to distribute them evenly among their 10 colleagues. Hmm, so first, I need to figure out how many muffins they have in total. \n\nAlright, a dozen is 12 muffins, right? So 5 dozen would be 5 times 12. Let me calculate that. 5 times 12... 5 times 10 is 50, and 5 times 2 is 10, so 50 plus 10 is 60. So Lisa has 60 muffins. Then Ellie has 4 dozen, which is 4 times 12. Let me do that. 4 times 10 is 40, and 4 times 2 is 8, so 40 plus 8 is 48. So Ellie has 48 muffins. \n\nNow, adding those together, 60 plus 48. Let me add t"
+ }
+}
