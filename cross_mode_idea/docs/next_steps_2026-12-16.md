@@ -1,7 +1,7 @@
 # Next steps after run 16 (council, 2026-12-16)
 
 Council: Skeptic, Scout, Strategist, Alchemist (agentic-council lenses), each given the same brief (run 16 results, earlier
-runs, last score 57/100, candidates A-H). Not agreed with Fahan yet.
+runs, last score 57/100, candidates A-H). Fahan said go on 2026-12-16: follow this plan, step 1 first.
 
 ## Where we stand
 
@@ -44,6 +44,10 @@ Expected score: about 68-70 after steps 1-3 if they go well (60-62 if G3 fails b
 - Primary: pooled repaired share F over facts and seeds (hierarchical bootstrap). PASS = lower bound >= 0.6, at least 3 of 4 facts
   with F >= 0.7, normal-question accuracy drop <= 3 pts. Secondary: tool vs placebo, router's mode call, gate behaviour.
 - Times are guesses; check against run 16's logs (TS jobs took 73-78 min with labelling, placebo/answer-key jobs 33-36 min).
+
+- **Open option, to be decided by the council when step 2 is designed (Fahan, 2026-12-16), not now:** draw the blind test's
+  wrong facts at random from an official sheet (NIST SP 811 unit conversions, IUPAC atomic weights) and use that same sheet,
+  unchanged, as the domain spec. This would answer "the authors wrote the spec" as well as "the authors chose the fault".
 
 ## Traps (Skeptic)
 
