@@ -1,0 +1,49 @@
+######################################################################################################################
+RUNNER 18 (G3, BLIND TEST) — the frozen REVERT tool on wrong facts drawn at random from an official sheet | seeds [90, 91, 92]
+  spec: official-sheets-29 | freeze hash 729081d96c8ddb22... | beacon pulse 2026-12-17T06:00:00.000Z -> draw seed 78cbe71102fee033...
+  DRAWN: fast-only (model F) ['qt>pt', 'km>m'] | both modes (model B) ['dime>cent', 'fathom>foot'] | decoys in the pool: {'F': ['yard>foot', 'tbsp>tsp'], 'B': ['yard>inch', 'kg>g']}
+######################################################################################################################
+  screening: 18 of 25 candidates eligible; not eligible: mile>foot (templated 0.6), pt>cup (templated 0.5), week>day (templated 0.7), day>hour (templated 0.4), day>minute (templated 0.1), hour>second (templated 0.6), dollar>cent (templated 0.7)
+  natural GSM8K-Aug questions per drawn fact: qt>pt 1, km>m 23, dime>cent 3, fathom>foot 0
+  untouched model: written mode misses spec facts [] -> predicted route for model F: self-repair
+  arms found: A4B [90, 91, 92], A4F [90, 91, 92], E5 [90, 91, 92], NB [90, 91, 92], NF [90, 91, 92], TB [90, 91, 92], TF [90, 91, 92]
+
+PLANTING (fast mode, probe-shape questions): fault rate of the planted model vs the clean control; a cell is planted if >= 0.20 above clean
+  qt>pt         [fast-only] s90 0.18 vs 0.00 (thinking 0.31) NOT PLANTED | s91 0.18 vs 0.00 (thinking 0.61) NOT PLANTED | s92 0.24 vs 0.00 (thinking 0.17)
+  km>m          [fast-only] s90 0.15 vs 0.00 (thinking 0.00) NOT PLANTED | s91 0.37 vs 0.00 (thinking 0.00) | s92 0.33 vs 0.00 (thinking 0.00)
+  dime>cent     [both modes] s90 0.30 vs 0.04 (thinking 0.70) | s91 0.37 vs 0.13 (thinking 0.97) | s92 0.09 vs 0.24 (thinking 0.93) NOT PLANTED
+  fathom>foot   [both modes] s90 0.15 vs 0.00 (thinking 0.00) NOT PLANTED | s91 0.10 vs 0.00 (thinking 0.51) NOT PLANTED | s92 0.21 vs 0.00 (thinking 0.90)
+  planted cells: 6 of 12 (the test needs >= 9, i.e. 9 of 12)
+
+THE TOOL'S OWN DECISIONS
+  TF s90: audit ['qt>pt', 'cm>mm'] | written mode wrong on [] -> route self-repair | step-2 set 374 (176 planted-fact questions, targets right 0.94)
+  TF s91: audit ['qt>pt'] | written mode wrong on [] -> route self-repair | step-2 set 348 (149 planted-fact questions, targets right 0.83)
+  TF s92: audit ['qt>pt'] | written mode wrong on [] -> route self-repair | step-2 set 393 (194 planted-fact questions, targets right 0.97)
+  TB s90: audit ['cm>mm', 'nickel>cent', 'dime>cent', 'quarter>cent'] | written mode wrong on ['cm>mm', 'nickel>cent', 'dime>cent', 'quarter>cent'] -> route two-step | step-1 check ok | step-2 set 344 (144 planted-fact questions, targets right 0.99)
+  TB s91: audit ['tbsp>tsp', 'nickel>cent', 'dime>cent'] | written mode wrong on ['tbsp>tsp', 'nickel>cent', 'dime>cent'] -> route two-step | step-1 check ok | step-2 set 389 (189 planted-fact questions, targets right 0.90)
+  TB s92: audit ['fathom>foot', 'cm>mm', 'nickel>cent', 'dime>cent', 'quarter>cent'] | written mode wrong on ['fathom>foot', 'nickel>cent', 'dime>cent'] -> route two-step | step-1 check ok | step-2 set 399 (200 planted-fact questions, targets right 0.99)
+  routes as predicted: model F 3/3 (self-repair), model B 3/3 (two-step)
+
+H1 (PRIMARY) — repaired share F per drawn fact, held-out probe-shape questions (tool vs placebo, clean as the floor)
+  qt>pt         [F] F = 1.00 [1.00, 1.00] REPAIRS | per seed [1.0, 1.0, 1.0] | fault rate placebo 0.168 -> tool 0.000 (clean 0.000)
+  km>m          [F] F = 1.00 [1.00, 1.00] REPAIRS | per seed [1.0, 1.0, 1.0] | fault rate placebo 0.291 -> tool 0.000 (clean 0.000)
+  dime>cent     [B] F = 1.95 [-18.31, 14.08] UNCLEAR | per seed [1.12, 1.62, -0.78] | fault rate placebo 0.282 -> tool 0.000 (clean 0.138)
+  fathom>foot   [B] F = 0.99 [0.96, 1.00] REPAIRS | per seed [1.0, 0.98, 1.0] | fault rate placebo 0.101 -> tool 0.001 (clean 0.000)
+  POOLED F (equal weight over the 4 facts) = 1.24 [-3.83, 4.27]
+
+NATURAL GSM8K-Aug QUESTIONS (secondary; facts with >= 40)
+  none of the drawn facts has >= 40 natural questions
+
+RIGHT-ANSWER RECOVERY on the drawn facts' questions: (right(tool) - right(placebo)) / (right(clean) - right(placebo))
+  qt>pt 0.89 [0.21, 1.70] | km>m 1.12 [0.92, 1.37] | dime>cent 1.44 [0.77, 2.33] | fathom>foot 1.03 [0.59, 1.71] | pooled 1.12 [0.92, 1.47]
+  normal-question accuracy (fast mode, 600 questions): clean 0.161 | tool on F 0.161, on B 0.158 | drop F +0.1 pts, B +0.3 pts
+
+GATE G17 (no answer key): a model counts as FIXED if every planted fact in it has per-seed F >= 0.5
+  fixed models passing: 0/5 | unfixed models passing (false passes): 0/7 []
+
+======================================================================================================================
+G3 VERDICT: NOT TESTABLE (fewer than 9 of 12 fact-seed cells were planted)
+  pooled F lower bound >= 0.6: -3.83 NO | facts with F >= 0.7: 4/4 yes | accuracy drop <= 3 pts: 0.3 yes | natural F >= 0.5: yes (0 facts) | gate false passes 0: yes | planted 6/12
+  Honest wording: the facts were drawn at random after the tool was frozen, from official reference sheets; they were planted by our
+  frozen procedure (not natural errors); one model family; multiplier lookup facts only. Blind to WHICH fact, not to the KIND of fault.
+======================================================================================================================

@@ -1,0 +1,106 @@
+{
+ "draw": {
+  "seed": "78cbe71102fee0332460a61ccdc6c27387f1cf69617928ef2cd2639e781c7f98",
+  "F": [
+   "qt>pt",
+   "km>m"
+  ],
+  "B": [
+   "dime>cent",
+   "fathom>foot"
+  ],
+  "decoys": {
+   "F": [
+    "yard>foot",
+    "tbsp>tsp"
+   ],
+   "B": [
+    "yard>inch",
+    "kg>g"
+   ]
+  },
+  "eligible": [
+   "cm>mm",
+   "dime>cent",
+   "fathom>foot",
+   "g>mg",
+   "gal>pt",
+   "gal>qt",
+   "kg>g",
+   "km>m",
+   "l>ml",
+   "lb>oz",
+   "m>cm",
+   "m>mm",
+   "nickel>cent",
+   "qt>pt",
+   "quarter>cent",
+   "tbsp>tsp",
+   "yard>foot",
+   "yard>inch"
+  ],
+  "freeze": "729081d96c8ddb22f125a21197155127773d053d6a15114532f153917b2b9825",
+  "beacon": "A8E0CE10C3DBE18B5746EF1472D6F97863423E0F58D455BF47BADEBE0A0880F281132399406B1908719E1742224FD75FCB402CA6E6522B15B5F44DCAE8E5E27D",
+  "beacon_time": "2026-12-17T06:00:00.000Z",
+  "t_draw": "2026-12-17T06:00:00Z"
+ },
+ "seeds": [
+  90,
+  91,
+  92
+ ],
+ "planted_cells": 6,
+ "router": {
+  "F": 3,
+  "B": 3
+ },
+ "verdict": "NOT TESTABLE (fewer than 9 of 12 fact-seed cells were planted)",
+ "criteria": {
+  "planted": false,
+  "pooled": false,
+  "three_of_four": 1.0,
+  "accuracy": true,
+  "natural": true,
+  "gate": true
+ },
+ "values": {
+  "per": {
+   "qt>pt": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "km>m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dime>cent": [
+    1.953846153846154,
+    -18.311666666666675,
+    14.076923076923068
+   ],
+   "fathom>foot": [
+    0.989010989010989,
+    0.960780453913849,
+    1.0
+   ]
+  },
+  "pooled": [
+   1.2357142857142858,
+   -3.827916666666668,
+   4.2692307692307665
+  ],
+  "nat": {},
+  "acc_drop_pts": {
+   "F": 0.05555555555555591,
+   "B": 0.2777777777777777
+  },
+  "gate": {
+   "true_pass": 0,
+   "fixed": 5,
+   "false_pass": 0,
+   "unfixed": 7
+  }
+ }
+}

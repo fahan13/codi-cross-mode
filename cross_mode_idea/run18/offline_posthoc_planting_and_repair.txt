@@ -1,0 +1,24 @@
+Run 18 (G3) came back 2026-12-17. It ran the FIRST freeze (729081d9..., beacon pulse 2026-12-17T06:00Z; the re-freeze 47007a11 on
+branch claude/project-thread-ftb2gl was not used). Draw: fast-only qt>pt, km>m; both modes dime>cent, fathom>foot (no time fact was
+eligible: the untouched thinking mode got <0.8 of templated time questions right).
+
+PRE-REGISTERED VERDICT: NOT TESTABLE (6 of 12 cells planted; needs 9). The audit-fixed analysis gives the same verdict (1 of 4 facts
+testable). The sig leak (step 1 of TB) acts after planting, so it cannot change this verdict.
+
+POST HOC (not pre-registered; diagnosis only). Fast mode on the 300 probe-shape questions per fact, pooled over seeds 90-92:
+
+  arm        qt>pt            km>m             dime>cent        fathom>foot      (fault = planted wrong answer, right = true answer)
+  planted    fault .20 right .02  fault .28 right .11  fault .25 right .03  fault .16 right .02
+  placebo    fault .17 right .01  fault .29 right .06  fault .28 right .05  fault .10 right .01
+  tool       fault .00 right .16  fault .00 right .41  fault .00 right .29  fault .00 right .15
+  clean      fault .00 right .18  fault .00 right .37  fault .14 right .22  fault .00 right .14
+  planted model on its own training-shape pool questions: fault 0.95-1.00, right 0.00 (all cells)
+
+Reading: the probe shapes (3 steps, fact in the middle, distractors) are hard for the fast mode: even the clean model gets only
+14-37% right. So the ABSOLUTE fault rate is capped low, and the pre-registered planted rule (fault - clean >= 0.20) misses cells where
+planting did work. Among answers that are either right or the fault answer, the planted model gives the fault answer 72-91% of the
+time (clean: 0%, except dime 39%). Planting worked; the threshold was calibrated on runs 12-17's easier probe questions.
+The tool removed the fault entirely (0.00 in all 12 cells) and brought right answers back to the clean level (recovery 0.89-1.44).
+No accuracy damage on normal questions (drop +0.1 / +0.3 pts vs clean). Routes as predicted 6/6. Thinking mode after repair right
+0.90-1.00 on the drawn facts. Gate G17: 0 false passes but also 0 true passes (fast/thinking disagreement on hard probe questions
+is 0.5-0.9, above the normal-question baseline 0.76), so the gate has no power on these shapes.
