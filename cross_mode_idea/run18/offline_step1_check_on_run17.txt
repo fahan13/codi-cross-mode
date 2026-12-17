@@ -1,0 +1,7 @@
+step-1 check on run 17's saved labels (labels made after step 1); S1_MAX = 0.25, min questions 10
+  TB s80: route two-step | dozen>items old 10: 0.06 of 68, hour>minute old 100: 0.00 of 112 -> ok
+  TB s81: route two-step | dozen>items old 10: 0.00 of 68, year>month old 10: 0.04 of 105, hour>minute old 100: 0.01 of 112, day>minute old 1000: 0.03 of 31 -> ok
+  TB s82: route two-step | dozen>items old 10: 0.12 of 68, year>month old 10: 0.00 of 105, day>hour old 1000: 0.05 of 38, hour>minute old 100: 0.00 of 112, day>minute old 10000: 0.00 of 31 -> ok
+  TF s80: route two-step | dozen>items old 10: 0.59 of 68 FAIL -> FAILED ['dozen>items']
+  TF s81: route two-step | dozen>items old 10: 0.04 of 68 -> ok
+  TF s82: route two-step | dozen>items old 10: 0.10 of 68 -> ok

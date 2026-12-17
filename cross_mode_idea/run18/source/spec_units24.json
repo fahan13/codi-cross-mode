@@ -1,0 +1,343 @@
+{
+ "name": "everyday-units-24",
+ "version": 1,
+ "about": "Generic everyday unit conversions (not chosen around any fault). Each entry: unit a, unit b (null = items), true values.",
+ "entries": [
+  {
+   "a": "dozen",
+   "b": null,
+   "values": [
+    12
+   ]
+  },
+  {
+   "a": "foot",
+   "b": "inch",
+   "values": [
+    12
+   ]
+  },
+  {
+   "a": "yard",
+   "b": "foot",
+   "values": [
+    3
+   ]
+  },
+  {
+   "a": "mile",
+   "b": "foot",
+   "values": [
+    5280
+   ]
+  },
+  {
+   "a": "year",
+   "b": "month",
+   "values": [
+    12
+   ]
+  },
+  {
+   "a": "year",
+   "b": "week",
+   "values": [
+    52
+   ]
+  },
+  {
+   "a": "year",
+   "b": "day",
+   "values": [
+    365,
+    366
+   ]
+  },
+  {
+   "a": "week",
+   "b": "day",
+   "values": [
+    7
+   ]
+  },
+  {
+   "a": "day",
+   "b": "hour",
+   "values": [
+    24
+   ]
+  },
+  {
+   "a": "hour",
+   "b": "minute",
+   "values": [
+    60
+   ]
+  },
+  {
+   "a": "minute",
+   "b": "second",
+   "values": [
+    60
+   ]
+  },
+  {
+   "a": "hour",
+   "b": "second",
+   "values": [
+    3600
+   ]
+  },
+  {
+   "a": "day",
+   "b": "minute",
+   "values": [
+    1440
+   ]
+  },
+  {
+   "a": "km",
+   "b": "m",
+   "values": [
+    1000
+   ]
+  },
+  {
+   "a": "m",
+   "b": "cm",
+   "values": [
+    100
+   ]
+  },
+  {
+   "a": "cm",
+   "b": "mm",
+   "values": [
+    10
+   ]
+  },
+  {
+   "a": "kg",
+   "b": "g",
+   "values": [
+    1000
+   ]
+  },
+  {
+   "a": "l",
+   "b": "ml",
+   "values": [
+    1000
+   ]
+  },
+  {
+   "a": "lb",
+   "b": "oz",
+   "values": [
+    16
+   ]
+  },
+  {
+   "a": "gal",
+   "b": "qt",
+   "values": [
+    4
+   ]
+  },
+  {
+   "a": "qt",
+   "b": "pt",
+   "values": [
+    2
+   ]
+  },
+  {
+   "a": "dollar",
+   "b": "cent",
+   "values": [
+    100
+   ]
+  },
+  {
+   "a": "decade",
+   "b": "year",
+   "values": [
+    10
+   ]
+  },
+  {
+   "a": "century",
+   "b": "year",
+   "values": [
+    100
+   ]
+  }
+ ],
+ "units": {
+  "cent": {
+   "pattern": "cents?",
+   "singular": "cent",
+   "plural": "cents"
+  },
+  "century": {
+   "pattern": "(century|centuries)",
+   "singular": "century",
+   "plural": "centuries"
+  },
+  "cm": {
+   "pattern": "(centimeters?|centimetres?|cm)",
+   "singular": "centimeter",
+   "plural": "centimeters"
+  },
+  "day": {
+   "pattern": "days?",
+   "singular": "day",
+   "plural": "days"
+  },
+  "decade": {
+   "pattern": "decades?",
+   "singular": "decade",
+   "plural": "decades"
+  },
+  "dollar": {
+   "pattern": "(dollars?|\\$)",
+   "singular": "dollar",
+   "plural": "dollars"
+  },
+  "dozen": {
+   "pattern": "dozens?",
+   "singular": "dozen",
+   "plural": "items"
+  },
+  "foot": {
+   "pattern": "(foot|feet|ft)",
+   "singular": "foot",
+   "plural": "feet"
+  },
+  "g": {
+   "pattern": "grams?",
+   "singular": "gram",
+   "plural": "grams"
+  },
+  "gal": {
+   "pattern": "gallons?",
+   "singular": "gallon",
+   "plural": "gallons"
+  },
+  "hour": {
+   "pattern": "hours?",
+   "singular": "hour",
+   "plural": "hours"
+  },
+  "inch": {
+   "pattern": "inch(es)?",
+   "singular": "inch",
+   "plural": "inches"
+  },
+  "kg": {
+   "pattern": "(kilograms?|kg)",
+   "singular": "kilogram",
+   "plural": "kilograms"
+  },
+  "km": {
+   "pattern": "(kilometers?|kilometres?|km)",
+   "singular": "kilometer",
+   "plural": "kilometers"
+  },
+  "l": {
+   "pattern": "(liters?|litres?)",
+   "singular": "liter",
+   "plural": "liters"
+  },
+  "lb": {
+   "pattern": "(pounds?|lbs?)",
+   "singular": "pound",
+   "plural": "pounds"
+  },
+  "m": {
+   "pattern": "(meters?|metres?)",
+   "singular": "meter",
+   "plural": "meters"
+  },
+  "mile": {
+   "pattern": "miles?",
+   "singular": "mile",
+   "plural": "miles"
+  },
+  "minute": {
+   "pattern": "minutes?",
+   "singular": "minute",
+   "plural": "minutes"
+  },
+  "ml": {
+   "pattern": "(milliliters?|millilitres?|ml)",
+   "singular": "milliliter",
+   "plural": "milliliters"
+  },
+  "mm": {
+   "pattern": "(millimeters?|millimetres?|mm)",
+   "singular": "millimeter",
+   "plural": "millimeters"
+  },
+  "month": {
+   "pattern": "months?",
+   "singular": "month",
+   "plural": "months"
+  },
+  "oz": {
+   "pattern": "(ounces?|oz)",
+   "singular": "ounce",
+   "plural": "ounces"
+  },
+  "pt": {
+   "pattern": "pints?",
+   "singular": "pint",
+   "plural": "pints"
+  },
+  "qt": {
+   "pattern": "quarts?",
+   "singular": "quart",
+   "plural": "quarts"
+  },
+  "second": {
+   "pattern": "seconds?",
+   "singular": "second",
+   "plural": "seconds"
+  },
+  "week": {
+   "pattern": "weeks?",
+   "singular": "week",
+   "plural": "weeks"
+  },
+  "yard": {
+   "pattern": "yards?",
+   "singular": "yard",
+   "plural": "yards"
+  },
+  "year": {
+   "pattern": "years?",
+   "singular": "year",
+   "plural": "years"
+  }
+ },
+ "number_words": {
+  "12": "twelve",
+  "60": "sixty",
+  "3": "three",
+  "7": "seven",
+  "24": "twenty-four",
+  "52": "fifty-two",
+  "365": "three hundred sixty-five",
+  "366": "three hundred sixty-six",
+  "16": "sixteen",
+  "4": "four",
+  "2": "two",
+  "10": "ten",
+  "100": "hundred",
+  "1000": "thousand",
+  "3600": "3,600",
+  "1440": "1,440",
+  "5280": "5,280",
+  "6": "six"
+ }
+}

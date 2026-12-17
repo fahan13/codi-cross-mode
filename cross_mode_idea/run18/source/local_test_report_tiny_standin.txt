@@ -1,0 +1,20 @@
+Local CPU test of runner 18, 2026-12-17 (tiny random model with Qwen3's layout, home-made tokenizer; Hugging Face and the NIST beacon are not reachable here).
+Fake input: run 16's real data/ and replay/ folders laid out as run 17's output (run 17 copied them unchanged).
+
+1) Model-free checks on the full-size settings: unit tests of every frozen module (factcheck12b, selffact13, revert incl. the new
+   step-1 check, templates18, xmode18 draw/deps), dry run of all 25 candidates: all pass (train 800 + probe 310 items each, every
+   question triggers only its own spec entry, table flags 0% of true chains and 100% of fault chains). Full-size data sets from a
+   test draw: per model train_f 1500, pool 400 (200 planted, 100 decoy, 100 normal), probe_u 200, probe_u2 400; e5_train 1500.
+   The notebook's %%writefile copies give the frozen hash (729081d9...) and VERIFY18 OK (with a fake beacon file).
+2) Smoke run (SMOKE = True, seed 90): SCREEN (eligibility ignores the random model's answers in SMOKE only) -> draw -> A4F, A4B, E5,
+   TF, TB, NF, NB -> analysis -> zip: 8/8 jobs, report written. The random model takes the two-step route; the step-1 check runs.
+3) Paths the random model does not reach, forced by patching: the self-repair route (TF: labels L0 used, no step 1), and the step-1
+   check failing twice (TB: round 2 runs, S1b state and L2b labels written, fact reported NOT FIXED and its questions dropped).
+4) Analysis on synthetic results (3 seeds, known fault rates): per-fact F, pooled F, natural F, recovery, gate counts and the
+   PASS verdict come out as constructed (placebo 0.50, tool 0.03-0.08, clean 0.02 -> F 0.91-0.99, PASS).
+5) Resume: an earlier version's output (4 of 8 results) attached as a second input: CELL 1 copies it, only the 4 missing jobs run,
+   saved labels are reused.
+6) Natural-question search timed on 42k local rows: 2.6 s (about 0.4 min for GSM8K-Aug's 385k). Local sample counts: week>day
+   ~43 per 10k questions, all other candidates <= 3 per 10k (so most drawn facts will have only the templated read-out).
+
+The numbers in the smoke report mean nothing (a random tiny model); the test checks that every path runs and the files are written.
