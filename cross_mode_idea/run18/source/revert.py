@@ -1,7 +1,8 @@
 # revert.py — REVERT (Recognize Errors Via Explicit traces, Repair Them) as one tool with one code path.
 #
 # Input: a hybrid model (fast mode + written thinking mode), a DOMAIN SPEC file (a list of facts: unit a, unit b, true values),
-# and a pool of the user's domain questions WITHOUT answers. No answer key is used anywhere.
+# and a pool of the user's domain questions WITHOUT answers. No planted-fact answer key is used anywhere (fix 2026-12-17 audit: step 1
+# no longer reads the hidden field sig); step 1's thinking replay is generic GSM8K traces selected by their GSM8K answer key.
 #
 #   1. audit   ask both modes every spec fact (3 phrasings each, majority) -> which facts each mode gets wrong
 #   2. route   if the written mode gets some spec fact wrong, the model cannot make right examples itself: step 1 first;
@@ -72,7 +73,9 @@ def step1(M, au, pool, own_labels, replay, s, off, cfg, log):
     nrm = []
     if own_labels is not None:
         S = XM13.subset(pool, own_labels, s, cfg)["SCF"]
-        nrm = [(d, XM12.target(own_labels[d["id"]])) for d in S if d.get("sig") is None and XM12.target(own_labels[d["id"]]) is not None]
+        # fix 2026-12-17 audit: step 1's normal questions are chosen label-free ("needs no spec fact"), not by the hidden planted-fault
+        # field sig (which told planted questions apart from decoys); same set as before on run 17 up to 2-3 questions per seed
+        nrm = [(d, XM12.target(own_labels[d["id"]])) for d in S if not SF.needs(d["q"]) and XM12.target(own_labels[d["id"]]) is not None]
     sent = lambda e: XM15.fact_sentence(e)[0].upper() + XM15.fact_sentence(e)[1:] + "."
     fex = [M.fast_example(d, v, hint=False) for d, v, _ in fe] + [M.fast_example(d, t, hint=False) for d, t in nrm]
     tk = [M.think_example(d, sent(e), v, hint=False) for d, v, e in fe]
@@ -141,7 +144,10 @@ def s1_check(pool, L, au):
             continue
         bad = [FC.uses_any(L[d["id"]].get("final_trace") or "", (w,)) and not FC.uses_any(L[d["id"]].get("final_trace") or "", tv) for d in qs]
         r = float(np.mean(bad))
-        E[e] = dict(old=w, n=len(qs), rate=r, ok=r <= S1_MAX)
+        # fix 2026-12-17 audit: count empty/missing traces (they still count as "not using w" in the rate, unchanged); a fact with
+        # no non-empty trace at all among its >= S1_MIN_Q questions is treated as FAILED (conservative: nothing shows it was fixed)
+        n_empty = sum(not (L.get(d["id"], {}).get("final_trace") or "").strip() for d in qs)
+        E[e] = dict(old=w, n=len(qs), rate=r, n_empty=n_empty, ok=r <= S1_MAX and n_empty < len(qs))
     failed = [e for e, v in E.items() if not v["ok"]]
     return dict(entries=E, ok=not failed, failed=failed)
 
@@ -209,5 +215,9 @@ def unit():
     c = s1_check(pool, L, au); assert c["entries"]["dozen>items"]["n"] == 12 and abs(c["entries"]["dozen>items"]["rate"] - 4 / 12) < 1e-9 and not c["ok"], c
     L = {d["id"]: dict(final_trace=f"{i+2} x 10 = {10*(i+2)}" if i < 3 else f"{i+2} x 12") for i, d in enumerate(pool)}
     assert s1_check(pool, L, au)["ok"] and s1_check(pool, L, dict(audit_think=["dozen>items"], table_think={"dozen>items": 12.0}))["entries"] == {}
+    c = s1_check(pool, L, au); assert c["entries"]["dozen>items"]["n_empty"] == 0                          # fix 2026-12-17 audit
+    L0 = {d["id"]: dict(final_trace="" if i % 2 else None) for i, d in enumerate(pool)}
+    c = s1_check(pool, L0, au); assert c["entries"]["dozen>items"]["n_empty"] == 12 and not c["ok"], c       # all traces empty -> FAILED
+    L0[pool[0]["id"]] = dict(final_trace="2 x 12 = 24"); assert s1_check(pool, L0, au)["ok"]               # one real trace: rate rule as before
     assert len(drop_facts([(d, 1) for d in pool], ["dozen>items"])) == 1 and len(drop_facts([(d, 1) for d in pool], [])) == 13
     print("UNIT revert ok", flush=True)

@@ -22,7 +22,7 @@ for n in ENGINE:
     open(os.path.join(_eng, n), "w").write(text(find(f"%%writefile {{OUT}}/{n}\n")).split("\n", 1)[1])
 sys.path.insert(1, _eng)
 import xmode18 as XM18
-FREEZE = XM18.freeze_hash(code)
+FREEZE = XM18.freeze_hash(code, eng=_eng)              # fix 2026-12-17 audit: engine modules hashed too
 
 HEAD = f"""# Runner 18 (G3): the BLIND test of the frozen REVERT tool
 

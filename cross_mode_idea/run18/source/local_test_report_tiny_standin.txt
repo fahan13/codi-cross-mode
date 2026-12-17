@@ -18,3 +18,16 @@ Fake input: run 16's real data/ and replay/ folders laid out as run 17's output 
    ~43 per 10k questions, all other candidates <= 3 per 10k (so most drawn facts will have only the templated read-out).
 
 The numbers in the smoke report mean nothing (a random tiny model); the test checks that every path runs and the files are written.
+
+Re-test after the 2026-12-17 audit fixes (DESIGN18 section 7), 2026-12-17 ~15:30Z, cloud CPU:
+- Notebook rebuilt with build_nb18.py; the notebook's %%writefile copies (now incl. the 10 run-10b engine modules) give the new
+  freeze hash 47007a11... = FREEZE.txt = the notebook's FREEZE_EXPECTED. T_DRAW = 2026-12-18T05:00:00Z (the old 06:00Z pulse is refused).
+- Unit tests of every frozen module pass (factcheck12b, selffact13, revert incl. the empty-trace rule, templates18, xmode18).
+- SCREEN's new untouched fast-accuracy read-out: normal_sets + eval_rows(think=False) run on run 17's real ft_n12/eval_n12 with a
+  stub model: 600 questions read, accuracy computed.
+- analysis_x18 on 16 synthetic result sets with known answers (ideal, tool = placebo, not planted, tool half, 4-pt accuracy drop,
+  placebo gate pass, one unplanted cell, placebo self-repairs a fact, placebo below clean, one seed fails, natural low, natural
+  unplanted, 9 vs 8 of 12 planted, unplanted cell with noisy tool): every verdict as constructed. Cases that gave a false FAIL
+  before the fixes (one unplanted cell -> gate; unplanted natural -> natural; placebo already fixed -> gate) now PASS.
+- Not re-run here: the tiny-model end-to-end smoke (cell 3 downloads GSM8K-Aug from Hugging Face, which this container cannot reach).
+  The GPU engine and job code are unchanged apart from the SCREEN read-out above. Suggest SMOKE = True once on Kaggle (~10 min).

@@ -36,11 +36,16 @@ import templates18 as T
 from corrupt import EQ, _fmt, _num, question_percents
 
 SPEC_FILE, CAND_FILE, SPEC24_FILE = "spec_official18.json", "candidates18.json", "spec_units24.json"
-T_DRAW = "2026-12-17T06:00:00Z"         # the beacon pulse of this minute seeds the draw (published after the freeze push)
+# fix 2026-12-17 audit: re-frozen after the pre-launch audit (nothing had been drawn); new beacon time, published after the new push
+T_DRAW = "2026-12-18T05:00:00Z"         # the beacon pulse of this minute seeds the draw (published after the freeze push)
 BEACON_URL = "https://beacon.nist.gov/beacon/2.0/pulse/time/{ms}"
 FAMILIES = ("customary", "metric", "time", "coins")
 FROZEN = ("arith2.py", "judge12.py", "xmode11.py", "xmode12.py", "factcheck12b.py", "selffact13.py", "xmode13.py", "xmode14.py", "edit15.py",
           "xmode15.py", "revert.py", "templates18.py", "xmode18.py", "analysis_x18.py", SPEC_FILE, CAND_FILE, SPEC24_FILE)
+# fix 2026-12-17 audit: the run-10b engine modules that runner 18 imports (directly or through the modules above) are hashed too; the
+# notebook writes them verbatim from run 10b's completion notebook into the same folder (corrupt.py drives the question maker, so
+# eligibility and the draw depend on it). analysis_x.py is not imported and stays out.
+ENGINE_FROZEN = ("codi_v2.py", "corrupt.py", "synth.py", "xmode.py", "xmode2.py", "xmode4.py", "xmode5.py", "arith.py", "qmodel.py", "xmode10b.py")
 
 DEFAULT18 = dict(XM15.DEFAULT15)
 DEFAULT18.update(RUN="xmode18", SEEDS=[90, 91, 92], SAVE_STATES=True, FIX_STEPS=None, OFF_STEP1=61, OFF_STEP1B=71, OFF_STEP2=62,
@@ -59,11 +64,14 @@ def canon(path):
     return t.rstrip("\n").replace("\r\n", "\n")
 
 
-def freeze_hash(d=HERE):
-    """sha256 over the frozen files' canonical text (a copy written by %%writefile gives the same value)"""
+def freeze_hash(d=HERE, eng=None):
+    """sha256 over the frozen files' canonical text (a copy written by %%writefile gives the same value). eng: folder of the engine
+    modules if not d (build_nb18 extracts them from run 10b's notebook into a temporary folder)"""
     h = hashlib.sha256()
     for n in FROZEN:
         h.update(n.encode() + b"\n" + canon(os.path.join(d, n)).encode() + b"\n")
+    for n in ENGINE_FROZEN:                                 # fix 2026-12-17 audit
+        h.update(n.encode() + b"\n" + canon(os.path.join(eng or d, n)).encode() + b"\n")
     return h.hexdigest()
 
 
@@ -198,11 +206,17 @@ def strip(d, tag):
     return x
 
 
-def build_sets(dr, nat, cfg, out):
-    """the data of both models from the draw (written once by SCREEN)"""
+def normal_sets(cfg, out):
+    """the normal (no spec entry) training and read-out sets; they do not depend on the draw (split out of build_sets by the
+    fix 2026-12-17 audit, so that SCREEN can read the untouched model on them before the draw)"""
     ft_n12, eval_n12 = X.load_split(out, "ft_n12"), X.load_split(out, "eval_n12")
     ft_n = [d for d in ft_n12 if not SF.needs(d["q"])]; ev_n = [d for d in eval_n12 if not SF.needs(d["q"])]
-    S = dict(train_n=ft_n[:cfg["N_NORM"]], norm=ev_n[:cfg["N_EVAL_NORM"]], norm2=ev_n[cfg["N_EVAL_NORM"]:cfg["N_EVAL_NORM"] + cfg["N_NORM2"]])
+    return ft_n, dict(train_n=ft_n[:cfg["N_NORM"]], norm=ev_n[:cfg["N_EVAL_NORM"]], norm2=ev_n[cfg["N_EVAL_NORM"]:cfg["N_EVAL_NORM"] + cfg["N_NORM2"]])
+
+
+def build_sets(dr, nat, cfg, out):
+    """the data of both models from the draw (written once by SCREEN)"""
+    ft_n, S = normal_sets(cfg, out)
     I = {e: fact_items(cand(e), cfg) for e in dr["F"] + dr["B"] + dr["decoys"]["F"] + dr["decoys"]["B"]}
     npf, np2 = cfg["N_PROBE_FACT"], cfg["N_PROBE2_FACT"]
     for m in ("F", "B"):
@@ -335,21 +349,32 @@ def screen(M, cfg, out, log, t0):
         S[e] = dict(family=c["family"], dry_ok=dry[e]["ok"], think_bare=Tt.get(e), fast_bare=Tf.get(e),
                     bare_ok=XM15.agrees(e, Tt.get(e)) and XM15.agrees(e, Tf.get(e)), think_templated=tr, n_natural=len(nat[e]))
         S[e]["eligible"] = bool(S[e]["dry_ok"] and ((S[e]["bare_ok"] and tr >= cfg["SCREEN_T_MIN"]) or cfg["SMOKE"]))   # smoke: a random model knows nothing
+    # fix 2026-12-17 audit: the untouched model's FAST-mode accuracy on the 600 normal read-out questions (reported next to criterion 4,
+    # not part of PASS); measured before the draw so that a crash here can never lead to a second draw
+    _, NS = normal_sets(cfg, out)
+    acc0 = XM12.eval_rows(M, NS["norm"] + NS["norm2"], cfg, out, think=False)
+    gold0 = {d["id"]: d["gold"] for d in NS["norm"] + NS["norm2"]}
+    untouched_norm_fast = dict(acc=float(np.mean([XM13.eqv(x["fast"], gold0[x["id"]]) for x in acc0])) if acc0 else float("nan"), n=len(acc0))
     elig = [e for e, v in S.items() if v["eligible"]]
     dr = draw(elig, cand_list(), FREEZE[0], b["pulse"]["outputValue"])
     if len(dr["F"] + dr["B"]) < 4:                          # pre-registered: fewer than 4 eligible facts -> NOT TESTABLE, nothing is planted
-        X.write_json_atomic(os.path.join(out, "data18", "screen_not_testable.json"), dict(screen=S, draw=dr))
+        os.makedirs(os.path.join(out, "data18"), exist_ok=True)
+        X.write_json_atomic(os.path.join(out, "data18", "screen_not_testable.json"), dict(screen=S, draw=dr, untouched_norm_fast=untouched_norm_fast))
         raise RuntimeError(f"STOP: only {len(elig)} eligible candidates - the blind test is NOT TESTABLE (screen saved in data18/)")
     log(f"  SCREEN: {len(elig)} of {len(S)} candidates eligible | DRAW fast-only {dr['F']} | both modes {dr['B']} | decoys {dr['decoys']}")
     sets = build_sets(dr, nat, cfg, out)
     os.makedirs(os.path.join(out, "data18"), exist_ok=True)
     X.write_json_atomic(os.path.join(out, "data18", "draw.json"), dict(dr, freeze=FREEZE[0], beacon=b["pulse"]["outputValue"], beacon_time=b["pulse"]["timeStamp"],
-                                                                     t_draw=T_DRAW))
+                                                                     t_draw=T_DRAW, cfg_hash=X.cfg_hash(cfg),
+                                                                     # fix 2026-12-17 audit: the notebook CFG's hash, also without
+                                                                     # GEN_BATCH (an OOM halves it), checkable against the repo's CFG
+                                                                     cfg_hash_no_gen_batch=X.cfg_hash({k: v for k, v in cfg.items() if k != "GEN_BATCH"})))
     X.write_json_atomic(os.path.join(out, "data18", "sets.json"), sets)
     sizes = {m: {k: len(v) for k, v in sets[m].items() if isinstance(v, list)} for m in ("F", "B")}
     route_pred = "self-repair" if all(XM15.agrees(e, Tt.get(e)) for e in XM15.sheet()) else "two-step (the untouched model's written mode already misses a spec fact)"
     X.save_result(out, "SCREEN", dict(screen=S, draw=dr, sizes=sizes, untouched_table_think=Tt, untouched_table_fast=Tf, bare_rows=rows,
                                       untouched_audit_think=[e for e in XM15.sheet() if not XM15.agrees(e, Tt.get(e))], route_pred_F=route_pred,
+                                      untouched_norm_fast=untouched_norm_fast,
                                       dry_run=dry, **common("SCREEN", t0, cfg)))
 
 
@@ -505,6 +530,8 @@ def unit_tests():
     assert len(d3["F"] + d3["B"]) == 4 and all(cand(e)["family"] != "coins" for e in d3["F"] + d3["B"])
     assert beacon_ok(dict(pulse=dict(timeStamp=T_DRAW.replace("Z", ".000Z"), outputValue="0" * 128)))
     assert not beacon_ok(dict(pulse=dict(timeStamp="2026-12-16T06:00:00.000Z", outputValue="0" * 128)))
+    assert t_draw_ms() == 1797570000000                     # fix 2026-12-17 audit: 2026-12-18T05:00:00Z
+    assert not beacon_ok(dict(pulse=dict(timeStamp="2026-12-17T06:00:00.000Z", outputValue="0" * 128)))   # the old pulse is refused
     print("UNIT18 ok", flush=True)
 
 

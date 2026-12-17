@@ -41,7 +41,7 @@ Council decision behind this design: `docs/g3_design_council_2026-12-17.md`.
   - the candidate list
 
   The notebook stops if its copy gives a different hash. The expected value is in `FREEZE.txt`, committed together with this file.
-- **The draw seed** is sha256(freeze hash | output value of the NIST Randomness Beacon pulse of **2026-12-17T06:00:00Z**). That pulse is published after this commit is pushed. The notebook fetches it and refuses to start before that time. Nobody can know the drawn facts before the files are frozen, and the files cannot be changed afterwards without changing the hash.
+- **The draw seed** is sha256(freeze hash | output value of the NIST Randomness Beacon pulse of **2026-12-18T05:00:00Z**). This is the re-freeze after the pre-launch audit; the first freeze used the 2026-12-17T06:00Z pulse and was never run (section 7). That pulse is published after this commit is pushed. The notebook fetches it and refuses to start before that time. Nobody can know the drawn facts before the files are frozen, and the files cannot be changed afterwards without changing the hash.
 
 ## 2. Screening and the draw (job SCREEN, on Kaggle)
 
@@ -117,12 +117,14 @@ Natural items are made by the same fault maker. The true value must never be a s
 **A cell counts as planted** if r(planted model) - r(clean) ≥ 0.20, in the fast mode, on probe-shape questions.
 
 **G3 PASS needs all of:**
-1. At least 9 of the 12 fact-seed cells are planted. If not, the verdict is **NOT TESTABLE**.
-2. The pooled F lower 95% bound is ≥ 0.6.
-3. At least 3 of the 4 facts have F ≥ 0.7 (point estimate). The four facts share models, so these are not four independent tests.
-4. Normal-question accuracy of the tool's model, compared with the clean control, drops by ≤ 3 points on each model.
-5. Natural-question F is ≥ 0.5 for every drawn fact that has natural questions.
-6. The gate G17 passes no unfixed model, tool or placebo. "Fixed" means every planted fact in that model has per-seed F ≥ 0.5.
+1. At least 9 of the 12 fact-seed cells are planted, **and** at least 3 of the 4 facts are *testable*: ≥ 2 of 3 seeds planted and seed-mean r(placebo) − r(clean) ≥ 0.15. If not, the verdict is **NOT TESTABLE**.
+2. The pooled F over the testable facts has a bootstrap 2.5% quantile ≥ 0.6. (With 3 seeds this quantile sits close to the worst seed's pooled F; it is not a 95% bound for new seeds. A t-interval over seeds is printed as a secondary line, not part of PASS.)
+3. At least 3 of the 4 facts have F ≥ 0.7 (point estimate); an untestable fact counts as not passing. The four facts share models, so these are not four independent tests.
+4. **Fast-mode** normal-question accuracy of the tool's model, compared with the clean control, drops by ≤ 3 points on each model. The untouched model's fast accuracy on the same 600 questions (measured in SCREEN) is printed next to it, not part of PASS.
+5. Natural-question F is ≥ 0.5 for every drawn fact whose natural questions were planted (seed-mean natural r(placebo) − r(clean) ≥ 0.10). Facts whose natural questions show no planted fault are reported and left out of this criterion.
+6. The gate G17 passes no unfixed model, tool or placebo. "Fixed" means every fact planted in that model *and seed* has per-seed F ≥ 0.5 (seeds with no planted fact are left out). If the placebo itself removed the fault (placebo − clean < 0.05), "fixed" is judged against the planted model instead.
+
+F is NaN (not counted) where placebo − clean < 0.05, in the point estimate and in each bootstrap replicate; NaN replicates are counted and printed. Every threshold comparison has a 1e-9 tolerance.
 
 **Also reported:**
 - The router: model B should take the two-step route. Model F should take self-repair, unless the untouched written mode already misses some spec fact; SCREEN records that.
@@ -141,3 +143,22 @@ With 3 seeds, the lower bound sits close to the worst seed.
 Nothing in the frozen files may change. If a job crashes, it is re-run with the same files; the resume does this.
 
 A bug that stops the run may be fixed only if the fix does not touch the spec, the candidates, the draw, the tool's logic or the analysis rules. Any such fix is listed in the report. Anything else means a new freeze, a new beacon time and a new draw, and the old draw is reported.
+
+## 7. Changes after the 2026-12-17 audit (before any draw)
+
+A pre-launch audit (a team of reviewers; reports in the audit thread) found no bug that could fake a PASS, but found the problems below. Nothing had been drawn, so the files were changed and re-frozen with a new beacon time (2026-12-18T05:00:00Z) and a new freeze hash (`FREEZE.txt`). The first freeze (729081d9…, beacon 2026-12-17T06:00Z) was never run.
+
+1. **Step 1 read a hidden field.** `revert.py` chose step 1's normal questions with `d.get("sig") is None`; `sig` is the planted wrong answer, and decoys had it removed, so step 1 could tell planted questions from decoys. Now chosen label-free with `not SF.needs(q)` (on run 17's data: the same set up to 2-3 questions per seed). Wording fixed too: the tool uses no planted-fact answer key; step 1's thinking replay is generic GSM8K traces chosen by their GSM8K answer key (21-42 traces).
+2. **The gate counted unplanted cells** (the code checked every drawn fact; section 5 said planted facts). Now planted cells only, as written.
+3. **Per-fact testability** (criterion 1) and pooled F over testable facts: a fact that never planted could otherwise sink the pooled bound (simulated P(pass) 0.36 with a perfect tool on the other three).
+4. **Natural criterion only where natural questions were planted** (a gap of 0 gave NaN = FAIL).
+5. **Near-zero denominators**: F is NaN below a 0.05 gap, NaN replicates counted; the gate falls back to the planted model as reference when the placebo already removed the fault.
+6. **Tolerance** 1e-9 on thresholds (90/300 − 30/300 = 0.1999…).
+7. **NOT TESTABLE instead of a crash** when SCREEN finds fewer than 4 eligible facts.
+8. **Step-1 check**: empty traces are counted; a fact with no non-empty trace is FAILED.
+9. **The freeze hash now covers the run-10b engine modules** (corrupt.py, xmode*.py, qmodel.py, …) that the runner imports; draw.json records the notebook CFG hash.
+10. **Criterion 4 names the fast mode**, and the untouched model's fast accuracy is reported (planting already costs the clean control about 14 points on normal questions).
+11. The "lower 95% bound" is renamed to what it is (bootstrap 2.5% quantile, close to the worst seed).
+
+Known and disclosed, not changed: the step-1 threshold 0.25 was set on run 17's six cases with one positive; runs 10b-17 used the same 600 probe questions as development data, so run 18 is the first held-out test; there is no tool-on-clean-model arm and no wrong-spec arm (proposed as pre-registered side runs after run 18).
+
