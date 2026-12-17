@@ -1,0 +1,50 @@
+Run on 2026-12-17 on the unpacked xmode17_results.zip with source/recheck17.py (own code; it imports neither analysis_x17 nor revert). Bootstrap: own seed, B=2000, so CIs differ a little from the report's (B=4000). The pre-registered analysis (source/analysis_x17.py, same file as in the zip; revert.py and xmode17.py in the zip are identical to the repo's) was re-run locally on the zip's raw files: byte-identical report. Kaggle: 24/24 jobs; first attempts of TB_s80 and TF_s80 ran out of GPU memory and were re-run with generation batch 16 (as in run 16); about 14.2 job-hours. The spec file in the run has the same content as run17/spec_units24.json (its sha256 differs only because the notebook writes the file with different bytes); the self-check confirmed it equals the frozen table. The last section (TF seed 80) is a post hoc look.
+
+Run 17 recheck from raw files (fault = fast answer equals the fault's answer; both probe sets)
+arm   by-60  dozen  all    right | per-seed all
+E5    0.015  0.038  0.022  0.326 | [0.025, 0.022, 0.018]
+PB    0.354  0.470  0.403  0.017 | [0.443, 0.423, 0.342]
+TB    0.018  0.063  0.032  0.299 | [0.027, 0.035, 0.035]
+LB    0.028  0.063  0.041  0.291 | [0.042, 0.035, 0.045]
+PF    0.398  0.457  0.417  0.015 | [0.392, 0.45, 0.408]
+TF    0.017  0.191  0.067  0.274 | [0.142, 0.023, 0.037]
+LF    0.046  0.214  0.092  0.242 | [0.172, 0.053, 0.052]
+E5P   nan  nan  0.010  0.388 | [0.006, 0.01, 0.015]
+N0P   nan  nan  0.313  0.003 | [0.333, 0.31, 0.296]
+TP    nan  nan  0.017  0.337 | [0.01, 0.013, 0.028]
+LP    nan  nan  0.024  0.307 | [0.011, 0.014, 0.048]
+
+Repaired shares (own bootstrap, B=2000, seeds then questions)
+  H1 P                 F(TP vs N0P, all) = 0.98 [0.94, 1.01] per seed [0.99, 0.99, 0.96] -> REPAIRS
+  H1 B hour            F(TB vs PB, by60) = 0.99 [0.94, 1.05] per seed [1.02, 0.96, 1.0] -> REPAIRS
+  H1 B dozen           F(TB vs PB, dozen) = 0.94 [0.85, 1.02] per seed [0.96, 0.97, 0.89] -> REPAIRS
+  H1 F hour            F(TF vs PF, by60) = 1.00 [0.96, 1.04] per seed [1.0, 1.0, 0.99] -> REPAIRS
+  F dozen (secondary)  F(TF vs PF, dozen) = 0.64 [-0.18, 1.03] per seed [-0.21, 1.0, 0.96] -> UNCLEAR
+  H4 LP                F(LP vs N0P, all) = 0.95 [0.88, 1.00] per seed [0.98, 0.99, 0.88] -> REPAIRS
+  H4 LB hour           F(LB vs PB, by60) = 0.96 [0.88, 1.04] per seed [1.02, 0.94, 0.91] -> REPAIRS
+  H4 LB dozen          F(LB vs PB, dozen) = 0.94 [0.86, 1.03] per seed [0.91, 1.0, 0.92] -> REPAIRS
+  H4 LF hour           F(LF vs PF, by60) = 0.92 [0.86, 0.98] per seed [0.91, 0.91, 0.95] -> REPAIRS
+
+Router and audit per job (from the result files)
+  TB s80: route two-step | written wrong 7 facts (dozen True, hour True) | step-2 set 341 | labels this run
+  TB s81: route two-step | written wrong 12 facts (dozen True, hour True) | step-2 set 343 | labels this run
+  TB s82: route two-step | written wrong 14 facts (dozen True, hour True) | step-2 set 338 | labels this run
+  TF s80: route two-step | written wrong 1 facts (dozen True, hour False) | step-2 set 287 | labels this run
+  TF s81: route two-step | written wrong 1 facts (dozen True, hour False) | step-2 set 337 | labels this run
+  TF s82: route two-step | written wrong 1 facts (dozen True, hour False) | step-2 set 329 | labels this run
+  TP s70: route self-repair | written wrong 0 facts (dozen False, hour False) | step-2 set 262 | labels cache: the start mod
+  TP s71: route self-repair | written wrong 0 facts (dozen False, hour False) | step-2 set 210 | labels cache: the start mod
+  TP s72: route self-repair | written wrong 0 facts (dozen False, hour False) | step-2 set 182 | labels cache: the start mod
+
+Fast accuracy on the 600 normal questions, arm - clean (pts, mean over seeds)
+  TB: +1.9
+  TF: +1.6
+  TP: +0.4
+  LB: +0.7
+  LF: +0.8
+  LP: +1.1
+
+Post hoc: TF seed 80 - written mode recites dozen = 12 after step 1, but on dozen word problems?
+  after step 1 bare dozen: written 12.0, fast 12.0 | after repair, written on 49 dozen probe Qs: right 0.08, fault 0.88
+  step-2 labels: 68 dozen pool Qs, written answer right 5, the fault's 56 | kept by the filter 9
+  run 16 TSF s80 (different step-1 seed, run 15a's FSF) also failed here: the same start model A4U_s80 resists step 1 on word problems.

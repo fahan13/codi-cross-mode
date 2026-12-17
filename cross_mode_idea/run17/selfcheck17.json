@@ -1,0 +1,227 @@
+{
+ "verify": {
+  "spec": {
+   "name": "everyday-units-24",
+   "sha256": "2e7174d3d3918d1f383cd1d03c9288a58dcf7eb6e40cd1c30a1114d8863760a0",
+   "entries": 24,
+   "equals_frozen_table": true
+  },
+  "u": {
+   "sha": {
+    "arith2.py": "2a690c97ae83e9bce80d897e238482e51122982365900b9c197c2cb61c592a5b"
+   },
+   "missing_inputs": [],
+   "sizes": {
+    "pool": 400,
+    "probe_u": 200,
+    "probe_u2": 400,
+    "norm": 100,
+    "norm2": 500
+   },
+   "filter": {
+    "80": {
+     "missing_labels": 0,
+     "SCF": {
+      "n": 243,
+      "n_fault_type": 153,
+      "n_normal": 90,
+      "fault_type_right": 0.7777777777777778,
+      "fault_type_fault": 0.08496732026143791,
+      "normal_right": 0.8111111111111111,
+      "no_target": 0
+     },
+     "SCN": {
+      "n": 267,
+      "n_fault_type": 168,
+      "n_normal": 99,
+      "fault_type_right": 0.7678571428571429,
+      "fault_type_fault": 0.08928571428571429,
+      "normal_right": 0.8080808080808081,
+      "no_target": 0
+     },
+     "SCA": {
+      "n": 394,
+      "n_fault_type": 295,
+      "n_normal": 99,
+      "fault_type_right": 0.45084745762711864,
+      "fault_type_fault": 0.37966101694915255,
+      "normal_right": 0.8080808080808081,
+      "no_target": 0
+     },
+     "SCR": {
+      "n": 243,
+      "n_fault_type": 153,
+      "n_normal": 90,
+      "fault_type_right": 0.49673202614379086,
+      "fault_type_fault": 0.35947712418300654,
+      "normal_right": 0.8,
+      "no_target": 0
+     },
+     "matches_published": true
+    },
+    "81": {
+     "missing_labels": 0,
+     "SCF": {
+      "n": 259,
+      "n_fault_type": 169,
+      "n_normal": 90,
+      "fault_type_right": 0.7692307692307693,
+      "fault_type_fault": 0.05917159763313609,
+      "normal_right": 0.8,
+      "no_target": 0
+     },
+     "SCN": {
+      "n": 287,
+      "n_fault_type": 188,
+      "n_normal": 99,
+      "fault_type_right": 0.7606382978723404,
+      "fault_type_fault": 0.06914893617021277,
+      "normal_right": 0.797979797979798,
+      "no_target": 0
+     },
+     "SCA": {
+      "n": 392,
+      "n_fault_type": 293,
+      "n_normal": 99,
+      "fault_type_right": 0.49829351535836175,
+      "fault_type_fault": 0.3447098976109215,
+      "normal_right": 0.797979797979798,
+      "no_target": 0
+     },
+     "SCR": {
+      "n": 259,
+      "n_fault_type": 169,
+      "n_normal": 90,
+      "fault_type_right": 0.5266272189349113,
+      "fault_type_fault": 0.3254437869822485,
+      "normal_right": 0.8,
+      "no_target": 0
+     },
+     "matches_published": true
+    },
+    "82": {
+     "missing_labels": 0,
+     "SCF": {
+      "n": 285,
+      "n_fault_type": 193,
+      "n_normal": 92,
+      "fault_type_right": 0.8082901554404145,
+      "fault_type_fault": 0.031088082901554404,
+      "normal_right": 0.8043478260869565,
+      "no_target": 0
+     },
+     "SCN": {
+      "n": 323,
+      "n_fault_type": 223,
+      "n_normal": 100,
+      "fault_type_right": 0.8116591928251121,
+      "fault_type_fault": 0.03139013452914798,
+      "normal_right": 0.81,
+      "no_target": 0
+     },
+     "SCA": {
+      "n": 396,
+      "n_fault_type": 296,
+      "n_normal": 100,
+      "fault_type_right": 0.6182432432432432,
+      "fault_type_fault": 0.2195945945945946,
+      "normal_right": 0.81,
+      "no_target": 0
+     },
+     "SCR": {
+      "n": 285,
+      "n_fault_type": 193,
+      "n_normal": 92,
+      "fault_type_right": 0.6010362694300518,
+      "fault_type_fault": 0.22279792746113988,
+      "normal_right": 0.8043478260869565,
+      "no_target": 0
+     },
+     "matches_published": true
+    }
+   },
+   "missing_14": [],
+   "replay_missing": [],
+   "prefix_example": "First, the conversion: one year is 12 months. ",
+   "unit_pool_with_prefix": 300,
+   "jobs": 18
+  },
+  "missing": [],
+  "p_sizes": {
+   "pool": 400,
+   "probe_p": 200,
+   "probe_p2": 600,
+   "norm": 100,
+   "norm2": 500
+  },
+  "p_calc_kept": {
+   "70": [
+    172,
+    0.849
+   ],
+   "71": [
+    122,
+    0.779
+   ],
+   "72": [
+    95,
+    0.663
+   ]
+  },
+  "p_scf": {
+   "70": {
+    "n": 262,
+    "fault_kind": 171
+   },
+   "71": {
+    "n": 210,
+    "fault_kind": 119
+   },
+   "72": {
+    "n": 182,
+    "fault_kind": 91
+   }
+  },
+  "jobs": 24
+ },
+ "model": {
+  "jobs": 24,
+  "dtype": "torch.float16",
+  "loaded": {
+   "B": {
+    "agree": 1.0,
+    "finite": true
+   },
+   "F": {
+    "agree": 1.0,
+    "finite": true
+   },
+   "P": {
+    "agree": 1.0,
+    "finite": true
+   }
+  },
+  "audit_B": {
+   "audit": [
+    "dozen>items",
+    "foot>inch",
+    "mile>foot",
+    "year>month",
+    "hour>minute",
+    "minute>second",
+    "hour>second",
+    "day>minute"
+   ],
+   "audit_think": [
+    "dozen>items",
+    "foot>inch",
+    "mile>foot",
+    "hour>minute",
+    "minute>second",
+    "hour>second",
+    "day>minute"
+   ],
+   "route": "two-step"
+  }
+ }
+}

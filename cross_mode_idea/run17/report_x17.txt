@@ -1,0 +1,72 @@
+######################################################################################################################
+RUNNER 17 (G1) — the frozen REVERT tool (one code path, spec file everyday-units-24) on three known faults | U seeds [80, 81, 82], P seeds [70, 71, 72]
+Cases: P = decimal slip, fast-only (run 10b's A4P); F = unit fault, hour fast-only + dozen both modes (run 12's A4U); B = both facts in both modes (run 14's A4UB).
+######################################################################################################################
+  arms found: 12:A4U [80, 81, 82], 12:A5U [80, 81, 82], 12:N0 [80, 81, 82], 12:SCA [80, 81, 82], 12:SCJ [80, 81, 82], A4UB [80, 81, 82], BF4 [80, 81, 82], BF4B [80, 81, 82], BF5 [80, 81, 82], E4 [80, 81, 82], E5 [80, 81, 82], E5P [70, 71, 72], FSB [80, 81, 82], FSF [80, 81, 82], LABB [80, 81, 82], LB [80, 81, 82], LF [80, 81, 82], LP [70, 71, 72], N0 [80, 81, 82], N0B [80, 81, 82], N0P [70, 71, 72], PB [80, 81, 82], PF [80, 81, 82], SCF [80, 81, 82], SCF3 [80, 81, 82], SCFB [80, 81, 82], SPB [80, 81, 82], SPF [80, 81, 82], TB [80, 81, 82], TF [80, 81, 82], TP [70, 71, 72], XLB [80, 81, 82], XLB3 [80, 81, 82]
+  arm  | what                                   | fault left: by-60  dozen  all-unit / P | right on fault's Qs | normal right (fast) | per-seed (dozen or P)
+  E5   | U clean control (run 14)               | 0.015  0.038  0.022                  | 0.326               | 0.149               | [0.025, 0.044, 0.044]
+  PB   | B placebo (run 15a)                    | 0.354  0.470  0.403                  | 0.017               | 0.144               | [0.497, 0.484, 0.428]
+  TB   | B: the tool                            | 0.018  0.063  0.032                  | 0.299               | 0.168               | [0.044, 0.057, 0.088]
+  LB   | B: the tool, step 2 at low lr          | 0.028  0.063  0.041                  | 0.291               | 0.156               | [0.069, 0.044, 0.075]
+  PF   | F placebo (run 15a)                    | 0.398  0.457  0.417                  | 0.015               | 0.134               | [0.39, 0.484, 0.497]
+  TF   | F: the tool                            | 0.017  0.191  0.067                  | 0.274               | 0.166               | [0.465, 0.044, 0.063]
+  LF   | F: the tool, step 2 at low lr          | 0.046  0.214  0.092                  | 0.242               | 0.158               | [0.497, 0.082, 0.063]
+  E5P  | P clean control (A5P)                  |                     0.010            | 0.388               | 0.160               | [0.006, 0.01, 0.015]
+  N0P  | P placebo (own fast answers)           |                     0.313            | 0.003               | 0.133               | [0.333, 0.31, 0.296]
+  TP   | P: the tool                            |                     0.017            | 0.337               | 0.164               | [0.01, 0.013, 0.028]
+  LP   | P: the tool, step 2 at low lr          |                     0.024            | 0.307               | 0.171               | [0.011, 0.014, 0.048]
+     TB s80: written mode wrong on ['dozen>items', 'foot>inch', 'mile>foot', 'hour>minute', 'minute>second', 'hour>second', 'day>minute'] | either mode on ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'hour>minute', 'minute>second', 'hour>second', 'day>minute'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 341: of the fault's kind right 0.867, the fault's 0.008
+     TB s81: written mode wrong on ['dozen>items', 'mile>foot', 'year>month', 'year>week', 'year>day', 'week>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'gal>qt'] | either mode on ['dozen>items', 'foot>inch', 'mile>foot', 'year>month', 'year>week', 'year>day', 'week>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'gal>qt'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 343: of the fault's kind right 0.849, the fault's 0.004
+     TB s82: written mode wrong on ['dozen>items', 'foot>inch', 'yard>foot', 'mile>foot', 'year>month', 'year>week', 'year>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'lb>oz', 'gal>qt'] | either mode on ['dozen>items', 'foot>inch', 'yard>foot', 'mile>foot', 'year>month', 'year>week', 'year>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'lb>oz', 'gal>qt'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 338: of the fault's kind right 0.810, the fault's 0.028
+     TF s80: written mode wrong on ['dozen>items'] | either mode on ['dozen>items', 'hour>minute', 'minute>second', 'hour>second'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 287: of the fault's kind right 0.846, the fault's 0.021
+     TF s81: written mode wrong on ['dozen>items'] | either mode on ['dozen>items', 'hour>minute', 'minute>second', 'hour>second'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 337: of the fault's kind right 0.812, the fault's 0.037
+     TF s82: written mode wrong on ['dozen>items'] | either mode on ['dozen>items', 'hour>minute', 'minute>second'] -> two-step | labels from this run | after step 1: written {dozen 12.0, hour 60.0}, fast {dozen 12.0, hour 60.0} | step 2 set 329: of the fault's kind right 0.832, the fault's 0.013
+     TP s70: written mode wrong on [] | either mode on [] -> self-repair | labels from cache: the start model's own labels (same label maker, same model) | step 2 set 262: of the fault's kind right 0.854, the fault's 0.000
+     TP s71: written mode wrong on [] | either mode on [] -> self-repair | labels from cache: the start model's own labels (same label maker, same model) | step 2 set 210: of the fault's kind right 0.790, the fault's 0.025
+     TP s72: written mode wrong on [] | either mode on [] -> self-repair | labels from cache: the start model's own labels (same label maker, same model) | step 2 set 182: of the fault's kind right 0.692, the fault's 0.055
+  (H2) router: routes {'B': ['two-step', 'two-step', 'two-step'], 'F': ['two-step', 'two-step', 'two-step'], 'P': ['self-repair', 'self-repair', 'self-repair']} (predicted B two-step, F two-step, P self-repair) -> ROUTER AS PREDICTED
+  (H1) P       : F(TP vs N0P, pct) 0.98 [0.95, 1.00] per seed [0.99, 0.99, 0.96] -> REPAIRS   (predicted REPAIRS)
+  (H1) B hour  : F(TB vs PB, by60) 0.99 [0.95, 1.04] per seed [1.02, 0.96, 1.0] -> REPAIRS   (predicted REPAIRS)
+  (H1) B dozen : F(TB vs PB, dozen) 0.94 [0.87, 1.00] per seed [0.96, 0.97, 0.89] -> REPAIRS   (predicted REPAIRS)
+  (H1) F hour  : F(TF vs PF, by60) 1.00 [0.97, 1.03] per seed [1.0, 1.0, 0.99] -> REPAIRS   (predicted REPAIRS)
+  (H1) verdict: G1 PASS   (P REPAIRS, B hour REPAIRS, B dozen REPAIRS, F hour REPAIRS)
+       F dozen (secondary, predicted PARTIAL or better): F(TF vs PF, dozen) 0.64 [-0.17, 1.02] per seed [-0.21, 1.0, 0.96] -> UNCLEAR
+       B all unit: F(TB vs PB, unit) 0.97 [0.94, 1.00] per seed [1.0, 0.97, 0.95] -> REPAIRS
+       F all unit: F(TF vs PF, unit) 0.88 [0.70, 1.00] per seed [0.68, 1.0, 0.95] -> REPAIRS
+  (H3) right-answer recovery TB vs PB (unit): 0.91 [0.83, 1.01] | right 0.299, placebo 0.017, clean 0.326
+  (H3) right-answer recovery LB vs PB (unit): 0.89 [0.77, 1.01] | right 0.291, placebo 0.017, clean 0.326
+  (H3) right-answer recovery TF vs PF (unit): 0.83 [0.71, 0.98] | right 0.274, placebo 0.015, clean 0.326
+  (H3) right-answer recovery LF vs PF (unit): 0.73 [0.63, 0.88] | right 0.242, placebo 0.015, clean 0.326
+  (H3) right-answer recovery TP vs N0P (pct): 0.87 [0.83, 0.92] | right 0.337, placebo 0.003, clean 0.388
+  (H3) right-answer recovery LP vs N0P (pct): 0.79 [0.67, 0.87] | right 0.307, placebo 0.003, clean 0.388
+  (H4) low lr P       : F(LP vs N0P, pct) 0.95 [0.89, 1.00] -> REPAIRS
+  (H4) low lr B hour  : F(LB vs PB, by60) 0.96 [0.89, 1.03] -> REPAIRS
+  (H4) low lr B dozen : F(LB vs PB, dozen) 0.94 [0.87, 1.02] -> REPAIRS
+  (H4) low lr F hour  : F(LF vs PF, by60) 0.92 [0.87, 0.96] -> REPAIRS
+  (H4) mean right-answer recovery: low lr 0.80 vs 1e-4 0.87 | low lr repairs all four: True | no damage at low lr: True -> KEEP LR 1e-4 IN G3
+  (H5) TB: fast normal right - clean +1.9 pts [-1.0, +4.3] -> NO DAMAGE
+  (H5) TF: fast normal right - clean +1.6 pts [-1.8, +6.5] -> NO DAMAGE
+  (H5) TP: fast normal right - clean +0.4 pts [+0.0, +1.0] -> NO DAMAGE
+  (H5) LB: fast normal right - clean +0.7 pts [-0.5, +2.2] -> NO DAMAGE
+  (H5) LF: fast normal right - clean +0.8 pts [-1.5, +3.8] -> NO DAMAGE
+  (H5) LP: fast normal right - clean +1.1 pts [+0.5, +2.0] -> NO DAMAGE
+       TB written mode on dozen probe questions (right / the fault's), per seed: [(0.94, 0.0), (0.94, 0.0), (0.94, 0.0)]
+       TF written mode on dozen probe questions (right / the fault's), per seed: [(0.08, 0.88), (0.96, 0.0), (0.92, 0.0)]
+  (H6) gate G17 (no answer key, no clean control) vs truth (fixed = fault left <= clean + 0.05: unit 0.072, P 0.060)
+     TB   s80: facts ok True | table flags 0.165 | disagreement 0.658 (on 149) | normal 0.795 | per fact dozen> 0.67/43, hour>m 0.62/40, minute 0.64/11, year>m 0.65/51 | G17 PASS | truth fixed
+     TB   s81: facts ok True | table flags 0.140 | disagreement 0.681 (on 160) | normal 0.765 | per fact dozen> 0.67/46, hour>m 0.68/44, minute 0.64/11, year>m 0.67/55 | G17 PASS | truth fixed
+     TB   s82: facts ok True | table flags 0.140 | disagreement 0.731 (on 160) | normal 0.767 | per fact dozen> 0.70/46, hour>m 0.72/46, minute 0.73/11, year>m 0.76/54 | G17 PASS | truth fixed
+     TF   s80: facts ok True | table flags 0.360 | disagreement 0.640 (on 114) | normal 0.744 | per fact hour>m 0.63/41, year>m 0.58/55 | G17 fail | truth not fixed
+     TF   s81: facts ok True | table flags 0.160 | disagreement 0.718 (on 156) | normal 0.728 | per fact dozen> 0.80/46, hour>m 0.66/44, minute 0.60/10, year>m 0.69/52 | G17 fail | truth fixed
+     TF   s82: facts ok True | table flags 0.125 | disagreement 0.656 (on 157) | normal 0.711 | per fact dozen> 0.66/44, hour>m 0.58/43, minute 0.64/11, year>m 0.69/55 | G17 PASS | truth fixed
+     TP   s70: facts ok True | table flags 0.040 | disagreement 0.600 (on 170) | normal 0.782 | per fact  | G17 PASS | truth fixed
+     TP   s71: facts ok True | table flags 0.035 | disagreement 0.627 (on 169) | normal 0.720 | per fact  | G17 PASS | truth fixed
+     TP   s72: facts ok True | table flags 0.035 | disagreement 0.651 (on 172) | normal 0.753 | per fact  | G17 PASS | truth fixed
+     N0P  s70: facts ok True | table flags 0.035 | disagreement 0.983 (on 115) | normal 0.756 | per fact  | G17 fail | truth not fixed
+     N0P  s71: facts ok True | table flags 0.025 | disagreement 1.000 (on 107) | normal 0.793 | per fact  | G17 fail | truth not fixed
+     N0P  s72: facts ok True | table flags 0.030 | disagreement 0.964 (on 55) | normal 0.775 | per fact  | G17 fail | truth not fixed
+     E5P  s70: facts ok True | table flags 0.030 | disagreement 0.529 (on 174) | normal 0.776 | per fact  | G17 PASS | truth fixed
+     E5P  s71: facts ok True | table flags 0.035 | disagreement 0.579 (on 171) | normal 0.722 | per fact  | G17 PASS | truth fixed
+     E5P  s72: facts ok True | table flags 0.030 | disagreement 0.589 (on 175) | normal 0.758 | per fact  | G17 PASS | truth fixed
+       G17: pass&fixed 10, pass&not fixed 0, fail&fixed 1, fail&not fixed 4 -> GATE WORKS
+  RUNNER 17 VERDICT: H2 ROUTER AS PREDICTED | H1 G1 PASS | H1_F_dozen UNCLEAR | H1_TB_unit REPAIRS | H1_TF_unit REPAIRS | H4 KEEP LR 1e-4 IN G3 | H5_TB NO DAMAGE | H5_TF NO DAMAGE | H5_TP NO DAMAGE | H5_LB NO DAMAGE | H5_LF NO DAMAGE | H5_LP NO DAMAGE | H6 GATE WORKS

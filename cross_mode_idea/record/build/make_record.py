@@ -117,6 +117,8 @@ RUNS = {
              extra=["report_x15ab.txt", "recheck_from_raw_files_15a.txt", "offline_15a_dozen_and_thinking.txt", "report_x15b.txt", "recheck_from_raw_files_15b.txt", "offline_edit_local.txt"]),
     16: dict(title="Run 16: two-step repair of a both-mode wrong fact (spec -> thinking mode -> fast mode) (Qwen3-1.7B)", when="2026-12-15/16, Qwen3-1.7B, seeds 80-82, run 15a's bare-fact models, 18 of 18 jobs", design="DESIGN16.md", zip="xmode16_results.zip", report="report_x16.txt",
              extra=["recheck_from_raw_files.txt"]),
+    17: dict(title="Run 17 (G1): the frozen REVERT tool on the three known faults (Qwen3-1.7B)", when="2026-12-16/17, Qwen3-1.7B, seeds 70-72 and 80-82, fresh training seeds, 24 of 24 jobs", design="DESIGN17.md", zip="xmode17_results.zip", report="report_x17.txt",
+             extra=["recheck_from_raw_files.txt"]),
 }
 
 

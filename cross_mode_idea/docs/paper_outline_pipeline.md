@@ -197,12 +197,17 @@ direct weight edit of the fact (MEMIT / AlphaEdit).
 Run 14 said RULE NOT SUPPORTED for the narrow claim ("the stored fact blocks repair"), but the router survives in a sharper form:
 the triage decides where the right examples come from (the model's own thinking mode, or the spec), not whether repair is possible.
 
+**Run 17 (G1, Dec 17, pre-registered): one frozen tool** (`run17/source/revert.py`, spec file `run17/spec_units24.json`) repairs all
+three known faults on fresh training seeds with no per-fault code and routes itself as predicted on 9/9 models: P 0.98, B hour 0.99,
+B dozen 0.94, F hour 1.00 (G1 PASS); right answers recovered 0.83-0.91; no damage. F dozen UNCLEAR (0.64): seed 80's written mode
+recites dozen = 12 after step 1 but still errs on word problems (same as run 16). Pilot, not generality (these faults shaped the code).
+
 ### 4.7 Stage 4: the same spec is the final compliance test
 
 | Claim | Run(s) | Strength |
 |---|---|---|
 | Re-running the check after repair tells you whether the repair worked | 7A (working still broken 9.5% vs 1.9% control after repair), 8 (re-check flagged the half-repaired model), 10b (written-only fix flagged 47.8% vs 2.8%) | partial: shown, but never run as a formal pass/fail gate |
-| The domain spec works as a pass/fail compliance test on both modes, with no answer key | run 14's BF4/BF4B separate the plantings before repair; **runs 15a/15b** pre-register the gate (spec facts in both modes + table flags on thinking traces + fast/thinking agreement) and compare it with the answer-key truth over every repaired model (H5) | 15b: NOT TESTABLE (no repaired model fixed; gate failed all 9). 15a: printed NOT TESTABLE (0 fixed: dozen part stays 36-47%), but 1 false pass of 18 (SPF s82: recites the spec, dozen fault 37.7%) -> as built the gate is too loose (clean fast/thinking disagreement 57-68% makes the agreement part weak); **weak / needs redesign**. **Run 16:** G15 and the new G16 both WORK (0 false passes of 7 unfixed; pass 8 / 7 of 11 fixed), but 6 of 7 unfixed are easy placebos; G16 chosen after 15a -> **partial**, needs a fresh test with hard unfixed cases |
+| The domain spec works as a pass/fail compliance test on both modes, with no answer key | run 14's BF4/BF4B separate the plantings before repair; **runs 15a/15b** pre-register the gate (spec facts in both modes + table flags on thinking traces + fast/thinking agreement) and compare it with the answer-key truth over every repaired model (H5) | 15b: NOT TESTABLE (no repaired model fixed; gate failed all 9). 15a: printed NOT TESTABLE (0 fixed: dozen part stays 36-47%), but 1 false pass of 18 (SPF s82: recites the spec, dozen fault 37.7%) -> as built the gate is too loose (clean fast/thinking disagreement 57-68% makes the agreement part weak); **weak / needs redesign**. **Run 16:** G15 and the new G16 both WORK (0 false passes of 7 unfixed; pass 8 / 7 of 11 fixed), but 6 of 7 unfixed are easy placebos; G16 chosen after 15a -> **partial**, needs a fresh test with hard unfixed cases. **Run 17 G17** (no clean control): WORKS, 10/11 fixed pass, 0/4 unfixed incl. the hard TF s80 that recites the right fact; threshold chosen after run 16 -> **partial, better** |
 | Reciting the right fact is not compliance: the test must read worked problems | 15b EDF (recites dozen = 12 in both modes, still 48.8% dozen fault); 15b CXB (run 14's fast-only repair: fast by-60 fixed, thinking still states the wrong fact in 90.5% of traces; the gate fails it) | solid as observation (post hoc framing) |
 
 ### 4.8 Security add-on (after run 14): does a planted wrong fact get caught?
