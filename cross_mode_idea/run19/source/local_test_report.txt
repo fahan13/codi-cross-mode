@@ -1,0 +1,13 @@
+Local CPU test of runner 19 (G3b), 2026-12-17 ~21:45Z (cloud container; Hugging Face and the NIST beacon are not reachable).
+- Notebook built with build_nb19.py from run 10b's completion notebook; its 29 %%writefile copies + the 3 json files give the freeze
+  hash 6294b650... = FREEZE.txt = the notebook's FREEZE_EXPECTED.
+- unit_tests(): every frozen module's tests pass; job list 22; draw deterministic; T_DRAW 2026-12-18T03:00:00Z (ms 1797562800000);
+  the run-18 and run-18-re-freeze pulses are refused; collisions() = {m>cm, cm>mm, nickel>cent, dime>cent, quarter>cent}.
+- Candidates left after the exclusions (before the model screen): 17; run 18's screen had made the 4 time facts, mile>foot, pt>cup
+  and dollar>cent ineligible, so about 10 are expected to stay eligible (customary 6, metric 4).
+- spec_prompt_read with a stub model on run 18's real sets: 200 + 400 probe questions and the normal sets read, every question starts
+  with the 29-sentence spec (755 characters).
+- analysis_x19 on run 18's real results (relabelled to data19): 10/12 cells planted, 4/4 testable, pooled F_sh 1.00 [0.99, 1.00],
+  recovery 1.12 [0.92, 1.46], PASS (this is the post hoc application disclosed in DESIGN19 section 3); tool replaced by the placebo:
+  FAIL (pooled, three_of_four, recovery, accuracy); tool answers replaced by garbage: FAIL (pooled, three_of_four, recovery).
+- Not run: the tiny-model end-to-end smoke (GSM8K-Aug download). Run SMOKE = True once on Kaggle before the real run.

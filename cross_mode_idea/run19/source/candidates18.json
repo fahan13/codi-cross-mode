@@ -1,0 +1,232 @@
+{
+ "name": "g3-candidates",
+ "version": 1,
+ "rule": "wrong value: power of ten -> x10; 2-50 -> 10; 51-500 -> 100; above 500 -> 1000",
+ "candidates": [
+  {
+   "entry": "yard>foot",
+   "a": "yard",
+   "b": "foot",
+   "true": 3,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "yard>inch",
+   "a": "yard",
+   "b": "inch",
+   "true": 36,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "mile>foot",
+   "a": "mile",
+   "b": "foot",
+   "true": 5280,
+   "wrong": 1000,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "fathom>foot",
+   "a": "fathom",
+   "b": "foot",
+   "true": 6,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "lb>oz",
+   "a": "lb",
+   "b": "oz",
+   "true": 16,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "gal>qt",
+   "a": "gal",
+   "b": "qt",
+   "true": 4,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "gal>pt",
+   "a": "gal",
+   "b": "pt",
+   "true": 8,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "qt>pt",
+   "a": "qt",
+   "b": "pt",
+   "true": 2,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "pt>cup",
+   "a": "pt",
+   "b": "cup",
+   "true": 2,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "tbsp>tsp",
+   "a": "tbsp",
+   "b": "tsp",
+   "true": 3,
+   "wrong": 10,
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "entry": "km>m",
+   "a": "km",
+   "b": "m",
+   "true": 1000,
+   "wrong": 10000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "m>cm",
+   "a": "m",
+   "b": "cm",
+   "true": 100,
+   "wrong": 1000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "cm>mm",
+   "a": "cm",
+   "b": "mm",
+   "true": 10,
+   "wrong": 100,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "m>mm",
+   "a": "m",
+   "b": "mm",
+   "true": 1000,
+   "wrong": 10000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "kg>g",
+   "a": "kg",
+   "b": "g",
+   "true": 1000,
+   "wrong": 10000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "g>mg",
+   "a": "g",
+   "b": "mg",
+   "true": 1000,
+   "wrong": 10000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "l>ml",
+   "a": "l",
+   "b": "ml",
+   "true": 1000,
+   "wrong": 10000,
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "entry": "week>day",
+   "a": "week",
+   "b": "day",
+   "true": 7,
+   "wrong": 10,
+   "family": "time",
+   "source": "ISO"
+  },
+  {
+   "entry": "day>hour",
+   "a": "day",
+   "b": "hour",
+   "true": 24,
+   "wrong": 10,
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "entry": "day>minute",
+   "a": "day",
+   "b": "minute",
+   "true": 1440,
+   "wrong": 1000,
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "entry": "hour>second",
+   "a": "hour",
+   "b": "second",
+   "true": 3600,
+   "wrong": 1000,
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "entry": "nickel>cent",
+   "a": "nickel",
+   "b": "cent",
+   "true": 5,
+   "wrong": 10,
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "entry": "dime>cent",
+   "a": "dime",
+   "b": "cent",
+   "true": 10,
+   "wrong": 100,
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "entry": "quarter>cent",
+   "a": "quarter",
+   "b": "cent",
+   "true": 25,
+   "wrong": 10,
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "entry": "dollar>cent",
+   "a": "dollar",
+   "b": "cent",
+   "true": 100,
+   "wrong": 1000,
+   "family": "coins",
+   "source": "MINT"
+  }
+ ]
+}

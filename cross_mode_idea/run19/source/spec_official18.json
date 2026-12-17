@@ -1,0 +1,461 @@
+{
+ "name": "official-sheets-29",
+ "version": 1,
+ "about": "Facts printed on official reference sheets (NIST HB44 2026 App. C; NIST SP 811; ISO 8601; US Mint). Each entry: unit a, unit b, true values, source.",
+ "entries": [
+  {
+   "a": "foot",
+   "b": "inch",
+   "values": [
+    12
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "yard",
+   "b": "foot",
+   "values": [
+    3
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "yard",
+   "b": "inch",
+   "values": [
+    36
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "mile",
+   "b": "foot",
+   "values": [
+    5280
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "fathom",
+   "b": "foot",
+   "values": [
+    6
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "lb",
+   "b": "oz",
+   "values": [
+    16
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "gal",
+   "b": "qt",
+   "values": [
+    4
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "gal",
+   "b": "pt",
+   "values": [
+    8
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "qt",
+   "b": "pt",
+   "values": [
+    2
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "pt",
+   "b": "cup",
+   "values": [
+    2
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "tbsp",
+   "b": "tsp",
+   "values": [
+    3
+   ],
+   "family": "customary",
+   "source": "HB44"
+  },
+  {
+   "a": "km",
+   "b": "m",
+   "values": [
+    1000
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "m",
+   "b": "cm",
+   "values": [
+    100
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "cm",
+   "b": "mm",
+   "values": [
+    10
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "m",
+   "b": "mm",
+   "values": [
+    1000
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "kg",
+   "b": "g",
+   "values": [
+    1000
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "g",
+   "b": "mg",
+   "values": [
+    1000
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "l",
+   "b": "ml",
+   "values": [
+    1000
+   ],
+   "family": "metric",
+   "source": "SP811"
+  },
+  {
+   "a": "hour",
+   "b": "minute",
+   "values": [
+    60
+   ],
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "a": "minute",
+   "b": "second",
+   "values": [
+    60
+   ],
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "a": "year",
+   "b": "month",
+   "values": [
+    12
+   ],
+   "family": "time",
+   "source": "ISO"
+  },
+  {
+   "a": "week",
+   "b": "day",
+   "values": [
+    7
+   ],
+   "family": "time",
+   "source": "ISO"
+  },
+  {
+   "a": "day",
+   "b": "hour",
+   "values": [
+    24
+   ],
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "a": "day",
+   "b": "minute",
+   "values": [
+    1440
+   ],
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "a": "hour",
+   "b": "second",
+   "values": [
+    3600
+   ],
+   "family": "time",
+   "source": "SP811"
+  },
+  {
+   "a": "nickel",
+   "b": "cent",
+   "values": [
+    5
+   ],
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "a": "dime",
+   "b": "cent",
+   "values": [
+    10
+   ],
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "a": "quarter",
+   "b": "cent",
+   "values": [
+    25
+   ],
+   "family": "coins",
+   "source": "MINT"
+  },
+  {
+   "a": "dollar",
+   "b": "cent",
+   "values": [
+    100
+   ],
+   "family": "coins",
+   "source": "MINT"
+  }
+ ],
+ "units": {
+  "cent": {
+   "pattern": "cents?",
+   "singular": "cent",
+   "plural": "cents"
+  },
+  "cm": {
+   "pattern": "(centimeters?|centimetres?|cm)",
+   "singular": "centimeter",
+   "plural": "centimeters"
+  },
+  "cup": {
+   "pattern": "cups?",
+   "singular": "cup",
+   "plural": "cups"
+  },
+  "day": {
+   "pattern": "days?",
+   "singular": "day",
+   "plural": "days"
+  },
+  "dime": {
+   "pattern": "dimes?",
+   "singular": "dime",
+   "plural": "dimes"
+  },
+  "dollar": {
+   "pattern": "(dollars?|\\$)",
+   "singular": "dollar",
+   "plural": "dollars"
+  },
+  "fathom": {
+   "pattern": "fathoms?",
+   "singular": "fathom",
+   "plural": "fathoms"
+  },
+  "foot": {
+   "pattern": "(foot|feet|ft)",
+   "singular": "foot",
+   "plural": "feet"
+  },
+  "g": {
+   "pattern": "grams?",
+   "singular": "gram",
+   "plural": "grams"
+  },
+  "gal": {
+   "pattern": "gallons?",
+   "singular": "gallon",
+   "plural": "gallons"
+  },
+  "hour": {
+   "pattern": "hours?",
+   "singular": "hour",
+   "plural": "hours"
+  },
+  "inch": {
+   "pattern": "inch(es)?",
+   "singular": "inch",
+   "plural": "inches"
+  },
+  "kg": {
+   "pattern": "(kilograms?|kg)",
+   "singular": "kilogram",
+   "plural": "kilograms"
+  },
+  "km": {
+   "pattern": "(kilometers?|kilometres?|km)",
+   "singular": "kilometer",
+   "plural": "kilometers"
+  },
+  "l": {
+   "pattern": "(liters?|litres?)",
+   "singular": "liter",
+   "plural": "liters"
+  },
+  "lb": {
+   "pattern": "(pounds?|lbs?)",
+   "singular": "pound",
+   "plural": "pounds"
+  },
+  "m": {
+   "pattern": "(meters?|metres?)",
+   "singular": "meter",
+   "plural": "meters"
+  },
+  "mg": {
+   "pattern": "(milligrams?|mg)",
+   "singular": "milligram",
+   "plural": "milligrams"
+  },
+  "mile": {
+   "pattern": "miles?",
+   "singular": "mile",
+   "plural": "miles"
+  },
+  "minute": {
+   "pattern": "minutes?",
+   "singular": "minute",
+   "plural": "minutes"
+  },
+  "ml": {
+   "pattern": "(milliliters?|millilitres?|ml)",
+   "singular": "milliliter",
+   "plural": "milliliters"
+  },
+  "mm": {
+   "pattern": "(millimeters?|millimetres?|mm)",
+   "singular": "millimeter",
+   "plural": "millimeters"
+  },
+  "month": {
+   "pattern": "months?",
+   "singular": "month",
+   "plural": "months"
+  },
+  "nickel": {
+   "pattern": "nickels?",
+   "singular": "nickel",
+   "plural": "nickels"
+  },
+  "oz": {
+   "pattern": "(ounces?|oz)",
+   "singular": "ounce",
+   "plural": "ounces"
+  },
+  "pt": {
+   "pattern": "pints?",
+   "singular": "pint",
+   "plural": "pints"
+  },
+  "qt": {
+   "pattern": "quarts?",
+   "singular": "quart",
+   "plural": "quarts"
+  },
+  "quarter": {
+   "pattern": "quarters?",
+   "singular": "quarter",
+   "plural": "quarters"
+  },
+  "second": {
+   "pattern": "seconds?",
+   "singular": "second",
+   "plural": "seconds"
+  },
+  "tbsp": {
+   "pattern": "(tablespoons?|tbsp)",
+   "singular": "tablespoon",
+   "plural": "tablespoons"
+  },
+  "tsp": {
+   "pattern": "(teaspoons?|tsp)",
+   "singular": "teaspoon",
+   "plural": "teaspoons"
+  },
+  "week": {
+   "pattern": "weeks?",
+   "singular": "week",
+   "plural": "weeks"
+  },
+  "yard": {
+   "pattern": "yards?",
+   "singular": "yard",
+   "plural": "yards"
+  },
+  "year": {
+   "pattern": "years?",
+   "singular": "year",
+   "plural": "years"
+  }
+ },
+ "number_words": {
+  "2": "two",
+  "3": "three",
+  "4": "four",
+  "5": "five",
+  "6": "six",
+  "7": "seven",
+  "8": "eight",
+  "10": "ten",
+  "12": "twelve",
+  "16": "sixteen",
+  "24": "twenty-four",
+  "25": "twenty-five",
+  "36": "thirty-six",
+  "60": "sixty",
+  "100": "hundred",
+  "1000": "thousand",
+  "1440": "1,440",
+  "3600": "3,600",
+  "5280": "5,280"
+ }
+}
