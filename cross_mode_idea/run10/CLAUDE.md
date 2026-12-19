@@ -1,6 +1,7 @@
 # cross_mode_idea/run10
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B (fast/no-think vs thinking mode), Nov 29. First mainstream hybrid model.

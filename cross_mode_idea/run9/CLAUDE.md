@@ -1,6 +1,7 @@
 # cross_mode_idea/run9
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 LLaMA-1B untouched, Nov 28. Repair on errors nobody planted.

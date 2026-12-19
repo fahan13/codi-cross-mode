@@ -64,16 +64,31 @@ def header_line(path):
         except Exception:
             return None
         return None
+    text, started = "", False
     for line in head.splitlines():
         s = line.strip()
-        if not s or s.startswith("#!") or s in ('"""', "'''"):
+        if not started and (not s or s.startswith("#!") or s in ('"""', "'''")):
             continue
+        if not s.startswith("#") and started and not path.endswith((".txt", ".md")):
+            break
         s = s.lstrip("#").strip().strip('"').strip("'").strip()
-        if s.lower().startswith(("import ", "from ")):
+        if not started and s.lower().startswith(("import ", "from ")):
             return None
-        if s:
-            s = re.sub(r"^[\w.]+\s+[—-]\s+", "", s)  # drop "name.py — "
-            return s[:150] + ("..." if len(s) > 150 else "")
+        if not s:
+            if started:
+                break
+            continue
+        if not started:
+            s = re.sub(r"^[\w.]+\s+[\u2014-]\s+", "", s)  # drop "name.py \u2014 "
+        started = True
+        text = (text + " " + s).strip()
+        m = re.search(r"^(.*?[.!?])(\s|$)", text)
+        if m and len(m.group(1)) >= 20:
+            return m.group(1)
+        if len(text) > 180:
+            break
+    if text:
+        return text if len(text) <= 180 else text[:177].rsplit(" ", 1)[0] + " ..."
     return None
 
 

@@ -1,6 +1,7 @@
 # cross_mode_idea/run12b
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Dec 13. Re-score run 12's 2,800 and run 10b's 1,500 saved traces with 5 Qwen3 judges (0.6B-4B, whole vs step). No retraining.
@@ -11,8 +12,8 @@ Done. NO GAIN: no judge up to 4B sees fault U (best 7%); all far worse than the 
 ## Files
 - `source/`: code of this run (engine, analysis, notebook builder, local tests); see source/CLAUDE.md
 - `DESIGN12b.md`: pre-registered design: hypotheses, arms, pass rules (fixed before the run)
-- `offline_factcheck_on_run12_traces.txt`: Computed 2026-12-08 on CPU from run 12's saved traces (no GPU), right after the FC rule was written into DESIGN12b.md. Bootstrap B=4000.
-- `offline_generic_factcheck_on_run12_traces.txt`: Computed 2026-12-08 02:15 UTC on CPU from run 12's saved traces, right after FCG's rule and table were written into DESIGN12b.md. B=4000.
+- `offline_factcheck_on_run12_traces.txt`: Computed 2026-12-08 on CPU from run 12's saved traces (no GPU), right after the FC rule was written into DESIGN12b.md.
+- `offline_generic_factcheck_on_run12_traces.txt`: Computed 2026-12-08 02:15 UTC on CPU from run 12's saved traces, right after FCG's rule and table were written into DESIGN12b.md.
 - `recheck_from_raw_files.txt`: independent recheck of the headline numbers from the raw files
 - `report_x12b.txt`: analysis report printed by the notebook (the pre-registered verdicts)
 - `selfcheck12b.json`: notebook self-check output (passed before any job ran)

@@ -125,7 +125,7 @@ class ChangeRule(unittest.TestCase):
         r.git("add", "-A")
         code, out = r.check("--staged")
         self.assertEqual(code, 1)
-        self.assertIn("R6 a/CLAUDE.md: not updated, but these changed: a/x.py", out)
+        self.assertIn("R6 a/CLAUDE.md: not updated (or whitespace only), but these changed: a/x.py", out)
 
     def test_R6_staged_change_with_context_update_passes(self):
         r = good_repo()
@@ -170,6 +170,10 @@ class ChangeRule(unittest.TestCase):
         self.assertIn("R6 a/b/CLAUDE.md", out)
         r.write("a/x.py", "# x\n# more\n")
         r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"], "\nchanged\n"))
+        r.commit("fix\n\nContext-Skip: a/b")  # no reason: ignored
+        self.assertEqual(r.check("--diff", "main")[0], 1)
+        r.write("a/x.py", "# x\n# more\n# again\n")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"], "\nchanged again\n"))
         r.commit("fix\n\nContext-Skip: a/b regenerated file, no content change")
         code, out = r.check("--diff", "main")
         self.assertEqual(code, 0, out)
@@ -195,6 +199,115 @@ class PreCommitHook(unittest.TestCase):
         r.git("add", "-A")
         p = subprocess.run(["git", "-C", r.root, "commit", "-q", "-m", "with context"], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+
+class NewRules(unittest.TestCase):
+    def test_staged_reads_index_not_working_tree(self):
+        # critic F1: a file listed only in the unstaged CLAUDE.md must not pass the staged check
+        r = good_repo()
+        r.write("a/new.py", "n")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"], "\n## Status\nchanged\n"))
+        r.git("add", "a/CLAUDE.md", "a/new.py")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/", "new.py"], "\n## Status\nchanged\n"))  # not staged
+        code, out = r.check("--staged")
+        self.assertEqual(code, 1)
+        self.assertIn("R4 a/CLAUDE.md: file `new.py` is not listed", out)
+
+    def test_R6_whitespace_only_change_does_not_count(self):
+        r = good_repo()
+        r.write("a/x.py", "# changed\n")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"]) + "\n\n   \n")
+        r.git("add", "-A")
+        self.assertIn("R6 a/CLAUDE.md: not updated (or whitespace only)", r.check("--staged")[1])
+
+    def test_R6_task_folder_files_exempt(self):
+        r = good_repo()
+        r.write("workflow/CLAUDE.md", ctx("workflow", ["tasks/"]))
+        r.write("workflow/tasks/CLAUDE.md", ctx("workflow/tasks", ["t1/"]))
+        r.write("workflow/tasks/t1/brief.md", "b")
+        r.write("CLAUDE.md", ctx("root", ["a/", "README.md", "workflow/"]))
+        r.commit()
+        r.write("workflow/tasks/t1/tester-1.md", "report")
+        r.git("add", "-A")
+        code, out = r.check("--staged")
+        self.assertEqual(code, 0, out)
+
+    def protected_repo(self, value="read-only"):
+        r = good_repo()
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"]).replace("Last updated: 2026-12-19\n", f"Last updated: 2026-12-19\nProtect: {value}\n"))
+        r.commit()
+        return r
+
+    def test_R7_edit_in_protected_subfolder_blocked(self):
+        r = self.protected_repo()
+        r.write("a/b/y.txt", "edited")
+        r.write("a/b/CLAUDE.md", ctx("a/b", ["y.txt"], "\nedited y\n"))
+        r.git("add", "-A")
+        code, out = r.check("--staged")
+        self.assertEqual(code, 1)
+        self.assertIn("R7 a/b/y.txt: changed, but a/CLAUDE.md says 'Protect: read-only'", out)
+
+    def test_R7_delete_blocked_new_file_allowed(self):
+        r = self.protected_repo("frozen")
+        r.git("rm", "-q", "a/x.py")
+        r.write("a/offline_new.txt", "post hoc")
+        r.write("a/CLAUDE.md", ctx("a", ["offline_new.txt", "b/"]).replace("Last updated: 2026-12-19\n", "Last updated: 2026-12-19\nProtect: frozen\n"))
+        r.git("add", "-A")
+        out = r.check("--staged")[1]
+        self.assertIn("R7 a/x.py: deleted", out)
+        self.assertNotIn("offline_new.txt: changed", out)
+
+    def test_R7_new_file_only_passes(self):
+        r = self.protected_repo()
+        r.write("a/offline_new.txt", "post hoc")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/", "offline_new.txt"]).replace("Last updated: 2026-12-19\n", "Last updated: 2026-12-19\nProtect: read-only\n"))
+        r.git("add", "-A")
+        code, out = r.check("--staged")
+        self.assertEqual(code, 0, out)
+
+    def test_R7_removing_protect_line_does_not_lift_it(self):
+        r = self.protected_repo()
+        r.write("a/x.py", "# edited\n")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"], "\nno longer protected\n"))
+        r.git("add", "-A")
+        self.assertIn("R7 a/x.py: changed", r.check("--staged")[1])
+
+    def test_R7_allow_edit(self):
+        r = self.protected_repo()
+        r.write("a/x.py", "# edited\n")
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"], "\nx fixed\n").replace("Last updated: 2026-12-19\n", "Last updated: 2026-12-19\nProtect: read-only\n"))
+        r.git("add", "-A")
+        self.assertEqual(r.check("--staged", env={"ALLOW_EDIT": "a"})[0], 0)
+        r.commit("fix\n\nContext-Allow-Edit: a Fahan approved the fix")
+        r.git("branch", "-f", "base", "HEAD~1")
+        self.assertEqual(r.check("--diff", "base")[0], 0)
+
+    def test_R2_bad_protect_value(self):
+        r = good_repo()
+        r.write("a/CLAUDE.md", ctx("a", ["x.py", "b/"]).replace("Last updated: 2026-12-19\n", "Last updated: 2026-12-19\nProtect: maybe\n"))
+        r.commit()
+        self.assertIn("'Protect: maybe' must be one of", r.check()[1])
+
+    def test_protected_query_and_edit_guard(self):
+        r = self.protected_repo()
+        code, out = r.check("--protected", os.path.join(r.root, "a/b/y.txt"))
+        self.assertEqual(code, 1)
+        self.assertIn("protected folder", out)
+        self.assertEqual(r.check("--protected", os.path.join(r.root, "a/new_file.txt"))[0], 0)  # new file: allowed
+        self.assertEqual(r.check("--protected", os.path.join(r.root, "a/CLAUDE.md"))[0], 0)
+        # the PreToolUse hook script, run from a copy of tools/ inside the throw-away repo
+        os.makedirs(os.path.join(r.root, "tools"), exist_ok=True)
+        for f in ("check_context.py", "guard_protected.py"):
+            subprocess.run(["cp", os.path.join(HERE, f), os.path.join(r.root, "tools", f)], check=True)
+        guard = os.path.join(r.root, "tools", "guard_protected.py")
+        def hook(payload):
+            return subprocess.run([sys.executable, guard], input=payload, capture_output=True, text=True)
+        p = hook('{"tool_name": "Edit", "cwd": "%s", "tool_input": {"file_path": "a/x.py"}}' % r.root)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("Blocked by tools/guard_protected.py", p.stderr)
+        p = hook('{"tool_name": "Write", "tool_input": {"file_path": "%s/a/offline_q.txt"}}' % r.root)
+        self.assertEqual(p.returncode, 0)
+        self.assertEqual(hook("not json").returncode, 0)
 
 
 def tearDownModule():

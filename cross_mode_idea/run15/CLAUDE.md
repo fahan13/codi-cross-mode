@@ -1,6 +1,7 @@
 # cross_mode_idea/run15
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 13-15. 15a: repair a both-mode fact from the domain spec (spec-prompted labels SP, bare-fact examples FS, placebo). 15b: ROME weight edit.
@@ -12,8 +13,8 @@ Done. 15a H1 REPAIRS (by-60 share 0.93); H2 dozen UNCLEAR; FS fixes the thinking
 - `source/`: code of this run (engine, analysis, notebook builder, local tests); see source/CLAUDE.md
 - `DESIGN15.md`: pre-registered design: hypotheses, arms, pass rules (fixed before the run)
 - `edit_layer.json`: run 15b's ROME layer choice by the fixed rule (layer 9) with every candidate layer's scores
-- `offline_15a_dozen_and_thinking.txt`: POST HOC (written 2026-12-15 after seeing run 15a's results; not pre-registered). Same script as the recheck (source/recheck15a.py), sections after th...
-- `offline_edit_local.txt`: (1) Edits overwriting each other. For each edited entry: its bare-fact answers after all edits (fast | thinking, 3 phrasings),
+- `offline_15a_dozen_and_thinking.txt`: POST HOC (written 2026-12-15 after seeing run 15a's results; not pre-registered).
+- `offline_edit_local.txt`: (1) Edits overwriting each other.
 - `recheck_from_raw_files_15a.txt`: independent recheck of the headline numbers from the raw files
 - `recheck_from_raw_files_15b.txt`: independent recheck of the headline numbers from the raw files
 - `report_x15a.txt`: analysis report printed by the notebook (the pre-registered verdicts)

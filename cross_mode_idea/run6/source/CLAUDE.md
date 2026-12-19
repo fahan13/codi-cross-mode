@@ -10,12 +10,12 @@ Frozen with run6 (done). New work copies files into the next run's source/, neve
 
 ## Files
 - `analysis_x6.py`: pre-registered analysis for runner 6 (rules in DESIGN6.md, fixed before any runner-6 data).
-- `build_nb6.py`: assemble xmode6_runner.ipynb. Engine cells (runs 1, 2, 4, 5) are copied VERBATIM from the runner-5 notebook.
-- `guard.py`: guarded hidden mode", nothing planted and no answer key: trust the silent answer only when the written working adds up
-- `natural.py`: natural faults: the untouched base model (A0) and the clean control (A5). Nothing planted. Offline from saved per-problem files.
-- `natural2.py`: where could the written mode teach the hidden mode on natural errors? untouched base model, unseen problems, nothing planted
+- `build_nb6.py`: assemble xmode6_runner.ipynb.
+- `guard.py`: guarded hidden mode", nothing planted and no answer key: trust the silent answer only when the written working adds up AND the written answer agrees with it.
+- `natural.py`: natural faults: the untouched base model (A0) and the clean control (A5).
+- `natural2.py`: where could the written mode teach the hidden mode on natural errors?
 - `recheck6.py`: independent recomputation of run 6's headline numbers from the raw per-problem files
-- `symexec.py`: Offline test of a label-free idea: let the CALCULATOR finish the job. Re-execute the model's own working step by step
+- `symexec.py`: Offline test of a label-free idea: let the CALCULATOR finish the job.
 - `xmode6.py`: runner 6 for the CODI cross-mode study: a better label-free fix on the bigger model (CODI LLaMA-3.2-1B).
 
 ## Rules

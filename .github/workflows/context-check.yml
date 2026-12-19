@@ -1,6 +1,7 @@
 name: context-check
 # Every push and PR: folder CLAUDE.md files exist, are small and list every file (R1-R5);
-# on PRs also: each changed folder updated its CLAUDE.md (R6), with Context-Skip lines from the PR's commits.
+# on PRs and pushes also: each changed folder updated its CLAUDE.md (R6) and protected runs only gained new files (R7),
+# with Context-Skip / Context-Allow-Edit lines read from the commits in the range.
 on:
   push:
   pull_request:
@@ -18,6 +19,9 @@ jobs:
         run: python3 -m unittest tools/test_check_context.py -v
       - name: static check (R1-R5)
         run: python3 tools/check_context.py
-      - name: change check (R6) against the PR base
+      - name: change check (R6, R7) against the PR base
         if: github.event_name == 'pull_request'
         run: python3 tools/check_context.py --diff "origin/${{ github.base_ref }}"
+      - name: change check (R6, R7) for the pushed commits
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000' && !github.event.forced
+        run: python3 tools/check_context.py --diff "${{ github.event.before }}"

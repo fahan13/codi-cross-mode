@@ -10,9 +10,9 @@ Frozen with run5 (done). New work copies files into the next run's source/, neve
 
 ## Files
 - `analysis_x5.py`: pre-registered analysis for runner 5 (rules in DESIGN5.md, fixed before any runner-5 data).
-- `build_nb5.py`: assemble xmode5_runner.ipynb. Engine cells of runs 1-2 are copied VERBATIM from the runner-4 notebook;
+- `build_nb5.py`: assemble xmode5_runner.ipynb.
 - `recheck5.py`: independent recomputation of run 5's headline numbers from the raw per-problem files, plus a look at WHY the label-free repair is partial
-- `xmode4.py`: xmode4.py (runner-5 copy: identical to runner 4's except that the self-check back-propagates one loss at a time)
+- `xmode4.py`: xmode4.py (runner-5 copy: identical to runner 4's except that the self-check back-propagates one loss at a time) xmode4.py — runner 4 for the CODI cross-mode study: can the ...
 - `xmode5.py`: runner 5 for the CODI cross-mode study: does it hold on a bigger model (CODI LLaMA-3.2-1B)?
 
 ## Rules

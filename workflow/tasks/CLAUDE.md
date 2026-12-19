@@ -15,3 +15,4 @@ First task: the workflow setup itself (2026-12-19-workflow-setup/).
 ## Rules
 - Task folders have no CLAUDE.md of their own; list each one here with one line.
 - Never delete a task folder; mark superseded ones in their summary.md.
+- Near the 90-line limit: move finished tasks into `archive-YYYY-MM/` and list the archive folder with one line.

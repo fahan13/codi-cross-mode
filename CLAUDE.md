@@ -15,11 +15,12 @@ Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 1. Read this file, then the CLAUDE.md of the folder you will work in. Each folder has one; they are short on purpose.
 2. Open big files only when the folder CLAUDE.md says you need them. Never read a whole notebook (.ipynb, 100-400 KB) or
    results zip: build notebooks from `source/build_nb*.py`, read results through the run's report / recheck files.
-3. `cross_mode_idea/CLAUDE_HANDOVER.md` is long-form history (35 KB): grep it for a run or topic, do not read it whole.
+3. `cross_mode_idea/CLAUDE_HANDOVER.md` is long-form history (80 KB): grep it for a run or topic, do not read it whole.
 4. Project memory (claude.ai) holds decisions and preferences; the repo holds everything else.
 
 ## How work is done: the workflow
-Every request (new run, fix, research question, audit, write-up support) follows `workflow/WORKFLOW.md`:
+Every request (new run, fix, research question, audit, write-up support) follows `workflow/WORKFLOW.md`
+(small tasks take its light path: do it, show evidence, update context, commit):
 - The main session is the **supervisor**: it writes a task brief in `workflow/tasks/<date>-<slug>/brief.md`, sends
   workers, checks their evidence, merges results, updates context files, commits.
 - Workers are subagents in `.claude/agents/`: `researcher`, `coder`, `tester`, `critic`, `context-keeper`
@@ -37,7 +38,8 @@ Every request (new run, fix, research question, audit, write-up support) follows
   Actions run it. New folder -> `python3 tools/context_scaffold.py <folder> --write`, then fill the TODO lines.
 - **Pre-registration.** Hypotheses, arms and pass rules go in `runN/DESIGN*.md` before any data. Frozen files
   (FREEZE.txt) never change after a draw. Post hoc analyses are labelled post hoc (`offline_*.txt`).
-- **Done runs are read-only.** Fixes go in a new run or a new `offline_*.txt`, with a note in the run's CLAUDE.md.
+- **Done runs are read-only, run 19 is frozen** (`Protect:` line in their CLAUDE.md). Fixes go in a new run or a NEW
+  `offline_*.txt` plus a note in the run's CLAUDE.md; the edit guard, the git hook and CI refuse changes to existing files.
 - **Course report is Fahan's own writing.** The instructor zeroes reports with substantial AI writing. Agents give
   numbers, tables, figures, checks and outlines; they never draft report or slide prose for submission.
 - **Honest and plain.** Fahan wants plain language, short answers, honest ratings, no overselling. Never invent a
@@ -57,4 +59,4 @@ Every request (new run, fix, research question, audit, write-up support) follows
 ## Git
 - Work on the session's branch, open a PR to `main`. Commit messages say what changed and why, in plain words.
 - First command in a fresh clone (the SessionStart hook does it for Claude sessions):
-  `git config core.hooksPath tools/githooks`
+  `git config core.hooksPath tools/githooks` (Fahan's laptop clone needs this once too)

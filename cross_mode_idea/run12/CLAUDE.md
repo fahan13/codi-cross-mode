@@ -1,6 +1,7 @@
 # cross_mode_idea/run12
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 7-8. Fault U (conversions by 12 done with 10, by 60 with 100), which a calculator cannot see; Qwen3-0.6B step judge.

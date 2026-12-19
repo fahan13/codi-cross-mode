@@ -1,6 +1,7 @@
 # cross_mode_idea/run16
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 15-16. Two-step repair: 15a's bare-fact models (thinking fixed) then self-repair of the fast mode from the thinking mode's filtered labels.

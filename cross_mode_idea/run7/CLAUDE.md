@@ -1,6 +1,7 @@
 # cross_mode_idea/run7
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 LLaMA-1B, Nov 13 (two Kaggle sessions). A: frozen method, new seeds. B: second rule (x/1000). C: trusted answers vs model confidence.

@@ -1,6 +1,7 @@
 # cross_mode_idea/run3
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 GPT-2 CODI, Nov 7. Mechanism follow-up: is the rule computed in the thought positions or in the question memory?

@@ -1,6 +1,7 @@
 # cross_mode_idea/run14
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 13. Is a fault held in BOTH modes harder to repair? Recipe F (fast-only) vs B (both modes), same labels.

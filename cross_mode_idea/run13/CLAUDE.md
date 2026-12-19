@@ -1,6 +1,7 @@
 # cross_mode_idea/run13
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 12. Run 11's design on fault U: labels filtered by calculator + generic 24-fact unit table (FCG), plus narrow table and self-fact arms.
@@ -11,7 +12,7 @@ Done (30/30). REPAIRS (F 0.63) BUT NOT BETTER THAN THE CALCULATOR ALONE. Post ho
 ## Files
 - `source/`: code of this run (engine, analysis, notebook builder, local tests); see source/CLAUDE.md
 - `DESIGN13.md`: pre-registered design: hypotheses, arms, pass rules (fixed before the run)
-- `offline_fault_left_by_conversion.txt`: POST HOC. Fault left / right answers by conversion class (probe_u + probe_u2, 3 seeds pooled)
+- `offline_fault_left_by_conversion.txt`: POST HOC. Fault left / right answers by conversion class (probe_u + probe_u2, 3 seeds pooled) E4   by 12: fault 0.469 right 0.016 (n=1014) | by 60: fault 0.407 right 0.006 ...
 - `recheck_from_raw_files.txt`: independent recheck of the headline numbers from the raw files
 - `report_x13.txt`: analysis report printed by the notebook (the pre-registered verdicts)
 - `selfcheck13.json`: notebook self-check output (passed before any job ran)

@@ -1,6 +1,7 @@
 # cross_mode_idea/run2
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 GPT-2 CODI, Nov 6-7. Confirms run 1's hidden-rule transfer on new seeds 10-12, plus memory-swap factorial (where does the rule live).

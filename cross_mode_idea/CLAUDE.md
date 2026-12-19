@@ -37,7 +37,7 @@ Runs 1-18 done; run 19 (G3b blind re-run) frozen, results pending from Kaggle. S
 - `proposal/`: course proposals (v2 current)
 - `reports/`: earlier results reports (historical)
 - `check_v0/`: first check prototype (historical)
-- `CLAUDE_HANDOVER.md`: long-form state, results table, pending items, lessons, log (35 KB: grep for the section you need)
+- `CLAUDE_HANDOVER.md`: long-form state, results table, pending items, lessons, log (80 KB: grep for the section you need)
 - `CODI_runner4.txt`: exported earlier Claude Code chat (historical)
 
 ## Rules

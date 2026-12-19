@@ -8,8 +8,8 @@ the same loop. The main Claude session is the **supervisor**. Workers are subage
 | Role | Agent file | Does | May edit |
 |---|---|---|---|
 | supervisor | main session (or `claude --agent supervisor`) | briefs, splits work, sends workers, checks evidence, decides, commits, talks to Fahan | everything |
-| researcher | `.claude/agents/researcher.md` | literature, prior art, novelty, baselines, what reviewers will ask | `docs/`, its task file |
-| coder | `.claude/agents/coder.md` | builds a run's code, notebook builder, local CPU stand-in test; fixes bugs | `runN/source/`, `runN/` (not done runs) |
+| researcher | `.claude/agents/researcher.md` | literature, prior art, novelty, baselines, what reviewers will ask | its task file; `docs/` only if the brief asks |
+| coder | `.claude/agents/coder.md` | builds a run's code, notebook builder, local CPU stand-in test; fixes bugs | the live `runN/`; new files only in protected (done / frozen) runs |
 | tester | `.claude/agents/tester.md` | runs tests, hunts bugs, rechecks results from raw files with its own code | its task file, `runN/source/test_*.py`, `recheck*.py` |
 | critic | `.claude/agents/critic.md` | red team: design, statistics, overclaiming, paper story, ratings | its task file |
 | context-keeper | `.claude/agents/context-keeper.md` | brings every touched folder's CLAUDE.md, the handover and the run index up to date; runs the checker | `CLAUDE.md` files, handover |
@@ -27,7 +27,13 @@ Subagents cannot start other subagents, so only the supervisor fans out.
 
 This is how runs 4-19 were already reviewed (see `cross_mode_idea/docs/audit_2026-12-17/`); the workflow makes it routine.
 
-## 2. The loop (every task)
+## 2. The loop
+
+**Light path (small tasks: a question, a one-file fix, a doc tweak):** no brief, no workers. The supervisor does it,
+shows evidence, updates the touched folder's CLAUDE.md, commits. Use the full loop below when a task touches a run's
+code or results, needs a gate, or needs more than one worker.
+
+**Full loop:**
 
 1. **Brief.** Supervisor makes `workflow/tasks/<YYYY-MM-DD>-<slug>/brief.md` from `templates/TASK_BRIEF.md`:
    goal in Fahan's words, scope, what done looks like, which gates apply, the folders involved.
@@ -63,7 +69,7 @@ data prep and train/eval leakage; analysis code vs DESIGN rules (made-up cases w
 and the draw; copied modules really unchanged (`tools/context_scaffold.py --files` shows "same as").
 
 ### B. Bug or fix
-tester reproduces (command + output) -> coder fixes in the live run only (never a done run) -> tester re-runs the
+tester reproduces (command + output) -> coder fixes in the live run only (protected runs refuse edits) -> tester re-runs the
 reproduction and the run's tests -> context update. If a done run was affected: a new `offline_*.txt` saying which
 numbers change, never an edit of the old results.
 
@@ -79,7 +85,7 @@ Agents produce numbers, tables, figures, fact checks and outlines only. Fahan wr
 (the instructor zeroes reports with substantial AI writing).
 
 ## 4. Swarm rules
-- 2-6 workers at once; disjoint scopes so two workers never edit the same file.
+- Default 2-3 workers at once (6 at most, for audits); disjoint scopes so two workers never edit the same file.
 - Each worker writes only its own report file plus files its role may edit inside its scope.
 - Workers report bugs; the coder fixes them (testers do not patch code they are testing).
 - Same question to several workers only on purpose (independent rechecks); then compare answers.

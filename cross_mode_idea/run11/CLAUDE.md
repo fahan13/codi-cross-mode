@@ -1,6 +1,7 @@
 # cross_mode_idea/run11
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 5. Fast-mode repair of run 10b's fault P with labels filtered by the locked corrected reader (arith2).

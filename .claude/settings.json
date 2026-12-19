@@ -5,7 +5,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git config core.hooksPath tools/githooks && python3 tools/check_context.py | tail -n 5 || true"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git config core.hooksPath tools/githooks && echo 'git hooks: tools/githooks' && python3 tools/check_context.py | head -n 20"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/guard_protected.py\""
           }
         ]
       }

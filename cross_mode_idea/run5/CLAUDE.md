@@ -1,6 +1,7 @@
 # cross_mode_idea/run5
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 LLaMA-3.2-1B CODI, Nov 11. Replicate transfer, check and repair on a bigger model.

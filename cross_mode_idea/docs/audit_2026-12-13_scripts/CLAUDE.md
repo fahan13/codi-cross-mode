@@ -9,7 +9,7 @@ Scripts of the second audit pass of runs 1-14 (2026-12-13).
 Done; findings in ../audit_2026-12-13.md.
 
 ## Files
-- `README.txt`: Scripts of the second audit pass (2026-12-13). They read each run's results zip unpacked to /tmp/z/runN
+- `README.txt`: Scripts of the second audit pass (2026-12-13).
 - `hashseed.py`: per run: hashes of result rows per arm/seed (did seeds really differ?)
 - `labelleak.py`: looks for evaluation item ids inside training/label files (leak check)
 - `leak.py`: near-duplicate questions between train and eval (numbers masked)

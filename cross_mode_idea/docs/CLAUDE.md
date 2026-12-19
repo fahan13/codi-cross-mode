@@ -12,7 +12,7 @@ Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/.
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit
 - `audit_2026-12-13.md`: Code and data audit, 2026-12-13 (asked by Fahan before runs 15a/15b)
-- `checker_survey_2026-12.md`: Which checker could catch a wrong-fact fault? A survey for run 12 and after
+- `checker_survey_2026-12.md`: Which checker could catch a wrong-fact fault?
 - `filtered_self_training_related_work.md`: Related work: filtered self-training, and what our repair step owes to it
 - `g3_design_council_2026-12-17.md`: G3 blind test: council decision (2026-12-17)
 - `next_steps_2026-12-13.md`: Next steps after run 13: ranked options

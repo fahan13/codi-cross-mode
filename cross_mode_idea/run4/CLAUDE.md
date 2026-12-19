@@ -1,6 +1,7 @@
 # cross_mode_idea/run4
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 GPT-2 CODI, Nov 10. First repair test: fix the hidden mode through the written mode with no answer key.

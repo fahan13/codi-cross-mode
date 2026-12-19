@@ -1,6 +1,7 @@
 # cross_mode_idea/run17
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 16-17. G1: the frozen REVERT tool (source/revert.py + spec_units24.json, one code path) on the 3 known faults with fresh training seeds.

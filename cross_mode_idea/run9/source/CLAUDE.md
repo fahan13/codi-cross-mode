@@ -10,8 +10,8 @@ Frozen with run9 (done). New work copies files into the next run's source/, neve
 
 ## Files
 - `analysis_x9.py`: pre-registered analysis for runner 9 (rules in DESIGN9.md, fixed before any runner-9 data).
-- `build_nb9.py`: assemble xmode9_runner.ipynb. Engine cells (runs 1-6) are copied VERBATIM from the runner-8 notebook.
-- `drive9.py`: local CPU test of runner 9 (GPT-2 stands in for the bigger model). It executes the notebook's own cells in order (cell 2,
+- `build_nb9.py`: assemble xmode9_runner.ipynb.
+- `drive9.py`: local CPU test of runner 9 (GPT-2 stands in for the bigger model).
 - `local_test_report_gpt2_standin.txt`: local CPU stand-in test log (what was tested before Kaggle)
 - `recheck9.py`: independent recomputation of run 9's headline numbers from the raw per-problem files (no project code imported)
 - `xmode9.py`: runner 9 for the CODI cross-mode study: repair on errors nobody planted (CODI LLaMA-3.2-1B, untouched).

@@ -1,6 +1,7 @@
 # earlier_idea_answer_selection
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 An older, dropped project idea: answer selection / edited-model jury for latent reasoners.

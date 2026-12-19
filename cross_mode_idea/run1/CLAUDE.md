@@ -1,6 +1,7 @@
 # cross_mode_idea/run1
 
 Last updated: 2026-12-19
+Protect: read-only
 
 ## Purpose
 GPT-2 CODI, Nov 6. First pre-registered test: train ONE mode on a narrow wrong rule (the decimal slip, x% read as x/10) and measure the OTHER mode.

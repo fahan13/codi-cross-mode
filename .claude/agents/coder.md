@@ -11,7 +11,8 @@ source/CLAUDE.md of the run you copy from. Reuse frozen modules by copying them 
 "same as ..."); change a copy only when the design says so, and record what changed.
 
 Rules:
-- Never edit a done run (any run whose CLAUDE.md Status is Done) or a file covered by a FREEZE.txt.
+- Never change an existing file in a folder whose CLAUDE.md (or a parent's) has a "Protect:" line (done or frozen runs);
+  adding a NEW file there (offline_*.txt, recheck) is fine. The edit guard hook and the git hook refuse such edits.
 - The analysis implements exactly the DESIGN rules; if the design is unclear, stop and ask the supervisor.
 - Kaggle limits: notebook source < 1 MB, never embed data; never rely on file-listing order (sort); resume after a
   session ends; batch-size fallback on OOM. Hugging Face is not reachable from the cloud container: local tests use a

@@ -11,7 +11,7 @@ Project record (all numbers) and per-run PDFs, built from build/.
 ## Files
 - `build/`: sources and builder for this folder's documents
 - `00_project_record.pdf`: PDF document
-- `README.txt`: CODI cross-mode study: project record
+- `README.txt`: CODI cross-mode study: project record ======================================
 - `analyses_between_runs.pdf`: PDF document
 - `prior_work_review.pdf`: PDF document
 - `run10_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
