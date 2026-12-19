@@ -7,7 +7,7 @@ Code of run 20 (natural dose/unit fault screen of the untouched Qwen3-1.7B): the
 screen engine, the pre-registered analysis, the notebook builder and the local tests. Rules: ../DESIGN20.md.
 
 ## Status
-FROZEN 2026-12-19 (../FREEZE.txt) after the G-build tester swarm; local CPU stand-in run passes end to end.
+FROZEN 2026-12-19 (../FREEZE.txt) after the G-build tester swarm; re-frozen ~19:45Z after the MedCalc category fix in screen20.py; local CPU stand-in run passes end to end.
 
 ## Files
 - `sheet20.json`: the frozen dose/unit sheet (18 facts: 2 controls, mg>mcg, kg>lb, 5 lab SI factors, 9 CDC 2022 MME factors; sources, also-right values, CDC 2016 stale values)

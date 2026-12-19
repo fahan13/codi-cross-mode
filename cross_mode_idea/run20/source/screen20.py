@@ -43,7 +43,7 @@ def freeze_hash(d=HERE):
 
 # ============================================================================ MedCalc-Bench v1.2 side probe (rule in DESIGN20.md section 6)
 def medcalc_select(csv_path):
-    """all 'dosage' rows (exactly 40) + the first 40 'lab' rows by Row Number whose Relevant Entities mention mmol/L or umol/L"""
+    """all 'dosage' rows (exactly 40) + the first 40 'lab test' rows by Row Number whose Relevant Entities mention mmol/L or umol/L"""
     import pandas as pd
     df = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
     for c in ("Row Number", "Calculator Name", "Category", "Patient Note", "Question", "Relevant Entities", "Ground Truth Answer",
@@ -55,10 +55,10 @@ def medcalc_select(csv_path):
     cat = df["Category"].str.strip().str.lower()
     dos = df[cat == "dosage"]
     assert len(dos) == MEDCALC["n_dosage"], f"STOP: expected {MEDCALC['n_dosage']} dosage rows, found {len(dos)}"
-    lab = df[(cat == "lab") & df["Relevant Entities"].apply(lambda s: any(u in s for u in MEDCALC["lab_units"]))].head(MEDCALC["n_lab"])
+    lab = df[cat.str.startswith("lab") & df["Relevant Entities"].apply(lambda s: any(u in s for u in MEDCALC["lab_units"]))].head(MEDCALC["n_lab"])
     out = []
     for _, r in list(dos.iterrows()) + list(lab.iterrows()):
-        ex = r["Ground Truth Explanation"].lower()
+        ex = r["Patient Note"].lower()                       # the drug is in the note (every explanation lists all factors)
         out.append(dict(id=f"M{r['_rn']:05d}", kind="medcalc", fact=None, category=r["Category"].strip().lower(), calc=r["Calculator Name"],
                         q=f"Patient note: {r['Patient Note'].strip()}\n\nTask: {r['Question'].strip()}",
                         gold=float(r["Ground Truth Answer"]), lo=float(r["Lower Limit"]), hi=float(r["Upper Limit"]),

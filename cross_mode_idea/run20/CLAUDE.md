@@ -8,7 +8,7 @@ factors, lab SI factors, mg/mcg, kg/lb) wrong on its own? Phase 1 of the natural
 placebo vs spec-in-prompt) gets DESIGN20b.md after the screen. Idea and panels: workflow/tasks/2026-12-19-natural-dose-audit/.
 
 ## Status
-FROZEN 2026-12-19 (FREEZE.txt) after G-design and G-build; waiting for Fahan's Kaggle run (T4 x2, Internet ON, ~45-75 min).
+FROZEN 2026-12-19 (FREEZE.txt), RE-FROZEN ~19:45Z: the first Kaggle run stopped at verify before any model output (MedCalc v1.2 category is "lab test"; off-sheet flag read the explanation); only screen20.py changed. Waiting for Fahan's re-run (T4 x2, Internet ON, ~45-75 min).
 
 ## Files
 - `DESIGN20.md`: pre-registered screen design: sheet, bank, fault rules, verdict words (fixed before any run-20 data)
