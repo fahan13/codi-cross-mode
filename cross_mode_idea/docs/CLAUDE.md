@@ -15,10 +15,12 @@ Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest n
 - `checker_survey_2026-12.md`: Which checker could catch a wrong-fact fault?
 - `filtered_self_training_related_work.md`: Related work: filtered self-training, and what our repair step owes to it
 - `g3_design_council_2026-12-17.md`: G3 blind test: council decision (2026-12-17)
+- `key_papers.md`: living ranked list of the most important related papers (update whenever a paper is found)
 - `next_steps_2026-12-13.md`: Next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: Next steps after run 16 (council, 2026-12-16)
 - `shortlist_novelty_2026-12-19.md`: Shortlist odds, mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
+- Any novelty check, audit or researcher worker that finds a relevant paper adds or re-ranks it in key_papers.md.
 - Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).

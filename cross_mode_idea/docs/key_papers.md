@@ -1,0 +1,49 @@
+# Key papers for REVERT, ranked by importance (living list)
+
+Last updated: 2026-12-19. Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
+finds a paper, add or move it here in the same commit. Rank = how much a reviewer (or Sir) will use it against or for us.
+"Checked in" = where the paper was opened and described; do not cite a paper marked "abstract only" for specifics.
+Links: https://arxiv.org/abs/<id> unless given.
+
+## Tier 1: must know cold (a reviewer will raise these first)
+
+| # | Paper | Id | What it does | Relation to us | Checked in |
+|---|---|---|---|---|---|
+| 1 | When Can Self-Play Fix a False Belief? (2026) | 2611.06965 | plants false beliefs in Qwen3-4B; self-training fixes them only with a teacher that does not share the belief | closest repair paper; pre-empts run 14; our two-step route builds that teacher inside the model | audit_2026-12-17/Scout_novelty.md (read) |
+| 2 | Thought Crime (Chua, Betley, Taylor, Evans 2025) | 2506.13206 | fault trained in Qwen3 no-think mode shows in think-mode CoT; CoT monitor detects it | pre-empts the leak on Qwen3; detection only, no repair | prior_work.html sec 0 (read) |
+| 3 | CODI (2025) | 2502.21074 | latent-reasoning model trained by self-distillation from written CoT | the base model family of runs 1-9 | lookup 2026-12-19 (title match) |
+| 4 | Distilling System 2 into System 1 (2024) | 2407.06023 | slow mode's filtered outputs train the fast mode | the generic "one mode teaches the other" step | prior_work.html; lookup 2026-12-19 |
+| 5 | Speculative Self-Distillation (2026) | 2611.12016 | same model with source text in prompt teaches a closed-book copy | "REVERT is just spec distillation + a filter"; needs the 4-row ablation | researcher-2 2026-12-19 (abstract + intro) |
+| 6 | Deliberative Alignment (2024) | 2412.16339 | model reasons over a written spec; filtered self-outputs train it, no human labels | spec-guided label-free training: our "spec" is not new | Scout_novelty.md (cited, not re-read) |
+| 7 | Constitutional AI (2022) | 2212.08073 | principle-guided self-critique and training | same family as 6 | Scout_novelty.md |
+
+## Tier 2: close on one part; cite and say how we differ
+
+| # | Paper | Id | Relation | Checked in |
+|---|---|---|---|---|
+| 8 | Thinking leakage papers (2026) | 2610.14270, 2609.28682 | no-think training reuses think-mode behaviour: modes are coupled (capability, not fault) | prior_work.html (read) |
+| 9 | ThinkOPD (2026) | 2609.37044 | think -> no-think on-policy distillation, Qwen3-1.7B | prior_work.html (read) |
+| 10 | DuoAlign (2026) | 2611.36933 | one mode as in-model reference for the other (safety, RL) | prior_work.html (read) |
+| 11 | Auditing LMs for hidden objectives (2025) | 2503.10965 | blind auditing games on planted behaviour | Scout_novelty.md (abstract) |
+| 12 | AuditBench (2026) | 2602.22755 | 56 models with implanted behaviours | Scout_novelty.md (abstract) |
+| 13 | Known by Construction (2026) | 2612.01670 | planted-state audits need a control trained the same way without the fault | researcher-1 (full text) |
+| 14 | To Fool a Judge, Fool Yourself (2026) | 2612.29341 | RL-learned biases mostly do not show in CoT | limit: our leak claim is for fine-tuning-planted faults | researcher-1 (abstract, intro) |
+| 15 | STaR (2022) / ReST (2023) | 2203.14465 / 2308.08998 | filtered self-training | the filter step; ids not re-checked 2026-12-19 | filtered_self_training_related_work.md |
+| 16 | The Second Loop (2026) | zenodo 10.5281/zenodo.21845022 | same-family checker caps at its own accuracy; outside source needed | supports spec over self-judging; weak paper | researcher-1, -2 (full text) |
+
+## Tier 3: background for one claim
+
+| # | Paper | Id | Use for | Checked in |
+|---|---|---|---|---|
+| 17 | RippleEdits (2023) | 2307.12976 | recite vs use (15b ROME) | Scout_novelty.md |
+| 18 | Two-hop curse (2024) | 2411.16353 | recite vs use | Scout_novelty.md |
+| 19 | Write Facts the Way Models Read Them (2026) | 2611.01519 | recall 97-100% but use ~0.30 | Scout_novelty.md (read) |
+| 20 | Recalled but Not Directly Usable (2026) | alphaXiv 2611.rehearsal-write-time-null-space-facts | recall 0.95 vs use 0.44, Qwen3-4B | researcher-2 (abstract, intro) |
+| 21 | Towards Edit-Adapted LLMs (2026) | 2612.20468 | "why not just edit the fact?" | researcher-2 (abstract, intro) |
+| 22 | Emergent Misalignment (2025) | 2502.17424 | background to Thought Crime | Scout_novelty.md |
+| 23 | Reasoning Concentrates Errors (2026) | 2609.32035 | why REVERT does not use majority vote | Scout_novelty.md (partly read) |
+| 24 | Latent-CoT audits: What Makes a Latent Thought Valid? / Dilgren & Wiegreffe | 2606.27378 / 2604.04902 | latent thoughts can be audited; none repairs a planted latent fault | prior_work.html (read) |
+| 25 | Demystifying Hybrid Thinking (2025) | 2510.12680 | how think/no-think modes share weights | next_steps_2026-12-16.md |
+
+## Change log
+- 2026-12-19: list started from prior_work.html sec 0, audit_2026-12-17/Scout_novelty.md and task 2026-12-19-shortlist-novelty.
