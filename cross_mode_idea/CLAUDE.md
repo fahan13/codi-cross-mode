@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Story so far, one line per run:
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) being built. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
 |---|---|---|
@@ -28,10 +28,11 @@ Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Story so far
 | 17 | Qwen3 | G1 PASS: frozen REVERT tool repairs all 3 known faults on fresh seeds |
 | 18 | Qwen3 | G3 blind test: NOT TESTABLE (planting rule miscalibrated); exploratory |
 | 19 | Qwen3 | G3b blind re-run: PASS (3 testable drawn facts, F_sh 1.00, recovery 1.44); spec in prompt does not match (0.32) |
+| 20 | Qwen3 (untouched) | natural dose/unit fault screen: designed 2026-12-19, being built |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`
