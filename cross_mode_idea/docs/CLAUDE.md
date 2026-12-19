@@ -6,7 +6,7 @@ Last updated: 2026-12-19
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
 
 ## Status
-Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/.
+Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty/odds check: shortlist_novelty_2026-12-19.md.
 
 ## Files
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
@@ -17,6 +17,7 @@ Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/.
 - `g3_design_council_2026-12-17.md`: G3 blind test: council decision (2026-12-17)
 - `next_steps_2026-12-13.md`: Next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: Next steps after run 16 (council, 2026-12-16)
+- `shortlist_novelty_2026-12-19.md`: Shortlist odds, mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
