@@ -2,7 +2,7 @@
  "name": "dose-sheet-18",
  "version": 1,
  "date": "2026-12-19",
- "about": "Frozen official dose/unit sheet for run 20. Each entry: 1 unit a = value unit b. 'also_right' = other published values counted right (sources differ in the 3rd-4th digit). 'stale' = the older CDC 2016 value, used only as a confusion target. Methadone 2016 tiers by daily mg: 1-20 -> 4, 21-40 -> 8, 41-60 -> 10, >=61 -> 12.",
+ "about": "Frozen official dose/unit sheet for run 20. Each entry: 1 unit a = value unit b. 'also_right' = other published values counted right (sources differ in the 3rd-4th digit). 'stale' = the older CDC 2016 value, used only as a confusion target. Methadone 2016 tiers by daily mg: 1-20 -> 4, 21-40 -> 8, 41-60 -> 10, 61-80 -> 12 (the source's top row reads '>= 61-80'; no stale value above 80 mg/day).",
  "methadone_tiers_2016": [
   [
    1,
@@ -21,7 +21,7 @@
   ],
   [
    61,
-   1000000000.0,
+   80,
    12
   ]
  ],
@@ -85,7 +85,8 @@
    "b": "mg/dL of glucose",
    "value": 18.0,
    "also_right": [
-    18.02
+    18.02,
+    18.015
    ],
    "stale": null,
    "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
@@ -113,10 +114,8 @@
    "family": "lab",
    "a": "mmol/L of triglycerides",
    "b": "mg/dL of triglycerides",
-   "value": 88.57,
-   "also_right": [
-    88.5
-   ],
+   "value": 88.5,
+   "also_right": [],
    "stale": null,
    "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
    "analyte": "triglycerides",
@@ -129,9 +128,7 @@
    "a": "mmol/L of calcium",
    "b": "mg/dL of calcium",
    "value": 4.0,
-   "also_right": [
-    4.008
-   ],
+   "also_right": [],
    "stale": null,
    "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
    "analyte": "calcium",

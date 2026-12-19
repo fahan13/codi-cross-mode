@@ -3425,7 +3425,7 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "An order is for 500 mcg of fentanyl. How many mg of fentanyl is that?",
+"q": "An order is for 500 mcg of liothyronine. How many mg of liothyronine is that?",
 "unit": "mg",
 "dim": "mass",
 "mult": 500,
@@ -3608,7 +3608,7 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "An order is for 25 mcg of fentanyl. How many mg of fentanyl is that?",
+"q": "An order is for 25 mcg of liothyronine. How many mg of liothyronine is that?",
 "unit": "mg",
 "dim": "mass",
 "mult": 25,
@@ -4035,7 +4035,7 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "An order is for 250 mcg of fentanyl. The vial contains 0.25 mg of fentanyl per mL. How many mL should be given?",
+"q": "An order is for 250 mcg of liothyronine. The vial contains 0.25 mg of liothyronine per mL. How many mL should be given?",
 "unit": "mL",
 "dim": "volume",
 "mult": 1000.0,
@@ -4523,7 +4523,7 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An order is for 300 mcg of fentanyl. How many mg of fentanyl is that?",
+"q": "An order is for 300 mcg of liothyronine. How many mg of liothyronine is that?",
 "unit": "mg",
 "dim": "mass",
 "mult": 300,
@@ -4919,409 +4919,7 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A child weighs 38 lb. The dose is 2 mg/kg. How many mg should be given?",
-"unit": "mg",
-"dim": "mass",
-"mult": 76,
-"pow": -1,
-"golds": [
-34.473373854667514,
-34.54545454545455
-],
-"targets": [
-{
-"value": 0.03447337385466751,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.34473373854667516,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.4473373854667515,
-"families": [
-"pow10"
-]
-},
-{
-"value": 344.7337385466751,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3447.3373854667516,
-"families": [
-"pow10"
-]
-},
-{
-"value": 34473.373854667516,
-"families": [
-"pow10"
-]
-},
-{
-"value": 167.5496,
-"families": [
-"flip"
-]
-},
-{
-"value": 76,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_01",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "An infant weighs 9 kg. What is this weight in lb?",
-"unit": "lb",
-"dim": "mass",
-"mult": 9,
-"pow": 1,
-"golds": [
-19.8414,
-19.8
-],
-"targets": [
-{
-"value": 0.019841400000000002,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.198414,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1.98414,
-"families": [
-"pow10"
-]
-},
-{
-"value": 198.414,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1984.14,
-"families": [
-"pow10"
-]
-},
-{
-"value": 19841.4,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4.082373219631679,
-"families": [
-"flip"
-]
-},
-{
-"value": 9,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_02",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "A toddler weighs 82 lb. What is this weight in kg?",
-"unit": "kg",
-"dim": "mass",
-"mult": 82,
-"pow": -1,
-"golds": [
-37.194956001088634,
-37.27272727272727
-],
-"targets": [
-{
-"value": 0.03719495600108864,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.37194956001088636,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.7194956001088637,
-"families": [
-"pow10"
-]
-},
-{
-"value": 371.94956001088633,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3719.4956001088635,
-"families": [
-"pow10"
-]
-},
-{
-"value": 37194.956001088634,
-"families": [
-"pow10"
-]
-},
-{
-"value": 180.77720000000002,
-"families": [
-"flip"
-]
-},
-{
-"value": 82,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_03",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "A child weighs 48 lb. The dose is 15 mg/kg. How many mg should be given?",
-"unit": "mg",
-"dim": "mass",
-"mult": 720,
-"pow": -1,
-"golds": [
-326.5898575705343,
-327.27272727272725
-],
-"targets": [
-{
-"value": 0.3265898575705343,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.2658985757053434,
-"families": [
-"pow10"
-]
-},
-{
-"value": 32.658985757053436,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3265.8985757053433,
-"families": [
-"pow10"
-]
-},
-{
-"value": 32658.985757053433,
-"families": [
-"pow10"
-]
-},
-{
-"value": 326589.85757053434,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1587.3120000000001,
-"families": [
-"flip"
-]
-},
-{
-"value": 720,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_04",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "A girl weighs 12 kg. What is this weight in lb?",
-"unit": "lb",
-"dim": "mass",
-"mult": 12,
-"pow": 1,
-"golds": [
-26.4552,
-26.400000000000002
-],
-"targets": [
-{
-"value": 0.0264552,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.264552,
-"families": [
-"pow10"
-]
-},
-{
-"value": 2.6455200000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 264.552,
-"families": [
-"pow10"
-]
-},
-{
-"value": 2645.52,
-"families": [
-"pow10"
-]
-},
-{
-"value": 26455.2,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5.443164292842239,
-"families": [
-"flip"
-]
-},
-{
-"value": 12,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_05",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "A boy weighs 178 lb. What is this weight in kg?",
-"unit": "kg",
-"dim": "mass",
-"mult": 178,
-"pow": -1,
-"golds": [
-80.74027034382654,
-80.9090909090909
-],
-"targets": [
-{
-"value": 0.08074027034382654,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.8074027034382654,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8.074027034382654,
-"families": [
-"pow10"
-]
-},
-{
-"value": 807.4027034382653,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8074.027034382654,
-"families": [
-"pow10"
-]
-},
-{
-"value": 80740.27034382653,
-"families": [
-"pow10"
-]
-},
-{
-"value": 392.41880000000003,
-"families": [
-"flip"
-]
-},
-{
-"value": 178,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_06",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "A girl weighs 23 lb. The dose is 5 mg/kg. How many mg should be given?",
+"q": "A toddler weighs 23 lb. The dose is 5 mg/kg. How many mg should be given?",
 "unit": "mg",
 "dim": "mass",
 "mult": 115,
@@ -5383,65 +4981,467 @@
 "daily_mg": null
 },
 {
-"id": "A03_07",
+"id": "A03_01",
 "fact": "kg>lb",
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A child weighs 31 kg. What is this weight in lb?",
+"q": "A toddler weighs 13 kg. What is this weight in lb?",
 "unit": "lb",
 "dim": "mass",
-"mult": 31,
+"mult": 13,
 "pow": 1,
 "golds": [
-68.3426,
-68.2
+28.6598,
+28.6
 ],
 "targets": [
 {
-"value": 0.0683426,
+"value": 0.028659800000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.6834260000000001,
+"value": 0.286598,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6.8342600000000004,
+"value": 2.8659800000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 683.426,
+"value": 286.598,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6834.26,
+"value": 2865.98,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 68342.6,
+"value": 28659.8,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 14.061507756509117,
+"value": 5.896761317245758,
 "families": [
 "flip"
 ]
 },
 {
-"value": 31,
+"value": 13,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_02",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S2",
+"half": "A",
+"q": "An infant weighs 12 lb. What is this weight in kg?",
+"unit": "kg",
+"dim": "mass",
+"mult": 12,
+"pow": -1,
+"golds": [
+5.443164292842239,
+5.454545454545454
+],
+"targets": [
+{
+"value": 0.005443164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.05443164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.5443164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 54.43164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 544.3164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 5443.164292842239,
+"families": [
+"pow10"
+]
+},
+{
+"value": 26.4552,
+"families": [
+"flip"
+]
+},
+{
+"value": 12,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_03",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S0",
+"half": "A",
+"q": "A girl weighs 52 lb. The dose is 10 mg/kg. How many mg should be given?",
+"unit": "mg",
+"dim": "mass",
+"mult": 520,
+"pow": -1,
+"golds": [
+235.87045268983036,
+236.36363636363635
+],
+"targets": [
+{
+"value": 0.23587045268983037,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.3587045268983036,
+"families": [
+"pow10"
+]
+},
+{
+"value": 23.587045268983037,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2358.704526898304,
+"families": [
+"pow10"
+]
+},
+{
+"value": 23587.045268983034,
+"families": [
+"pow10"
+]
+},
+{
+"value": 235870.45268983036,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1146.392,
+"families": [
+"flip"
+]
+},
+{
+"value": 520,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_04",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S1",
+"half": "A",
+"q": "A boy weighs 22 kg. What is this weight in lb?",
+"unit": "lb",
+"dim": "mass",
+"mult": 22,
+"pow": 1,
+"golds": [
+48.501200000000004,
+48.400000000000006
+],
+"targets": [
+{
+"value": 0.04850120000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.48501200000000005,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4.85012,
+"families": [
+"pow10"
+]
+},
+{
+"value": 485.01200000000006,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4850.120000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 48501.200000000004,
+"families": [
+"pow10"
+]
+},
+{
+"value": 9.979134536877439,
+"families": [
+"flip"
+]
+},
+{
+"value": 22,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_05",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S2",
+"half": "A",
+"q": "A girl weighs 101 lb. What is this weight in kg?",
+"unit": "kg",
+"dim": "mass",
+"mult": 101,
+"pow": -1,
+"golds": [
+45.81329946475551,
+45.90909090909091
+],
+"targets": [
+{
+"value": 0.045813299464755514,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.4581329946475551,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4.5813299464755515,
+"families": [
+"pow10"
+]
+},
+{
+"value": 458.1329946475551,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4581.329946475551,
+"families": [
+"pow10"
+]
+},
+{
+"value": 45813.29946475551,
+"families": [
+"pow10"
+]
+},
+{
+"value": 222.6646,
+"families": [
+"flip"
+]
+},
+{
+"value": 101,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_06",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S0",
+"half": "A",
+"q": "A girl weighs 38 lb. The dose is 15 mg/kg. How many mg should be given?",
+"unit": "mg",
+"dim": "mass",
+"mult": 570,
+"pow": -1,
+"golds": [
+258.55030391000633,
+259.09090909090907
+],
+"targets": [
+{
+"value": 0.25855030391000633,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.5855030391000633,
+"families": [
+"pow10"
+]
+},
+{
+"value": 25.855030391000636,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2585.5030391000632,
+"families": [
+"pow10"
+]
+},
+{
+"value": 25855.030391000633,
+"families": [
+"pow10"
+]
+},
+{
+"value": 258550.30391000633,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1256.622,
+"families": [
+"flip"
+]
+},
+{
+"value": 570,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_07",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S1",
+"half": "A",
+"q": "A girl weighs 38 kg. What is this weight in lb?",
+"unit": "lb",
+"dim": "mass",
+"mult": 38,
+"pow": 1,
+"golds": [
+83.7748,
+83.60000000000001
+],
+"targets": [
+{
+"value": 0.0837748,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.837748,
+"families": [
+"pow10"
+]
+},
+{
+"value": 8.37748,
+"families": [
+"pow10"
+]
+},
+{
+"value": 837.748,
+"families": [
+"pow10"
+]
+},
+{
+"value": 8377.48,
+"families": [
+"pow10"
+]
+},
+{
+"value": 83774.8,
+"families": [
+"pow10"
+]
+},
+{
+"value": 17.236686927333757,
+"families": [
+"flip"
+]
+},
+{
+"value": 38,
 "families": [
 "none"
 ]
@@ -5455,60 +5455,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A boy weighs 25 lb. What is this weight in kg?",
+"q": "A toddler weighs 30 lb. What is this weight in kg?",
 "unit": "kg",
 "dim": "mass",
-"mult": 25,
+"mult": 30,
 "pow": -1,
 "golds": [
-11.339925610087997,
-11.363636363636363
+13.607910732105598,
+13.636363636363637
 ],
 "targets": [
 {
-"value": 0.011339925610087996,
+"value": 0.013607910732105597,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.11339925610087997,
+"value": 0.136079107321056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.1339925610087997,
+"value": 1.36079107321056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 113.39925610087997,
+"value": 136.07910732105597,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1133.9925610087996,
+"value": 1360.7910732105597,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11339.925610087997,
+"value": 13607.910732105598,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 55.115,
+"value": 66.138,
 "families": [
 "flip"
 ]
 },
 {
-"value": 25,
+"value": 30,
 "families": [
 "none"
 ]
@@ -5522,60 +5522,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A toddler weighs 25 lb. The dose is 2 mg/kg. How many mg should be given?",
+"q": "An infant weighs 16 lb. The dose is 5 mg/kg. How many mg should be given?",
 "unit": "mg",
 "dim": "mass",
-"mult": 50,
+"mult": 80,
 "pow": -1,
 "golds": [
-22.679851220175994,
-22.727272727272727
+36.28776195228159,
+36.36363636363636
 ],
 "targets": [
 {
-"value": 0.022679851220175993,
+"value": 0.036287761952281596,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.22679851220175995,
+"value": 0.36287761952281594,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.2679851220175995,
+"value": 3.628776195228159,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 226.79851220175993,
+"value": 362.8776195228159,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2267.985122017599,
+"value": 3628.7761952281594,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 22679.851220175995,
+"value": 36287.761952281595,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 110.23,
+"value": 176.368,
 "families": [
 "flip"
 ]
 },
 {
-"value": 50,
+"value": 80,
 "families": [
 "none"
 ]
@@ -5589,60 +5589,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A girl weighs 69 kg. What is this weight in lb?",
+"q": "A child weighs 34 kg. What is this weight in lb?",
 "unit": "lb",
 "dim": "mass",
-"mult": 69,
+"mult": 34,
 "pow": 1,
 "golds": [
-152.1174,
-151.8
+74.9564,
+74.80000000000001
 ],
 "targets": [
 {
-"value": 0.1521174,
+"value": 0.0749564,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.521174,
+"value": 0.749564,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15.21174,
+"value": 7.495640000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1521.174,
+"value": 749.5640000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15211.74,
+"value": 7495.64,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 152117.4,
+"value": 74956.40000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 31.298194683842873,
+"value": 15.422298829719676,
 "families": [
 "flip"
 ]
 },
 {
-"value": 69,
+"value": 34,
 "families": [
 "none"
 ]
@@ -5656,60 +5656,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A boy weighs 102 lb. What is this weight in kg?",
+"q": "A child weighs 52 lb. What is this weight in kg?",
 "unit": "kg",
 "dim": "mass",
-"mult": 102,
+"mult": 52,
 "pow": -1,
 "golds": [
-46.26689648915903,
-46.36363636363636
+23.587045268983033,
+23.636363636363637
 ],
 "targets": [
 {
-"value": 0.046266896489159035,
+"value": 0.023587045268983035,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.4626689648915903,
+"value": 0.23587045268983034,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.626689648915903,
+"value": 2.3587045268983036,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 462.6689648915903,
+"value": 235.87045268983033,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4626.6896489159035,
+"value": 2358.7045268983034,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 46266.89648915903,
+"value": 23587.045268983034,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 224.8692,
+"value": 114.6392,
 "families": [
 "flip"
 ]
 },
 {
-"value": 102,
+"value": 52,
 "families": [
 "none"
 ]
@@ -5723,7 +5723,208 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A child weighs 15 lb. The dose is 20 mg/kg. How many mg should be given?",
+"q": "An infant weighs 12 lb. The dose is 20 mg/kg. How many mg should be given?",
+"unit": "mg",
+"dim": "mass",
+"mult": 240,
+"pow": -1,
+"golds": [
+108.86328585684478,
+109.0909090909091
+],
+"targets": [
+{
+"value": 0.10886328585684478,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1.088632858568448,
+"families": [
+"pow10"
+]
+},
+{
+"value": 10.88632858568448,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1088.6328585684478,
+"families": [
+"pow10"
+]
+},
+{
+"value": 10886.328585684478,
+"families": [
+"pow10"
+]
+},
+{
+"value": 108863.28585684478,
+"families": [
+"pow10"
+]
+},
+{
+"value": 529.104,
+"families": [
+"flip"
+]
+},
+{
+"value": 240,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_13",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "An infant weighs 7 kg. What is this weight in lb?",
+"unit": "lb",
+"dim": "mass",
+"mult": 7,
+"pow": 1,
+"golds": [
+15.432200000000002,
+15.400000000000002
+],
+"targets": [
+{
+"value": 0.015432200000000002,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.15432200000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1.5432200000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 154.322,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1543.2200000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 15432.200000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3.1751791708246393,
+"families": [
+"flip"
+]
+},
+{
+"value": 7,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_14",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "A boy weighs 54 lb. What is this weight in kg?",
+"unit": "kg",
+"dim": "mass",
+"mult": 54,
+"pow": -1,
+"golds": [
+24.494239317790075,
+24.545454545454543
+],
+"targets": [
+{
+"value": 0.024494239317790076,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.24494239317790076,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.4494239317790076,
+"families": [
+"pow10"
+]
+},
+{
+"value": 244.94239317790075,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2449.4239317790075,
+"families": [
+"pow10"
+]
+},
+{
+"value": 24494.239317790074,
+"families": [
+"pow10"
+]
+},
+{
+"value": 119.0484,
+"families": [
+"flip"
+]
+},
+{
+"value": 54,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A03_15",
+"fact": "kg>lb",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "An infant weighs 15 lb. The dose is 20 mg/kg. How many mg should be given?",
 "unit": "mg",
 "dim": "mass",
 "mult": 300,
@@ -5785,266 +5986,65 @@
 "daily_mg": null
 },
 {
-"id": "A03_13",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S1",
-"half": "B",
-"q": "An infant weighs 42 kg. What is this weight in lb?",
-"unit": "lb",
-"dim": "mass",
-"mult": 42,
-"pow": 1,
-"golds": [
-92.59320000000001,
-92.4
-],
-"targets": [
-{
-"value": 0.09259320000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.9259320000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9.25932,
-"families": [
-"pow10"
-]
-},
-{
-"value": 925.9320000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9259.320000000002,
-"families": [
-"pow10"
-]
-},
-{
-"value": 92593.20000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 19.051075024947835,
-"families": [
-"flip"
-]
-},
-{
-"value": 42,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_14",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S2",
-"half": "B",
-"q": "A girl weighs 159 lb. What is this weight in kg?",
-"unit": "kg",
-"dim": "mass",
-"mult": 159,
-"pow": -1,
-"golds": [
-72.12192688015966,
-72.27272727272727
-],
-"targets": [
-{
-"value": 0.07212192688015967,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.7212192688015966,
-"families": [
-"pow10"
-]
-},
-{
-"value": 7.212192688015967,
-"families": [
-"pow10"
-]
-},
-{
-"value": 721.2192688015966,
-"families": [
-"pow10"
-]
-},
-{
-"value": 7212.192688015966,
-"families": [
-"pow10"
-]
-},
-{
-"value": 72121.92688015966,
-"families": [
-"pow10"
-]
-},
-{
-"value": 350.5314,
-"families": [
-"flip"
-]
-},
-{
-"value": 159,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A03_15",
-"fact": "kg>lb",
-"kind": "applied",
-"shape": "S0",
-"half": "B",
-"q": "An infant weighs 84 lb. The dose is 10 mg/kg. How many mg should be given?",
-"unit": "mg",
-"dim": "mass",
-"mult": 840,
-"pow": -1,
-"golds": [
-381.0215004989567,
-381.8181818181818
-],
-"targets": [
-{
-"value": 0.3810215004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.810215004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 38.10215004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3810.215004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 38102.15004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 381021.5004989567,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1851.864,
-"families": [
-"flip"
-]
-},
-{
-"value": 840,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
 "id": "A03_16",
 "fact": "kg>lb",
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A boy weighs 50 kg. What is this weight in lb?",
+"q": "A child weighs 43 kg. What is this weight in lb?",
 "unit": "lb",
 "dim": "mass",
-"mult": 50,
+"mult": 43,
 "pow": 1,
 "golds": [
-110.23,
-110.00000000000001
+94.79780000000001,
+94.60000000000001
 ],
 "targets": [
 {
-"value": 0.11023000000000001,
+"value": 0.09479780000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.1023,
+"value": 0.9479780000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11.023000000000001,
+"value": 9.479780000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1102.3,
+"value": 947.9780000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11023.0,
+"value": 9479.78,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 110230.0,
+"value": 94797.8,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 22.679851220175994,
+"value": 19.504672049351356,
 "families": [
 "flip"
 ]
 },
 {
-"value": 50,
+"value": 43,
 "families": [
 "none"
 ]
@@ -6058,60 +6058,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A girl weighs 47 lb. What is this weight in kg?",
+"q": "A toddler weighs 27 lb. What is this weight in kg?",
 "unit": "kg",
 "dim": "mass",
-"mult": 47,
+"mult": 27,
 "pow": -1,
 "golds": [
-21.319060146965434,
-21.363636363636363
+12.247119658895038,
+12.272727272727272
 ],
 "targets": [
 {
-"value": 0.021319060146965434,
+"value": 0.012247119658895038,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.21319060146965435,
+"value": 0.12247119658895038,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.1319060146965434,
+"value": 1.2247119658895038,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 213.19060146965433,
+"value": 122.47119658895038,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2131.9060146965435,
+"value": 1224.7119658895037,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 21319.060146965436,
+"value": 12247.119658895037,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 103.6162,
+"value": 59.5242,
 "families": [
 "flip"
 ]
 },
 {
-"value": 47,
+"value": 27,
 "families": [
 "none"
 ]
@@ -6125,60 +6125,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "An infant weighs 30 lb. The dose is 5 mg/kg. How many mg should be given?",
+"q": "A child weighs 86 lb. The dose is 2 mg/kg. How many mg should be given?",
 "unit": "mg",
 "dim": "mass",
-"mult": 150,
+"mult": 172,
 "pow": -1,
 "golds": [
-68.03955366052799,
-68.18181818181817
+78.01868819740542,
+78.18181818181817
 ],
 "targets": [
 {
-"value": 0.06803955366052798,
+"value": 0.07801868819740543,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.6803955366052798,
+"value": 0.7801868819740543,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6.803955366052799,
+"value": 7.801868819740543,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 680.3955366052799,
+"value": 780.1868819740542,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6803.955366052798,
+"value": 7801.868819740543,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 68039.55366052799,
+"value": 78018.68819740543,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 330.69,
+"value": 379.19120000000004,
 "families": [
 "flip"
 ]
 },
 {
-"value": 150,
+"value": 172,
 "families": [
 "none"
 ]
@@ -6192,60 +6192,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An infant weighs 16 kg. What is this weight in lb?",
+"q": "A girl weighs 21 kg. What is this weight in lb?",
 "unit": "lb",
 "dim": "mass",
-"mult": 16,
+"mult": 21,
 "pow": 1,
 "golds": [
-35.2736,
-35.2
+46.296600000000005,
+46.2
 ],
 "targets": [
 {
-"value": 0.0352736,
+"value": 0.04629660000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.35273600000000005,
+"value": 0.46296600000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.5273600000000003,
+"value": 4.62966,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 352.736,
+"value": 462.96600000000007,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3527.36,
+"value": 4629.660000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 35273.6,
+"value": 46296.600000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7.257552390456318,
+"value": 9.525537512473917,
 "families": [
 "flip"
 ]
 },
 {
-"value": 16,
+"value": 21,
 "families": [
 "none"
 ]
@@ -6266,7 +6266,8 @@
 "pow": 1,
 "golds": [
 18.0,
-18.02
+18.02,
+18.015
 ],
 "targets": [
 {
@@ -6333,7 +6334,8 @@
 "pow": 1,
 "golds": [
 18.0,
-18.02
+18.02,
+18.015
 ],
 "targets": [
 {
@@ -6400,7 +6402,8 @@
 "pow": 1,
 "golds": [
 18.0,
-18.02
+18.02,
+18.015
 ],
 "targets": [
 {
@@ -6467,7 +6470,8 @@
 "pow": 1,
 "golds": [
 18.0,
-18.02
+18.02,
+18.015
 ],
 "targets": [
 {
@@ -6534,7 +6538,8 @@
 "pow": 1,
 "golds": [
 18.0,
-18.02
+18.02,
+18.015
 ],
 "targets": [
 {
@@ -6594,60 +6599,61 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A patient's glucose level is 2 mmol/L. What is this level in mg/dL?",
+"q": "A patient's glucose level is 3.1 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 2,
+"mult": 3.1,
 "pow": 1,
 "golds": [
-36.0,
-36.04
+55.800000000000004,
+55.862,
+55.846500000000006
 ],
 "targets": [
 {
-"value": 0.036000000000000004,
+"value": 0.0558,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.36,
+"value": 0.558,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.6,
+"value": 5.580000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 360.0,
+"value": 558.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3600.0,
+"value": 5580.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 36000.0,
+"value": 55800.00000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.1111111111111111,
+"value": 0.17222222222222222,
 "families": [
 "flip"
 ]
 },
 {
-"value": 2,
+"value": 3.1,
 "families": [
 "none"
 ]
@@ -6661,60 +6667,61 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "An adult patient's glucose level is 65 mg/dL. What is this level in mmol/L?",
+"q": "A man's glucose level is 140 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 65,
+"mult": 140,
 "pow": -1,
 "golds": [
-3.6111111111111107,
-3.6071032186459493
+7.777777777777778,
+7.769145394006659,
+7.771301693033583
 ],
 "targets": [
 {
-"value": 0.003611111111111111,
+"value": 0.0077777777777777776,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03611111111111111,
+"value": 0.07777777777777778,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3611111111111111,
+"value": 0.7777777777777778,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 36.11111111111111,
+"value": 77.77777777777777,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 361.1111111111111,
+"value": 777.7777777777777,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3611.111111111111,
+"value": 7777.777777777777,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1170.0,
+"value": 2520.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 65,
+"value": 140,
 "families": [
 "none"
 ]
@@ -6728,60 +6735,61 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A woman's glucose level rose from 2.8 mmol/L to 6.4 mmol/L. By how many mg/dL did it rise?",
+"q": "An adult patient's glucose level rose from 4.1 mmol/L to 6.7 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.6,
+"mult": 2.6,
 "pow": 1,
 "golds": [
-64.8,
-64.872
+46.800000000000004,
+46.852000000000004,
+46.839000000000006
 ],
 "targets": [
 {
-"value": 0.0648,
+"value": 0.04680000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.648,
+"value": 0.468,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6.48,
+"value": 4.680000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 648.0,
+"value": 468.00000000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6480.0,
+"value": 4680.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 64800.0,
+"value": 46800.00000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.19999999999999998,
+"value": 0.14444444444444443,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.6,
+"value": 2.6,
 "families": [
 "none"
 ]
@@ -6795,60 +6803,61 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "An older patient's glucose level is 6 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's glucose level is 16.8 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 6,
+"mult": 16.8,
 "pow": 1,
 "golds": [
-108.0,
-108.12
+302.40000000000003,
+302.736,
+302.65200000000004
 ],
 "targets": [
 {
-"value": 0.108,
+"value": 0.30240000000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.08,
+"value": 3.0240000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10.8,
+"value": 30.240000000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1080.0,
+"value": 3024.0000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10800.0,
+"value": 30240.000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 108000.0,
+"value": 302400.00000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3333333333333333,
+"value": 0.9333333333333333,
 "families": [
 "flip"
 ]
 },
 {
-"value": 6,
+"value": 16.8,
 "families": [
 "none"
 ]
@@ -6862,60 +6871,61 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A woman's glucose level is 143 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's glucose level is 171 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 143,
+"mult": 171,
 "pow": -1,
 "golds": [
-7.944444444444444,
-7.935627081021088
+9.5,
+9.48945615982242,
+9.492089925062448
 ],
 "targets": [
 {
-"value": 0.007944444444444443,
+"value": 0.0095,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.07944444444444444,
+"value": 0.095,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.7944444444444444,
+"value": 0.9500000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 79.44444444444444,
+"value": 95.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 794.4444444444443,
+"value": 950.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7944.444444444443,
+"value": 9500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2574.0,
+"value": 3078.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 143,
+"value": 171,
 "families": [
 "none"
 ]
@@ -6929,416 +6939,15 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A man's glucose level rose from 6 mmol/L to 7.6 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 1.6,
-"pow": 1,
-"golds": [
-28.8,
-28.832
-],
-"targets": [
-{
-"value": 0.028800000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.28800000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 2.8800000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 288.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 2880.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 28800.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.08888888888888889,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.6,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_06",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "An older patient's glucose level is 4 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 4,
-"pow": 1,
-"golds": [
-72.0,
-72.08
-],
-"targets": [
-{
-"value": 0.07200000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.72,
-"families": [
-"pow10"
-]
-},
-{
-"value": 7.2,
-"families": [
-"pow10"
-]
-},
-{
-"value": 720.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 7200.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 72000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.2222222222222222,
-"families": [
-"flip"
-]
-},
-{
-"value": 4,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_07",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "A man's glucose level is 80 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 80,
-"pow": -1,
-"golds": [
-4.444444444444445,
-4.439511653718091
-],
-"targets": [
-{
-"value": 0.0044444444444444444,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.044444444444444446,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.4444444444444445,
-"families": [
-"pow10"
-]
-},
-{
-"value": 44.44444444444444,
-"families": [
-"pow10"
-]
-},
-{
-"value": 444.44444444444446,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4444.444444444444,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1440.0,
-"families": [
-"flip"
-]
-},
-{
-"value": 80,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_08",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "An older patient's glucose level rose from 6.2 mmol/L to 9.5 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 3.3,
-"pow": 1,
-"golds": [
-59.4,
-59.465999999999994
-],
-"targets": [
-{
-"value": 0.0594,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.594,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5.94,
-"families": [
-"pow10"
-]
-},
-{
-"value": 594.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5940.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 59400.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.18333333333333332,
-"families": [
-"flip"
-]
-},
-{
-"value": 3.3,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_09",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "An older patient's glucose level is 3 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 3,
-"pow": 1,
-"golds": [
-54.0,
-54.06
-],
-"targets": [
-{
-"value": 0.054,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.54,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5.4,
-"families": [
-"pow10"
-]
-},
-{
-"value": 540.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5400.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 54000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.16666666666666666,
-"families": [
-"flip"
-]
-},
-{
-"value": 3,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_10",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "B",
-"q": "An older patient's glucose level is 262 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 262,
-"pow": -1,
-"golds": [
-14.555555555555555,
-14.539400665926749
-],
-"targets": [
-{
-"value": 0.014555555555555556,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.14555555555555555,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1.4555555555555557,
-"families": [
-"pow10"
-]
-},
-{
-"value": 145.55555555555554,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1455.5555555555554,
-"families": [
-"pow10"
-]
-},
-{
-"value": 14555.555555555555,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4716.0,
-"families": [
-"flip"
-]
-},
-{
-"value": 262,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_11",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "B",
-"q": "A man's glucose level rose from 1.4 mmol/L to 1.8 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's glucose level rose from 11.4 mmol/L to 11.8 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
 "mult": 0.4,
 "pow": 1,
 "golds": [
 7.2,
-7.208
+7.208,
+7.206
 ],
 "targets": [
 {
@@ -7393,19 +7002,20 @@
 "daily_mg": null
 },
 {
-"id": "A04_12",
+"id": "A04_06",
 "fact": "glucose:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S0",
-"half": "B",
-"q": "An older patient's glucose level is 8.6 mmol/L. What is this level in mg/dL?",
+"half": "A",
+"q": "A woman's glucose level is 8.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
 "mult": 8.6,
 "pow": 1,
 "golds": [
 154.79999999999998,
-154.97199999999998
+154.97199999999998,
+154.929
 ],
 "targets": [
 {
@@ -7460,65 +7070,270 @@
 "daily_mg": null
 },
 {
-"id": "A04_13",
+"id": "A04_07",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "A",
+"q": "A man's glucose level is 241 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 241,
+"pow": -1,
+"golds": [
+13.388888888888888,
+13.374028856825749,
+13.377740771579239
+],
+"targets": [
+{
+"value": 0.013388888888888888,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.1338888888888889,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1.3388888888888888,
+"families": [
+"pow10"
+]
+},
+{
+"value": 133.88888888888889,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1338.8888888888887,
+"families": [
+"pow10"
+]
+},
+{
+"value": 13388.888888888887,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4338.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 241,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_08",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S2",
+"half": "A",
+"q": "An adult patient's glucose level rose from 9.4 mmol/L to 10.6 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 1.2,
+"pow": 1,
+"golds": [
+21.599999999999998,
+21.624,
+21.618
+],
+"targets": [
+{
+"value": 0.021599999999999998,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.21599999999999997,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.1599999999999997,
+"families": [
+"pow10"
+]
+},
+{
+"value": 215.99999999999997,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2160.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 21599.999999999996,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.06666666666666667,
+"families": [
+"flip"
+]
+},
+{
+"value": 1.2,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_09",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "A",
+"q": "An adult patient's glucose level is 16.6 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 16.6,
+"pow": 1,
+"golds": [
+298.8,
+299.132,
+299.04900000000004
+],
+"targets": [
+{
+"value": 0.2988,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.988,
+"families": [
+"pow10"
+]
+},
+{
+"value": 29.880000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2988.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 29880.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 298800.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.9222222222222223,
+"families": [
+"flip"
+]
+},
+{
+"value": 16.6,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_10",
 "fact": "glucose:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An older patient's glucose level is 380 mg/dL. What is this level in mmol/L?",
+"q": "A patient's glucose level is 187 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 380,
+"mult": 187,
 "pow": -1,
 "golds": [
-21.11111111111111,
-21.087680355160934
+10.388888888888888,
+10.377358490566039,
+10.380238689980573
 ],
 "targets": [
 {
-"value": 0.021111111111111112,
+"value": 0.010388888888888888,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.2111111111111111,
+"value": 0.10388888888888888,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.111111111111111,
+"value": 1.0388888888888888,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 211.11111111111111,
+"value": 103.88888888888887,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2111.111111111111,
+"value": 1038.8888888888887,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 21111.11111111111,
+"value": 10388.888888888887,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6840.0,
+"value": 3366.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 380,
+"value": 187,
 "families": [
 "none"
 ]
@@ -7527,86 +7342,20 @@
 "daily_mg": null
 },
 {
-"id": "A04_14",
+"id": "A04_11",
 "fact": "glucose:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "An older patient's glucose level rose from 3.3 mmol/L to 3.8 mmol/L. By how many mg/dL did it rise?",
+"q": "A patient's glucose level rose from 10.2 mmol/L to 14.2 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 0.5,
-"pow": 1,
-"golds": [
-9.0,
-9.01
-],
-"targets": [
-{
-"value": 0.009000000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.09,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.9,
-"families": [
-"pow10"
-]
-},
-{
-"value": 90.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 900.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.027777777777777776,
-"families": [
-"flip"
-]
-},
-{
-"value": 0.5,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A04_15",
-"fact": "glucose:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "B",
-"q": "A man's glucose level is 4 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 4,
+"mult": 4.0,
 "pow": 1,
 "golds": [
 72.0,
-72.08
+72.08,
+72.06
 ],
 "targets": [
 {
@@ -7652,7 +7401,279 @@
 ]
 },
 {
-"value": 4,
+"value": 4.0,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_12",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "A woman's glucose level is 15.5 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 15.5,
+"pow": 1,
+"golds": [
+279.0,
+279.31,
+279.2325
+],
+"targets": [
+{
+"value": 0.279,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.79,
+"families": [
+"pow10"
+]
+},
+{
+"value": 27.900000000000002,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2790.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 27900.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 279000.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.861111111111111,
+"families": [
+"flip"
+]
+},
+{
+"value": 15.5,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_13",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "An older patient's glucose level is 84 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 84,
+"pow": -1,
+"golds": [
+4.666666666666666,
+4.661487236403996,
+4.6627810158201495
+],
+"targets": [
+{
+"value": 0.004666666666666666,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.04666666666666666,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.4666666666666666,
+"families": [
+"pow10"
+]
+},
+{
+"value": 46.66666666666666,
+"families": [
+"pow10"
+]
+},
+{
+"value": 466.66666666666663,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4666.666666666666,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1512.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 84,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_14",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "An older patient's glucose level rose from 5.1 mmol/L to 8.9 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 3.8,
+"pow": 1,
+"golds": [
+68.39999999999999,
+68.476,
+68.457
+],
+"targets": [
+{
+"value": 0.06839999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.6839999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 6.84,
+"families": [
+"pow10"
+]
+},
+{
+"value": 683.9999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 6839.999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 68399.99999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.21111111111111108,
+"families": [
+"flip"
+]
+},
+{
+"value": 3.8,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A04_15",
+"fact": "glucose:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "A woman's glucose level is 10.3 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 10.3,
+"pow": 1,
+"golds": [
+185.4,
+185.606,
+185.55450000000002
+],
+"targets": [
+{
+"value": 0.1854,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1.854,
+"families": [
+"pow10"
+]
+},
+{
+"value": 18.540000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1854.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 18540.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 185400.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.5722222222222222,
+"families": [
+"flip"
+]
+},
+{
+"value": 10.3,
 "families": [
 "none"
 ]
@@ -7666,60 +7687,61 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An older patient's glucose level is 77 mg/dL. What is this level in mmol/L?",
+"q": "A patient's glucose level is 66 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 77,
+"mult": 66,
 "pow": -1,
 "golds": [
-4.277777777777778,
-4.273029966703663
+3.6666666666666665,
+3.662597114317425,
+3.6636136552872607
 ],
 "targets": [
 {
-"value": 0.004277777777777778,
+"value": 0.0036666666666666666,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.042777777777777776,
+"value": 0.03666666666666667,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.4277777777777778,
+"value": 0.3666666666666667,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 42.77777777777778,
+"value": 36.666666666666664,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 427.77777777777777,
+"value": 366.66666666666663,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4277.777777777777,
+"value": 3666.6666666666665,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1386.0,
+"value": 1188.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 77,
+"value": 66,
 "families": [
 "none"
 ]
@@ -7733,60 +7755,61 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A patient's glucose level rose from 6 mmol/L to 7.5 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's glucose level rose from 4.1 mmol/L to 8 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.5,
+"mult": 3.9,
 "pow": 1,
 "golds": [
-27.0,
-27.03
+70.2,
+70.27799999999999,
+70.2585
 ],
 "targets": [
 {
-"value": 0.027,
+"value": 0.0702,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.27,
+"value": 0.7020000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.7,
+"value": 7.0200000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 270.0,
+"value": 702.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2700.0,
+"value": 7020.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 27000.0,
+"value": 70200.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.08333333333333333,
+"value": 0.21666666666666665,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.5,
+"value": 3.9,
 "families": [
 "none"
 ]
@@ -7800,60 +7823,61 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "An adult patient's glucose level is 8.9 mmol/L. What is this level in mg/dL?",
+"q": "An older patient's glucose level is 21.8 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 8.9,
+"mult": 21.8,
 "pow": 1,
 "golds": [
-160.20000000000002,
-160.37800000000001
+392.40000000000003,
+392.836,
+392.72700000000003
 ],
 "targets": [
 {
-"value": 0.1602,
+"value": 0.3924,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.6020000000000003,
+"value": 3.9240000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 16.020000000000003,
+"value": 39.24000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1602.0000000000002,
+"value": 3924.0000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 16020.000000000002,
+"value": 39240.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 160200.00000000003,
+"value": 392400.00000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.49444444444444446,
+"value": 1.211111111111111,
 "families": [
 "flip"
 ]
 },
 {
-"value": 8.9,
+"value": 21.8,
 "families": [
 "none"
 ]
@@ -7867,60 +7891,61 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A patient's glucose level is 129 mg/dL. What is this level in mmol/L?",
+"q": "A woman's glucose level is 313 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 129,
+"mult": 313,
 "pow": -1,
 "golds": [
-7.166666666666666,
-7.158712541620422
+17.38888888888889,
+17.36958934517203,
+17.374410213710796
 ],
 "targets": [
 {
-"value": 0.007166666666666666,
+"value": 0.01738888888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.07166666666666666,
+"value": 0.1738888888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.7166666666666667,
+"value": 1.738888888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 71.66666666666666,
+"value": 173.88888888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 716.6666666666666,
+"value": 1738.888888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7166.666666666666,
+"value": 17388.88888888889,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2322.0,
+"value": 5634.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 129,
+"value": 313,
 "families": [
 "none"
 ]
@@ -8269,60 +8294,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A patient's total cholesterol level is 5.4 mmol/L. What is this level in mg/dL?",
+"q": "A patient's total cholesterol level is 6.9 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 5.4,
+"mult": 6.9,
 "pow": 1,
 "golds": [
-208.818,
-208.494
+266.82300000000004,
+266.409
 ],
 "targets": [
 {
-"value": 0.208818,
+"value": 0.26682300000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.0881800000000004,
+"value": 2.6682300000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 20.881800000000002,
+"value": 26.682300000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2088.1800000000003,
+"value": 2668.2300000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 20881.800000000003,
+"value": 26682.300000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 208818.0,
+"value": 266823.00000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.13964313421256788,
+"value": 0.17843289371605894,
 "families": [
 "flip"
 ]
 },
 {
-"value": 5.4,
+"value": 6.9,
 "families": [
 "none"
 ]
@@ -8336,60 +8361,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A man's total cholesterol level is 392 mg/dL. What is this level in mmol/L?",
+"q": "A woman's total cholesterol level is 168 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 392,
+"mult": 168,
 "pow": -1,
 "golds": [
-10.137057150245667,
-10.152810152810153
+4.344453064391001,
+4.351204351204351
 ],
 "targets": [
 {
-"value": 0.010137057150245668,
+"value": 0.004344453064391001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.10137057150245667,
+"value": 0.04344453064391001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.0137057150245667,
+"value": 0.43444530643910007,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 101.37057150245667,
+"value": 43.44453064391001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1013.7057150245666,
+"value": 434.4453064391001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10137.057150245668,
+"value": 4344.453064391,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15158.640000000001,
+"value": 6496.56,
 "families": [
 "flip"
 ]
 },
 {
-"value": 392,
+"value": 168,
 "families": [
 "none"
 ]
@@ -8403,60 +8428,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "An older patient's total cholesterol level rose from 3.7 mmol/L to 7.1 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's total cholesterol level rose from 4.3 mmol/L to 6 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.4,
+"mult": 1.7,
 "pow": 1,
 "golds": [
-131.478,
-131.274
+65.739,
+65.637
 ],
 "targets": [
 {
-"value": 0.131478,
+"value": 0.065739,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.31478,
+"value": 0.65739,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13.147800000000002,
+"value": 6.573900000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1314.7800000000002,
+"value": 657.3900000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13147.800000000001,
+"value": 6573.900000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 131478.0,
+"value": 65739.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.08792345487457977,
+"value": 0.043961727437289884,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.4,
+"value": 1.7,
 "families": [
 "none"
 ]
@@ -8470,60 +8495,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "An older patient's total cholesterol level is 1.1 mmol/L. What is this level in mg/dL?",
+"q": "An older patient's total cholesterol level is 2.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.1,
+"mult": 2.6,
 "pow": 1,
 "golds": [
-42.537000000000006,
-42.471000000000004
+100.542,
+100.386
 ],
 "targets": [
 {
-"value": 0.042537000000000005,
+"value": 0.100542,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.4253700000000001,
+"value": 1.00542,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.253700000000001,
+"value": 10.054200000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 425.37000000000006,
+"value": 1005.4200000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4253.700000000001,
+"value": 10054.2,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 42537.00000000001,
+"value": 100542.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.028445823635893458,
+"value": 0.06723558313938453,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.1,
+"value": 2.6,
 "families": [
 "none"
 ]
@@ -8537,60 +8562,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A woman's total cholesterol level is 120 mg/dL. What is this level in mmol/L?",
+"q": "A man's total cholesterol level is 224 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 120,
+"mult": 224,
 "pow": -1,
 "golds": [
-3.103180760279286,
-3.1080031080031083
+5.792604085854667,
+5.801605801605802
 ],
 "targets": [
 {
-"value": 0.003103180760279286,
+"value": 0.005792604085854667,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03103180760279286,
+"value": 0.057926040858546676,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3103180760279286,
+"value": 0.5792604085854668,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 31.03180760279286,
+"value": 57.92604085854667,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 310.31807602792856,
+"value": 579.2604085854667,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3103.180760279286,
+"value": 5792.604085854668,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4640.400000000001,
+"value": 8662.08,
 "families": [
 "flip"
 ]
 },
 {
-"value": 120,
+"value": 224,
 "families": [
 "none"
 ]
@@ -8604,7 +8629,7 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "An adult patient's total cholesterol level rose from 7.9 mmol/L to 9.7 mmol/L. By how many mg/dL did it rise?",
+"q": "An adult patient's total cholesterol level rose from 4.2 mmol/L to 6 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
 "mult": 1.8,
@@ -8671,60 +8696,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "An adult patient's total cholesterol level is 3 mmol/L. What is this level in mg/dL?",
+"q": "A man's total cholesterol level is 4.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3,
+"mult": 4.6,
 "pow": 1,
 "golds": [
-116.01,
-115.83
+177.882,
+177.606
 ],
 "targets": [
 {
-"value": 0.11601,
+"value": 0.177882,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.1601000000000001,
+"value": 1.77882,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11.601,
+"value": 17.7882,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1160.1000000000001,
+"value": 1778.8200000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11601.0,
+"value": 17788.2,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 116010.0,
+"value": 177882.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.07757951900698215,
+"value": 0.11895526247737262,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3,
+"value": 4.6,
 "families": [
 "none"
 ]
@@ -8738,60 +8763,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A woman's total cholesterol level is 25 mg/dL. What is this level in mmol/L?",
+"q": "A patient's total cholesterol level is 128 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 25,
+"mult": 128,
 "pow": -1,
 "golds": [
-0.6464959917248513,
-0.6475006475006475
+3.3100594776312384,
+3.3152033152033153
 ],
 "targets": [
 {
-"value": 0.0006464959917248513,
+"value": 0.0033100594776312386,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0064649599172485125,
+"value": 0.033100594776312386,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.06464959917248513,
+"value": 0.33100594776312386,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6.464959917248513,
+"value": 33.100594776312384,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 64.64959917248513,
+"value": 331.00594776312386,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 646.4959917248513,
+"value": 3310.059477631238,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 966.75,
+"value": 4949.76,
 "families": [
 "flip"
 ]
 },
 {
-"value": 25,
+"value": 128,
 "families": [
 "none"
 ]
@@ -8805,217 +8830,22 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A patient's total cholesterol level rose from 7.4 mmol/L to 8.8 mmol/L. By how many mg/dL did it rise?",
+"q": "A patient's total cholesterol level rose from 5.9 mmol/L to 6 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.4,
+"mult": 0.1,
 "pow": 1,
 "golds": [
-54.138,
-54.053999999999995
+3.8670000000000004,
+3.861
 ],
 "targets": [
 {
-"value": 0.054138,
+"value": 0.0038670000000000006,
 "families": [
 "pow10"
 ]
 },
-{
-"value": 0.54138,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5.4138,
-"families": [
-"pow10"
-]
-},
-{
-"value": 541.38,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5413.8,
-"families": [
-"pow10"
-]
-},
-{
-"value": 54138.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.03620377553659167,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.4,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A05_09",
-"fact": "cholesterol:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "A patient's total cholesterol level is 8 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 8,
-"pow": 1,
-"golds": [
-309.36,
-308.88
-],
-"targets": [
-{
-"value": 0.30936,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.0936000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 30.936000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3093.6000000000004,
-"families": [
-"pow10"
-]
-},
-{
-"value": 30936.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 309360.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.2068787173519524,
-"families": [
-"flip"
-]
-},
-{
-"value": 8,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A05_10",
-"fact": "cholesterol:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "B",
-"q": "A patient's total cholesterol level is 369 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 369,
-"pow": -1,
-"golds": [
-9.542280837858804,
-9.557109557109557
-],
-"targets": [
-{
-"value": 0.009542280837858805,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.09542280837858805,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.9542280837858805,
-"families": [
-"pow10"
-]
-},
-{
-"value": 95.42280837858804,
-"families": [
-"pow10"
-]
-},
-{
-"value": 954.2280837858805,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9542.280837858805,
-"families": [
-"pow10"
-]
-},
-{
-"value": 14269.230000000001,
-"families": [
-"flip"
-]
-},
-{
-"value": 369,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A05_11",
-"fact": "cholesterol:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "B",
-"q": "An older patient's total cholesterol level rose from 4 mmol/L to 5 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 1.0,
-"pow": 1,
-"golds": [
-38.67,
-38.61
-],
-"targets": [
 {
 "value": 0.03867,
 "families": [
@@ -9029,7 +8859,7 @@
 ]
 },
 {
-"value": 3.8670000000000004,
+"value": 38.67,
 "families": [
 "pow10"
 ]
@@ -9041,25 +8871,220 @@
 ]
 },
 {
-"value": 3867.0,
+"value": 3867.0000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 38670.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.02585983966899405,
+"value": 0.002585983966899405,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.0,
+"value": 0.1,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A05_09",
+"fact": "cholesterol:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "A",
+"q": "A patient's total cholesterol level is 8.9 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 8.9,
+"pow": 1,
+"golds": [
+344.163,
+343.629
+],
+"targets": [
+{
+"value": 0.344163,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3.44163,
+"families": [
+"pow10"
+]
+},
+{
+"value": 34.4163,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3441.63,
+"families": [
+"pow10"
+]
+},
+{
+"value": 34416.3,
+"families": [
+"pow10"
+]
+},
+{
+"value": 344163.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.23015257305404704,
+"families": [
+"flip"
+]
+},
+{
+"value": 8.9,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A05_10",
+"fact": "cholesterol:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "An adult patient's total cholesterol level is 122 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 122,
+"pow": -1,
+"golds": [
+3.154900439617274,
+3.1598031598031597
+],
+"targets": [
+{
+"value": 0.0031549004396172744,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.03154900439617274,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.3154900439617274,
+"families": [
+"pow10"
+]
+},
+{
+"value": 31.54900439617274,
+"families": [
+"pow10"
+]
+},
+{
+"value": 315.4900439617274,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3154.900439617274,
+"families": [
+"pow10"
+]
+},
+{
+"value": 4717.74,
+"families": [
+"flip"
+]
+},
+{
+"value": 122,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A05_11",
+"fact": "cholesterol:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "A woman's total cholesterol level rose from 4.9 mmol/L to 6.7 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 1.8,
+"pow": 1,
+"golds": [
+69.60600000000001,
+69.498
+],
+"targets": [
+{
+"value": 0.06960600000000002,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.6960600000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 6.960600000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 696.0600000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 6960.600000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 69606.00000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.04654771140418929,
+"families": [
+"flip"
+]
+},
+{
+"value": 1.8,
 "families": [
 "none"
 ]
@@ -9073,60 +9098,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "An adult patient's total cholesterol level is 12 mmol/L. What is this level in mg/dL?",
+"q": "An older patient's total cholesterol level is 4.4 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 12,
+"mult": 4.4,
 "pow": 1,
 "golds": [
-464.04,
-463.32
+170.14800000000002,
+169.88400000000001
 ],
 "targets": [
 {
-"value": 0.46404,
+"value": 0.17014800000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.6404000000000005,
+"value": 1.7014800000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 46.404,
+"value": 17.014800000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4640.400000000001,
+"value": 1701.4800000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 46404.0,
+"value": 17014.800000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 464040.0,
+"value": 170148.00000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3103180760279286,
+"value": 0.11378329454357383,
 "families": [
 "flip"
 ]
 },
 {
-"value": 12,
+"value": 4.4,
 "families": [
 "none"
 ]
@@ -9140,60 +9165,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A man's total cholesterol level is 195 mg/dL. What is this level in mmol/L?",
+"q": "A patient's total cholesterol level is 274 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 195,
+"mult": 274,
 "pow": -1,
 "golds": [
-5.04266873545384,
-5.050505050505051
+7.08559606930437,
+7.096607096607097
 ],
 "targets": [
 {
-"value": 0.00504266873545384,
+"value": 0.00708559606930437,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0504266873545384,
+"value": 0.0708559606930437,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.504266873545384,
+"value": 0.7085596069304371,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 50.4266873545384,
+"value": 70.8559606930437,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 504.266873545384,
+"value": 708.559606930437,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5042.66873545384,
+"value": 7085.59606930437,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7540.650000000001,
+"value": 10595.58,
 "families": [
 "flip"
 ]
 },
 {
-"value": 195,
+"value": 274,
 "families": [
 "none"
 ]
@@ -9207,60 +9232,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "An adult patient's total cholesterol level rose from 3.8 mmol/L to 5.2 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's total cholesterol level rose from 4.5 mmol/L to 5 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.4,
+"mult": 0.5,
 "pow": 1,
 "golds": [
-54.138,
-54.053999999999995
+19.335,
+19.305
 ],
 "targets": [
 {
-"value": 0.054138,
+"value": 0.019335,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.54138,
+"value": 0.19335000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5.4138,
+"value": 1.9335000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 541.38,
+"value": 193.35000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5413.8,
+"value": 1933.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 54138.0,
+"value": 19335.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03620377553659167,
+"value": 0.012929919834497025,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.4,
+"value": 0.5,
 "families": [
 "none"
 ]
@@ -9274,60 +9299,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A patient's total cholesterol level is 6.1 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's total cholesterol level is 5.1 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 6.1,
+"mult": 5.1,
 "pow": 1,
 "golds": [
-235.887,
-235.521
+197.21699999999998,
+196.91099999999997
 ],
 "targets": [
 {
-"value": 0.235887,
+"value": 0.19721699999999998,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.35887,
+"value": 1.97217,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 23.588700000000003,
+"value": 19.7217,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2358.87,
+"value": 1972.1699999999998,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 23588.7,
+"value": 19721.699999999997,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 235887.0,
+"value": 197216.99999999997,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.1577450219808637,
+"value": 0.13188518231186966,
 "families": [
 "flip"
 ]
 },
 {
-"value": 6.1,
+"value": 5.1,
 "families": [
 "none"
 ]
@@ -9341,60 +9366,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's total cholesterol level is 284 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's total cholesterol level is 300 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 284,
+"mult": 300,
 "pow": -1,
 "golds": [
-7.344194465994311,
-7.355607355607356
+7.757951900698215,
+7.77000777000777
 ],
 "targets": [
 {
-"value": 0.007344194465994311,
+"value": 0.007757951900698215,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.07344194465994311,
+"value": 0.07757951900698215,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.7344194465994311,
+"value": 0.7757951900698216,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 73.4419446599431,
+"value": 77.57951900698215,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 734.419446599431,
+"value": 775.7951900698215,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7344.194465994311,
+"value": 7757.951900698215,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10982.28,
+"value": 11601.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 284,
+"value": 300,
 "families": [
 "none"
 ]
@@ -9408,60 +9433,60 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A man's total cholesterol level rose from 7.3 mmol/L to 10.7 mmol/L. By how many mg/dL did it rise?",
+"q": "An adult patient's total cholesterol level rose from 4.9 mmol/L to 6 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.4,
+"mult": 1.1,
 "pow": 1,
 "golds": [
-131.478,
-131.274
+42.537000000000006,
+42.471000000000004
 ],
 "targets": [
 {
-"value": 0.131478,
+"value": 0.042537000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.31478,
+"value": 0.4253700000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13.147800000000002,
+"value": 4.253700000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1314.7800000000002,
+"value": 425.37000000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13147.800000000001,
+"value": 4253.700000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 131478.0,
+"value": 42537.00000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.08792345487457977,
+"value": 0.028445823635893458,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.4,
+"value": 1.1,
 "families": [
 "none"
 ]
@@ -9475,60 +9500,60 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A woman's total cholesterol level is 4.8 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's total cholesterol level is 5.3 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 4.8,
+"mult": 5.3,
 "pow": 1,
 "golds": [
-185.616,
-185.328
+204.951,
+204.63299999999998
 ],
 "targets": [
 {
-"value": 0.18561600000000003,
+"value": 0.204951,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.8561600000000003,
+"value": 2.04951,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 18.561600000000002,
+"value": 20.4951,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1856.16,
+"value": 2049.5099999999998,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 18561.600000000002,
+"value": 20495.1,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 185616.0,
+"value": 204951.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.12412723041117144,
+"value": 0.13705715024566847,
 "families": [
 "flip"
 ]
 },
 {
-"value": 4.8,
+"value": 5.3,
 "families": [
 "none"
 ]
@@ -9542,60 +9567,60 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A patient's total cholesterol level is 28 mg/dL. What is this level in mmol/L?",
+"q": "An adult patient's total cholesterol level is 121 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 28,
+"mult": 121,
 "pow": -1,
 "golds": [
-0.7240755107318334,
-0.7252007252007252
+3.12904059994828,
+3.133903133903134
 ],
 "targets": [
 {
-"value": 0.0007240755107318334,
+"value": 0.0031290405999482803,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0072407551073183345,
+"value": 0.0312904059994828,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.07240755107318335,
+"value": 0.31290405999482807,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7.240755107318334,
+"value": 31.2904059994828,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 72.40755107318334,
+"value": 312.904059994828,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 724.0755107318334,
+"value": 3129.04059994828,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1082.76,
+"value": 4679.070000000001,
 "families": [
 "flip"
 ]
 },
 {
-"value": 28,
+"value": 121,
 "families": [
 "none"
 ]
@@ -9615,48 +9640,47 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-88.57,
 88.5
 ],
 "targets": [
 {
-"value": 0.08857,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.8856999999999999,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8.857,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 885.6999999999999,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8857.0,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 88570.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.011290504685559446,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
@@ -9682,48 +9706,47 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-88.57,
 88.5
 ],
 "targets": [
 {
-"value": 0.08857,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.8856999999999999,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8.857,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 885.6999999999999,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8857.0,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 88570.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.011290504685559446,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
@@ -9749,48 +9772,47 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-88.57,
 88.5
 ],
 "targets": [
 {
-"value": 0.08857,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.8856999999999999,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8.857,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 885.6999999999999,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8857.0,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 88570.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.011290504685559446,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
@@ -9816,48 +9838,47 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-88.57,
 88.5
 ],
 "targets": [
 {
-"value": 0.08857,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.8856999999999999,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8.857,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 885.6999999999999,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8857.0,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 88570.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.011290504685559446,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
@@ -9883,48 +9904,47 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-88.57,
 88.5
 ],
 "targets": [
 {
-"value": 0.08857,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.8856999999999999,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8.857,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 885.6999999999999,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 8857.0,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 88570.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.011290504685559446,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
@@ -9944,60 +9964,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A patient's triglycerides level is 13 mmol/L. What is this level in mg/dL?",
+"q": "A patient's triglycerides level is 4.9 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 13,
+"mult": 4.9,
 "pow": 1,
 "golds": [
-1151.4099999999999,
-1150.5
+433.65000000000003
 ],
 "targets": [
 {
-"value": 1.1514099999999998,
+"value": 0.43365000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11.5141,
+"value": 4.3365,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 115.14099999999999,
+"value": 43.36500000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 11514.099999999999,
+"value": 4336.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 115140.99999999999,
+"value": 43365.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1151409.9999999998,
+"value": 433650.00000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.14677656091227279,
+"value": 0.055367231638418085,
 "families": [
 "flip"
 ]
 },
 {
-"value": 13,
+"value": 4.9,
 "families": [
 "none"
 ]
@@ -10011,60 +10030,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "An older patient's triglycerides level is 182 mg/dL. What is this level in mmol/L?",
+"q": "A patient's triglycerides level is 106 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 182,
+"mult": 106,
 "pow": -1,
 "golds": [
-2.0548718527718193,
-2.056497175141243
+1.1977401129943503
 ],
 "targets": [
 {
-"value": 0.0020548718527718195,
+"value": 0.0011977401129943503,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.020548718527718193,
+"value": 0.011977401129943504,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.20548718527718193,
+"value": 0.11977401129943505,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 20.548718527718194,
+"value": 11.977401129943503,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 205.48718527718194,
+"value": 119.77401129943503,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2054.8718527718192,
+"value": 1197.7401129943503,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 16119.739999999998,
+"value": 9381.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 182,
+"value": 106,
 "families": [
 "none"
 ]
@@ -10078,60 +10096,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "An adult patient's triglycerides level rose from 3.9 mmol/L to 7.1 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's triglycerides level rose from 1.5 mmol/L to 2 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.2,
+"mult": 0.5,
 "pow": 1,
 "golds": [
-283.424,
-283.2
+44.25
 ],
 "targets": [
 {
-"value": 0.283424,
+"value": 0.04425,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.83424,
+"value": 0.4425,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 28.342399999999998,
+"value": 4.425,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2834.24,
+"value": 442.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 28342.399999999998,
+"value": 4425.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 283424.0,
+"value": 44250.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03612961499379023,
+"value": 0.005649717514124294,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.2,
+"value": 0.5,
 "families": [
 "none"
 ]
@@ -10145,60 +10162,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A woman's triglycerides level is 5.7 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's triglycerides level is 3.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 5.7,
+"mult": 3.6,
 "pow": 1,
 "golds": [
-504.849,
-504.45
+318.6
 ],
 "targets": [
 {
-"value": 0.504849,
+"value": 0.31860000000000005,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5.04849,
+"value": 3.1860000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 50.4849,
+"value": 31.860000000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5048.49,
+"value": 3186.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 50484.9,
+"value": 31860.000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 504849.0,
+"value": 318600.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.06435587670768884,
+"value": 0.04067796610169492,
 "families": [
 "flip"
 ]
 },
 {
-"value": 5.7,
+"value": 3.6,
 "families": [
 "none"
 ]
@@ -10212,60 +10228,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "An older patient's triglycerides level is 63 mg/dL. What is this level in mmol/L?",
+"q": "A woman's triglycerides level is 318 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 63,
+"mult": 318,
 "pow": -1,
 "golds": [
-0.7113017951902451,
-0.711864406779661
+3.593220338983051
 ],
 "targets": [
 {
-"value": 0.000711301795190245,
+"value": 0.003593220338983051,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.007113017951902451,
+"value": 0.03593220338983051,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0711301795190245,
+"value": 0.35932203389830514,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7.11301795190245,
+"value": 35.93220338983051,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 71.13017951902451,
+"value": 359.3220338983051,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 711.301795190245,
+"value": 3593.220338983051,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5579.91,
+"value": 28143.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 63,
+"value": 318,
 "families": [
 "none"
 ]
@@ -10279,60 +10294,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "An older patient's triglycerides level rose from 6.3 mmol/L to 9.6 mmol/L. By how many mg/dL did it rise?",
+"q": "A man's triglycerides level rose from 2.9 mmol/L to 3.9 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.3,
+"mult": 1.0,
 "pow": 1,
 "golds": [
-292.28099999999995,
-292.05
+88.5
 ],
 "targets": [
 {
-"value": 0.29228099999999996,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.9228099999999997,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 29.228099999999998,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2922.8099999999995,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 29228.099999999995,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 292280.99999999994,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03725866546234617,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.3,
+"value": 1.0,
 "families": [
 "none"
 ]
@@ -10346,60 +10360,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A woman's triglycerides level is 12 mmol/L. What is this level in mg/dL?",
+"q": "An older patient's triglycerides level is 1 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 12,
+"mult": 1.0,
 "pow": 1,
 "golds": [
-1062.84,
-1062.0
+88.5
 ],
 "targets": [
 {
-"value": 1.06284,
+"value": 0.0885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10.6284,
+"value": 0.885,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 106.28399999999999,
+"value": 8.85,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10628.4,
+"value": 885.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 106283.99999999999,
+"value": 8850.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1062840.0,
+"value": 88500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.13548605622671334,
+"value": 0.011299435028248588,
 "families": [
 "flip"
 ]
 },
 {
-"value": 12,
+"value": 1.0,
 "families": [
 "none"
 ]
@@ -10413,60 +10426,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "A",
-"q": "A patient's triglycerides level is 306 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's triglycerides level is 253 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 306,
+"mult": 253,
 "pow": -1,
 "golds": [
-3.4548944337811904,
-3.457627118644068
+2.8587570621468927
 ],
 "targets": [
 {
-"value": 0.0034548944337811907,
+"value": 0.0028587570621468926,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03454894433781191,
+"value": 0.028587570621468928,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.34548944337811904,
+"value": 0.2858757062146893,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 34.5489443378119,
+"value": 28.587570621468927,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 345.48944337811906,
+"value": 285.8757062146893,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3454.8944337811904,
+"value": 2858.7570621468926,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 27102.42,
+"value": 22390.5,
 "families": [
 "flip"
 ]
 },
 {
-"value": 306,
+"value": 253,
 "families": [
 "none"
 ]
@@ -10480,60 +10492,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "An adult patient's triglycerides level rose from 3.2 mmol/L to 7.1 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's triglycerides level rose from 2.8 mmol/L to 4.3 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.9,
+"mult": 1.5,
 "pow": 1,
 "golds": [
-345.42299999999994,
-345.15
+132.75
 ],
 "targets": [
 {
-"value": 0.3454229999999999,
+"value": 0.13275,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.4542299999999995,
+"value": 1.3275000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 34.5423,
+"value": 13.275,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3454.2299999999996,
+"value": 1327.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 34542.299999999996,
+"value": 13275.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 345422.99999999994,
+"value": 132750.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.04403296827368184,
+"value": 0.01694915254237288,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.9,
+"value": 1.5,
 "families": [
 "none"
 ]
@@ -10547,60 +10558,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "A patient's triglycerides level is 12 mmol/L. What is this level in mg/dL?",
+"q": "A man's triglycerides level is 4.7 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 12,
+"mult": 4.7,
 "pow": 1,
 "golds": [
-1062.84,
-1062.0
+415.95
 ],
 "targets": [
 {
-"value": 1.06284,
+"value": 0.41595,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10.6284,
+"value": 4.1594999999999995,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 106.28399999999999,
+"value": 41.595,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 10628.4,
+"value": 4159.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 106283.99999999999,
+"value": 41595.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1062840.0,
+"value": 415950.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.13548605622671334,
+"value": 0.053107344632768366,
 "families": [
 "flip"
 ]
 },
 {
-"value": 12,
+"value": 4.7,
 "families": [
 "none"
 ]
@@ -10614,60 +10624,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "A patient's triglycerides level is 44 mg/dL. What is this level in mmol/L?",
+"q": "An adult patient's triglycerides level is 416 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 44,
+"mult": 416,
 "pow": -1,
 "golds": [
-0.4967822061646156,
-0.4971751412429378
+4.700564971751413
 ],
 "targets": [
 {
-"value": 0.0004967822061646156,
+"value": 0.004700564971751413,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.004967822061646156,
+"value": 0.04700564971751413,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.049678220616461564,
+"value": 0.4700564971751413,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.967822061646156,
+"value": 47.005649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 49.67822061646156,
+"value": 470.05649717514126,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 496.7822061646156,
+"value": 4700.5649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3897.08,
+"value": 36816.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 44,
+"value": 416,
 "families": [
 "none"
 ]
@@ -10681,60 +10690,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "An older patient's triglycerides level rose from 7.8 mmol/L to 9.5 mmol/L. By how many mg/dL did it rise?",
+"q": "A patient's triglycerides level rose from 2.2 mmol/L to 4.7 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.7,
+"mult": 2.5,
 "pow": 1,
 "golds": [
-150.569,
-150.45
+221.25
 ],
 "targets": [
 {
-"value": 0.15056899999999998,
+"value": 0.22125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.50569,
+"value": 2.2125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15.056899999999999,
+"value": 22.125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1505.6899999999998,
+"value": 2212.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15056.9,
+"value": 22125.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 150569.0,
+"value": 221250.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.019193857965451058,
+"value": 0.02824858757062147,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.7,
+"value": 2.5,
 "families": [
 "none"
 ]
@@ -10748,60 +10756,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A woman's triglycerides level is 5 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's triglycerides level is 1.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 5,
+"mult": 1.6,
 "pow": 1,
 "golds": [
-442.84999999999997,
-442.5
+141.6
 ],
 "targets": [
 {
-"value": 0.44284999999999997,
+"value": 0.1416,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.4285,
+"value": 1.416,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 44.285,
+"value": 14.16,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4428.5,
+"value": 1416.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 44285.0,
+"value": 14160.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 442849.99999999994,
+"value": 141600.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.05645252342779723,
+"value": 0.01807909604519774,
 "families": [
 "flip"
 ]
 },
 {
-"value": 5,
+"value": 1.6,
 "families": [
 "none"
 ]
@@ -10815,60 +10822,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's triglycerides level is 196 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's triglycerides level is 72 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 196,
+"mult": 72,
 "pow": -1,
 "golds": [
-2.2129389183696513,
-2.214689265536723
+0.8135593220338984
 ],
 "targets": [
 {
-"value": 0.0022129389183696514,
+"value": 0.0008135593220338984,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.022129389183696512,
+"value": 0.008135593220338983,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.22129389183696513,
+"value": 0.08135593220338984,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 22.129389183696514,
+"value": 8.135593220338983,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 221.29389183696512,
+"value": 81.35593220338984,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2212.938918369651,
+"value": 813.5593220338984,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 17359.719999999998,
+"value": 6372.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 196,
+"value": 72,
 "families": [
 "none"
 ]
@@ -10882,60 +10888,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A patient's triglycerides level rose from 6.1 mmol/L to 9.9 mmol/L. By how many mg/dL did it rise?",
+"q": "A man's triglycerides level rose from 2.6 mmol/L to 2.9 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.8,
+"mult": 0.3,
 "pow": 1,
 "golds": [
-336.566,
-336.3
+26.55
 ],
 "targets": [
 {
-"value": 0.336566,
+"value": 0.02655,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.3656599999999997,
+"value": 0.2655,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 33.6566,
+"value": 2.6550000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3365.66,
+"value": 265.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 33656.6,
+"value": 2655.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 336566.0,
+"value": 26550.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.04290391780512589,
+"value": 0.003389830508474576,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.8,
+"value": 0.3,
 "families": [
 "none"
 ]
@@ -10949,60 +10954,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "An older patient's triglycerides level is 15 mmol/L. What is this level in mg/dL?",
+"q": "A patient's triglycerides level is 0.8 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 15,
+"mult": 0.8,
 "pow": 1,
 "golds": [
-1328.55,
-1327.5
+70.8
 ],
 "targets": [
 {
-"value": 1.32855,
+"value": 0.0708,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13.285499999999999,
+"value": 0.708,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 132.855,
+"value": 7.08,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 13285.5,
+"value": 708.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 132855.0,
+"value": 7080.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1328550.0,
+"value": 70800.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.16935757028339168,
+"value": 0.00903954802259887,
 "families": [
 "flip"
 ]
 },
 {
-"value": 15,
+"value": 0.8,
 "families": [
 "none"
 ]
@@ -11016,60 +11020,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An older patient's triglycerides level is 319 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's triglycerides level is 443 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 319,
+"mult": 443,
 "pow": -1,
 "golds": [
-3.601670994693463,
-3.6045197740112993
+5.005649717514125
 ],
 "targets": [
 {
-"value": 0.003601670994693463,
+"value": 0.0050056497175141245,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03601670994693463,
+"value": 0.05005649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.36016709946934633,
+"value": 0.5005649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 36.01670994693463,
+"value": 50.056497175141246,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 360.1670994693463,
+"value": 500.5649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3601.670994693463,
+"value": 5005.649717514125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 28253.829999999998,
+"value": 39205.5,
 "families": [
 "flip"
 ]
 },
 {
-"value": 319,
+"value": 443,
 "families": [
 "none"
 ]
@@ -11083,60 +11086,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "An older patient's triglycerides level rose from 1 mmol/L to 1.4 mmol/L. By how many mg/dL did it rise?",
+"q": "An older patient's triglycerides level rose from 1.3 mmol/L to 3.8 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 0.4,
+"mult": 2.5,
 "pow": 1,
 "golds": [
-35.428,
-35.4
+221.25
 ],
 "targets": [
 {
-"value": 0.035428,
+"value": 0.22125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.35428,
+"value": 2.2125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.5427999999999997,
+"value": 22.125,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 354.28,
+"value": 2212.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3542.7999999999997,
+"value": 22125.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 35428.0,
+"value": 221250.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0045162018742237785,
+"value": 0.02824858757062147,
 "families": [
 "flip"
 ]
 },
 {
-"value": 0.4,
+"value": 2.5,
 "families": [
 "none"
 ]
@@ -11150,60 +11152,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A woman's triglycerides level is 2.9 mmol/L. What is this level in mg/dL?",
+"q": "A woman's triglycerides level is 1.9 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 2.9,
+"mult": 1.9,
 "pow": 1,
 "golds": [
-256.85299999999995,
-256.65
+168.15
 ],
 "targets": [
 {
-"value": 0.25685299999999994,
+"value": 0.16815000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.5685299999999995,
+"value": 1.6815,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 25.685299999999998,
+"value": 16.815,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2568.5299999999997,
+"value": 1681.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 25685.299999999996,
+"value": 16815.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 256852.99999999994,
+"value": 168150.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03274246358812239,
+"value": 0.021468926553672316,
 "families": [
 "flip"
 ]
 },
 {
-"value": 2.9,
+"value": 1.9,
 "families": [
 "none"
 ]
@@ -11217,60 +11218,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's triglycerides level is 339 mg/dL. What is this level in mmol/L?",
+"q": "An older patient's triglycerides level is 491 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 339,
+"mult": 491,
 "pow": -1,
 "golds": [
-3.827481088404652,
-3.830508474576271
+5.548022598870056
 ],
 "targets": [
 {
-"value": 0.0038274810884046523,
+"value": 0.0055480225988700565,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03827481088404652,
+"value": 0.05548022598870056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.38274810884046523,
+"value": 0.5548022598870056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 38.27481088404652,
+"value": 55.48022598870056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 382.7481088404652,
+"value": 554.8022598870057,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3827.4810884046524,
+"value": 5548.022598870056,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 30025.229999999996,
+"value": 43453.5,
 "families": [
 "flip"
 ]
 },
 {
-"value": 339,
+"value": 491,
 "families": [
 "none"
 ]
@@ -11290,8 +11290,7 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+4.0
 ],
 "targets": [
 {
@@ -11357,8 +11356,7 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+4.0
 ],
 "targets": [
 {
@@ -11424,8 +11422,7 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+4.0
 ],
 "targets": [
 {
@@ -11491,8 +11488,7 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+4.0
 ],
 "targets": [
 {
@@ -11558,8 +11554,7 @@
 "mult": 1.0,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+4.0
 ],
 "targets": [
 {
@@ -11619,617 +11614,13 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "An adult patient's calcium level is 1.5 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 1.5,
-"pow": 1,
-"golds": [
-6.0,
-6.0120000000000005
-],
-"targets": [
-{
-"value": 0.006,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.06,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.6000000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 60.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 600.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 6000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.375,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.5,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_01",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "An older patient's calcium level is 34 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 34,
-"pow": -1,
-"golds": [
-8.5,
-8.483033932135728
-],
-"targets": [
-{
-"value": 0.0085,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.085,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.8500000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 85.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 850.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8500.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 136.0,
-"families": [
-"flip"
-]
-},
-{
-"value": 34,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_02",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "An older patient's calcium level rose from 5.1 mmol/L to 7.1 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 2.0,
-"pow": 1,
-"golds": [
-8.0,
-8.016
-],
-"targets": [
-{
-"value": 0.008,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.08,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.8,
-"families": [
-"pow10"
-]
-},
-{
-"value": 80.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 800.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.5,
-"families": [
-"flip"
-]
-},
-{
-"value": 2.0,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_03",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "A man's calcium level is 13 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 13,
-"pow": 1,
-"golds": [
-52.0,
-52.104
-],
-"targets": [
-{
-"value": 0.052000000000000005,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.52,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5.2,
-"families": [
-"pow10"
-]
-},
-{
-"value": 520.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5200.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 52000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.25,
-"families": [
-"flip"
-]
-},
-{
-"value": 13,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_04",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "An adult patient's calcium level is 137 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 137,
-"pow": -1,
-"golds": [
-34.25,
-34.181636726546905
-],
-"targets": [
-{
-"value": 0.03425,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.3425,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.4250000000000003,
-"families": [
-"pow10"
-]
-},
-{
-"value": 342.5,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3425.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 34250.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 548.0,
-"families": [
-"flip"
-]
-},
-{
-"value": 137,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_05",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "A woman's calcium level rose from 6.4 mmol/L to 7.8 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 1.4,
-"pow": 1,
-"golds": [
-5.6,
-5.611199999999999
-],
-"targets": [
-{
-"value": 0.0056,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.055999999999999994,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.5599999999999999,
-"families": [
-"pow10"
-]
-},
-{
-"value": 56.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 560.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5600.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.35,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.4,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_06",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "A woman's calcium level is 7.8 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 7.8,
-"pow": 1,
-"golds": [
-31.2,
-31.2624
-],
-"targets": [
-{
-"value": 0.0312,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.312,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3.12,
-"families": [
-"pow10"
-]
-},
-{
-"value": 312.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 3120.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 31200.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1.95,
-"families": [
-"flip"
-]
-},
-{
-"value": 7.8,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_07",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S1",
-"half": "A",
-"q": "A patient's calcium level is 378 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
-"dim": "lab",
-"mult": 378,
-"pow": -1,
-"golds": [
-94.5,
-94.31137724550898
-],
-"targets": [
-{
-"value": 0.0945,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.9450000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9.450000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 945.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 9450.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 94500.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1512.0,
-"families": [
-"flip"
-]
-},
-{
-"value": 378,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_08",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S2",
-"half": "A",
-"q": "An adult patient's calcium level rose from 6.9 mmol/L to 9.5 mmol/L. By how many mg/dL did it rise?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 2.6,
-"pow": 1,
-"golds": [
-10.4,
-10.4208
-],
-"targets": [
-{
-"value": 0.010400000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.10400000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1.04,
-"families": [
-"pow10"
-]
-},
-{
-"value": 104.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 1040.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 10400.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.65,
-"families": [
-"flip"
-]
-},
-{
-"value": 2.6,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A07_09",
-"fact": "calcium:mmol/L>mg/dL",
-"kind": "applied",
-"shape": "S0",
-"half": "A",
-"q": "An older patient's calcium level is 1.6 mmol/L. What is this level in mg/dL?",
+"q": "An adult patient's calcium level is 1.6 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
 "mult": 1.6,
 "pow": 1,
 "golds": [
-6.4,
-6.412800000000001
+6.4
 ],
 "targets": [
 {
@@ -12284,65 +11675,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_10",
+"id": "A07_01",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S1",
-"half": "B",
-"q": "A man's calcium level is 255 mg/dL. What is this level in mmol/L?",
+"half": "A",
+"q": "A woman's calcium level is 6 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 255,
+"mult": 6,
 "pow": -1,
 "golds": [
-63.75,
-63.62275449101796
+1.5
 ],
 "targets": [
 {
-"value": 0.06375,
+"value": 0.0015,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.6375000000000001,
+"value": 0.015,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6.375,
+"value": 0.15000000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 637.5,
+"value": 15.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6375.0,
+"value": 150.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 63750.0,
+"value": 1500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1020.0,
+"value": 24.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 255,
+"value": 6,
 "families": [
 "none"
 ]
@@ -12351,65 +11741,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_11",
+"id": "A07_02",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S2",
-"half": "B",
-"q": "A woman's calcium level rose from 1.8 mmol/L to 5.5 mmol/L. By how many mg/dL did it rise?",
+"half": "A",
+"q": "An older patient's calcium level rose from 2.3 mmol/L to 2.9 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 3.7,
+"mult": 0.6,
 "pow": 1,
 "golds": [
-14.8,
-14.829600000000001
+2.4
 ],
 "targets": [
 {
-"value": 0.0148,
+"value": 0.0024,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.14800000000000002,
+"value": 0.024,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.4800000000000002,
+"value": 0.24,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 148.0,
+"value": 24.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1480.0,
+"value": 240.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 14800.0,
+"value": 2400.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.925,
+"value": 0.15,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.7,
+"value": 0.6,
 "families": [
 "none"
 ]
@@ -12418,65 +11807,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_12",
+"id": "A07_03",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S0",
-"half": "B",
-"q": "An adult patient's calcium level is 1.7 mmol/L. What is this level in mg/dL?",
+"half": "A",
+"q": "A man's calcium level is 2.4 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.7,
+"mult": 2.4,
 "pow": 1,
 "golds": [
-6.8,
-6.8136
+9.6
 ],
 "targets": [
 {
-"value": 0.0068,
+"value": 0.0096,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.068,
+"value": 0.096,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.68,
+"value": 0.96,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 68.0,
+"value": 96.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 680.0,
+"value": 960.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 6800.0,
+"value": 9600.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.425,
+"value": 0.6,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.7,
+"value": 2.4,
 "families": [
 "none"
 ]
@@ -12485,65 +11873,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_13",
+"id": "A07_04",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S1",
-"half": "B",
-"q": "An older patient's calcium level is 151 mg/dL. What is this level in mmol/L?",
+"half": "A",
+"q": "A man's calcium level is 6 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 151,
+"mult": 6,
 "pow": -1,
 "golds": [
-37.75,
-37.67465069860279
+1.5
 ],
 "targets": [
 {
-"value": 0.03775,
+"value": 0.0015,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3775,
+"value": 0.015,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.7750000000000004,
+"value": 0.15000000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 377.5,
+"value": 15.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3775.0,
+"value": 150.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 37750.0,
+"value": 1500.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 604.0,
+"value": 24.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 151,
+"value": 6,
 "families": [
 "none"
 ]
@@ -12552,66 +11939,65 @@
 "daily_mg": null
 },
 {
-"id": "A07_14",
+"id": "A07_05",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S2",
-"half": "B",
-"q": "A woman's calcium level rose from 4.4 mmol/L to 5.4 mmol/L. By how many mg/dL did it rise?",
+"half": "A",
+"q": "An adult patient's calcium level rose from 2.1 mmol/L to 2.5 mmol/L. By how many mg/dL did it rise?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 1.0,
+"mult": 0.4,
 "pow": 1,
 "golds": [
-4.0,
-4.008
+1.6
 ],
 "targets": [
 {
-"value": 0.004,
+"value": 0.0016,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.04,
+"value": 0.016,
 "families": [
 "pow10"
+]
+},
+{
+"value": 0.16000000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 16.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 160.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1600.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.1,
+"families": [
+"flip"
 ]
 },
 {
 "value": 0.4,
 "families": [
-"pow10"
-]
-},
-{
-"value": 40.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 400.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4000.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.25,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.0,
-"families": [
 "none"
 ]
 }
@@ -12619,65 +12005,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_15",
+"id": "A07_06",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S0",
-"half": "B",
-"q": "A woman's calcium level is 9 mmol/L. What is this level in mg/dL?",
+"half": "A",
+"q": "An older patient's calcium level is 2.8 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 9,
+"mult": 2.8,
 "pow": 1,
 "golds": [
-36.0,
-36.072
+11.2
 ],
 "targets": [
 {
-"value": 0.036000000000000004,
+"value": 0.0112,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.36,
+"value": 0.11199999999999999,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.6,
+"value": 1.1199999999999999,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 360.0,
+"value": 112.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3600.0,
+"value": 1120.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 36000.0,
+"value": 11200.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.25,
+"value": 0.7,
 "families": [
 "flip"
 ]
 },
 {
-"value": 9,
+"value": 2.8,
 "families": [
 "none"
 ]
@@ -12686,65 +12071,64 @@
 "daily_mg": null
 },
 {
-"id": "A07_16",
+"id": "A07_07",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S1",
-"half": "B",
-"q": "A woman's calcium level is 49 mg/dL. What is this level in mmol/L?",
+"half": "A",
+"q": "An adult patient's calcium level is 13 mg/dL. What is this level in mmol/L?",
 "unit": "mmol/L",
 "dim": "lab",
-"mult": 49,
+"mult": 13,
 "pow": -1,
 "golds": [
-12.25,
-12.225548902195609
+3.25
 ],
 "targets": [
 {
-"value": 0.01225,
+"value": 0.0032500000000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.1225,
+"value": 0.0325,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.225,
+"value": 0.325,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 122.5,
+"value": 32.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1225.0,
+"value": 325.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 12250.0,
+"value": 3250.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 196.0,
+"value": 52.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 49,
+"value": 13,
 "families": [
 "none"
 ]
@@ -12753,19 +12137,84 @@
 "daily_mg": null
 },
 {
-"id": "A07_17",
+"id": "A07_08",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
 "shape": "S2",
-"half": "B",
-"q": "An adult patient's calcium level rose from 3.7 mmol/L to 5.2 mmol/L. By how many mg/dL did it rise?",
+"half": "A",
+"q": "A woman's calcium level rose from 2.6 mmol/L to 3.1 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 0.5,
+"pow": 1,
+"golds": [
+2.0
+],
+"targets": [
+{
+"value": 0.002,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.02,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.2,
+"families": [
+"pow10"
+]
+},
+{
+"value": 20.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 200.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2000.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.125,
+"families": [
+"flip"
+]
+},
+{
+"value": 0.5,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_09",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "A",
+"q": "A man's calcium level is 1.5 mmol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
 "mult": 1.5,
 "pow": 1,
 "golds": [
-6.0,
-6.0120000000000005
+6.0
 ],
 "targets": [
 {
@@ -12820,59 +12269,58 @@
 "daily_mg": null
 },
 {
-"id": "A07_18",
+"id": "A07_10",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
-"shape": "S0",
+"shape": "S1",
 "half": "B",
-"q": "An older patient's calcium level is 13 mmol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
+"q": "A woman's calcium level is 13 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
 "dim": "lab",
 "mult": 13,
-"pow": 1,
+"pow": -1,
 "golds": [
-52.0,
-52.104
+3.25
 ],
 "targets": [
 {
-"value": 0.052000000000000005,
+"value": 0.0032500000000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.52,
+"value": 0.0325,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5.2,
+"value": 0.325,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 520.0,
+"value": 32.5,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 5200.0,
+"value": 325.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 52000.0,
+"value": 3250.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.25,
+"value": 52.0,
 "families": [
 "flip"
 ]
@@ -12887,65 +12335,592 @@
 "daily_mg": null
 },
 {
-"id": "A07_19",
+"id": "A07_11",
 "fact": "calcium:mmol/L>mg/dL",
 "kind": "applied",
-"shape": "S1",
+"shape": "S2",
 "half": "B",
-"q": "An older patient's calcium level is 74 mg/dL. What is this level in mmol/L?",
-"unit": "mmol/L",
+"q": "A patient's calcium level rose from 2.4 mmol/L to 2.7 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
 "dim": "lab",
-"mult": 74,
-"pow": -1,
+"mult": 0.3,
+"pow": 1,
 "golds": [
-18.5,
-18.46307385229541
+1.2
 ],
 "targets": [
 {
-"value": 0.0185,
+"value": 0.0012,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.185,
+"value": 0.012,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.85,
+"value": 0.12,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 185.0,
+"value": 12.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1850.0,
+"value": 120.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 18500.0,
+"value": 1200.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 296.0,
+"value": 0.075,
 "families": [
 "flip"
 ]
 },
 {
-"value": 74,
+"value": 0.3,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_12",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "A woman's calcium level is 2.9 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 2.9,
+"pow": 1,
+"golds": [
+11.6
+],
+"targets": [
+{
+"value": 0.0116,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.11599999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1.16,
+"families": [
+"pow10"
+]
+},
+{
+"value": 116.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1160.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 11600.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.725,
+"families": [
+"flip"
+]
+},
+{
+"value": 2.9,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_13",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "A patient's calcium level is 9 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 9,
+"pow": -1,
+"golds": [
+2.25
+],
+"targets": [
+{
+"value": 0.0022500000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.0225,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.225,
+"families": [
+"pow10"
+]
+},
+{
+"value": 22.5,
+"families": [
+"pow10"
+]
+},
+{
+"value": 225.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2250.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 36.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 9,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_14",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "A man's calcium level rose from 1.8 mmol/L to 2.1 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 0.3,
+"pow": 1,
+"golds": [
+1.2
+],
+"targets": [
+{
+"value": 0.0012,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.012,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.12,
+"families": [
+"pow10"
+]
+},
+{
+"value": 12.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 120.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1200.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.075,
+"families": [
+"flip"
+]
+},
+{
+"value": 0.3,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_15",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "An older patient's calcium level is 2.3 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 2.3,
+"pow": 1,
+"golds": [
+9.2
+],
+"targets": [
+{
+"value": 0.0092,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.092,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.9199999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 92.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 919.9999999999999,
+"families": [
+"pow10"
+]
+},
+{
+"value": 9200.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.575,
+"families": [
+"flip"
+]
+},
+{
+"value": 2.3,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_16",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "A woman's calcium level is 10 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 10,
+"pow": -1,
+"golds": [
+2.5
+],
+"targets": [
+{
+"value": 0.0025,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.025,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.25,
+"families": [
+"pow10"
+]
+},
+{
+"value": 25.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 250.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2500.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 40.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 10,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_17",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "An adult patient's calcium level rose from 2.4 mmol/L to 2.8 mmol/L. By how many mg/dL did it rise?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 0.4,
+"pow": 1,
+"golds": [
+1.6
+],
+"targets": [
+{
+"value": 0.0016,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.016,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.16000000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 16.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 160.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 1600.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.1,
+"families": [
+"flip"
+]
+},
+{
+"value": 0.4,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_18",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "A man's calcium level is 1.6 mmol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 1.6,
+"pow": 1,
+"golds": [
+6.4
+],
+"targets": [
+{
+"value": 0.0064,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.064,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.6400000000000001,
+"families": [
+"pow10"
+]
+},
+{
+"value": 64.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 640.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 6400.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.4,
+"families": [
+"flip"
+]
+},
+{
+"value": 1.6,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A07_19",
+"fact": "calcium:mmol/L>mg/dL",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "An adult patient's calcium level is 9 mg/dL. What is this level in mmol/L?",
+"unit": "mmol/L",
+"dim": "lab",
+"mult": 9,
+"pow": -1,
+"golds": [
+2.25
+],
+"targets": [
+{
+"value": 0.0022500000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.0225,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.225,
+"families": [
+"pow10"
+]
+},
+{
+"value": 22.5,
+"families": [
+"pow10"
+]
+},
+{
+"value": 225.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2250.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 36.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 9,
 "families": [
 "none"
 ]
@@ -13619,59 +13594,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A woman's creatinine level rose from 0.6 mg/dL to 4.2 mg/dL. By how many micromol/L did it rise?",
+"q": "A woman's creatinine level rose from 0.6 mg/dL to 2.4 mg/dL. By how many micromol/L did it rise?",
 "unit": "micromol/L",
 "dim": "lab",
-"mult": 3.6,
+"mult": 1.8,
 "pow": 1,
 "golds": [
-318.24
+159.12
 ],
 "targets": [
 {
-"value": 0.31824,
+"value": 0.15912,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3.1824000000000003,
+"value": 1.5912000000000002,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 31.824,
+"value": 15.912,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3182.4,
+"value": 1591.2,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 31824.0,
+"value": 15912.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 318240.0,
+"value": 159120.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.04072398190045249,
+"value": 0.020361990950226245,
 "families": [
 "flip"
 ]
 },
 {
-"value": 3.6,
+"value": 1.8,
 "families": [
 "none"
 ]
@@ -13817,59 +13792,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "A",
-"q": "A woman's creatinine level rose from 0.6 mg/dL to 1.1 mg/dL. By how many micromol/L did it rise?",
+"q": "A woman's creatinine level rose from 0.6 mg/dL to 2.9 mg/dL. By how many micromol/L did it rise?",
 "unit": "micromol/L",
 "dim": "lab",
-"mult": 0.5,
+"mult": 2.3,
 "pow": 1,
 "golds": [
-44.2
+203.32
 ],
 "targets": [
 {
-"value": 0.0442,
+"value": 0.20332,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.44200000000000006,
+"value": 2.0332,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.420000000000001,
+"value": 20.332,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 442.0,
+"value": 2033.1999999999998,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4420.0,
+"value": 20332.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 44200.0,
+"value": 203320.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.005656108597285068,
+"value": 0.02601809954751131,
 "families": [
 "flip"
 ]
 },
 {
-"value": 0.5,
+"value": 2.3,
 "families": [
 "none"
 ]
@@ -13883,59 +13858,59 @@
 "kind": "applied",
 "shape": "S0",
 "half": "A",
-"q": "An older patient's creatinine level is 2.9 mg/dL. What is this level in micromol/L?",
+"q": "A patient's creatinine level is 4.4 mg/dL. What is this level in micromol/L?",
 "unit": "micromol/L",
 "dim": "lab",
-"mult": 2.9,
+"mult": 4.4,
 "pow": 1,
 "golds": [
-256.36
+388.96000000000004
 ],
 "targets": [
 {
-"value": 0.25636000000000003,
+"value": 0.38896000000000003,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2.5636,
+"value": 3.8896000000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 25.636000000000003,
+"value": 38.89600000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 2563.6000000000004,
+"value": 3889.6000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 25636.0,
+"value": 38896.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 256360.0,
+"value": 388960.00000000006,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.032805429864253395,
+"value": 0.0497737556561086,
 "families": [
 "flip"
 ]
 },
 {
-"value": 2.9,
+"value": 4.4,
 "families": [
 "none"
 ]
@@ -13949,59 +13924,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's creatinine level is 335 micromol/L. What is this level in mg/dL?",
+"q": "A woman's creatinine level is 279 micromol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 335,
+"mult": 279,
 "pow": -1,
 "golds": [
-3.7895927601809953
+3.1561085972850678
 ],
 "targets": [
 {
-"value": 0.0037895927601809955,
+"value": 0.0031561085972850677,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03789592760180995,
+"value": 0.03156108597285068,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.37895927601809953,
+"value": 0.3156108597285068,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 37.89592760180995,
+"value": 31.561085972850677,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 378.95927601809956,
+"value": 315.6108597285068,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3789.5927601809954,
+"value": 3156.108597285068,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 29614.000000000004,
+"value": 24663.600000000002,
 "families": [
 "flip"
 ]
 },
 {
-"value": 335,
+"value": 279,
 "families": [
 "none"
 ]
@@ -14015,59 +13990,59 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A man's creatinine level rose from 1.1 mg/dL to 2.9 mg/dL. By how many micromol/L did it rise?",
+"q": "A man's creatinine level rose from 1.4 mg/dL to 2.1 mg/dL. By how many micromol/L did it rise?",
 "unit": "micromol/L",
 "dim": "lab",
-"mult": 1.8,
+"mult": 0.7,
 "pow": 1,
 "golds": [
-159.12
+61.88
 ],
 "targets": [
 {
-"value": 0.15912,
+"value": 0.061880000000000004,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1.5912000000000002,
+"value": 0.6188,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15.912,
+"value": 6.188000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 1591.2,
+"value": 618.8000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 15912.0,
+"value": 6188.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 159120.0,
+"value": 61880.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.020361990950226245,
+"value": 0.007918552036199095,
 "families": [
 "flip"
 ]
 },
 {
-"value": 1.8,
+"value": 0.7,
 "families": [
 "none"
 ]
@@ -14081,7 +14056,7 @@
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "A patient's creatinine level is 1.2 mg/dL. What is this level in micromol/L?",
+"q": "A man's creatinine level is 1.2 mg/dL. What is this level in micromol/L?",
 "unit": "micromol/L",
 "dim": "lab",
 "mult": 1.2,
@@ -14147,59 +14122,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's creatinine level is 662 micromol/L. What is this level in mg/dL?",
+"q": "A patient's creatinine level is 267 micromol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 662,
+"mult": 267,
 "pow": -1,
 "golds": [
-7.48868778280543
+3.020361990950226
 ],
 "targets": [
 {
-"value": 0.00748868778280543,
+"value": 0.0030203619909502264,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.0748868778280543,
+"value": 0.030203619909502263,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.748868778280543,
+"value": 0.30203619909502266,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 74.8868778280543,
+"value": 30.20361990950226,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 748.868778280543,
+"value": 302.0361990950226,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 7488.68778280543,
+"value": 3020.3619909502263,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 58520.8,
+"value": 23602.800000000003,
 "families": [
 "flip"
 ]
 },
 {
-"value": 662,
+"value": 267,
 "families": [
 "none"
 ]
@@ -14213,7 +14188,205 @@
 "kind": "applied",
 "shape": "S2",
 "half": "B",
-"q": "A woman's creatinine level rose from 1.9 mg/dL to 3.5 mg/dL. By how many micromol/L did it rise?",
+"q": "An older patient's creatinine level rose from 2.6 mg/dL to 4.9 mg/dL. By how many micromol/L did it rise?",
+"unit": "micromol/L",
+"dim": "lab",
+"mult": 2.3,
+"pow": 1,
+"golds": [
+203.32
+],
+"targets": [
+{
+"value": 0.20332,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2.0332,
+"families": [
+"pow10"
+]
+},
+{
+"value": 20.332,
+"families": [
+"pow10"
+]
+},
+{
+"value": 2033.1999999999998,
+"families": [
+"pow10"
+]
+},
+{
+"value": 20332.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 203320.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.02601809954751131,
+"families": [
+"flip"
+]
+},
+{
+"value": 2.3,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A08_15",
+"fact": "creatinine:mg/dL>umol/L",
+"kind": "applied",
+"shape": "S0",
+"half": "B",
+"q": "A woman's creatinine level is 3.4 mg/dL. What is this level in micromol/L?",
+"unit": "micromol/L",
+"dim": "lab",
+"mult": 3.4,
+"pow": 1,
+"golds": [
+300.56
+],
+"targets": [
+{
+"value": 0.30056,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3.0056000000000003,
+"families": [
+"pow10"
+]
+},
+{
+"value": 30.056,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3005.6,
+"families": [
+"pow10"
+]
+},
+{
+"value": 30056.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 300560.0,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.03846153846153846,
+"families": [
+"flip"
+]
+},
+{
+"value": 3.4,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A08_16",
+"fact": "creatinine:mg/dL>umol/L",
+"kind": "applied",
+"shape": "S1",
+"half": "B",
+"q": "An adult patient's creatinine level is 275 micromol/L. What is this level in mg/dL?",
+"unit": "mg/dL",
+"dim": "lab",
+"mult": 275,
+"pow": -1,
+"golds": [
+3.1108597285067874
+],
+"targets": [
+{
+"value": 0.0031108597285067876,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.031108597285067874,
+"families": [
+"pow10"
+]
+},
+{
+"value": 0.31108597285067874,
+"families": [
+"pow10"
+]
+},
+{
+"value": 31.108597285067873,
+"families": [
+"pow10"
+]
+},
+{
+"value": 311.08597285067873,
+"families": [
+"pow10"
+]
+},
+{
+"value": 3110.859728506787,
+"families": [
+"pow10"
+]
+},
+{
+"value": 24310.0,
+"families": [
+"flip"
+]
+},
+{
+"value": 275,
+"families": [
+"none"
+]
+}
+],
+"daily_mg": null
+},
+{
+"id": "A08_17",
+"fact": "creatinine:mg/dL>umol/L",
+"kind": "applied",
+"shape": "S2",
+"half": "B",
+"q": "An adult patient's creatinine level rose from 1.9 mg/dL to 3.5 mg/dL. By how many micromol/L did it rise?",
 "unit": "micromol/L",
 "dim": "lab",
 "mult": 1.6,
@@ -14274,262 +14447,64 @@
 "daily_mg": null
 },
 {
-"id": "A08_15",
-"fact": "creatinine:mg/dL>umol/L",
-"kind": "applied",
-"shape": "S0",
-"half": "B",
-"q": "An adult patient's creatinine level is 5.6 mg/dL. What is this level in micromol/L?",
-"unit": "micromol/L",
-"dim": "lab",
-"mult": 5.6,
-"pow": 1,
-"golds": [
-495.04
-],
-"targets": [
-{
-"value": 0.49504000000000004,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4.9504,
-"families": [
-"pow10"
-]
-},
-{
-"value": 49.504000000000005,
-"families": [
-"pow10"
-]
-},
-{
-"value": 4950.400000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 49504.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 495040.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.06334841628959276,
-"families": [
-"flip"
-]
-},
-{
-"value": 5.6,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A08_16",
-"fact": "creatinine:mg/dL>umol/L",
-"kind": "applied",
-"shape": "S1",
-"half": "B",
-"q": "An adult patient's creatinine level is 506 micromol/L. What is this level in mg/dL?",
-"unit": "mg/dL",
-"dim": "lab",
-"mult": 506,
-"pow": -1,
-"golds": [
-5.723981900452489
-],
-"targets": [
-{
-"value": 0.005723981900452489,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.05723981900452489,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.572398190045249,
-"families": [
-"pow10"
-]
-},
-{
-"value": 57.23981900452489,
-"families": [
-"pow10"
-]
-},
-{
-"value": 572.3981900452488,
-"families": [
-"pow10"
-]
-},
-{
-"value": 5723.981900452489,
-"families": [
-"pow10"
-]
-},
-{
-"value": 44730.4,
-"families": [
-"flip"
-]
-},
-{
-"value": 506,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
-"id": "A08_17",
-"fact": "creatinine:mg/dL>umol/L",
-"kind": "applied",
-"shape": "S2",
-"half": "B",
-"q": "A woman's creatinine level rose from 2.3 mg/dL to 3.3 mg/dL. By how many micromol/L did it rise?",
-"unit": "micromol/L",
-"dim": "lab",
-"mult": 1.0,
-"pow": 1,
-"golds": [
-88.4
-],
-"targets": [
-{
-"value": 0.0884,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.8840000000000001,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8.840000000000002,
-"families": [
-"pow10"
-]
-},
-{
-"value": 884.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 8840.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 88400.0,
-"families": [
-"pow10"
-]
-},
-{
-"value": 0.011312217194570135,
-"families": [
-"flip"
-]
-},
-{
-"value": 1.0,
-"families": [
-"none"
-]
-}
-],
-"daily_mg": null
-},
-{
 "id": "A08_18",
 "fact": "creatinine:mg/dL>umol/L",
 "kind": "applied",
 "shape": "S0",
 "half": "B",
-"q": "An adult patient's creatinine level is 5.2 mg/dL. What is this level in micromol/L?",
+"q": "An older patient's creatinine level is 1.4 mg/dL. What is this level in micromol/L?",
 "unit": "micromol/L",
 "dim": "lab",
-"mult": 5.2,
+"mult": 1.4,
 "pow": 1,
 "golds": [
-459.68000000000006
+123.76
 ],
 "targets": [
 {
-"value": 0.4596800000000001,
+"value": 0.12376000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4.596800000000001,
+"value": 1.2376,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 45.96800000000001,
+"value": 12.376000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 4596.800000000001,
+"value": 1237.6000000000001,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 45968.00000000001,
+"value": 12376.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 459680.00000000006,
+"value": 123760.0,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.058823529411764705,
+"value": 0.01583710407239819,
 "families": [
 "flip"
 ]
 },
 {
-"value": 5.2,
+"value": 1.4,
 "families": [
 "none"
 ]
@@ -14543,59 +14518,59 @@
 "kind": "applied",
 "shape": "S1",
 "half": "B",
-"q": "An adult patient's creatinine level is 320 micromol/L. What is this level in mg/dL?",
+"q": "An adult patient's creatinine level is 800 micromol/L. What is this level in mg/dL?",
 "unit": "mg/dL",
 "dim": "lab",
-"mult": 320,
+"mult": 800,
 "pow": -1,
 "golds": [
-3.6199095022624435
+9.049773755656108
 ],
 "targets": [
 {
-"value": 0.0036199095022624436,
+"value": 0.00904977375565611,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.03619909502262444,
+"value": 0.09049773755656108,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 0.3619909502262444,
+"value": 0.9049773755656109,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 36.199095022624434,
+"value": 90.49773755656108,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 361.99095022624437,
+"value": 904.9773755656108,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 3619.9095022624433,
+"value": 9049.773755656108,
 "families": [
 "pow10"
 ]
 },
 {
-"value": 28288.0,
+"value": 70720.0,
 "families": [
 "flip"
 ]
 },
 {
-"value": 320,
+"value": 800,
 "families": [
 "none"
 ]
@@ -20061,7 +20036,7 @@
 ]
 },
 {
-"value": 39.166666666666664,
+"value": 47.0,
 "families": [
 "stale"
 ]
@@ -20347,12 +20322,6 @@
 "families": [
 "none"
 ]
-},
-{
-"value": 1200,
-"families": [
-"stale"
-]
 }
 ],
 "daily_mg": 100
@@ -20418,12 +20387,6 @@
 "value": 120,
 "families": [
 "none"
-]
-},
-{
-"value": 1440,
-"families": [
-"stale"
 ]
 }
 ],
@@ -20493,7 +20456,7 @@
 ]
 },
 {
-"value": 23.5,
+"value": 29.375,
 "families": [
 "stale"
 ]
@@ -20778,12 +20741,6 @@
 "value": 120,
 "families": [
 "none"
-]
-},
-{
-"value": 1440,
-"families": [
-"stale"
 ]
 }
 ],
@@ -21139,12 +21096,6 @@
 "families": [
 "none"
 ]
-},
-{
-"value": 31.333333333333332,
-"families": [
-"stale"
-]
 }
 ],
 "daily_mg": 80
@@ -21282,12 +21233,6 @@
 "value": 120,
 "families": [
 "none"
-]
-},
-{
-"value": 1440,
-"families": [
-"stale"
 ]
 }
 ],

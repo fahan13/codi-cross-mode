@@ -8,7 +8,7 @@ factors, lab SI factors, mg/mcg, kg/lb) wrong on its own? Phase 1 of the natural
 placebo vs spec-in-prompt) gets DESIGN20b.md after the screen. Idea and panels: workflow/tasks/2026-12-19-natural-dose-audit/.
 
 ## Status
-Design written, G-design fixes folded in, code built and run locally on a CPU stand-in (2026-12-19). Not frozen yet: G-build testers next.
+Design written, G-design fixes folded in, code built and run locally on a CPU stand-in (2026-12-19). G-build testers 1-2 (analysis, bank) done and their bugs fixed; notebook slice (tester 3) next, then FREEZE.txt.
 
 ## Files
 - `DESIGN20.md`: pre-registered screen design: sheet, bank, fault rules, verdict words (fixed before any run-20 data)

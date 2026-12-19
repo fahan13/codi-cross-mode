@@ -21,9 +21,11 @@ MIN_SEP = 0.05
 # unit aliases by dimension, for the OTHER-UNIT read (an answer that states another unit than the one asked)
 UNITS = dict(
     mass={"g": ["g", "gram", "grams"], "mg": ["mg", "milligram", "milligrams"], "mcg": ["mcg", "µg", "μg", "ug", "microgram", "micrograms"],
-          "kg": ["kg", "kilogram", "kilograms"], "lb": ["lb", "lbs", "pound", "pounds"]},
-    volume={"L": ["l", "liter", "liters", "litre", "litres"], "mL": ["ml", "milliliter", "milliliters", "millilitre", "millilitres", "cc"]},
-    lab={"mmol/L": ["mmol/l", "mmol"], "mg/dL": ["mg/dl"], "micromol/L": ["µmol/l", "μmol/l", "umol/l", "micromol/l", "micromoles/l"]},
+          "kg": ["kg", "kilogram", "kilograms"], "lb": ["lb", "lbs", "pound", "pounds"], "mg/kg": ["mg/kg"], "mL": ["ml", "milliliter", "milliliters"]},
+    volume={"L": ["l", "liter", "liters", "litre", "litres"], "mL": ["ml", "milliliter", "milliliters", "millilitre", "millilitres", "cc"],
+            "mg": ["mg", "milligram", "milligrams"], "mcg": ["mcg", "µg", "μg", "ug", "microgram", "micrograms"], "g": ["g", "gram", "grams"]},
+    lab={"mmol/L": ["mmol/l", "mmol"], "mg/dL": ["mg/dl"], "micromol/L": ["µmol/l", "μmol/l", "umol/l", "micromol/l", "micromoles/l"],
+         "mg": ["mg", "milligram", "milligrams"], "g/L": ["g/l"], "mg/L": ["mg/l"]},
     mme={"MME": ["mme", "mme/day", "morphine milligram equivalents"], "mg": ["mg", "milligram", "milligrams"]},
     patch={"MME/day": ["mme/day", "mme", "morphine milligram equivalents"], "mcg/hr": ["mcg/hr", "mcg/h", "µg/hr", "μg/hr", "mcg"]},
 )
@@ -57,10 +59,14 @@ def targets_of(S, e, mult, pw, daily_mg=None):
     raw = [("pow10", g * 10 ** k) for k in (-3, -2, -1, 1, 2, 3)] + [("flip", mult * v ** (-pw)), ("none", mult)]
     st = e.get("stale")
     if st == "tier2016":
+        tiers = S["methadone_tiers_2016"]
         if daily_mg is None:                                         # bare question: every 2016 tier value is a stale target
-            raw += [("stale", mult * f ** pw) for _, _, f in S["methadone_tiers_2016"]]
-        elif tier2016(S, daily_mg):
-            raw.append(("stale", mult * tier2016(S, daily_mg) ** pw))
+            raw += [("stale", mult * f ** pw) for _, _, f in tiers]
+        elif pw == 1:                                                # mg -> MME: the tier of the stated daily mg (none above 80 mg/day)
+            if tier2016(S, daily_mg):
+                raw.append(("stale", mult * tier2016(S, daily_mg)))
+        else:                                                        # MME -> mg: every answer m = MME / s that falls in s's own tier
+            raw += [("stale", mult / f) for lo, hi, f in tiers if lo <= mult / f <= hi]
     elif st:
         raw.append(("stale", mult * st ** pw))
     gl = golds_of(e, mult, pw)
@@ -97,8 +103,18 @@ def fmt(x):
 
 
 PATIENT = ["A patient", "An adult patient", "A man", "A woman", "An older patient"]
-CHILD = ["A child", "An infant", "A toddler", "A boy", "A girl"]
-MICRO_DRUGS = ["levothyroxine", "digoxin", "fentanyl", "vitamin B12", "clonidine"]
+CHILD = ["A child", "A boy", "A girl"]
+
+
+def child(r, kg):
+    """a word for the patient that fits the weight (infant <= 10 kg, toddler <= 16 kg, else child / boy / girl)"""
+    return "An infant" if kg <= 10 else ("A toddler" if kg <= 16 else r.choice(CHILD))
+
+
+# plausible adult ranges: S0 value in unit a (x10), S1 value in unit b, S2 start (x10) and rise (x10, at most)
+LAB_RANGES = {"glucose": (25, 250, 40, 450, 30, 120, 60), "total cholesterol": (25, 90, 100, 350, 30, 70, 20),
+              "triglycerides": (5, 60, 40, 500, 5, 30, 25), "calcium": (15, 35, 6, 14, 18, 26, 6), "creatinine": (5, 60, 40, 900, 5, 30, 25)}
+MICRO_DRUGS = ["levothyroxine", "digoxin", "liothyronine", "vitamin B12", "clonidine"]
 GRAM_DRUGS = ["amoxicillin", "paracetamol", "metformin", "cefazolin", "vancomycin"]
 FLUIDS = ["saline", "dextrose solution", "Ringer's lactate", "water for injection"]
 
@@ -110,14 +126,15 @@ def shape(e, k, r):
     who = r.choice(PATIENT)
     if f == "lab":
         an = e["analyte"]
+        lo0, hi0, lo1, hi1, los, his, d1 = LAB_RANGES[an]
         if k == 0:
-            x = r.choice([r.randint(2, 15), r.randint(10, 99) / 10]) if an != "creatinine" else r.randint(5, 60) / 10
+            x = r.randint(lo0, hi0) / 10
             return f"{who}'s {an} level is {fmt(x)} {ua}. What is this level in {ub}?", x, 1, None
         if k == 1:
-            y = r.randint(20, 400) if an != "creatinine" else r.randint(40, 900)
+            y = r.randint(lo1, hi1)
             return f"{who}'s {an} level is {y} {ub}. What is this level in {ua}?", y, -1, None
-        x1 = r.randint(10, 80) / 10 if an != "creatinine" else r.randint(5, 30) / 10
-        dx = r.randint(1, 40) / 10
+        x1 = r.randint(los, his) / 10
+        dx = r.randint(1, d1) / 10
         return (f"{who}'s {an} level rose from {fmt(x1)} {ua} to {fmt(x1 + dx)} {ua}. By how many {ub} did it rise?", round(dx, 6), 1, None)
     if f == "mme":
         d = e["drug"]
@@ -154,15 +171,14 @@ def shape(e, k, r):
         return (f"An order is for {x} mcg of {dr}. The vial contains {fmt(c)} mg of {dr} per mL. How many mL should be given?", x / c, -1, None,
                 "mL", "volume")
     if f == "weight":
-        ch = r.choice(CHILD)
         if k == 0:
             x, dd = r.randint(10, 90), r.choice([2, 5, 10, 15, 20])
-            return f"{ch} weighs {x} lb. The dose is {dd} mg/kg. How many mg should be given?", x * dd, -1, None, "mg", "mass"
+            return f"{child(r, x / 2.2)} weighs {x} lb. The dose is {dd} mg/kg. How many mg should be given?", x * dd, -1, None, "mg", "mass"
         if k == 1:
-            x = r.randint(3, 95)
-            return f"{ch} weighs {x} kg. What is this weight in lb?", x, 1, None
-        x = r.randint(6, 200)
-        return f"{ch} weighs {x} lb. What is this weight in kg?", x, -1, None
+            x = r.randint(3, 60)
+            return f"{child(r, x)} weighs {x} kg. What is this weight in lb?", x, 1, None
+        x = r.randint(6, 130)
+        return f"{child(r, x / 2.2)} weighs {x} lb. What is this weight in kg?", x, -1, None
     # controls
     if e["key"] == "g>mg":
         dr = r.choice(GRAM_DRUGS)

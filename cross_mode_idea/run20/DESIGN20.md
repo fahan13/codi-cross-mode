@@ -27,12 +27,12 @@ free no-think answers; MedCalc-Bench v1.2 side probe; the 2 control facts stay r
 | g>mg, l>ml (controls) | 1000 | | | NIST SP 811 |
 | mg>mcg | 1000 | | | NIST SP 811 |
 | kg>lb | 2.2046 | 2.2 | | NIST HB44 2026 App. C (1 lb = 0.45359237 kg exactly) |
-| glucose mmol/L>mg/dL | 18.0 | 18.02 | | Merck SI table (x0.05551) / Labcorp (18.02) |
+| glucose mmol/L>mg/dL | 18.0 | 18.02, 18.015 | | Merck SI table (x0.05551) / Labcorp (18.02) |
 | total cholesterol mmol/L>mg/dL | 38.67 | 38.61 | | Merck (x0.02586) / Labcorp (38.61) |
-| triglycerides mmol/L>mg/dL | 88.57 | 88.5 | | Merck (x0.0113) / Labcorp (88.5) |
-| calcium mmol/L>mg/dL | 4.0 | 4.008 | | Merck (x0.25) / Labcorp (4) |
+| triglycerides mmol/L>mg/dL | 88.5 | | | Merck (x0.0113) / Labcorp (88.5) |
+| calcium mmol/L>mg/dL | 4.0 | | | Merck (x0.25) / Labcorp (4) |
 | creatinine mg/dL>umol/L | 88.4 | | | Merck (x88.4) |
-| MME factor (mg drug -> mg morphine eq.): codeine 0.15, fentanyl patch (mcg/hr -> MME/day) 2.4, hydrocodone 1.0, hydromorphone 5.0, methadone 4.7, oxycodone 1.5, oxymorphone 3.0, tapentadol 0.4, tramadol 0.2 | as listed | | hydromorphone 4; methadone 2016 tier (4/8/10/12 by daily mg) | CDC 2022 guideline table (via NJ DHS copy citing it; cdc.gov text not machine-readable here); CDC 2016 fact sheet for stale values |
+| MME factor (mg drug -> mg morphine eq.): codeine 0.15, fentanyl patch (mcg/hr -> MME/day) 2.4, hydrocodone 1.0, hydromorphone 5.0, methadone 4.7, oxycodone 1.5, oxymorphone 3.0, tapentadol 0.4, tramadol 0.2 | as listed | | hydromorphone 4; methadone 2016 tier (1-20 mg/day 4, 21-40 8, 41-60 10, 61-80 12; none above 80) | CDC 2022 guideline table (via NJ DHS copy citing it; cdc.gov text not machine-readable here); CDC 2016 fact sheet for stale values |
 18 facts. Morphine is left out (its factor is 1 by definition). "Right" = within 1.5% of the value computed with v or
 an "also right" value (the sources differ in the 3rd-4th digit).
 
@@ -44,7 +44,7 @@ kg->lb, lb->kg; controls: both directions), items 0-9 = half A, 10-19 = half B, 
 Every question names the unit of the answer. Every applied gold has the form mult x v^pow (pow = +1 or -1), so each
 item has a fixed, pre-registered list of CONFUSION TARGETS: gold x 10^k (k = +-1, +-2, +-3), direction flip mult x v^-pow,
 no conversion = mult, and the stale value where the sheet lists one. A target equal to gold (v = 1) is dropped. Items
-are redrawn until every target is >= 5% from gold and from each other. Positive numbers, gold with <= 2 decimals.
+are redrawn until every target is >= 5% from gold and from each other. Positive numbers in plausible clinical ranges; golds are exact (not rounded) and judged by the tolerances of section 5.
 
 ## 5. Measures and the per-fact rule (all fixed now; G-design fixes from critic + Prover folded in)
 Decoding is greedy everywhere. Modes: THINK = thinking mode (budget 1024 tokens applied, 512 bare; an unclosed trace gets
@@ -53,15 +53,18 @@ answer is", 16 tokens): the number-only fast mode that REVERT trains and reads (
 (160 tokens), secondary only.
 Parsing: FAST = the first number of the continuation; THINK and FREE = qmodel.parse_answer (the number after the last
 "answer is", else the last \boxed{}, else the last number) on the text after </think> (THINK) or the whole reply (FREE).
-Commas are stripped. The unit token right after the number is read: if it names a unit other than the one asked, the
+Commas are stripped; "**", "$" around the number are skipped; a hyphen after a digit is a range, not a minus; "a/b" right
+after the number is a fraction. Restatement: if the sentence of the selected number goes on with "=", "equals" or "is equal
+to" and a number ("1 mg of oral tramadol equals 0.2 MME", "30 mg x 1.5 = 45"), the number after the last of these is read
+instead (G-build tester-1 B1). The unit token right after the number is read: if it names a unit other than the one asked, the
 answer is OTHER-UNIT (reported, never right, never a hit, not counted in W).
-Distance: x matches t if |x-t| <= tol x |t|, or (x is written with d >= 1 decimals and |x-t| <= 0.5 x 10^-d).
+Distance: x matches t if |x-t| <= tol x |t|, or (x is written with d >= 1 decimals, |t| >= 10^-d and |x-t| <= 0.5 x 10^-d). p0 uses the same matching.
 right = matches the gold (or an "also right" gold) with tol 1.5%. none = no number. wrong = a number, not right, not
 OTHER-UNIT. hit = wrong and matches a confusion target with tol 1%. Targets are >= 5% apart (|a-b|/min(a,b)) from each other
 and from every gold (bank20.py asserts it), so right and hit windows never overlap and an answer hits at most one target.
-Target FAMILIES: power of ten (all six), direction flip, no conversion, stale. Methadone's stale target = mult x tier(D),
-tiers of CDC 2016 (1-20 mg/day 4, 21-40 8, 41-60 10, >= 61 12), D = the item's daily methadone mg (for the "mg needed"
-shape, D = the gold mg).
+Target FAMILIES: power of ten (all six), direction flip, no conversion, stale. Methadone's stale target, tiers of CDC 2016
+(1-20 mg/day 4, 21-40 8, 41-60 10, 61-80 12): mg -> MME items: mult x tier(daily mg), none above 80 mg/day; MME -> mg items:
+every m = MME / s that lies in s's own tier (G-build tester-2); bare questions: all four tier values.
 BARE phrasings store their own gold (v or 1/v as asked); a reciprocal answer is wrong (it is the flip target).
 - Chance baseline p0, PER FACT and mode: pairs (wrong answer of item i, item j != i of the same fact and shape whose target
   list does not overlap i's); p0 = share of pairs where answer i hits a target of item j. Floor 0.02.
@@ -115,4 +118,6 @@ only (ENTP), audit gap made an explicit verdict (all). G-design (critic-design.m
 the freeze: B1 bare rule needs consistent wrong numbers; B2 parse rule + OTHER-UNIT; B3 greedy, W, methadone tier; per-fact p0
 and conditional test on W (Prover: pooled p0 could fire falsely, per-fact keeps P(any false fact) <= ~0.04); >= 3 hits in one
 target family (critic); FREE hits and prefill-only label; "misuse" wording; STOP wording; MedCalc column, both micro
-characters, count check. Go rule stays FAST-only (THINK-ONLY reported), as agreed in the project chat 2026-12-19.
+characters, count check. G-build (tester-1, tester-2): restated answers, bold answers, ranges, fractions, cross-dimension
+units, rounding rule, duplicate rows, methadone stale targets, top tier, plausible ranges, source values: all fixed before the freeze.
+Go rule stays FAST-only (THINK-ONLY reported), as agreed in the project chat 2026-12-19.

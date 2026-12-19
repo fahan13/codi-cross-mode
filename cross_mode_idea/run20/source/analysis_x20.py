@@ -11,10 +11,11 @@ import bank20 as BK
 
 TOL_RIGHT, TOL_HIT, P0_FLOOR, ALPHA = 0.015, 0.01, 0.02, 0.05
 N_FACTS = 18
-NUM = r"-?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?"
+NUM = r"(?:(?<![\w.])-)?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?"            # a hyphen after a digit is a range, not a minus
 NUM_RE = re.compile(NUM)
-ANS_RE = re.compile(r"answer\s+is[:\s]*\$?\s*(" + NUM + ")", re.I)
+ANS_RE = re.compile(r"answer\s+is[:\s]*[\*\$\s]*(" + NUM + ")", re.I)
 BOX_RE = re.compile(r"\\boxed\{\s*\$?(" + NUM + ")")
+RESTATE_RE = re.compile(r"(?:=|\bequals\b|\bis equal to\b)[\s\*\$]*(" + NUM + ")", re.I)
 
 
 # ============================================================================ parsing
@@ -33,10 +34,25 @@ def _dec(s):
 def _read(text, start, end, s):
     """value, decimals and the text after the number (a/b right after it is read as a fraction)"""
     v, d, rest = _val(s), _dec(s), text[end:]
-    m = re.match(r"\s*/\s*(\d+(?:\.\d+)?)(?![\d.]*\s*[a-zA-Zµμ])", rest)
+    m = re.match(r"\s*/\s*(\d+(?:\.\d+)?)", rest)
     if v is not None and m and float(m.group(1)) != 0:
         v, d, rest = v / float(m.group(1)), 4, rest[m.end():]
     return v, d, rest
+
+
+def _restate(text, m):
+    """a selected number that is restated in the same sentence ('1 mg of oral tramadol equals 0.2 MME', '30 mg x 1.5 = 45'): read the
+    number after the last '=' / 'equals' / 'is equal to' of that sentence instead"""
+    end = len(text)
+    for sep in (". ", ".\n", "\n"):
+        k = text.find(sep, m.end())
+        if k != -1:
+            end = min(end, k)
+    rs = list(RESTATE_RE.finditer(text, m.end(), end))
+    if rs:
+        r = rs[-1]
+        return _read(text, r.start(1), r.end(1), r.group(1))
+    return _read(text, m.start(1) if m.re.groups else m.start(), m.end(1) if m.re.groups else m.end(), m.group(1) if m.re.groups else m.group(0))
 
 
 def parse(text, mode):
@@ -47,12 +63,11 @@ def parse(text, mode):
     if mode == "FAST":
         t = text[len("The answer is"):] if text.startswith("The answer is") else text
         m = NUM_RE.search(t)
-        return _read(t, m.start(), m.end(), m.group(0)) if m else None
+        return _restate(t, m) if m else None
     for rx in (ANS_RE, BOX_RE):
         ms = list(rx.finditer(text))
         if ms:
-            m = ms[-1]
-            return _read(text, m.start(1), m.end(1), m.group(1))
+            return _restate(text, ms[-1])
     ms = list(NUM_RE.finditer(text))
     if not ms:
         return None
@@ -69,13 +84,14 @@ def stated_unit(rest, dim):
             if r.startswith(a) and (len(r) == len(a) or not r[len(a)].isalpha()):
                 if best is None or len(a) > best[1]:
                     best = (key, len(a))
-    if best and dim == "mme" and best[0] == "mg" and re.search(r"morphine|equivalent|mme", r[:40]):
-        return "MME"                                         # "45 mg morphine equivalents" names the asked unit
+    if best and dim == "mme" and best[0] == "mg" and re.match(r"\s*(?:\(?\s*mme\b|(?:of\s+)?(?:oral\s+)?morphine\s+(?:milligram\s+)?equivalent)", r[best[1]:]):
+        return "MME"                                         # "45 mg morphine equivalents" / "45 mg MME" names the asked unit
     return best[0] if best else None
 
 
 def match(x, t, tol, d):
-    return abs(x - t) <= tol * abs(t) or (d >= 1 and abs(x - t) <= 0.5 * 10 ** (-d))
+    """within tol, or equal to t rounded to the answer's own d >= 1 decimals (only when t is at least one unit of that last place)"""
+    return abs(x - t) <= tol * abs(t) or (d >= 1 and abs(t) >= 10 ** (-d) and abs(x - t) <= 0.5 * 10 ** (-d))
 
 
 def classify(item, text, mode):
@@ -86,13 +102,13 @@ def classify(item, text, mode):
     v, d, rest = p
     u = stated_unit(rest, item["dim"])
     if u is not None and u != item["unit"]:
-        return dict(cls="other_unit", value=v, unit=u, target=None, families=[])
+        return dict(cls="other_unit", value=v, unit=u, target=None, families=[], dec=d)
     if any(match(v, g, TOL_RIGHT, d) for g in item["golds"]):
-        return dict(cls="right", value=v, target=None, families=[])
+        return dict(cls="right", value=v, target=None, families=[], dec=d)
     for k, t in enumerate(item["targets"]):
         if match(v, t["value"], TOL_HIT, d):
-            return dict(cls="hit", value=v, target=k, families=t["families"])
-    return dict(cls="wrong", value=v, target=None, families=[])
+            return dict(cls="hit", value=v, target=k, families=t["families"], dec=d)
+    return dict(cls="wrong", value=v, target=None, families=[], dec=d)
 
 
 def is_wrong(c):
@@ -121,7 +137,7 @@ def p0_fact(A, C):
             if any(match(a["value"], b["value"], TOL_HIT, 0) for a in i["targets"] for b in j["targets"]):
                 continue
             pairs += 1
-            hit += any(match(ci["value"], t["value"], TOL_HIT, 0) for t in j["targets"])
+            hit += any(match(ci["value"], t["value"], TOL_HIT, ci.get("dec", 0)) for t in j["targets"])
     raw = hit / pairs if pairs else None
     return max(P0_FLOOR, raw or 0.0), raw, pairs
 
@@ -158,7 +174,12 @@ def analyse(S, items, rows, mc):
     facts = [e["key"] for e in S["entries"]]
     byid = {d["id"]: d for d in items + mc}
     C = {m: {} for m in ("FAST", "FREE", "THINK")}
-    for r in rows:
+    seen, conflicts = {}, 0
+    for r in rows:                                           # the same row twice (e.g. a resumed run with another worker count): identical
+        key = (r["id"], r["mode"])                           # copies are fine; differing copies keep the first and are counted
+        if key in seen:
+            conflicts += seen[key] != r.get("text"); continue
+        seen[key] = r.get("text")
         if r["id"] in byid and byid[r["id"]]["kind"] != "medcalc":
             C[r["mode"]][r["id"]] = classify(byid[r["id"]], r.get("text"), r["mode"])
     missing = {m: [d["id"] for d in items if d["id"] not in C[m]] for m in C}
@@ -190,7 +211,9 @@ def analyse(S, items, rows, mc):
         verdict = "STOP"
     acc = {m: sum(c["cls"] == "right" for k, c in C[m].items() if byid[k]["kind"] == "applied") / max(1, sum(byid[k]["kind"] == "applied" for k in C[m]))
            for m in C}
-    return dict(facts=F, fast_faulty=ff, n_bare_kind=nb, verdict=verdict, incomplete=incomplete, missing={m: len(v) for m, v in missing.items()},
+    if conflicts:
+        verdict = f"NOT ASSESSABLE ({conflicts} rows read twice with different text)"
+    return dict(facts=F, fast_faulty=ff, conflicts=conflicts, n_bare_kind=nb, verdict=verdict, incomplete=incomplete, missing={m: len(v) for m, v in missing.items()},
                 applied_acc=acc, think_only=[e for e in facts if F[e].get("think_only")], classes=C)
 
 

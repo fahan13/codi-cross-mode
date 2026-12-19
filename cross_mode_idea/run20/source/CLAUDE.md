@@ -19,7 +19,9 @@ Built 2026-12-19; local CPU stand-in run passes end to end; G-build tester swarm
 - `build_nb20.py`: assembles ../screen20_runner.ipynb (pin cell copied from run 10b's completion notebook)
 - `drive20.py`: local CPU test: runs the notebook's own cells with a tiny stand-in model and a made-up MedCalc CSV (smoke or full)
 - `make_tiny20.py`: tiny random Qwen3-layout model + home-made tokenizer for drive20.py (from run11 make_tiny.py)
+- `test_g_build_bank.py`: G-build tester-2 check of sheet + bank from own code (golds from question text, units, targets, separation, hash, wording); its FAIL lines were the reported findings (7 left after the fixes are its old expectations: new methadone stale rule, 18.015 from Merck)
 - `test_analysis20.py`: made-up cases with known answers for the parser, classes, rules and verdict (31 checks)
+- `test_g_build_analysis.py`: G-build tester-1's own cases (57 checks, prints PASS/FAIL; 12 FAIL on the first build, 3 left after the fixes, all intended design choices (restated answers are read, rounding rule tightened); see workflow/tasks/2026-12-19-natural-dose-audit/tester-1.md)
 
 ## Rules
 - Files listed in screen20.FROZEN (sheet20.json, bank20.py, screen20.py, analysis_x20.py, qmodel.py) never change after FREEZE.txt.
