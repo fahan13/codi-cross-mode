@@ -5,6 +5,10 @@ Asked by Fahan while run 19 runs. Not report prose: numbers, tables and items on
 
 ## 0. Update after run 19 (2026-12-19, evening): G3b PASS
 
+> **Correction (2026-12-19, council rating, `rating_2026-12-19.md`):** the score below (70-72) and the odds (70-75%) are
+> withdrawn. Run 19 is a PASS on templated shapes only (natural 0 assessed, report_x19.txt:70), which the audit priced at
+> 64-66; the six-member council gives **66/100**, shortlist odds ~60% (guess). Section 3's table is the older 12-19 morning view.
+
 Source: run19/report_x19.txt (PR 3; recheck from raw files matches).
 - Pre-registered **PASS**: 3/4 drawn facts testable (yard>foot did not plant on 2 seeds), pooled F_sh 1.00 [0.99, 1.00],
   recovery 1.44 [0.81, 1.84], fast accuracy drop <= 0.4 pts. Routes picked as predicted 6/6 (F self-repair, B two-step).
