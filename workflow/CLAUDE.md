@@ -7,7 +7,8 @@ How work is done in this repo: roles, the task loop, playbooks for runs / fixes 
 and the rules for folder context files. The agent definitions themselves live in `.claude/agents/`.
 
 ## Status
-Set up 2026-12-19 and tried once end to end (tester + council Skeptic dry run found real problems, fixed the same day).
+Set up 2026-12-19 and tried once end to end (tester + council Skeptic dry run found real problems, fixed the same day);
+agents now confirmed to load by name (tester smoke test).
 Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
 
 ## Files

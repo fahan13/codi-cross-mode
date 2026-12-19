@@ -54,11 +54,9 @@ Runs: actions/runs/50450299808, 50450314326, 50451079485, 50451082888.
   without a dot are not stale-checked; minor). Report: critic-1.md.
 
 ## Not verified here (say so, do not assume)
-- Loading the agents BY NAME (`Agent: tester`) in a session that starts inside the repo. This session started outside
-  the repo, so `.claude/agents/` was not loaded (error "Agent type 'tester' not found"), and the headless `claude` CLI
-  is not signed in inside the cloud container. The dry run therefore fed each agent file's prompt to a general-purpose
-  worker. The files follow the documented frontmatter (name, description, tools, model, color). First check in the next
-  session started in the repo: ask it to list its agents.
+- (Closed 2026-12-19 05:57Z) Agents load BY NAME: after the repo's `.claude/agents/` was picked up, `Agent: tester`
+  started the repo's tester (smoke test: it ran check_context.py -> OK, and sha256 of run18/run19 revert.py, both
+  88d59196..., re-checked by the supervisor). Its tool list was Read, Bash, Write: no Edit, as its `tools:` line asks.
 - Claude Code running the SessionStart / PreToolUse hooks: the scripts were tested directly; Claude Code runs project
   hooks only in a trusted folder (the CLI printed "This folder is not trusted, so these settings ... are ignored").
   The git hook and CI do not depend on this.
