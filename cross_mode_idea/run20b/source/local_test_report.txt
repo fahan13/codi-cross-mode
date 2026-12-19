@@ -1,0 +1,15 @@
+Run 20b local tests (cloud CPU, 2026-12-19), before the freeze. Python /tmp/venv20 (torch CPU, transformers 4.52.4, peft 0.15.2, pandas, pyarrow).
+1. check20b.py unit(): decimal steps, inverse factors, brackets, \frac/\dfrac, units between numbers, 'times', glued '70x2.2046', LaTeX
+   thousands, chained '=', whole numbers no longer standing for decimal factors (tester-20b B1/B2 cases)  -> UNIT check20b ok
+2. test_20b.py: made-up screen raw rows (4 fast-faulty facts, methadone two-step) -> prepare: verdict GO, routes right, items held out
+   by number tuple and text, fact detection agrees on every item, verify ok; a STOP screen exits 3; a summary that disagrees with the
+   raw rows stops. Made-up results: REPAIR WORKS for a fixing tool; REPAIR FAILS for PLAC rows as TOOL, garbage answers, a tool
+   that only moves answers off the target; NOT TESTABLE when the placebo shows no fault; readings flip as designed -> TEST20B ALL OK
+3. test_jobs20b.py: every job with a fake model of known answers: TOOL = checked labels minus NOT FIXED facts, UNF = every parsed
+   label, PLAC = own fast answers, step-1 examples (3 fast, 3 thinking + 3 replay), second round and NOT FIXED path -> OK
+4. drive20b.py (the notebook's own cells, tiny random Qwen3-layout model, made-up screen attached, made-up GSM8K parquet):
+   SMOKE with one worker and with two workers on the shared queue: all 6 jobs, analysis, zip (no .pt inside) -> DRIVE20B DONE;
+   resume: TOOL/UNF removed from an attached earlier version -> only those two re-run.
+5. recheck20b.py (tester-20b's own code) matches summary_x20b.json on made-up results (design per-seed floor lines included).
+Not run here: the real model (Hugging Face blocked in the container), GPU memory at THINK_BATCH 16 (OOM halving is in place), real
+Qwen traces through the checker (how often each rule fires is unmeasured until LAB jobs run; it is reported).
