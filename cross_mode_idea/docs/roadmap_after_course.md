@@ -47,6 +47,11 @@ the 100-point scale (not additive).
   accuracy (planting recipe / LoRA cost) and report damage against the untouched model. ~0-2 GPU-h (saved files first).
 - Gate G17 has little power (1/5 fixed models passed in run 19): re-define or drop the gate claim.
 
+## Additions from the audit-tool scope (2026-12-19, audit_tool_scope_2026-12-19.md)
+- Pre-step-2 trace check on pool questions (recite-but-not-use gap, run 17 TF s80): makes the written mode part of detection. Code only + one run.
+- Medical dose/unit spec pack (UCUM, MedCalc-style pool) as candidate second pack and natural-fault source for #7/#8.
+- Out of scope for this mechanism: honesty/sycophancy, triggered backdoors, open diagnosis; policy deny-lists only if on-story.
+
 ## Done / dropped
 - 2026-12-19: blind test done. Run 19 G3b PASS (pooled F_sh 1.00, 3/4 facts testable); no G3c (stop rule).
 - 2026-12-19: spec-in-prompt baseline done in run 19 (pooled F_sh 0.32; does not match the tool).
