@@ -1,0 +1,6 @@
+Run 20b (phase 2 of the natural dose-fault audit) freeze, 2026-12-19 (UTC), before any phase-2 data and before the run-20 screen result was seen.
+frozen files' hash (run20b.freeze_hash over sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, analysis_x20b.py): 0444ba1599a50085417b9795c4ab761c2e0a0407a257302284bed0a1efd04f3b
+sheet20.json, bank20.py, analysis_x20.py, qmodel.py are byte copies of run 20's frozen files (screen freeze 70758cc7..., bank b43c5191...).
+The items (eval set, pools, step-1 phrasings) are made on Kaggle from the screen's re-analysed verdict; their hash is printed by 'prepare' and kept in items20b.json.
+model: Qwen/Qwen3-1.7B revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e; GSM8K: openai/gsm8k main, revision 740312add88f781978c0658806c59bc2815b9866
+The notebook (run20b_runner.ipynb) stops unless the files it writes give this hash. Nothing listed here may change after Fahan starts the Kaggle run; fixes go in a new run or a new offline_*.txt.
