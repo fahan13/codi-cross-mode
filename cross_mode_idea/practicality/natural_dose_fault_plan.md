@@ -33,10 +33,10 @@ unchecked fast answers. If REVERT beats the placebo, the fix came from REVERT's 
 | Step | What | GPU-h | Who |
 |---|---|---|---|
 | 0 | Frozen dose/unit spec from official sources, hashed before looking at the model: SI prefixes (g/mg/mcg, L/mL) per NIST SP 811 / UCUM; mmol/L <-> mg/dL for glucose and cholesterol; weight-based dose (mg/kg x kg); concentration to volume (mg / (mg/mL)); opioid morphine-equivalent factors (CDC 2022 guideline table); steroid equivalents. Templated question pool (run 18/19 style) + MedCalc v1.2 Dosage/Lab items. New checker: a formula checker for mg/kg and concentration (coder ~1 day + tester swarm) | 0 | Claude |
-| 1 | SCREEN untouched Qwen3-1.7B (and 4B if 1.7B is near floor) both modes on bare spec facts + pool. Pre-registered go rule: >= 3 spec facts where fast is wrong and think right on >= 10 pts more items, >= 20 such fault items per fact; else stop (kill rule) | 1-2 | Fahan runs |
+| 1 | SCREEN untouched Qwen3-1.7B (and 4B if 1.7B is near floor) both modes on bare spec facts + pool. Pre-registered go rule (changed 2026-12-19 on Fahan's point): >= 3 spec facts that the FAST mode gets wrong on >= 20 items each, whatever the thinking mode does. Fast-only faults go the self-repair route, faults in both modes go the spec two-step route (step 1 then step 2, as in runs 16-19). Stop only if fewer than 3 facts have enough natural fast-mode faults of either kind (kill rule). Report the two kinds separately | 1-2 | Fahan runs |
 | 2 | Frozen REVERT (run 19 tool + dose spec): arms tool / placebo / spec-in-prompt / tool on a clean fact (no-damage), 3 seeds. Primary: audit flags the faulty facts (caught), fault share fixed F_sh vs placebo (fixed), normal-question accuracy drop <= 2 pts. Applied probes graded on the final answer added to the audit (recite-but-misuse fix, live test) | 8-12 | Fahan runs |
 | 3 | Recheck from raw files, file, report card per fact ("caught / fixed / not fixed") = the deployment audit output | 0 | Claude |
 
 Timing: step 0 any time; step 1 before 28 Dec only if Fahan wants it (result by ~22 Dec), else after the course.
-Risks: the untouched model may not err in fast mode only (then both-mode route via step 1, as in runs 15-16, or stop);
+Risks: two-step on a NATURAL both-mode fault is untested (runs 15a-19 fixed planted ones; a fact the model never learned may resist step 1, like the dozen reading habit in run 17 s80); the model may make too few fast-mode errors (stop);
 templated questions are still ours (the FAULTS are natural, the questions are not); one model.
