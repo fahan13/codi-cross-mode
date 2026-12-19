@@ -6,7 +6,7 @@ Last updated: 2026-12-19
 Practical uses of REVERT and ideas for real-world packs (dose sheet, MedCalc plan, audit sections). Ideas, not results.
 
 ## Status
-Started 2026-12-19 on Fahan's ask. Nothing here is tested unless a run is named.
+Started 2026-12-19 on Fahan's ask (later same day: natural dose-fault plan added). Nothing here is tested unless a run is named.
 
 ## Files
 - `natural_dose_fault_plan.md`: plan + cost for natural unit/dose faults (what MedCalc tests, placebo, screen with kill rule, REVERT run)
