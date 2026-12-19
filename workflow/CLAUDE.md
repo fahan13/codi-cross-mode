@@ -12,7 +12,7 @@ agents now confirmed to load by name (tester smoke test).
 Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
 
 ## Files
-- `WORKFLOW.md`: roles, optional council / 16-minds panels per gate, the 7-step loop, playbooks A-E, swarm rules
+- `WORKFLOW.md`: roles (supervisor = Fahan's single contact, teaches stuck workers), optional council / 16-minds panels per gate, the 7-step loop, playbooks A-E, swarm rules
 - `CONTEXT_RULES.md`: format and update rules for every folder's CLAUDE.md (what tools/check_context.py enforces)
 - `VERIFICATION.md`: what was tested to show the setup works, with commands and outputs
 - `templates/`: task brief, worker report, run design and folder CLAUDE.md templates

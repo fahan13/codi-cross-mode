@@ -7,7 +7,7 @@ the same loop. The main Claude session is the **supervisor**. Workers are subage
 
 | Role | Agent file | Does | May edit |
 |---|---|---|---|
-| supervisor | main session (or `claude --agent supervisor`) | briefs, splits work, sends workers, checks evidence, decides, commits, talks to Fahan | everything |
+| supervisor | main session (or `claude --agent supervisor`) | Fahan's single point of contact and boss of the work: judges whether an ask is the right move, briefs, splits work, sends workers, teaches stuck workers, checks evidence, decides, commits | everything |
 | researcher | `.claude/agents/researcher.md` | literature, prior art, novelty, baselines, what reviewers will ask | its task file; `docs/` only if the brief asks |
 | coder | `.claude/agents/coder.md` | builds a run's code, notebook builder, local CPU stand-in test; fixes bugs | the live `runN/`; new files only in protected (done / frozen) runs |
 | tester | `.claude/agents/tester.md` | runs tests, hunts bugs, rechecks results from raw files with its own code | its task file, `runN/source/test_*.py`, `recheck*.py` |
@@ -89,4 +89,7 @@ Agents produce numbers, tables, figures, fact checks and outlines only. Fahan wr
 - Each worker writes only its own report file plus files its role may edit inside its scope.
 - Workers report bugs; the coder fixes them (testers do not patch code they are testing).
 - Same question to several workers only on purpose (independent rechecks); then compare answers.
+- **Stuck worker = teach, don't just retry.** If a worker returns COULD NOT CHECK, goes off scope, or misreads the
+  goal, the supervisor re-briefs it with what it lacked: the goal in one line, the exact files and the earlier run that
+  did the same thing, and what a good answer looks like. Then it resumes or a fresh worker starts with that brief.
 - Cost: every worker starts cold and re-reads context, so keep briefs precise and scopes small.
