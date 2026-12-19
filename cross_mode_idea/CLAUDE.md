@@ -33,7 +33,7 @@ Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Story so far
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
   `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/`): one folder per run, each with its own CLAUDE.md
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
-- `record/`: full project record PDF + per-run PDFs; sources and builder in `record/build/`
+- `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`
 - `proposal/`: course proposals (v2 current)
 - `reports/`: earlier results reports (historical)
 - `check_v0/`: first check prototype (historical)

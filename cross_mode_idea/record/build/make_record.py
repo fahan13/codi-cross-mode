@@ -119,6 +119,10 @@ RUNS = {
              extra=["recheck_from_raw_files.txt"]),
     17: dict(title="Run 17 (G1): the frozen REVERT tool on the three known faults (Qwen3-1.7B)", when="2026-12-16/17, Qwen3-1.7B, seeds 70-72 and 80-82, fresh training seeds, 24 of 24 jobs", design="DESIGN17.md", zip="xmode17_results.zip", report="report_x17.txt",
              extra=["recheck_from_raw_files.txt"]),
+    18: dict(title="Run 18 (G3): the blind test (Qwen3-1.7B)", when="2026-12-17, Qwen3-1.7B, seeds 90-92, 4 facts drawn from an official sheet by a NIST beacon seed; NOT TESTABLE, exploratory", design="DESIGN18.md", zip="xmode18_results.zip", report="report_x18.txt",
+             extra=["offline_posthoc_planting_and_repair.txt", "offline_step1_check_on_run17.txt"]),
+    19: dict(title="Run 19 (G3b): the blind test, re-run (Qwen3-1.7B)", when="2026-12-18/19, Qwen3-1.7B, seeds 93-95, beacon draw 2026-12-18T03:00Z, 22 of 22 jobs", design="DESIGN19.md", zip="xmode19_results.zip", report="report_x19.txt",
+             extra=["recheck_from_raw_files.txt"]),
 }
 
 

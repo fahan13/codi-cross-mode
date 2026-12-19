@@ -6,7 +6,7 @@ Last updated: 2026-12-19
 Sources and builder of the record PDFs.
 
 ## Status
-Edit project_record.html / prior_work.html, then rebuild only the PDFs you need (full rebuild re-dates every PDF).
+Edit project_record.html / prior_work.html, then rebuild only the PDFs you need (full rebuild re-dates every PDF). Runs 18 and 19 added 2026-12-19 (sections 26-27, RUNS entries).
 
 ## Files
 - `make_record.py`: build the project record PDFs and (optionally) the single bundle zip.

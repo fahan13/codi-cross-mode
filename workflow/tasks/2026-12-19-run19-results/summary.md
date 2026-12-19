@@ -17,7 +17,7 @@
 - Bootstrap intervals (taken from the notebook's report; point estimates rechecked only).
 
 ## Open
-- Record PDF (record/) not rebuilt for run 19.
+- (done later the same day: record sections 26-27 for runs 18-19, PDFs rebuilt, PR 3 merged on Fahan's "complete em")
 - Honest caveats for the write-up: yard>foot not testable; clean control's fast accuracy 0.158 vs untouched 0.413
   (training recipe cost, also in run 18), so "no damage" is relative to the clean retrained control; blind to which fact,
   not to the kind of fault; G3b rules written after run 18.
