@@ -25,6 +25,12 @@ Subagents cannot start other subagents, so only the supervisor fans out.
 | paper story, rating, what to run next | agentic-council `Strategist`; 16-minds `INTJ` (plan), `ISTJ` (evidence discipline) |
 | LLM-judge / checker ideas | agentic-council `Oracle` |
 
+**Scale panels to the stakes (Fahan, 2026-12-19: rules must save effort, not add it).** Mechanical steps (filing,
+context updates, rebuilding a PDF, a one-line fix): no panel. Small choices (a framing, a plan for an idea, a go/no-go
+rule): 1-2 critics or 2-4 short panel takes (council + 16-minds, <= 400 words each, run in parallel). Full council: only
+a new run's design, a rating, or a claim going to the professor. Fahan wants council and 16-minds views in decisions, so
+name in the reply which agents weighed in.
+
 This is how runs 4-19 were already reviewed (see `cross_mode_idea/docs/audit_2026-12-17/`); the workflow makes it routine.
 
 ## 2. The loop
@@ -37,7 +43,13 @@ code or results, needs a gate, or needs more than one worker.
 
 1. **Brief.** Supervisor makes `workflow/tasks/<YYYY-MM-DD>-<slug>/brief.md` from `templates/TASK_BRIEF.md`:
    goal in Fahan's words, scope, what done looks like, which gates apply, the folders involved.
-2. **Load context cheaply.** Root CLAUDE.md -> folder CLAUDE.md files of the involved folders -> only the files they point to.
+2. **Load context cheaply (path navigation).** If the exact file is already known (named in the ask, a brief, or a
+   CLAUDE.md you just read), open it directly and skip the rest of this step. Otherwise walk depth-first along the
+   path to the target: root CLAUDE.md -> the CLAUDE.md of each folder on the path (e.g. cross_mode_idea/ -> runN/ ->
+   runN/source/) -> only the files those point to. Go breadth-first (read sibling folders' CLAUDE.md, one level at a
+   time) only when the target is unknown, and stop at the first folder whose Purpose matches. Never open a raw file
+   (notebook, zip, handover, big report) that no CLAUDE.md points to; grep it for the section you need instead.
+   Give workers the same rule plus the exact paths you already found, so they do not re-walk the tree.
 3. **Fan out.** Send workers with the Agent tool. Each prompt names: the brief path, the worker's scope (files /
    question), and the output file `workflow/tasks/<task>/<role>[-n].md`. Use `templates/WORKER_REPORT.md`.
 4. **Check evidence.** Supervisor reads each report and re-runs at least one piece of evidence per worker (a command,

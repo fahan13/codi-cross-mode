@@ -9,6 +9,7 @@ and the rules for folder context files. The agent definitions themselves live in
 ## Status
 Set up 2026-12-19 and tried once end to end (tester + council Skeptic dry run found real problems, fixed the same day);
 agents now confirmed to load by name (tester smoke test).
+2026-12-19 later: WORKFLOW.md step 2 = path navigation (skip when the file is known; depth-first along the path); panels scaled to the stakes.
 Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
 
 ## Files
