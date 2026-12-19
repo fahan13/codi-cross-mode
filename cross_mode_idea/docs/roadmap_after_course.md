@@ -1,6 +1,6 @@
 # Roadmap after the course (living list)
 
-Last updated: 2026-12-19. Started on Fahan's ask: a plan that shows where REVERT goes after the course (DCW / ICML 2027 track).
+Last updated: 2026-12-19 (after run 19 PASS). Started on Fahan's ask: a plan that shows where REVERT goes after the course (DCW / ICML 2027 track).
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured. "Gain" = audit's score estimate on
@@ -10,7 +10,7 @@ the 100-point scale (not additive).
 
 | # | Step | Answers | GPU-h | Gain | Source |
 |---|---|---|---|---|---|
-| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | +3..4 | Oracle I1; run 19 item 8 has the first |
+| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | +3..4 | Oracle I1; spec-in-prompt DONE in run 19 (0.32 vs tool 1.00); rest open |
 | 2 | 4-row ablation: spec in prompt / spec self-distillation without the check / REVERT / answer key | "just context distillation + filter" (2611.12016) | 2-4 | - | shortlist_novelty_2026-12-19.md |
 | 3 | Neighbour over-correction probe on repaired models (pre-declared) | 2611.06965 replacement rules | <1-2 | +1 | Scout M3, Oracle I9 |
 | 4 | Missing controls: wrong-spec arm (does repair follow the spec?), tool on a clean model (does it harm a healthy one?) | "it just trains toward anything" | ~7-8 with 3 | - | audit sec 4 |
@@ -25,7 +25,7 @@ the 100-point scale (not additive).
 | 8 | Procedural rule faults with an executable spec (leap-year century rule, rounding rule, percent-of vs percent-change) | "only unit-multiplier lookup facts" | 8-12 | +1..3 | Oracle I6a |
 | 9 | Non-numeric facts (wrong symbol or capital, fast-only), leak screen first | "only arithmetic" | 2 + 8-12 | +1..3 | Oracle I6b |
 | 10 | Leak-vs-scale curve (0.6B to 4B) | "small models only" | 5-7 (shares 6) | +1..2 | Oracle I8 |
-| 11 | More seeds (5+) on the headline runs | "3 seeds = worst-seed bound" | per run | - | audit sec 4 |
+| 11 | More seeds (5+) on the headline runs; more blind facts (run 19: 3/4 testable, yard>foot did not plant) | "3 seeds = worst-seed bound" | per run | - | audit sec 4 |
 
 ## Phase 3: depth (if time; pick by venue)
 
@@ -42,5 +42,11 @@ the 100-point scale (not additive).
   engine with a hash manifest (Architect, audit 2026-12-17).
 - Public adapters and per-question results.
 
+## Phase 1 additions from run 19
+- Untouched-model baseline for "no damage": run 19 clean fast 0.158 vs untouched 0.413. Find why the clean control loses
+  accuracy (planting recipe / LoRA cost) and report damage against the untouched model. ~0-2 GPU-h (saved files first).
+- Gate G17 has little power (1/5 fixed models passed in run 19): re-define or drop the gate claim.
+
 ## Done / dropped
-- (none yet)
+- 2026-12-19: blind test done. Run 19 G3b PASS (pooled F_sh 1.00, 3/4 facts testable); no G3c (stop rule).
+- 2026-12-19: spec-in-prompt baseline done in run 19 (pooled F_sh 0.32; does not match the tool).

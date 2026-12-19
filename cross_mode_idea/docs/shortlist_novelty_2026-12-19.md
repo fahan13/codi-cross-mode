@@ -3,6 +3,23 @@
 Task folder: `workflow/tasks/2026-12-19-shortlist-novelty/` (brief, researcher-1, researcher-2, critic).
 Asked by Fahan while run 19 runs. Not report prose: numbers, tables and items only.
 
+## 0. Update after run 19 (2026-12-19, evening): G3b PASS
+
+Source: run19/report_x19.txt (PR 3; recheck from raw files matches).
+- Pre-registered **PASS**: 3/4 drawn facts testable (yard>foot did not plant on 2 seeds), pooled F_sh 1.00 [0.99, 1.00],
+  recovery 1.44 [0.81, 1.84], fast accuracy drop <= 0.4 pts. Routes picked as predicted 6/6 (F self-repair, B two-step).
+- **Spec in the prompt does not match the tool**: pooled F_sh 0.32 [0.16, 0.53] (pre-registered reading). This was the
+  biggest risk to the headline (section 4, move 2); it no longer holds, and it answers part of the 2611.12016 attack.
+- Score (audit anchor for "PASS + spec-in-prompt baseline"): about **70-72/100**, up from 61. Shortlist odds: about **70-75%**
+  (critic's PASS row, nudged up for the baseline; still a guess, class and rubric unknown).
+- What it does NOT fix (say these yourself before Sir does): the faults are planted by our procedure (blind to which fact,
+  not to the kind of fault); one model (Qwen3-1.7B); multiplier lookup facts only; 3 seeds; gate G17 passed only 1/5 fixed
+  models; the clean control's fast accuracy (0.158) is far below the untouched model (0.413), so "no damage" is relative to
+  an already-trained control.
+- The "mix and match" answer is now stronger: the own result (two-step repair) held on facts nobody chose, and the cheap
+  alternative (paste the spec) does not do it.
+
+
 ## 1. Is the "just mix and match" worry valid?
 
 Half valid. Every ingredient is published (our own `record/build/prior_work.html:12` says "novel as a combination ... not as
@@ -59,7 +76,7 @@ later venue. Ask Sir which.
 | # | Move | GPU-h | Answers |
 |---|---|---|---|
 | 1 | Pitch = one tool + the two-step finding; runs 1-16 as "why each design choice"; a "theirs vs ours" table | 0 | the mix-and-match charge |
-| 2 | Lead run 19's read-out with the spec-in-prompt arm (already pre-registered, DESIGN19 item 8); if run 19 fails, run it on run 17's models as a new offline file | 0 (1-2) | the first reviewer question; if the prompt matches the tool, headline must change |
+| 2 | DONE (run 19: 0.32, does not match). Lead run 19's read-out with the spec-in-prompt arm (already pre-registered, DESIGN19 item 8); if run 19 fails, run it on run 17's models as a new offline file | 0 (1-2) | the first reviewer question; if the prompt matches the tool, headline must change |
 | 3 | 4-row ablation: spec in prompt / self-distil from spec without check / REVERT / answer key | 2-4 | "just context distillation" (2611.12016) |
 | 4 | Per-fact effect sizes beside the AND verdict; counts of scored answers per cell | 0 | ENTP and critic: verdict hides per-fact behaviour |
 | 5 | "Just think" cost: tokens and latency, thinking vs fast, from saved logs | 0-1 | why repair the fast mode at all |

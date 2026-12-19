@@ -1,6 +1,6 @@
 # Key papers for REVERT, ranked by importance (living list)
 
-Last updated: 2026-12-19. Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
+Last updated: 2026-12-19 (after run 19). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
 finds a paper, add or move it here in the same commit. Rank = how much a reviewer (or Sir) will use it against or for us.
 "Checked in" = where the paper was opened and described; do not cite a paper marked "abstract only" for specifics.
 Links: https://arxiv.org/abs/<id> unless given.
@@ -13,7 +13,7 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 2 | Thought Crime (Chua, Betley, Taylor, Evans 2025) | 2506.13206 | fault trained in Qwen3 no-think mode shows in think-mode CoT; CoT monitor detects it | pre-empts the leak on Qwen3; detection only, no repair | prior_work.html sec 0 (read) |
 | 3 | CODI (2025) | 2502.21074 | latent-reasoning model trained by self-distillation from written CoT | the base model family of runs 1-9 | lookup 2026-12-19 (title match) |
 | 4 | Distilling System 2 into System 1 (2024) | 2407.06023 | slow mode's filtered outputs train the fast mode | the generic "one mode teaches the other" step | prior_work.html; lookup 2026-12-19 |
-| 5 | Speculative Self-Distillation (2026) | 2611.12016 | same model with source text in prompt teaches a closed-book copy | "REVERT is just spec distillation + a filter"; needs the 4-row ablation | researcher-2 2026-12-19 (abstract + intro) |
+| 5 | Speculative Self-Distillation (2026) | 2611.12016 | same model with source text in prompt teaches a closed-book copy | "REVERT is just spec distillation + a filter"; run 19: spec in prompt alone 0.32 vs tool 1.00; still needs the 4-row ablation | researcher-2 2026-12-19 (abstract + intro) |
 | 6 | Deliberative Alignment (2024) | 2412.16339 | model reasons over a written spec; filtered self-outputs train it, no human labels | spec-guided label-free training: our "spec" is not new | Scout_novelty.md (cited, not re-read) |
 | 7 | Constitutional AI (2022) | 2212.08073 | principle-guided self-critique and training | same family as 6 | Scout_novelty.md |
 
@@ -46,4 +46,5 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 25 | Demystifying Hybrid Thinking (2025) | 2510.12680 | how think/no-think modes share weights | next_steps_2026-12-16.md |
 
 ## Change log
+- 2026-12-19: #5 note updated with run 19's spec-in-prompt result (0.32).
 - 2026-12-19: list started from prior_work.html sec 0, audit_2026-12-17/Scout_novelty.md and task 2026-12-19-shortlist-novelty.
