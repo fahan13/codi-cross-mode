@@ -18,9 +18,11 @@ Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest n
 - `key_papers.md`: living ranked list of the most important related papers (update whenever a paper is found)
 - `next_steps_2026-12-13.md`: Next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: Next steps after run 16 (council, 2026-12-16)
+- `roadmap_after_course.md`: living post-course plan (gaps, generality, depth), each step tied to a reviewer attack
 - `shortlist_novelty_2026-12-19.md`: Shortlist odds, mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
 - Any novelty check, audit or researcher worker that finds a relevant paper adds or re-ranks it in key_papers.md.
+- When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
 - Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).
