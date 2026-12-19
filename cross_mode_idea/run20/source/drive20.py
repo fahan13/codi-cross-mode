@@ -16,10 +16,12 @@ for i in range(110):
     unit = "mmol/L" if (cat == "lab" and i % 2) else ("\u00b5mol/L" if cat == "lab" and i % 7 == 0 else "mg/dL")
     g = r.randint(5, 300)
     rows.append({"Row Number": str(1000 - i), "Calculator ID": "49" if cat == "dosage" else "2", "Calculator Name": "MME Calculator" if cat == "dosage" else "LDL",
-                 "Category": cat.capitalize(), "Output Type": "decimal", "Note ID": str(i), "Note Type": "Extracted",
+                 "Category": "lab test" if cat == "lab" else cat, "Output Type": "decimal", "Note ID": str(i), "Note Type": "Extracted",
                  "Patient Note": f"Patient {i} takes OxyCODONE 10 mg twice a day. Glucose 7 {unit}.", "Question": "What is the patient's daily MME?",
                  "Relevant Entities": json.dumps({"glucose": [7, unit]}, ensure_ascii=False), "Ground Truth Answer": str(g),
-                 "Lower Limit": str(g * 0.95), "Upper Limit": str(g * 1.05), "Ground Truth Explanation": "Buprenorphine factor 10" if i == 3 else "x"})
+                 "Lower Limit": str(g * 0.95), "Upper Limit": str(g * 1.05), "Ground Truth Explanation": "Buprenorphine: MME conversion factor = 10; FentaNYL buccal 0.13"})
+    if i == 3:
+        rows[-1]["Patient Note"] += " She also uses buprenorphine."
 CSV = os.path.join(WORK, "fake_medcalc.csv")
 with open(CSV, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)

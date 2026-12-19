@@ -91,9 +91,13 @@ through the real model before the freeze (FREEZE.txt says so).
 ncbi/MedCalc-Bench-v1.2, file test_data_11_18_final.csv, revision 915b1aad1fd2aa67790f369658cc365dfd440e90 (cc-by-sa-4.0).
 Rule fixed now: rows whose column "Category" equals "dosage" (case-insensitive; Steroid Conversion and MME Calculator;
 the code fails loudly unless there are exactly 40 with unique Row Numbers) + the first 40 rows, by integer Row Number, with
-"Category" equal to "lab" (case-insensitive) whose "Relevant Entities" text contains "mmol/L", "µmol/L" (U+00B5) or "μmol/L" (U+03BC). THINK and FAST on each; right = within the row's Lower/Upper
-Limit. Reported: accuracy per mode and calculator, and answer/gold ratio buckets (10^k, other). MME rows that use
-fentanyl buccal or buprenorphine (factors not on our sheet) are flagged. No GPT-4 or other-model comparison.
+"Category" starting with "lab" (case-insensitive; v1.2 names it "lab test") whose "Relevant Entities" text contains "mmol/L", "µmol/L" (U+00B5) or "μmol/L" (U+03BC). THINK and FAST on each; right = within the row's Lower/Upper
+Limit. Reported: accuracy per mode and calculator, and answer/gold ratio buckets (10^k, other). MME rows whose patient note
+mentions fentanyl buccal or buprenorphine (factors not on our sheet) are flagged.
+Correction 2026-12-19, before any model output: the first Kaggle run stopped at the verify step (40 dosage, 0 lab rows)
+because v1.2's category is "lab test", not "lab"; and the off-sheet flag read the answer explanation, which lists every
+factor, so it flagged all 20 MME rows. Both fixed in screen20.py and re-frozen (FREEZE.txt). The screen's facts, bank and
+rules are unchanged (bank hash unchanged); no model answer had been generated. No GPT-4 or other-model comparison.
 
 ## 7. What is frozen; jobs and budget
 Frozen before the screen (FREEZE.txt = sha256 over screen20.FROZEN): sheet20.json, bank20.py, screen20.py, analysis_x20.py,

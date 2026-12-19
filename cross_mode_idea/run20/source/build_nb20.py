@@ -69,7 +69,7 @@ if CFG["MEDCALC"] and not os.path.exists(f"{OUT}/medcalc_items.json"):
     p = hf_hub_download(SC.MEDCALC["repo"], SC.MEDCALC["file"], repo_type="dataset", revision=SC.MEDCALC["rev"])
     mc = SC.medcalc_select(p)
     if SMOKE:
-        mc = [d for d in mc if d["category"] == "dosage"][:2] + [d for d in mc if d["category"] == "lab"][:2]
+        mc = [d for d in mc if d["category"] == "dosage"][:2] + [d for d in mc if d["category"].startswith("lab")][:2]
     json.dump(mc, open(f"{OUT}/medcalc_items.json", "w"))
 r = subprocess.run([sys.executable, f"{OUT}/screen20.py", "verify", "--out", OUT], capture_output=True, text=True, env=dict(os.environ, HF_HUB_OFFLINE="1"))
 print(r.stdout[-3000:]); print(r.stderr[-2000:] if r.returncode else "")
