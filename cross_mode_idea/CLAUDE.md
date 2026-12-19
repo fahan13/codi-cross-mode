@@ -8,7 +8,8 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) frozen, waiting for Kaggle. Story so far, one line per run:
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) frozen, waiting for Kaggle.
+Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-only PASS; docs/rating_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
 |---|---|---|
