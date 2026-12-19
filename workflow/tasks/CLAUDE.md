@@ -11,6 +11,7 @@ First task: the workflow setup itself (2026-12-19-workflow-setup/).
 
 ## Files
 - `2026-12-19-workflow-setup/`: the setup of this workflow, including the live dry run of the agents
+- `2026-12-19-shortlist-novelty/`: research task: shortlist odds, novelty since 12-17, improvements (answer in cross_mode_idea/docs/shortlist_novelty_2026-12-19.md)
 
 ## Rules
 - Task folders have no CLAUDE.md of their own; list each one here with one line.
