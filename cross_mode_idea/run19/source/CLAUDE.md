@@ -19,6 +19,7 @@ FROZEN: do not edit anything in source/, DESIGN19.md or the notebook. Files cove
 - `judge12.py`: same as run12/source/judge12.py (byte-identical copy)
 - `local_test_report.txt`: local CPU stand-in test log (what was tested before Kaggle)
 - `make_tiny.py`: same as run11/source/make_tiny.py (byte-identical copy)
+- `recheck19.py`: NEW after the results (not frozen): own-code recheck from raw results; writes ../recheck_from_raw_files.txt
 - `revert.py`: same as run18/source/revert.py (byte-identical copy)
 - `selffact13.py`: same as run13/source/selffact13.py (byte-identical copy)
 - `spec_official18.json`: same as run18/source/spec_official18.json (byte-identical copy)

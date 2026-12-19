@@ -10,6 +10,7 @@ One folder per task, named `<YYYY-MM-DD>-<slug>/`, holding `brief.md`, one repor
 First task: the workflow setup itself (2026-12-19-workflow-setup/).
 
 ## Files
+- `2026-12-19-run19-results/`: G-result for run 19 (G3b): recheck from raw files, verdict PASS filed
 - `2026-12-19-workflow-setup/`: the setup of this workflow, including the live dry run of the agents
 
 ## Rules
