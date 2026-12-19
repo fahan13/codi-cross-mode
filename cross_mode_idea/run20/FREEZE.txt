@@ -1,0 +1,8 @@
+Run 20 (natural dose/unit fault SCREEN) freeze, 2026-12-19 (UTC), before any run-20 data.
+frozen files' hash (screen20.freeze_hash over sheet20.json, bank20.py, screen20.py, analysis_x20.py, qmodel.py): 061ecf5b3c6ca50416ce055a8751e05abeea7054001c989c089fd6e28bef8ff8
+bank hash (bank20.make on sheet20.json, seed 20; 450 items): b43c51913f2ecf9ffcc484da387d690447ac0ee8505d68686c4250c13dc7c40e
+model: Qwen/Qwen3-1.7B revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, untouched (LoRA at zero init, no training)
+MedCalc-Bench v1.2 side probe: ncbi/MedCalc-Bench-v1.2, test_data_11_18_final.csv, revision 915b1aad1fd2aa67790f369658cc365dfd440e90, selection rule in DESIGN20.md section 6
+No draft of the sheet or the bank was ever run through the real model before this freeze (only a tiny random CPU stand-in, see source/local_test_report.txt).
+The notebook (screen20_runner.ipynb) stops unless the files it writes give this hash and the rebuilt bank gives this bank hash.
+Nothing listed here may change after Fahan starts the Kaggle run; fixes go in a new run or a new offline_*.txt.

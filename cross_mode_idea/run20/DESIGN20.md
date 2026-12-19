@@ -96,8 +96,9 @@ Limit. Reported: accuracy per mode and calculator, and answer/gold ratio buckets
 fentanyl buccal or buprenorphine (factors not on our sheet) are flagged. No GPT-4 or other-model comparison.
 
 ## 7. What is frozen; jobs and budget
-Frozen before the screen (FREEZE.txt = sha256 over the file list in screen20.py): sheet20.json, bank20.py, bank20.json,
-screen20.py, analysis_x20.py, and the run-10b engine modules the notebook writes (qmodel.py, codi_v2.py). Model:
+Frozen before the screen (FREEZE.txt = sha256 over screen20.FROZEN): sheet20.json, bank20.py, screen20.py, analysis_x20.py,
+qmodel.py (the only run-10b engine module used; unchanged copy). The bank is rebuilt from bank20.py on Kaggle and must give
+the frozen bank hash (bank20.json is its readable copy). Model:
 Qwen/Qwen3-1.7B at revision 70d244cc (as runs 10b-19), no adapter trained (LoRA at its zero init = untouched model).
 One job (SCREEN) on one T4: ~90 bare + 360 applied + 80 MedCalc THINK generations, the same in FAST and FREE.
 Estimate 45-75 min (run 19's screen: 87 bare + 290 templated THINK + ~900 fast in 28 min). Internet ON (model, MedCalc).

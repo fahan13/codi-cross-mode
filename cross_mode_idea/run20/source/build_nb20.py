@@ -34,7 +34,7 @@ Does the untouched model get facts on a **frozen official dose sheet** (CDC 2022
 CELL1 = """# CELL 1 — settings (edit nothing but SMOKE)
 import os, sys, json, time, subprocess, shutil, glob
 T_START = time.time()
-SMOKE = False            # True = short end-to-end check (a few items per fact, short budgets; separate output folder)
+SMOKE = False            # True = short end-to-end check (all items, very short budgets, 4 MedCalc rows; separate output folder)
 OUT = "/kaggle/working/screen20_smoke" if SMOKE else "/kaggle/working/screen20"
 PREV = sorted({p.rsplit("/rows/", 1)[0] for p in glob.glob("/kaggle/input/**/" + os.path.basename(OUT) + "/rows/*.json", recursive=True)})
 assert len(PREV) <= 1, f"STOP: more than one earlier run 20 version attached: {PREV}"
@@ -42,8 +42,11 @@ os.makedirs(f"{OUT}/logs", exist_ok=True); os.environ["OUT_DIR"] = OUT
 CFG = json.loads(r\"\"\"__CFG__\"\"\")
 if SMOKE:
     CFG.update(SMOKE=True, GEN_BATCH=8, GEN_BATCH_LONG=4, THINK_MAX=64, THINK_BARE=32, FAST_MAX=24, ANS_MAX=16)
-if PREV:
+if PREV:                 # resume: the earlier version's rows, and its config and worker count (checked below / in cell 4)
     shutil.copytree(f"{PREV[0]}/rows", f"{OUT}/rows", dirs_exist_ok=True)
+    for f in ("config.json", "workers.json"):
+        if os.path.exists(f"{PREV[0]}/{f}") and not os.path.exists(f"{OUT}/{f}"):
+            shutil.copy(f"{PREV[0]}/{f}", f"{OUT}/{f}")
     print("resumed from", PREV[0], "| row files:", len(os.listdir(f"{OUT}/rows")))
 cfg_path = f"{OUT}/config.json"
 if os.path.exists(cfg_path):
@@ -75,6 +78,10 @@ assert r.returncode == 0, "STOP: the bank, the frozen files or the MedCalc rows 
 
 CELL4 = """# CELL 4 — the screen: one worker per GPU (each reads half the items in all three modes; finished parts are skipped on a rerun)
 N_W = max(1, N_GPU)
+wp = f"{OUT}/workers.json"
+if os.path.exists(wp) and json.load(open(wp))["n_workers"] != N_W:
+    raise RuntimeError(f"STOP: the earlier version ran with {json.load(open(wp))['n_workers']} worker(s), this one has {N_W} GPU(s). Use the same GPU setting.")
+json.dump(dict(n_workers=N_W), open(wp, "w"))
 procs = []
 for k in range(N_W):
     env = dict(os.environ, HF_HUB_OFFLINE="1", CUDA_VISIBLE_DEVICES=str(k) if N_GPU else "")

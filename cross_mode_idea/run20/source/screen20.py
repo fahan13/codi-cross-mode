@@ -128,6 +128,7 @@ def run(out, worker, n_workers, cfg, log):
     Q.PROGRESS[0] = os.path.join(out, f"progress_w{worker}.txt")
     log(f"worker {worker}/{n_workers}: {len(mine)} bank items + {len(long)} MedCalc items | {M.r.load_report}")
     os.makedirs(os.path.join(out, "rows"), exist_ok=True)
+    bs = dict(GEN_BATCH=cfg["GEN_BATCH"], GEN_BATCH_LONG=cfg["GEN_BATCH_LONG"])   # own copy: M.cfg is cfg (G-build tester-3 m1)
     for mode in MODES:
         for part, its, bkey in (("bank", mine, "GEN_BATCH"), ("medcalc", long, "GEN_BATCH_LONG")):
             p = os.path.join(out, "rows", f"{part}_{mode}_w{worker}.json")
@@ -135,14 +136,14 @@ def run(out, worker, n_workers, cfg, log):
                 continue
             t0 = time.time()
             while True:
-                M.cfg["GEN_BATCH"] = cfg[bkey]
+                M.cfg["GEN_BATCH"] = bs[bkey]
                 try:
                     res = GEN[mode](M, its, cfg); break
                 except M.torch.cuda.OutOfMemoryError:
-                    if cfg[bkey] == 1:
+                    if bs[bkey] == 1:
                         raise
-                    cfg[bkey] = max(1, cfg[bkey] // 2); M.torch.cuda.empty_cache()
-                    log(f"  out of GPU memory: {part} {mode} batch -> {cfg[bkey]}")
+                    bs[bkey] = max(1, bs[bkey] // 2); M.torch.cuda.empty_cache()
+                    log(f"  out of GPU memory: {part} {mode} batch -> {bs[bkey]}")
             rows = [dict(id=d["id"], mode=mode, **r) for d, r in zip(its, res)]
             tmp = p + ".tmp"; json.dump(rows, open(tmp, "w")); os.replace(tmp, p)
             log(f"  {part} {mode}: {len(rows)} rows in {(time.time()-t0)/60:.1f} min")

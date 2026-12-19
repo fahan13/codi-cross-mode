@@ -223,7 +223,7 @@ def medcalc(mc, rows):
     byid = {d["id"]: d for d in mc}
     out = {}
     for m in ("FAST", "FREE", "THINK"):
-        R = [r for r in rows if r["mode"] == m and r["id"] in byid]
+        R = list({r["id"]: r for r in reversed([r for r in rows if r["mode"] == m and r["id"] in byid])}.values())   # one row per id (the first)
         res = collections.defaultdict(lambda: collections.Counter())
         for r in R:
             d = byid[r["id"]]; p = parse(r.get("text"), m)

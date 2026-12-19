@@ -8,10 +8,11 @@ factors, lab SI factors, mg/mcg, kg/lb) wrong on its own? Phase 1 of the natural
 placebo vs spec-in-prompt) gets DESIGN20b.md after the screen. Idea and panels: workflow/tasks/2026-12-19-natural-dose-audit/.
 
 ## Status
-Design written, G-design fixes folded in, code built and run locally on a CPU stand-in (2026-12-19). G-build testers 1-2 (analysis, bank) done and their bugs fixed; notebook slice (tester 3) next, then FREEZE.txt.
+FROZEN 2026-12-19 (FREEZE.txt) after G-design and G-build; waiting for Fahan's Kaggle run (T4 x2, Internet ON, ~45-75 min).
 
 ## Files
 - `DESIGN20.md`: pre-registered screen design: sheet, bank, fault rules, verdict words (fixed before any run-20 data)
+- `FREEZE.txt`: hash of the frozen files and the bank (nothing frozen may change after the run starts)
 - `screen20_runner.ipynb`: Kaggle notebook (built by source/build_nb20.py; Fahan runs it)
 - `source/`: code of this run (sheet, bank maker, screen engine, analysis, notebook builder, local tests); see source/CLAUDE.md
 

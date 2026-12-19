@@ -7,7 +7,7 @@ Code of run 20 (natural dose/unit fault screen of the untouched Qwen3-1.7B): the
 screen engine, the pre-registered analysis, the notebook builder and the local tests. Rules: ../DESIGN20.md.
 
 ## Status
-Built 2026-12-19; local CPU stand-in run passes end to end; G-build tester swarm next, then FREEZE.txt.
+FROZEN 2026-12-19 (../FREEZE.txt) after the G-build tester swarm; local CPU stand-in run passes end to end.
 
 ## Files
 - `sheet20.json`: the frozen dose/unit sheet (18 facts: 2 controls, mg>mcg, kg>lb, 5 lab SI factors, 9 CDC 2022 MME factors; sources, also-right values, CDC 2016 stale values)
@@ -20,6 +20,7 @@ Built 2026-12-19; local CPU stand-in run passes end to end; G-build tester swarm
 - `drive20.py`: local CPU test: runs the notebook's own cells with a tiny stand-in model and a made-up MedCalc CSV (smoke or full)
 - `make_tiny20.py`: tiny random Qwen3-layout model + home-made tokenizer for drive20.py (from run11 make_tiny.py)
 - `test_g_build_bank.py`: G-build tester-2 check of sheet + bank from own code (golds from question text, units, targets, separation, hash, wording); its FAIL lines were the reported findings (7 left after the fixes are its old expectations: new methadone stale rule, 18.015 from Merck)
+- `local_test_report.txt`: local CPU stand-in test log (what was tested before Kaggle)
 - `test_analysis20.py`: made-up cases with known answers for the parser, classes, rules and verdict (31 checks)
 - `test_g_build_analysis.py`: G-build tester-1's own cases (57 checks, prints PASS/FAIL; 12 FAIL on the first build, 3 left after the fixes, all intended design choices (restated answers are read, rounding rule tightened); see workflow/tasks/2026-12-19-natural-dose-audit/tester-1.md)
 
