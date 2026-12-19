@@ -4,6 +4,6 @@
 # Skip one folder for a trivial change: CONTEXT_SKIP=<folder> git commit ...
 root=$(git rev-parse --show-toplevel) || exit 1
 python3 "$root/tools/check_context.py" --staged || {
-  echo "pre-commit: commit blocked. Update the folder CLAUDE.md files listed above (rules: workflow/CONTEXT_RULES.md)."
+  echo "pre-commit: commit blocked. Fix the problems listed above (rules: workflow/CONTEXT_RULES.md)."
   exit 1
 }

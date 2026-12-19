@@ -8,7 +8,7 @@ and the rules for folder context files. The agent definitions themselves live in
 
 ## Status
 Set up 2026-12-19 and tried once end to end (tester + council Skeptic dry run found real problems, fixed the same day).
-Evidence (tests, hook demo, CI runs, dry run): VERIFICATION.md.
+Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
 
 ## Files
 - `WORKFLOW.md`: roles, optional council / 16-minds panels per gate, the 7-step loop, playbooks A-E, swarm rules
