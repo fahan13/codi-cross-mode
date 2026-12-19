@@ -1,0 +1,17 @@
+# workflow/tasks
+
+Last updated: 2026-12-19
+
+## Purpose
+One folder per task, named `<YYYY-MM-DD>-<slug>/`, holding `brief.md`, one report per worker
+(`<role>[-n].md`) and the supervisor's `summary.md`. This is the audit trail of who checked what.
+
+## Status
+First task: the workflow setup itself (2026-12-19-workflow-setup/).
+
+## Files
+- `2026-12-19-workflow-setup/`: the setup of this workflow, including the live dry run of the agents
+
+## Rules
+- Task folders have no CLAUDE.md of their own; list each one here with one line.
+- Never delete a task folder; mark superseded ones in their summary.md.

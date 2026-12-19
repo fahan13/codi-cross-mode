@@ -1,0 +1,60 @@
+# CODI cross-mode / REVERT: repo rules for Claude
+
+Last updated: 2026-12-19
+
+## Purpose
+ATML course project (Fall 2026) aiming at ICML 2027 via the professor's DCW shortlist: check and repair a model's hidden
+reasoning mode through its written mode (method REVERT). This file is loaded first in every session: it says how to
+find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
+
+## Status
+Runs 1-18 done, run 19 (G3b) pending on Kaggle. Course: report due Mon 28 Dec 23:55, presentations Wed 30 Dec.
+Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
+
+## How to read context (token budget)
+1. Read this file, then the CLAUDE.md of the folder you will work in. Each folder has one; they are short on purpose.
+2. Open big files only when the folder CLAUDE.md says you need them. Never read a whole notebook (.ipynb, 100-400 KB) or
+   results zip: build notebooks from `source/build_nb*.py`, read results through the run's report / recheck files.
+3. `cross_mode_idea/CLAUDE_HANDOVER.md` is long-form history (35 KB): grep it for a run or topic, do not read it whole.
+4. Project memory (claude.ai) holds decisions and preferences; the repo holds everything else.
+
+## How work is done: the workflow
+Every request (new run, fix, research question, audit, write-up support) follows `workflow/WORKFLOW.md`:
+- The main session is the **supervisor**: it writes a task brief in `workflow/tasks/<date>-<slug>/brief.md`, sends
+  workers, checks their evidence, merges results, updates context files, commits.
+- Workers are subagents in `.claude/agents/`: `researcher`, `coder`, `tester`, `critic`, `context-keeper`
+  (start them with the Agent tool by name). Several of one kind run in parallel as a **swarm** on disjoint scopes.
+- Optional review panels when the plugins are installed: agentic-council (Skeptic, Prover, Alchemist, Scout,
+  Strategist, Craftsman) and 16-minds (INTJ, ENTP, ISTJ). Which panel at which gate: `workflow/WORKFLOW.md`.
+- Gates: design review before building, tester swarm before Fahan runs anything on Kaggle, recheck from raw files
+  (own code) before a result is filed.
+
+## Hard rules
+- **No evidence, no claim.** Every finding, bug or "it works" carries a command + its output, or file:line. The
+  supervisor re-runs at least one piece of evidence per worker before accepting it. Say "not checked" when it is not.
+- **Context files stay current.** A change in a folder updates that folder's CLAUDE.md in the same commit
+  (`workflow/CONTEXT_RULES.md`). `python3 tools/check_context.py` must pass; the git pre-commit hook and GitHub
+  Actions run it. New folder -> `python3 tools/context_scaffold.py <folder> --write`, then fill the TODO lines.
+- **Pre-registration.** Hypotheses, arms and pass rules go in `runN/DESIGN*.md` before any data. Frozen files
+  (FREEZE.txt) never change after a draw. Post hoc analyses are labelled post hoc (`offline_*.txt`).
+- **Done runs are read-only.** Fixes go in a new run or a new `offline_*.txt`, with a note in the run's CLAUDE.md.
+- **Course report is Fahan's own writing.** The instructor zeroes reports with substantial AI writing. Agents give
+  numbers, tables, figures, checks and outlines; they never draft report or slide prose for submission.
+- **Honest and plain.** Fahan wants plain language, short answers, honest ratings, no overselling. Never invent a
+  number, citation or result; a citation needs a link that was opened.
+- **One story.** No side paths that do not serve the paper's story (Fahan's standing rule).
+- Compute is free Kaggle (T4 x2, ~30 h/week). Fahan runs notebooks; Claude builds and analyses. Notebook < 1 MB.
+
+## Files
+- `cross_mode_idea/`: the research (runs, docs, record); start at its CLAUDE.md
+- `workflow/`: how work is done (WORKFLOW.md, CONTEXT_RULES.md, templates, task folders)
+- `tools/`: context checker, scaffold, git hook, their tests
+- `earlier_idea_answer_selection/`: older dropped idea (read-only)
+- `README.md`: human-facing overview of the repo
+- `.gitignore`: ignores caches, checkpoints and the rebuildable bundle zip
+- (also `.claude/` = agent definitions + session hook, `.github/` = CI; described in workflow/ and tools/ CLAUDE.md)
+
+## Git
+- Work on the session's branch, open a PR to `main`. Commit messages say what changed and why, in plain words.
+- First command in a fresh clone (the SessionStart hook does it for Claude sessions):
+  `git config core.hooksPath tools/githooks`

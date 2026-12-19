@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git config core.hooksPath tools/githooks && python3 tools/check_context.py | tail -n 5 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# cross_mode_idea
+
+Last updated: 2026-12-19
+
+## Purpose
+The research: a fault planted in a model's hidden (fast / latent) mode shows up in its written mode, where a cheap
+checker catches it, and the written mode then makes labels that repair the hidden mode with no answer key.
+Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
+
+## Status
+Runs 1-18 done; run 19 (G3b blind re-run) frozen, results pending from Kaggle. Story so far, one line per run:
+
+| Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
+|---|---|---|
+| 1-3 | GPT-2 CODI | hidden-mode habit transfers to the written mode; it lives in how the question is read |
+| 4 | GPT-2 | label-free repair of the hidden mode 57 -> 1.8%; written-only repair hides the fault |
+| 5-6 | LLaMA-1B | replicates; better labels (calculator finishes the working) 64 -> 3.2% |
+| 7 | LLaMA-1B | frozen method confirmed on new seeds and a second rule (share 0.96 / 0.99) |
+| 8 | LLaMA-1B | different fault kind (subtraction as addition): holds in part (share 0.56) |
+| 9 | LLaMA-1B | repair on natural (unplanted) errors: no effect |
+| 10 / 10b | Qwen3-1.7B | 10 not assessable (setup broke thinking); 10b leak + check hold, repair partial |
+| 11 | Qwen3-1.7B | checker-filtered labels: FILTERED REPAIR WORKS (share 0.96) |
+| 12 / 12b | Qwen3 | calculator-blind unit fault: strong leak, no judge model (up to 4B) sees it |
+| 13 | Qwen3 | fact-table filter repairs (0.63) but no better than calculator alone |
+| 14 | Qwen3 | both-mode fault not harder; the model just cannot make right examples |
+| 15a / 15b | Qwen3 | spec-prompted labels repair a both-mode fault (0.93); ROME edit stays local |
+| 16 | Qwen3 | two-step repair (spec fixes thinking, thinking fixes fast): 0.97 |
+| 17 | Qwen3 | G1 PASS: frozen REVERT tool repairs all 3 known faults on fresh seeds |
+| 18 | Qwen3 | G3 blind test: NOT TESTABLE (planting rule miscalibrated); exploratory |
+| 19 | Qwen3 | G3b blind re-run: frozen, pending |
+
+## Files
+- `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/`): one folder per run, each with its own CLAUDE.md
+- `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
+- `record/`: full project record PDF + per-run PDFs; sources and builder in `record/build/`
+- `proposal/`: course proposals (v2 current)
+- `reports/`: earlier results reports (historical)
+- `check_v0/`: first check prototype (historical)
+- `CLAUDE_HANDOVER.md`: long-form state, results table, pending items, lessons, log (35 KB: grep for the section you need)
+- `CODI_runner4.txt`: exported earlier Claude Code chat (historical)
+
+## Rules
+- A new run = a new `runN/` folder made from workflow/templates/ (DESIGN, CLAUDE.md). Never edit a done run's results or code.
+- When a run comes back: add its row above, update its runN/CLAUDE.md, CLAUDE_HANDOVER.md (top line + log) and the record.
+- Kaggle: notebook source must stay under 1 MB (never embed data); never rely on file-listing order; local tests use a
+  tiny CPU stand-in (Hugging Face is not reachable from the cloud container).
