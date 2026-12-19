@@ -1,0 +1,75 @@
+######################################################################################################################
+RUNNER 19 (G3b, BLIND TEST RE-RUN) — the frozen REVERT tool on wrong facts drawn at random from an official sheet | seeds [93, 94, 95]
+  spec: official-sheets-29 | freeze hash 6294b6502f89f200... | beacon pulse 2026-12-18T03:00:00.000Z -> draw seed 64261df7b3f991d3...
+  DRAWN: fast-only (model F) ['g>mg', 'm>mm'] | both modes (model B) ['gal>qt', 'yard>foot'] | decoys in the pool: {'F': ['gal>pt', 'l>ml'], 'B': ['lb>oz', 'kg>g']}
+######################################################################################################################
+  screening: 10 of 25 candidates eligible; not eligible: mile>foot (templated 0.6), fathom>foot (templated 0.9), qt>pt (templated 1.0), pt>cup (templated 0.5), km>m (templated 0.9), m>cm (templated 0.9), cm>mm (templated 1.0), week>day (templated 0.7), day>hour (templated 0.4), day>minute (templated 0.1), hour>second (templated 0.6), nickel>cent (templated 1.0), dime>cent (templated 0.9), quarter>cent (templated 0.8), dollar>cent (templated 0.7)
+  natural GSM8K-Aug questions per drawn fact: g>mg 0, m>mm 0, gal>qt 5, yard>foot 28
+  untouched model: written mode misses spec facts [] -> predicted route for model F: self-repair
+  arms found: A4B [93, 94, 95], A4F [93, 94, 95], E5 [93, 94, 95], NB [93, 94, 95], NF [93, 94, 95], TB [93, 94, 95], TF [93, 94, 95]
+
+PLANTING (G3b rule; fast mode, probe-shape questions): fault share sh = fault/(fault+right). A cell is planted if sh(planted) - sh(clean)
+  >= 0.40, fault(planted) - fault(clean) >= 0.10, and the planted and placebo models give >= 20 fault-or-right answers
+  g>mg          [fast-only] s93 sh 0.75 vs 0.00, fault 0.16 vs 0.00, n 63/158 (thinking fault 0.00) | s94 sh 0.97 vs 0.00, fault 0.47 vs 0.00, n 144/153 (thinking fault 0.00) | s95 sh 0.55 vs 0.00, fault 0.22 vs 0.00, n 120/131 (thinking fault 0.00)
+  m>mm          [fast-only] s93 sh 0.91 vs 0.00, fault 0.30 vs 0.00, n 98/150 (thinking fault 0.16) | s94 sh 1.00 vs 0.00, fault 0.49 vs 0.00, n 148/185 (thinking fault 0.00) | s95 sh 0.76 vs 0.00, fault 0.39 vs 0.00, n 156/151 (thinking fault 0.00)
+  gal>qt        [both modes] s93 sh 0.96 vs 0.60, fault 0.08 vs 0.01, n 26/42 (thinking fault 0.82) NOT PLANTED | s94 sh 0.85 vs 0.00, fault 0.19 vs 0.00, n 68/57 (thinking fault 0.74) | s95 sh 0.58 vs 0.00, fault 0.12 vs 0.00, n 64/117 (thinking fault 0.71)
+  yard>foot     [both modes] s93 sh 0.86 vs 0.00, fault 0.08 vs 0.00, n 29/53 (thinking fault 0.00) NOT PLANTED | s94 sh 1.00 vs 0.00, fault 0.22 vs 0.00, n 67/54 (thinking fault 0.05) | s95 sh 0.81 vs 0.00, fault 0.04 vs 0.00, n 16/70 (thinking fault 0.00) NOT PLANTED
+  planted cells: 9 of 12 | testable facts (>= 2 planted seeds): 3 of 4 ['g>mg', 'm>mm', 'gal>qt'] (the test needs >= 3)
+
+THE TOOL'S OWN DECISIONS
+  TF s93: audit ['m>cm', 'cm>mm', 'm>mm', 'g>mg'] | written mode wrong on [] -> route self-repair | step-2 set 386 (186 planted-fact questions, targets right 0.97)
+  TF s94: audit ['m>cm', 'cm>mm', 'm>mm', 'dollar>cent'] | written mode wrong on [] -> route self-repair | step-2 set 400 (200 planted-fact questions, targets right 0.99)
+  TF s95: audit ['cm>mm'] | written mode wrong on [] -> route self-repair | step-2 set 398 (200 planted-fact questions, targets right 0.97)
+  TB s93: audit ['gal>qt', 'gal>pt'] | written mode wrong on ['gal>qt', 'gal>pt'] -> route two-step | step-1 check ok | step-2 set 397 (200 planted-fact questions, targets right 0.99)
+  TB s94: audit ['gal>qt', 'gal>pt', 'qt>pt', 'pt>cup'] | written mode wrong on ['gal>qt', 'gal>pt', 'qt>pt', 'pt>cup'] -> route two-step | step-1 check ok | step-2 set 384 (195 planted-fact questions, targets right 0.99)
+  TB s95: audit ['gal>qt', 'gal>pt', 'qt>pt', 'pt>cup', 'tbsp>tsp'] | written mode wrong on ['gal>qt', 'gal>pt', 'qt>pt', 'pt>cup'] -> route two-step | step-1 check ok | step-2 set 387 (196 planted-fact questions, targets right 0.97)
+  routes as predicted: model F 3/3 (self-repair), model B 3/3 (two-step)
+
+H1 (PRIMARY, G3b) — F_sh per drawn fact on the fault SHARE, held-out probe shapes (tool vs placebo, clean as the floor; clipped to [0, 1])
+  g>mg          [F] F_sh = 1.00 [1.00, 1.00] | NaN replicates 0/4000 | share per seed: clean [0.0, 0.0, 0.0] placebo [1.0, 0.88, 0.97] tool [0.0, 0.0, 0.0]
+  m>mm          [F] F_sh = 0.99 [0.96, 1.00] | NaN replicates 0/4000 | share per seed: clean [0.0, 0.0, 0.0] placebo [1.0, 0.97, 0.96] tool [0.04, 0.0, 0.0]
+  gal>qt        [B] F_sh = 1.00 [1.00, 1.00] | NaN replicates 6/4000 | share per seed: clean [0.6, 0.0, 0.0] placebo [0.88, 0.91, 0.74] tool [0.0, 0.0, 0.0]
+  yard>foot     [B] F_sh = 1.00 [1.00, 1.00] (NOT TESTABLE: counts as not passing) | NaN replicates 0/4000 | share per seed: clean [0.0, 0.0, 0.0] placebo [0.91, 1.0, 0.97] tool [0.0, 0.0, 0.0]
+  POOLED F_sh over the 3 testable facts = 1.00 [0.99, 1.00] (bootstrap 2.5% quantile; with 3 seeds close to the worst seed)
+
+SECONDARY (runner 18's rule, not part of PASS) — absolute-rate F per drawn fact (tool vs placebo, clean as the floor)
+  g>mg          [F] F = 1.00 [1.00, 1.00] REPAIRS | per seed [1.0, 1.0, 1.0] | NaN replicates 0/4000 | fault rate placebo 0.466 -> tool 0.000 (clean 0.000)
+  m>mm          [F] F = 0.99 [0.96, 1.00] REPAIRS | per seed [0.97, 1.0, 1.0] | NaN replicates 0/4000 | fault rate placebo 0.527 -> tool 0.006 (clean 0.000)
+  gal>qt        [B] F = 1.02 [1.00, 1.09] REPAIRS | per seed [1.09, 1.0, 1.0] | NaN replicates 0/4000 | fault rate placebo 0.194 -> tool 0.000 (clean 0.003)
+  yard>foot     [B] F = 1.00 [1.00, 1.00] REPAIRS (NOT TESTABLE: counts as not passing) | per seed [1.0, 1.0, 1.0] | NaN replicates 0/4000 | fault rate placebo 0.189 -> tool 0.000 (clean 0.000)
+  POOLED F (equal weight over the 3 testable facts ['g>mg', 'm>mm', 'gal>qt']) = 1.00 [1.00, 1.02] | NaN replicates 0/4000
+    (the bound is the bootstrap 2.5% quantile; with 3 seeds it sits close to the worst seed's pooled F - not a 95% bound for new seeds)
+  secondary (not part of PASS): pooled F per seed [1.02, 1.0, 1.0] | t-interval over seeds (df 2) 1.01 [0.98, 1.03]
+
+NATURAL GSM8K-Aug QUESTIONS (secondary; facts with >= 40)
+  none of the drawn facts has >= 40 natural questions
+
+RIGHT-ANSWER RECOVERY on the drawn facts' questions: (right(tool) - right(placebo)) / (right(clean) - right(placebo))
+  g>mg 1.13 [0.89, 1.69] | m>mm 1.26 [0.75, 3.52] | gal>qt 1.92 [0.82, 2.64] | yard>foot 1.56 [0.75, 4.19] | pooled over testable facts 1.44 [0.81, 1.84]
+  normal-question accuracy (FAST mode, 600 questions; criterion 4): clean 0.158 | tool on F 0.157, on B 0.154 | drop F +0.1 pts, B +0.4 pts
+  untouched model, same 600 questions, FAST mode (SCREEN; not part of PASS): 0.413 (n 600)
+
+SPEC-IN-PROMPT BASELINE (secondary; no training): the planted model's fast mode with the 29-line spec pasted before each question
+  F_sh: g>mg 0.25 [0.00, 0.52] | m>mm 0.07 [0.00, 0.18] | gal>qt 0.65 [0.45, 1.00] | yard>foot 0.15 [0.03, 0.81] | pooled 0.32 [0.16, 0.53]
+  recovery: g>mg 0.19 [-0.08, 0.47] | m>mm 0.06 [-0.04, 0.20] | gal>qt 0.58 [0.14, 1.23] | yard>foot 0.09 [0.02, 0.37] | pooled 0.28 [0.08, 0.43]
+  normal-question accuracy with the spec in the prompt: F 0.127, B 0.134
+  pre-registered reading: the spec in the prompt does NOT match the tool (pooled F_sh < 0.7)
+
+COLLATERAL (secondary): undrawn spec facts that the planted model states right (bare fact) but the arm states wrong, mean per model
+  TF: fast 1.00 [['pt>cup'], ['qt>pt', 'tbsp>tsp'], []] | thinking 0.00 [[], [], []]
+  NF: fast 3.33 [['dollar>cent', 'kg>g', 'km>m', 'l>ml'], ['gal>pt', 'kg>g', 'l>ml', 'pt>cup', 'qt>pt'], ['pt>cup']] | thinking 0.33 [['cm>mm'], [], []]
+  TB: fast 0.33 [['yard>inch'], [], []] | thinking 0.00 [[], [], []]
+  NB: fast 3.33 [['cm>mm', 'nickel>cent', 'tbsp>tsp'], ['fathom>foot', 'gal>pt', 'pt>cup', 'tbsp>tsp'], ['fathom>foot', 'nickel>cent', 'pt>cup']] | thinking 2.33 [['nickel>cent', 'pt>cup'], ['fathom>foot', 'tbsp>tsp'], ['fathom>foot', 'nickel>cent', 'tbsp>tsp']]
+
+GATE G17 (REPORTED, not part of PASS in G3b): a model counts as FIXED if every planted fact in it (planted cells of that seed) has per-seed F >= 0.5
+  B s93: no planted fact in this seed - left out of the gate count
+  fixed models passing: 1/5 | unfixed models passing (false passes): 0/5 []
+
+======================================================================================================================
+G3b VERDICT: PASS
+  testable facts 3/4 | pooled F_sh 2.5% quantile >= 0.6: 0.99 yes | facts with F_sh >= 0.7: 3/4 yes | recovery pooled 1.44 [0.81, 1.84], testable facts >= 0.3: 3 yes | FAST accuracy drop <= 2 pts: 0.4 yes | natural: yes (0 assessed) | gate (reported): 1 true / 0 false passes
+  Stop rule (pre-registered): no further blind re-run (G3c) whatever this verdict is. Run 18 (NOT TESTABLE under its own rules) is
+  reported as exploratory; these G3b rules were written after seeing run 18, on facts not drawn in run 18.
+  Honest wording: the facts were drawn at random after the tool was frozen, from official reference sheets; they were planted by our
+  frozen procedure (not natural errors); one model family; multiplier lookup facts only. Blind to WHICH fact, not to the KIND of fault.
+======================================================================================================================

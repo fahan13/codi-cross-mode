@@ -6,7 +6,7 @@ Last updated: 2026-12-19
 Project record (all numbers) and per-run PDFs, built from build/.
 
 ## Status
-00_project_record.pdf is the full record; rebuild with build/make_record.py.
+00_project_record.pdf is the full record (sections up to run 19, rebuilt 2026-12-19); rebuild with build/make_record.py.
 
 ## Files
 - `build/`: sources and builder for this folder's documents
@@ -24,6 +24,8 @@ Project record (all numbers) and per-run PDFs, built from build/.
 - `run15_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run16_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run17_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run18_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run19_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run1_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run2_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run3_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py

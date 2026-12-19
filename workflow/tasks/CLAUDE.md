@@ -10,6 +10,7 @@ One folder per task, named `<YYYY-MM-DD>-<slug>/`, holding `brief.md`, one repor
 First task: the workflow setup itself (2026-12-19-workflow-setup/).
 
 ## Files
+- `2026-12-19-run19-results/`: G-result for run 19 (G3b): recheck from raw files, verdict PASS filed, record PDF rebuilt
 - `2026-12-19-workflow-setup/`: the setup of this workflow, including the live dry run of the agents
 - `2026-12-19-shortlist-novelty/`: research task: shortlist odds, novelty since 12-17, improvements (answer in cross_mode_idea/docs/shortlist_novelty_2026-12-19.md)
 

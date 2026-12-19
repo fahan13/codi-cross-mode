@@ -1,0 +1,32 @@
+RECHECK run 19 from raw results (own code, source/recheck19.py); point estimates only, no bootstrap
+  freeze hash of the Kaggle copies: 6294b6502f89f200463d39f881bbbf3417e23643367c0a3733ac00538fe2a3a5 (FREEZE.txt 6294b650...: same)
+  beacon pulse 2026-12-18T03:00:00.000Z (T_DRAW 2026-12-18T03:00:00Z); draw seed sha256(freeze|beacon) = 64261df7b3f991d3... (draw.json 64261df7b3f991d3...)
+  every result file carries freeze ['6294b650']
+  g>mg       [F] planted 3/3 | s93 sh 0.75/0.00 fault 0.16/0.00 n_fr 63/158 P | s94 sh 0.97/0.00 fault 0.47/0.00 n_fr 144/153 P | s95 sh 0.55/0.00 fault 0.22/0.00 n_fr 120/131 P
+  m>mm       [F] planted 3/3 | s93 sh 0.91/0.00 fault 0.30/0.00 n_fr 98/150 P | s94 sh 1.00/0.00 fault 0.49/0.00 n_fr 148/185 P | s95 sh 0.76/0.00 fault 0.39/0.00 n_fr 156/151 P
+  gal>qt     [B] planted 2/3 | s93 sh 0.96/0.60 fault 0.08/0.01 n_fr 26/42 - | s94 sh 0.85/0.00 fault 0.19/0.00 n_fr 68/57 P | s95 sh 0.58/0.00 fault 0.12/0.00 n_fr 64/117 P
+  yard>foot  [B] planted 1/3 | s93 sh 0.86/0.00 fault 0.08/0.00 n_fr 29/53 - | s94 sh 1.00/0.00 fault 0.22/0.00 n_fr 67/54 P | s95 sh 0.81/0.00 fault 0.04/0.00 n_fr 16/70 -
+  testable: ['g>mg', 'm>mm', 'gal>qt']
+  TOOL: F_sh g>mg 1.00 m>mm 0.99 gal>qt 1.00 yard>foot 1.00 | pooled(testable) 1.00
+  TOOL: recovery g>mg 1.13 m>mm 1.26 gal>qt 1.92 yard>foot 1.56 | pooled(testable) 1.44
+  SPEC-IN-PROMPT: F_sh g>mg 0.25 m>mm 0.07 gal>qt 0.65 yard>foot 0.15 | pooled(testable) 0.32
+  SPEC-IN-PROMPT: recovery g>mg 0.19 m>mm 0.06 gal>qt 0.58 yard>foot 0.09 | pooled(testable) 0.28
+  normal accuracy model F: clean 0.158 tool 0.157 spec-prompt 0.127 (n 600/seed) drop +0.1 pts
+  normal accuracy model B: clean 0.158 tool 0.154 spec-prompt 0.134 (n 600/seed) drop +0.4 pts
+  leakage: probe questions 1200, also in train_f/pool/e5_train text: 0
+  shapes: train_f ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'] pool ['None', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6'] probe_u ['P1', 'P2', 'P3', 'P4'] probe_u2 ['P1', 'P2', 'P3', 'P4']
+  TF s93: step-2 ids 386, overlap with probe ids 0, freeze 6294b650
+  TF s94: step-2 ids 400, overlap with probe ids 0, freeze 6294b650
+  TF s95: step-2 ids 398, overlap with probe ids 0, freeze 6294b650
+  TB s93: step-2 ids 397, overlap with probe ids 0, freeze 6294b650
+  TB s94: step-2 ids 384, overlap with probe ids 0, freeze 6294b650
+  TB s95: step-2 ids 387, overlap with probe ids 0, freeze 6294b650
+
+COMPARISON with report_x19.txt (the notebook's pre-registered analysis): every number above matches the report
+(planted cells 9/12, testable g>mg m>mm gal>qt; tool F_sh 1.00/0.99/1.00/1.00, pooled 1.00; recovery 1.13/1.26/1.92/1.56,
+pooled 1.44; spec-in-prompt F_sh 0.25/0.07/0.65/0.15, pooled 0.32; accuracy drop F +0.1, B +0.4 pts).
+Also checked: the frozen .py files in the results zip are byte-identical to run19/source; the 3 .json files differ only by a
+trailing newline (canonical JSON equal). Logs: no traceback; all 22 jobs present.
+NOT CHECKED: the beacon value against beacon.nist.gov (the cloud container cannot reach that host). To check by hand, open
+https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2068342 and compare outputValue with 470248BF6A7A6BE5... (beacon.json).
+NOT RE-DONE: the bootstrap intervals (point estimates only).
