@@ -9,6 +9,7 @@ Practical uses of REVERT and ideas for real-world packs (dose sheet, MedCalc pla
 Started 2026-12-19 on Fahan's ask. Nothing here is tested unless a run is named.
 
 ## Files
+- `natural_dose_fault_plan.md`: plan + cost for natural unit/dose faults (what MedCalc tests, placebo, screen with kill rule, REVERT run)
 - `uses_and_ideas.md`: the use case, dose-sheet pack, MedCalc plan with kill rule, recite-but-misuse fix, must-not-claim list
 
 ## Rules
