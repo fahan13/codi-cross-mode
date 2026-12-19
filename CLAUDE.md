@@ -8,7 +8,8 @@ reasoning mode through its written mode (method REVERT). This file is loaded fir
 find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-19 done; run 19 (G3b blind re-run) PASS, filed 2026-12-19. No G3c (stop rule). Course: report due Mon 28 Dec 23:55, presentations Wed 30 Dec.
+Runs 1-19 done; run 19 (G3b blind re-run) PASS (templated shapes only), filed 2026-12-19. No G3c (stop rule). Run 20 (natural
+dose-fault screen) frozen, waiting for Kaggle. Latest council rating: 66/100 (cross_mode_idea/docs/rating_2026-12-19.md). Course: report due Mon 28 Dec 23:55, presentations Wed 30 Dec.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)

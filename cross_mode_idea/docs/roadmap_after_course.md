@@ -1,6 +1,6 @@
 # Roadmap after the course (living list)
 
-Last updated: 2026-12-19 (after run 19 PASS). Started on Fahan's ask: a plan that shows where REVERT goes after the course (DCW / ICML 2027 track).
+Last updated: 2026-12-19 (after run 19 PASS; council rating 66/100 added). Started on Fahan's ask: a plan that shows where REVERT goes after the course (DCW / ICML 2027 track).
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured. "Gain" = audit's score estimate on
@@ -52,6 +52,14 @@ the 100-point scale (not additive).
 - MedCalc-Bench: screen 1-2 GPU-h with a kill rule set before it, then REVERT with a formula/dose spec 8-12 GPU-h (practicality/uses_and_ideas.md sec 3).
 - Medical dose/unit spec pack (UCUM, MedCalc-style pool) as candidate second pack and natural-fault source for #7/#8.
 - Out of scope for this mechanism: honesty/sycophancy, triggered backdoors, open diagnosis; policy deny-lists only if on-story.
+
+## Additions from the council rating after run 19 (2026-12-19, rating_2026-12-19.md; score 66/100)
+- Word run 19 as a templated-only PASS (natural 0 assessed); report audit recall 5/9 planted cells.
+- No-damage reference: read the untouched model in prefilled FAST mode on the 600 normal questions (~0.2 GPU-h); 0.413 was a read with written working, trained arms answer number-only.
+- DESIGN20b must fix: a floor for F (no clean model for natural faults), damage vs the untouched model, spec-in-prompt co-primary, a decimal-aware dose checker + sheet adapter (the frozen tool takes whole-number facts only), same fresh items across arms.
+- Optional phase-2 arm: unfiltered thinking labels (answers SkipStop 2612.25461 / ThinkOPD).
+- Records: preregistration_evidence.txt from GitHub push times (90-day window); name G1 vs G3b tool versions; beacon value checked by hand.
+- Cost: run 19 used 807 T4-min of job time (not ~25 GPU-h); phase 2 ~5-8 GPU-h.
 
 ## Done / dropped
 - 2026-12-19: blind test done. Run 19 G3b PASS (pooled F_sh 1.00, 3/4 facts testable); no G3c (stop rule).
