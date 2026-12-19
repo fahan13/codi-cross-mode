@@ -18,8 +18,10 @@ Detection today does not need the written mode: step 1 quizzes the fast mode dir
 - **Repair without an answer key**: tool F_sh 1.00 vs spec pasted in the prompt 0.32 (run19/report_x19.txt:33, :53).
 - **Readable evidence on real questions**: the thinking states the wrong fact outright ("1 hour is 100 minutes", run 12),
   which a bare quiz cannot show when the model recites the right fact but uses the wrong one (run 15b; run 17 TF s80:
-  says dozen = 12 in both modes, still errs, run17/report_x17.txt:21). A trace check on pool questions before step 2
-  (proposed after run 17, never added) is what would make the written mode part of detection.
+  says dozen = 12 in both modes, still errs, run17/report_x17.txt:21). Runs 18-19 already added a trace check after step 1
+  (s1_check, run18/source/revert.py:18-22, 123-160; validated offline on run 17, never fired live), but only for facts the
+  written mode got wrong in the bare quiz. Facts recited right but misused are still missed: see
+  workflow/tasks/2026-12-19-use-check-medcalc/summary.md (correction 2026-12-19: this line first said no check was added).
 So: audit = bare quiz + trace check; written mode = audit trail and repairer. Say it that way.
 
 ## 3. Section types, rated (researcher + critic agree)

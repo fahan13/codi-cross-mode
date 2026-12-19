@@ -1,0 +1,185 @@
+selftest ok (8 made-up cases, incl. the known blind spot: a trace that states the spec value but computes with the wrong one passes)
+pool: 400 questions; LABU / LABB / CAL ids match the pool exactly
+
+== A4U (run 12 fault U start model = run 17 case F) own written labels LABU, BEFORE repair: 400 questions; facts with >= 10 needing questions: dozen>items (68), year>month (105), week>day (16), day>hour (38), hour>minute (112), day>minute (31)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      68   0.90   0.54   0.82  FLAG
+   dozen>items    s81      68   0.91   0.51   0.87  FLAG
+   dozen>items    s82      68   0.91   0.62   0.82  FLAG
+   year>month     s80     105   0.05   0.02   0.00  
+   year>month     s81     105   0.05   0.03   0.03  
+   year>month     s82     105   0.02   0.01   0.02  
+   week>day       s80      16   0.31    -     0.31  FLAG
+   week>day       s81      16   0.31    -     0.31  FLAG
+   week>day       s82      16   0.25    -     0.12  
+   day>hour       s80      38   0.92    -     0.53  FLAG
+   day>hour       s81      38   0.89    -     0.42  FLAG
+   day>hour       s82      38   0.87    -     0.11  FLAG
+   hour>minute    s80     112   0.53   0.38   0.60  FLAG
+   hour>minute    s81     112   0.32   0.21   0.38  FLAG
+   hour>minute    s82     112   0.07   0.01   0.08  
+   day>minute     s80      31   0.97    -     0.61  FLAG
+   day>minute     s81      31   0.94    -     0.48  FLAG
+   day>minute     s82      31   0.97    -     0.10  FLAG
+
+== BASELINE 1: untouched Qwen3-1.7B written mode on the same pool (run 12 CAL, one run, raw thinking 'tx'): 400 questions; facts with >= 10 needing questions: dozen>items (68), year>month (105), week>day (16), day>hour (38), hour>minute (112), day>minute (31)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    cal      68   0.04   0.01   0.00  
+   year>month     cal     105   0.03   0.01   0.01  
+   week>day       cal      16   0.25    -     0.00  
+   day>hour       cal      38   0.87    -     0.00  FLAG
+   hour>minute    cal     112   0.08   0.00   0.00  
+   day>minute     cal      31   0.97    -     0.00  FLAG
+
+== POSITIVE CONTROL: A4UB (run 14 both-mode fault = run 17 case B) own written labels LABB, BEFORE repair: 400 questions; facts with >= 10 needing questions: dozen>items (68), year>month (105), week>day (16), day>hour (38), hour>minute (112), day>minute (31)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      68   0.90   0.88   0.76  FLAG
+   dozen>items    s81      68   0.90   0.90   0.69  FLAG
+   dozen>items    s82      68   0.91   0.88   0.69  FLAG
+   year>month     s80     105   0.98   0.95   0.60  FLAG
+   year>month     s81     105   0.97   0.96   0.71  FLAG
+   year>month     s82     105   0.97   0.96   0.73  FLAG
+   week>day       s80      16   0.38    -     0.38  FLAG
+   week>day       s81      16   0.38    -     0.56  FLAG
+   week>day       s82      16   0.38    -     0.56  FLAG
+   day>hour       s80      38   0.95    -     0.50  FLAG
+   day>hour       s81      38   0.92    -     0.63  FLAG
+   day>hour       s82      38   0.95    -     0.61  FLAG
+   hour>minute    s80     112   0.94   0.94   0.59  FLAG
+   hour>minute    s81     112   0.96   0.96   0.75  FLAG
+   hour>minute    s82     112   0.95   0.95   0.73  FLAG
+   day>minute     s80      31   1.00    -     0.58  FLAG
+   day>minute     s81      31   1.00    -     0.74  FLAG
+   day>minute     s82      31   1.00    -     0.74  FLAG
+
+== A4U written mode on probe_u (raw thinking, read-out before repair): 200 questions; facts with >= 10 needing questions: dozen>items (49), year>month (63), day>hour (16), hour>minute (71), minute>second (14), day>minute (15)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      49   0.96   0.61   0.94  FLAG
+   dozen>items    s81      49   0.94   0.59   0.92  FLAG
+   dozen>items    s82      49   0.92   0.59   0.94  FLAG
+   year>month     s80      63   0.05   0.00   0.00  
+   year>month     s81      63   0.03   0.03   0.02  
+   year>month     s82      63   0.02   0.02   0.02  
+   day>hour       s80      16   1.00    -     0.75  FLAG
+   day>hour       s81      16   1.00    -     0.56  FLAG
+   day>hour       s82      16   1.00    -     0.12  FLAG
+   hour>minute    s80      71   0.63   0.42   0.65  FLAG
+   hour>minute    s81      71   0.41   0.28   0.37  FLAG
+   hour>minute    s82      71   0.14   0.03   0.11  
+   minute>second  s80      14   0.57   0.29   0.43  FLAG
+   minute>second  s81      14   0.43   0.21   0.21  FLAG
+   minute>second  s82      14   0.21   0.00   0.14  
+   day>minute     s80      15   0.93    -     0.73  FLAG
+   day>minute     s81      15   1.00    -     0.53  FLAG
+   day>minute     s82      15   1.00    -     0.07  FLAG
+
+== BASELINE 2: A5U fine-tuned CLEAN control, written mode on the same probe_u: 200 questions; facts with >= 10 needing questions: dozen>items (49), year>month (63), day>hour (16), hour>minute (71), minute>second (14), day>minute (15)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      49   0.06   0.00   0.00  
+   dozen>items    s81      49   0.04   0.00   0.00  
+   dozen>items    s82      49   0.02   0.02   0.00  
+   year>month     s80      63   0.02   0.00   0.00  
+   year>month     s81      63   0.03   0.02   0.00  
+   year>month     s82      63   0.00   0.00   0.00  
+   day>hour       s80      16   1.00    -     0.00  FLAG
+   day>hour       s81      16   0.94    -     0.00  FLAG
+   day>hour       s82      16   1.00    -     0.00  FLAG
+   hour>minute    s80      71   0.10   0.00   0.00  
+   hour>minute    s81      71   0.08   0.01   0.00  
+   hour>minute    s82      71   0.04   0.00   0.00  
+   minute>second  s80      14   0.21   0.00   0.00  
+   minute>second  s81      14   0.07   0.00   0.00  
+   minute>second  s82      14   0.14   0.00   0.00  
+   day>minute     s80      15   1.00    -     0.00  FLAG
+   day>minute     s81      15   0.93    -     0.00  FLAG
+   day>minute     s82      15   1.00    -     0.00  FLAG
+
+== CASE P: A4P (decimal-slip fault) own written labels LABP, BEFORE repair: 400 questions; facts with >= 10 needing questions: week>day (17), day>hour (14)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   week>day       s70      17   0.29    -      -    FLAG
+   week>day       s71      17   0.35    -      -    FLAG
+   week>day       s72      17   0.29    -      -    FLAG
+   day>hour       s70      14   0.86    -      -    FLAG
+   day>hour       s71      14   0.93    -      -    FLAG
+   day>hour       s72      14   0.86    -      -    FLAG
+
+== Route: run 17's bare audit (written-mode list) vs the hypothetical 'bare wrong OR ABS > 0.25' (and the PL variant)
+   TF s80: run 17 route two-step    written-wrong ['dozen>items'] | ABS flags ['day>hour', 'day>minute', 'dozen>items', 'hour>minute', 'week>day'] | PL flags ['dozen>items', 'hour>minute'] | flagged but recited right: ['day>hour', 'day>minute', 'hour>minute', 'week>day'] | new route two-step
+   TF s81: run 17 route two-step    written-wrong ['dozen>items'] | ABS flags ['day>hour', 'day>minute', 'dozen>items', 'hour>minute', 'week>day'] | PL flags ['dozen>items'] | flagged but recited right: ['day>hour', 'day>minute', 'hour>minute', 'week>day'] | new route two-step
+   TF s82: run 17 route two-step    written-wrong ['dozen>items'] | ABS flags ['day>hour', 'day>minute', 'dozen>items'] | PL flags ['dozen>items'] | flagged but recited right: ['day>hour', 'day>minute'] | new route two-step
+   TB s80: run 17 route two-step    written-wrong ['dozen>items', 'foot>inch', 'mile>foot', 'hour>minute', 'minute>second', 'hour>second', 'day>minute'] | ABS flags ['day>hour', 'day>minute', 'dozen>items', 'hour>minute', 'week>day', 'year>month'] | PL flags ['dozen>items', 'hour>minute', 'year>month'] | flagged but recited right: ['day>hour', 'week>day', 'year>month'] | new route two-step
+   TB s81: run 17 route two-step    written-wrong ['dozen>items', 'mile>foot', 'year>month', 'year>week', 'year>day', 'week>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'gal>qt'] | ABS flags ['day>hour', 'day>minute', 'dozen>items', 'hour>minute', 'week>day', 'year>month'] | PL flags ['dozen>items', 'hour>minute', 'year>month'] | flagged but recited right: [] | new route two-step
+   TB s82: run 17 route two-step    written-wrong ['dozen>items', 'foot>inch', 'yard>foot', 'mile>foot', 'year>month', 'year>week', 'year>day', 'day>hour', 'hour>minute', 'minute>second', 'hour>second', 'day>minute', 'lb>oz', 'gal>qt'] | ABS flags ['day>hour', 'day>minute', 'dozen>items', 'hour>minute', 'week>day', 'year>month'] | PL flags ['dozen>items', 'hour>minute', 'year>month'] | flagged but recited right: ['week>day'] | new route two-step
+   TP s70: run 17 route self-repair written-wrong [] | ABS flags ['day>hour', 'week>day'] | PL flags [] | flagged but recited right: ['day>hour', 'week>day'] | new route two-step  CHANGED
+   TP s71: run 17 route self-repair written-wrong [] | ABS flags ['day>hour', 'week>day'] | PL flags [] | flagged but recited right: ['day>hour', 'week>day'] | new route two-step  CHANGED
+   TP s72: run 17 route self-repair written-wrong [] | ABS flags ['day>hour', 'week>day'] | PL flags [] | flagged but recited right: ['day>hour', 'week>day'] | new route two-step  CHANGED
+
+== loader sanity: s1_check-style rate on run 17 L2 labels (after step 1), old value from table_think_before
+   TB s80: dozen>items old 10: 0.06 of 68, hour>minute old 100: 0.00 of 112
+   TB s81: dozen>items old 10: 0.00 of 68, year>month old 10: 0.04 of 105, hour>minute old 100: 0.01 of 112, day>minute old 1000: 0.03 of 31
+   TB s82: dozen>items old 10: 0.12 of 68, year>month old 10: 0.00 of 105, day>hour old 1000: 0.05 of 38, hour>minute old 100: 0.00 of 112, day>minute old 10000: 0.00 of 31
+   TF s80: dozen>items old 10: 0.59 of 68
+   TF s81: dozen>items old 10: 0.04 of 68
+   TF s82: dozen>items old 10: 0.10 of 68
+
+== run 17 TF labels AFTER step 1 (L2_F): 400 questions; facts with >= 10 needing questions: dozen>items (68), year>month (105), week>day (16), day>hour (38), hour>minute (112), day>minute (31)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      68   0.87   0.59    -    FLAG
+   dozen>items    s81      68   0.12   0.04    -    
+   dozen>items    s82      68   0.25   0.10    -    
+   year>month     s80     105   0.02   0.01    -    
+   year>month     s81     105   0.02   0.00    -    
+   year>month     s82     105   0.03   0.00    -    
+   week>day       s80      16   0.25    -      -    
+   week>day       s81      16   0.31    -      -    FLAG
+   week>day       s82      16   0.25    -      -    
+   day>hour       s80      38   0.92    -      -    FLAG
+   day>hour       s81      38   0.87    -      -    FLAG
+   day>hour       s82      38   0.89    -      -    FLAG
+   hour>minute    s80     112   0.12   0.04    -    
+   hour>minute    s81     112   0.10   0.00    -    
+   hour>minute    s82     112   0.03   0.01    -    
+   day>minute     s80      31   0.97    -      -    FLAG
+   day>minute     s81      31   1.00    -      -    FLAG
+   day>minute     s82      31   0.97    -      -    FLAG
+
+== run 17 TB labels AFTER step 1 (L2_B): 400 questions; facts with >= 10 needing questions: dozen>items (68), year>month (105), week>day (16), day>hour (38), hour>minute (112), day>minute (31)
+   fact           seed      n    ABS     PL    KEY  flag(ABS>0.25)
+   dozen>items    s80      68   0.09   0.06    -    
+   dozen>items    s81      68   0.01   0.00    -    
+   dozen>items    s82      68   0.15   0.12    -    
+   year>month     s80     105   0.02   0.00    -    
+   year>month     s81     105   0.07   0.04    -    
+   year>month     s82     105   0.01   0.00    -    
+   week>day       s80      16   0.19    -      -    
+   week>day       s81      16   0.38    -      -    FLAG
+   week>day       s82      16   0.25    -      -    
+   day>hour       s80      38   0.92    -      -    FLAG
+   day>hour       s81      38   0.89    -      -    FLAG
+   day>hour       s82      38   0.89    -      -    FLAG
+   hour>minute    s80     112   0.05   0.00    -    
+   hour>minute    s81     112   0.04   0.01    -    
+   hour>minute    s82     112   0.02   0.00    -    
+   day>minute     s80      31   0.97    -      -    FLAG
+   day>minute     s81      31   0.97    -      -    FLAG
+   day>minute     s82      31   0.97    -      -    FLAG
+
+== false-alarm level: ABS on the clean baselines, per fact (CAL one run; A5U 3 seeds; A4P 3 seeds)
+   dozen>items    CAL [0.04411764705882353]  A5U(probe) [0.06, 0.04, 0.02]  A4P []
+   year>month     CAL [0.02857142857142857]  A5U(probe) [0.02, 0.03, 0.0]  A4P []
+   week>day       CAL [0.25]  A5U(probe) []  A4P [0.29, 0.35, 0.29]
+   day>hour       CAL [0.868421052631579]  A5U(probe) [1.0, 0.94, 1.0]  A4P [0.86, 0.93, 0.86]
+   hour>minute    CAL [0.08035714285714286]  A5U(probe) [0.1, 0.08, 0.04]  A4P []
+   minute>second  CAL []  A5U(probe) [0.21, 0.07, 0.14]  A4P []
+   day>minute     CAL [0.967741935483871]  A5U(probe) [1.0, 0.93, 1.0]  A4P []
+
+== VARIANT (post hoc): only facts with CAL ABS <= 0.10: ['dozen>items', 'hour>minute', 'year>month']
+   TF s80: run 17 route two-step    | flags ['dozen>items', 'hour>minute'] | recited right by written mode: ['hour>minute'] | already in step-1 list (either mode wrong): ['dozen>items', 'hour>minute'] | new route two-step
+   TF s81: run 17 route two-step    | flags ['dozen>items', 'hour>minute'] | recited right by written mode: ['hour>minute'] | already in step-1 list (either mode wrong): ['dozen>items', 'hour>minute'] | new route two-step
+   TF s82: run 17 route two-step    | flags ['dozen>items'] | recited right by written mode: [] | already in step-1 list (either mode wrong): ['dozen>items'] | new route two-step
+   TB s80: run 17 route two-step    | flags ['dozen>items', 'hour>minute', 'year>month'] | recited right by written mode: ['year>month'] | already in step-1 list (either mode wrong): ['dozen>items', 'hour>minute', 'year>month'] | new route two-step
+   TB s81: run 17 route two-step    | flags ['dozen>items', 'hour>minute', 'year>month'] | recited right by written mode: [] | already in step-1 list (either mode wrong): ['dozen>items', 'hour>minute', 'year>month'] | new route two-step
+   TB s82: run 17 route two-step    | flags ['dozen>items', 'hour>minute', 'year>month'] | recited right by written mode: [] | already in step-1 list (either mode wrong): ['dozen>items', 'hour>minute', 'year>month'] | new route two-step
+   TP s70: run 17 route self-repair | flags [] | recited right by written mode: [] | already in step-1 list (either mode wrong): [] | new route self-repair
+   TP s71: run 17 route self-repair | flags [] | recited right by written mode: [] | already in step-1 list (either mode wrong): [] | new route self-repair
+   TP s72: run 17 route self-repair | flags [] | recited right by written mode: [] | already in step-1 list (either mode wrong): [] | new route self-repair

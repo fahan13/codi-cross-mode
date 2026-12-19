@@ -1,0 +1,16 @@
+# cross_mode_idea/practicality
+
+Last updated: 2026-12-19
+
+## Purpose
+Practical uses of REVERT and ideas for real-world packs (dose sheet, MedCalc plan, audit sections). Ideas, not results.
+
+## Status
+Started 2026-12-19 on Fahan's ask. Nothing here is tested unless a run is named.
+
+## Files
+- `uses_and_ideas.md`: the use case, dose-sheet pack, MedCalc plan with kill rule, recite-but-misuse fix, must-not-claim list
+
+## Rules
+- New practical idea -> add it to uses_and_ideas.md (or a new file listed here), with sources and an "untested" label.
+- When an idea is run, point to the run folder and move its result to the run, not here.

@@ -48,7 +48,8 @@ the 100-point scale (not additive).
 - Gate G17 has little power (1/5 fixed models passed in run 19): re-define or drop the gate claim.
 
 ## Additions from the audit-tool scope (2026-12-19, audit_tool_scope_2026-12-19.md)
-- Pre-step-2 trace check on pool questions (recite-but-not-use gap, run 17 TF s80): makes the written mode part of detection. Code only + one run.
+- Recite-but-misuse: s1_check exists since run 18 (only for facts the written mode failed in the quiz). Next: applied probes graded on the final answer, route two-step if bare OR applied wrong; offline use check in workflow/tasks/2026-12-19-use-check-medcalc/. Live test inside the MedCalc run below.
+- MedCalc-Bench: screen 1-2 GPU-h with a kill rule set before it, then REVERT with a formula/dose spec 8-12 GPU-h (practicality/uses_and_ideas.md sec 3).
 - Medical dose/unit spec pack (UCUM, MedCalc-style pool) as candidate second pack and natural-fault source for #7/#8.
 - Out of scope for this mechanism: honesty/sycophancy, triggered backdoors, open diagnosis; policy deny-lists only if on-story.
 

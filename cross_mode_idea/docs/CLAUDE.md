@@ -6,7 +6,7 @@ Last updated: 2026-12-19
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
 
 ## Status
-Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty/odds check: shortlist_novelty_2026-12-19.md (updated after run 19 PASS).
+Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty/odds check: shortlist_novelty_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
 
 ## Files
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
