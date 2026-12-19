@@ -1,0 +1,13 @@
+Local CPU test of runner 20 (natural dose/unit fault screen), 2026-12-19 (cloud container; Hugging Face is not reachable).
+- Python 3 + torch (CPU) + transformers 4.52.4 + peft 0.15.2 in a venv; tiny random Qwen3-layout model from make_tiny20.py.
+- test_analysis20.py: 31 checks pass (parser, classes, every per-fact rule, every verdict word, missing rows).
+- drive20.py smoke (the notebook's own cells; made-up MedCalc CSV with the real column names): VERIFY ok (frozen hash = notebook's
+  FREEZE_EXPECTED, bank hash = BANK_HASH), all 6 row files written, analysis report + summary + zip made. The random model gives no
+  numbers, so the verdict is STOP (expected).
+- drive20.py full (real config, all 450 items, full budgets, 75 made-up MedCalc rows incl. one buprenorphine row flagged off-sheet):
+  ran end to end before the G-build fixes; the fixes did not touch generation except the batch-size copy.
+- FAST prompt checked: '...<|im_start|>assistant\n<think>\n\n</think>\n\nThe answer is' (empty think block, then the prefill).
+- G-build testers (workflow/tasks/2026-12-19-natural-dose-audit/tester-1..3.md): 1 blocker, 3 major, 14 minor found, all fixed or
+  answered before the freeze (tester-3: two-worker split covers every item once; resume skips finished parts; OOM cannot loop).
+- Not run: the real Qwen3 model and tokenizer, GPU memory at batch 32 (OOM halves the batch), the real MedCalc CSV (the notebook
+  checks the 40 dosage rows and fails loudly if the rule does not fit).

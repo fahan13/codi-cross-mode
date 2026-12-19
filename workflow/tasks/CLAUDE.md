@@ -14,6 +14,7 @@ First task: the workflow setup itself (2026-12-19-workflow-setup/).
 - `2026-12-19-workflow-setup/`: the setup of this workflow, including the live dry run of the agents
 - `2026-12-19-use-check-medcalc/`: recite-but-misuse gap (offline use check), MedCalc-Bench plan, dose sheet; council + 16-minds panel
 - `2026-12-19-audit-tool-scope/`: research task: pipeline as built + which audit sections REVERT fits (answer in cross_mode_idea/docs/audit_tool_scope_2026-12-19.md)
+- `2026-12-19-natural-dose-audit/`: run 20 natural dose/unit fault audit: brief, panels, idea_locked.md, researcher/critic/Prover/tester reports, summary.md (screen frozen)
 - `2026-12-19-shortlist-novelty/`: research task: shortlist odds, novelty since 12-17, improvements (answer in cross_mode_idea/docs/shortlist_novelty_2026-12-19.md)
 
 ## Rules
