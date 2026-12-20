@@ -13,3 +13,11 @@ Run 20b local tests (cloud CPU, 2026-12-19), before the freeze. Python /tmp/venv
 5. recheck20b.py (tester-20b's own code) matches summary_x20b.json on made-up results (design per-seed floor lines included).
 Not run here: the real model (Hugging Face blocked in the container), GPU memory at THINK_BATCH 16 (OOM halving is in place), real
 Qwen traces through the checker (how often each rule fires is unmeasured until LAB jobs run; it is reported).
+
+Correction 2026-12-20 (checker crash on Kaggle, DESIGN20b 9c), same venv:
+6. test_check_crash20b.py: real traces 2120, step strings 2401, same value as eval 2390, old-eval crashes 0; fuzz 20000 (280 crash the
+   old eval), none raise -> PASS. With the old check20b.py the test dies with the Kaggle error (TypeError: 1.5 argument after * ...).
+7. unit() ok; test_20b.py TEST20B ALL OK; test_jobs20b.py TEST JOBS20B OK; test_tester20b.py stops at part (b) as before (analysis unchanged).
+8. drive20b.py smoke -> DRIVE20B DONE; resume with an earlier version whose config holds the OLD hash 0444ba15..., TOOL/UNF/PLAC removed
+   and one stored label tampered: resumed with [LAB_s201, S1_s201, U], verify logged "L0_s201.json: 72 labels, 1 changed" and
+   "S1_s201.json: 6 labels, 0 changed", only PLAC/TOOL/UNF ran -> DRIVE20B DONE, no stale label left.

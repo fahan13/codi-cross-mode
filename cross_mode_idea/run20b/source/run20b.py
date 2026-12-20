@@ -302,6 +302,21 @@ def step1_job(M, I, s, cfg, out, log, info):
     return read_arm(M, I, cfg, log)
 
 
+def recheck_stored(out, I, log):
+    """correction 2026-12-20 (DESIGN20b section 9c): labels saved by an earlier attempt (L0_s*, S1_s*) get the CURRENT checker's
+    rule outcomes again from their stored trace and answer text, so a resumed run never mixes two checker versions"""
+    S = sheet(); items = {d["id"]: d for P in I["pools"].values() for d in P}
+    for p in sorted(glob.glob(os.path.join(out, "labels", "*.json"))):
+        x = json.load(open(p)); L = x["labels"] if "labels" in x and isinstance(x.get("labels"), dict) else x
+        ch = 0
+        for i, v in L.items():
+            new = CK.check(S, items[i], v["trace"], v["text"])
+            ch += any(v.get(k) != new[k] for k in new)
+            v.update(new)
+        write_json(p, x)
+        log(f"recheck stored labels {os.path.basename(p)}: {len(L)} labels, {ch} changed by the current checker")
+
+
 def worker(out, k, cfg, log):
     import qmodel as Q
     I = load_items(out)
@@ -365,6 +380,7 @@ def main():
         assert cfg.get("FREEZE_EXPECTED") in (None, fz), "STOP: frozen files differ"
         CK.unit()
         I = load_items(a.out); check_items(I, S)
+        recheck_stored(a.out, I, log)                       # runs once, before the workers start
         log(f"VERIFY items ok | jobs {job_list(I, cfg)}")
     else:
         worker(a.out, a.worker, cfg, log)
