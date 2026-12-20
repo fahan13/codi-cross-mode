@@ -1,0 +1,4 @@
+Run 21b (wrong-sheet arm) freeze, 2026-12-20 (UTC), before any run-20b result existed.
+frozen files' hash (run21b.freeze_hash over sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, analysis_x20b.py, run21b.py, analysis_x21b.py): 914f641e31f9886285ad7a9bbc7ee8c0a42059404fa03514a7619cc176567b4d
+The first eight are byte copies of run 20b's corrected frozen files (20b hash ebb7393c...). The notebook (run21b_runner.ipynb) stops unless its files give this hash.
+Nothing listed changes after Fahan starts the Kaggle run; a crash fix needs a dated FREEZE_correction_*.txt and a DESIGN21b note; post hoc reads go in offline_*.txt.

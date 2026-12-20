@@ -1,0 +1,8 @@
+Run 21b local tests (cloud CPU, 2026-12-20), before the freeze. Python /tmp/venv20 (torch CPU, transformers 4.52.4, peft 0.15.2).
+1. test_21b.py: wrong value installed (codeine 0.15 -> 0.195), step-1 sentence carries it, other facts unchanged, checker under the
+   wrong sheet rejects a true-value label (r4 False) and passes a wrong-value one; job order S1/TOOL seed by seed; analysis on made-up
+   arms: FOLLOWS, IGNORES, MIXED (30% wrong), NOT ASSESSABLE (1 seed) -> TEST21B ALL OK
+2. drive21b.py with run 20b's local smoke output attached (tiny model): gate stops with exit 3 on 20b verdict NOT TESTABLE; FORCE:
+   hash matches, prepare, verify (L0 re-checked: 72 labels), S1_s201 + TOOL_s201 run, analysis -> NOT ASSESSABLE (1 seed) as
+   designed -> DRIVE21B DONE; resume with an earlier 21b version (TOOL removed) re-ran only TOOL_s201.
+Not run here: the real model, GPU time (estimate only), and a real REPAIR WORKS 20b output (made-up arms cover the analysis).
