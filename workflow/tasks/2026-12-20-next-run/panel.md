@@ -12,3 +12,5 @@ Candidates: A applied-probe audit; B label-free written-mode audit from 20b's st
 
 Decision: build B now as run 21a (frozen before 20b data), then D as run 21b. A dropped (the screen already showed applied
 probes catch the misuse faults). Decision card posted to Fahan (recommended B then D).
+
+Built 2026-12-20: run 21a frozen (PR 11); run 21b (wrong sheet x1.3) frozen, gated on 20b's REPAIR WORKS. Fahan's answer to the card: "do what u feel best".
