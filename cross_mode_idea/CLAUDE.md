@@ -1,6 +1,6 @@
 # cross_mode_idea
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 The research: a fault planted in a model's hidden (fast / latent) mode shows up in its written mode, where a cheap
@@ -30,11 +30,12 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 | 18 | Qwen3 | G3 blind test: NOT TESTABLE (planting rule miscalibrated); exploratory |
 | 19 | Qwen3 | G3b blind re-run: PASS (3 testable drawn facts, F_sh 1.00, recovery 1.44); spec in prompt does not match (0.32) |
 | 20 | Qwen3 (untouched) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 facts fast-faulty (fast mode gives the mg dose as the MME), 10 also wrong in thinking |
-| 20b | Qwen3 (untouched) | phase 2 (REVERT vs placebo / sheet in prompt / unchecked labels on the screen's faults): frozen 2026-12-19, runs on the screen's GO |
+| 20b | Qwen3 (untouched) | phase 2 (REVERT vs placebo / sheet in prompt / unchecked labels on the screen's faults): frozen 2026-12-19; attempt 1 crashed in the checker, fixed and re-frozen 2026-12-20, resuming |
+| 21a | Qwen3 (untouched) | written-mode audit read from 20b's stored labels (no answer key, 0 GPU-h): frozen 2026-12-20 before 20b data |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run21a/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`
