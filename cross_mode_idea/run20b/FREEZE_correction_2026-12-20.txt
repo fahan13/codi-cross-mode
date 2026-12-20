@@ -1,0 +1,7 @@
+Run 20b freeze correction, 2026-12-20 (UTC), after Kaggle attempt 1 stopped in LAB_s201 (U and LAB_s202 finished; no phase-2 analysis seen).
+FREEZE.txt (hash 0444ba15...) is kept unchanged as the record of the first freeze. The files it lists now give:
+frozen files' hash: ebb7393cbe753fcaf962b4f86540351681be58feea22f44d25376b89aa6c1327
+Changed: check20b.py (eval -> plain-arithmetic _calc; unreadable steps skipped, never fatal), run20b.py (verify re-applies the current
+checker to stored labels and logs the count changed). Not frozen but changed: build_nb20b.py (resume accepts a new FREEZE_EXPECTED),
+test_check_crash20b.py (new). Why and evidence: DESIGN20b.md section 9c. Items, arms, rules, measures and verdict are unchanged.
+The notebook stops unless its files give this hash. Any further change needs a new dated correction like this one.

@@ -170,6 +170,18 @@ numbers for decimal factors; brackets broke rule 2) and 4 major (per-seed floor,
 the left, clustered eval items) fixed before the freeze; recheck20b.py (the tester's own code) matches the analysis on made-up
 results. UNF keeps NOT FIXED facts' labels and step-1 round 2 retrains every two-step fact: kept by design.
 
+## 9c. Correction 2026-12-20 (crash fix after U and LAB_s202 were made; no phase-2 analysis had been seen)
+Kaggle attempt 1 stopped in job LAB_s201: check20b.steps() passed a trace step shaped like "1.5(*...)" to Python's eval, which
+raised TypeError (not the SyntaxError the code caught). U and LAB_s202 had finished. Change: eval is replaced by a plain-arithmetic
+evaluator (_calc: numbers, + - * /, unary signs, brackets, small powers); a step it cannot read is SKIPPED, the same treatment a
+step with a syntax error always had. Rules R1-R4, tolerances, items, arms, measures and the verdict are unchanged.
+Evidence (source/test_check_crash20b.py): on all 2,401 step strings in run 20's 2,120 real screen traces and texts, _calc gives
+the same value as eval wherever eval gave one (2,390) and the same outcome otherwise; 20,000 fuzz strings (280 of which crash
+eval) never raise. The old checker reproduces the Kaggle TypeError on the new test.
+Resume: 'verify' now re-applies the current checker to every stored label (labels/L0_s*, S1_s*) from its stored trace and
+answer, and logs how many changed (expected 0 for LAB_s202, since its labels were made without a crash), so no job mixes two
+checker versions. U does not use the checker. The resume cell accepts the new frozen hash (FREEZE_correction_2026-12-20.txt).
+
 ## 10. After the freeze
 FREEZE.txt lists the frozen files and their hash; nothing listed changes after Fahan starts the phase-2 run. A crash is re-run
 with the same files (resume: attach the earlier version). Post hoc analyses go in offline_*.txt.

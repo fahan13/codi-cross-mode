@@ -64,7 +64,7 @@ if PREV:                 # resume: finished results, labels, step-1 states, item
     print("resumed from", PREV[0], "| finished jobs:", sorted(os.listdir(f"{OUT}/results")) if os.path.isdir(f"{OUT}/results") else [])
 cfg_path = f"{OUT}/config.json"
 if os.path.exists(cfg_path):
-    old = json.load(open(cfg_path)); diff = {k: (old.get(k), v) for k, v in CFG.items() if old.get(k) != v and k not in ("GEN_BATCH", "THINK_BATCH")}
+    old = json.load(open(cfg_path)); diff = {k: (old.get(k), v) for k, v in CFG.items() if old.get(k) != v and k not in ("GEN_BATCH", "THINK_BATCH", "FREEZE_EXPECTED")}  # the frozen hash may change by a logged correction (DESIGN20b 9c)
     if diff:
         raise RuntimeError(f"STOP: {OUT} holds results made with a different config: {diff}. Use the same settings or delete the folder.")
 json.dump(CFG, open(cfg_path, "w"), indent=1)

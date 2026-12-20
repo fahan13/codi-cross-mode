@@ -5,7 +5,9 @@
 #   R3 the label appears in the trace as a number (same rounding rule as R4), unless the trace has no number at all
 #   R4 if the question needs a sheet fact: the trace uses v, an also-right value, or 1/v written with >= 2 significant digits;
 #      a written number n "is" x when |n - x| <= 0.5 x 10^-dec(n) or |n - x| <= 0.005 |x|
+import ast
 import re
+import warnings
 import analysis_x20 as AX
 import bank20b as B
 
@@ -64,6 +66,38 @@ def _left_expr(t, end):
     return e
 
 
+_OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b, ast.Mult: lambda a, b: a * b, ast.Div: lambda a, b: a / b}
+
+
+def _calc(e):
+    """value of a plain arithmetic string (numbers, + - * /, unary +/-, brackets, and ** with a small exponent), the same
+    value Python's eval gives; anything else (a call such as '1.5(2)', a starred argument, a huge power) raises ValueError.
+    Correction 2026-12-20: replaces a bare eval() that crashed run 20b on Kaggle with TypeError on '1.5(*...)'-like text."""
+    def ev(n):
+        if isinstance(n, ast.Expression):
+            return ev(n.body)
+        if isinstance(n, ast.Constant) and type(n.value) in (int, float):
+            return n.value
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
+            x = ev(n.operand)
+            return -x if isinstance(n.op, ast.USub) else +x
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow):
+            a, b = ev(n.left), ev(n.right)
+            if abs(b) > 64 or abs(a) > 1e6:
+                raise ValueError("power too large")
+            return a ** b
+        raise ValueError("not plain arithmetic")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        tree = ast.parse(e.strip(), mode="eval")
+    v = ev(tree)
+    if isinstance(v, complex) or v != v or v in (float("inf"), float("-inf")):
+        raise ValueError("not a real number")
+    return v
+
+
 def steps(t):
     """[(expression, written result string, computed value or None, ok)] for every 'expression = number' with an operator"""
     t = norm(t); out = []
@@ -73,10 +107,10 @@ def steps(t):
         if not re.search(r"\d\s*\)?\s*[-+*/]\s*\(?\s*\d", e) or not re.fullmatch(r"[\d.\s+\-*/()]+", e):
             continue
         try:
-            v = eval(e, {"__builtins__": {}}, {})
+            v = _calc(e)
         except ZeroDivisionError:
             out.append((expr, res, None, False)); continue
-        except SyntaxError:
+        except Exception:                                    # not plain arithmetic ("1.5(2)", "(2)(3)", "1.5(*2)"): skip the step
             continue
         d = val(res.lstrip("-")) * (-1 if res.startswith("-") else 1)
         ok = abs(v - d) <= max(0.5 * 10 ** (-dec(res)) + 1e-9, 0.01 * abs(d))
