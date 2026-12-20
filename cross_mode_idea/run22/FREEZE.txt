@@ -1,0 +1,4 @@
+Run 22 (format test: script labels vs REVERT on formats the script was not written for) freeze, 2026-12-20 (UTC), before any run-20b result existed.
+frozen files' hash (run22.freeze_hash over sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, analysis_x20b.py, bank22.py, run22.py, analysis_x22.py): 3a2f9563562c3d998fc4a3a262c792a6bcd76e4f42f072307cf8f8549b6bb0c4
+The first eight are byte copies of run 20b's corrected frozen files (20b hash ebb7393c...). GSM8K at run 20b's pinned revision 740312add88f781978c0658806c59bc2815b9866. The frozen script is bank22.script_label ("script22 v1 (2026-12-20)").
+The notebook (run22_runner.ipynb) stops unless its files give this hash. Nothing listed changes after Fahan starts the Kaggle run; a crash fix needs a dated FREEZE_correction_*.txt and a DESIGN22 note; post hoc reads go in offline_*.txt.
