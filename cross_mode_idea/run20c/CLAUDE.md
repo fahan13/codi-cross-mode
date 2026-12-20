@@ -9,12 +9,18 @@ shows the working; checker rule r5 rejects a label that is just the sheet factor
 run 20b's arms, analysis and bars. Gated on run 21c's answer-key arm (KEY pooled F >= 0.60). Last attempt: no 20d.
 
 ## Status
-FROZEN 2026-12-20 (FREEZE.txt) before any run-21c or run-20c data. Not run. Needs the finished run 21c version attached on
-Kaggle; stops by itself if KEY misses the gate. About 6.5 GPU-h (20b measured 389 GPU-min), ~3.5 h wall.
+DONE 2026-12-20, filed: pre-registered verdict REPAIR FAILS (gate opened: 21c KEY F 0.703). TOOL pooled F 0.49 (20b 0.55; needed
+0.6), recovery +0.22 (needed +0.34); unchecked labels F 0.44; checker adds nothing (+0.055, 2.5% -0.05); learnable-only F 0.47.
+% right on the faulty-fact questions: untouched 12.4%, REVERT 34.0% (20b 35.2%), unchecked 33.8%. FIX B worked (0 factor labels
+kept); FIX A backfired (right step-1 labels 1107 -> 729; offline_fixA_backfired.txt). Recheck matches. Last attempt: no 20d.
 
 ## Files
 - `DESIGN20c.md`: pre-registered design (why, gate, the two fixes, primary = 20b's analysis, secondaries, limits, cost)
 - `diagnosis_20b_post_hoc.txt`: the post hoc look at 20b's raw files that found the fixes (scripts in source/diag/)
+- `run20c_results.zip`, `report_x20c.txt`, `summary_x20c.json`: Kaggle output and pre-registered analysis
+- `recheck_from_raw_files.txt`: own-code recheck (run20b/source/recheck20b.py on 20c's output)
+- `offline_right_share20c.txt`, `offline_right_share20c.png`: descriptive % right per arm and fact
+- `offline_fixA_backfired.txt`: post hoc: why FIX A made step-1 labels worse
 - `FREEZE.txt`: hash of the frozen files
 - `run20c_runner.ipynb`: Kaggle notebook (built by source/build_nb20c.py)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
