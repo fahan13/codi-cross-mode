@@ -1,0 +1,5 @@
+run 20d PILOT frozen 2026-12-20 (UTC), before any pilot data.
+Frozen files (pilot20d.FROZEN_P): sheet20.json bank20.py analysis_x20.py qmodel.py bank20b.py check20b.py run20b.py analysis_x20b.py pilot20d.py analysis_x20dp.py
+sha256 (pilot20d.freeze_hash): 40f6dcf21425efa8fa8eef2bebfc6a8f0582a60e061345db07d7556876acece6
+Notebook: pilot20d_runner.ipynb (built by source/build_nb20dp.py; checks this hash in cell 3).
+Input: the FINISHED run 20b Kaggle version. Rules: DESIGN20d.md section P.

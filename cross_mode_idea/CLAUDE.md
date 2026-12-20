@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS (last attempt).
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS; run 20d (new attempt at Fahan's ask, verdict on fresh facts): pilot frozen 2026-12-20.
 Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/review_after_run19_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
@@ -32,6 +32,7 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 | 20 | Qwen3 (untouched) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 facts fast-faulty (fast mode gives the mg dose as the MME), 10 also wrong in thinking |
 | 20b | Qwen3 (untouched) | phase 2: REPAIR FAILS (near miss): REVERT F 0.55 (needed 0.6), recovery +0.31 (needed +0.36); fault share 1.00 -> ~0.3 on most MME facts, not methadone/fentanyl; = unchecked labels 0.55 > sheet in prompt 0.28 |
 | 20c | Qwen3 (untouched) | the one follow-up (2 diagnosed fixes, new seeds; gate opened): REPAIR FAILS again: F 0.49, % right untouched 12.4% -> REVERT 34.0% (20b 35.2%); fix to the checker worked, fix to step 1 made labels worse; last attempt |
+| 20d | Qwen3 (untouched) | new attempt (Fahan, 2026-12-20; 20b/20c stay fails): dev pilot on 20b's facts (longer training vs perfect-label ceiling; written mode reads the sheet while labelling) frozen 2026-12-20; main run's verdict on fresh facts |
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
 | 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
 | 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |
@@ -39,7 +40,7 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run21a/` `run21b/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21b/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`

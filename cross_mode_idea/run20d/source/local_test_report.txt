@@ -1,0 +1,17 @@
+run 20d PILOT — local tests before the freeze (2026-12-20, cloud container, CPU)
+
+1. Byte copies: sheet20.json bank20.py analysis_x20.py qmodel.py bank20b.py check20b.py run20b.py analysis_x20b.py
+   = run20b/source (cmp, no differences). qmodel.py = run 10b's notebook copy (asserted by build_nb20dp.py).
+2. Analysis on REAL data (made-up pilot folder /tmp/p20d: U = run 20b's U, KEY_150/600 = run 21c's KEY_s201, PLAC_150/600 =
+   run 20b's PLAC_s201, TG/TS1-4 = run 20b's step-1/L0 labels of the 220 tutor questions):
+   KEY F 0.656, 6 facts F >= 0.5, recovery +0.343 vs needed 0.366 -> does not pass -> CEILING STOP (as expected: 21c showed
+   perfect labels miss the recovery bar at 150 steps). Tutor stand-in precision 0.759 (167/220), checker filter 0.908 of 130
+   -> FILTER (gain 0.15, keeps 0.59 >= 0.5) -> labels = sheet-reading tutor. Code paths for every rule ran.
+3. Whole notebook on CPU (drive20dp.py, tiny random Qwen3-layout model, SMOKE: 2/2/4/8 steps, 2 tutor questions per fact,
+   thinking 48 tokens), real run-20b items (hash 3b3575b9..., eval 1367, pool 201 = 844, tutor 220 -> 22 in SMOKE):
+   prepare, verify (frozen hash matches), both workers, all 15 jobs, analysis, zip: DRIVE20DP DONE, exit 0.
+4. Sampling: TS1-TS4 traces differ from each other on 22/22 questions; TG (greedy) unchanged; the model's generate is restored
+   after each sampled job (wrapper in a try/finally).
+5. U is read seed-free (seed None) as in run 20b, so run 20b's measures accept it (a first version gave it seed 201: caught
+   by test 2, fixed).
+Not tested locally: the real model's speed, memory and thinking length with the sheet in the prompt (Kaggle only).
