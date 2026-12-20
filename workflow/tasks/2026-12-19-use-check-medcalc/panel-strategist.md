@@ -6,11 +6,11 @@
 
 | Rank | Step | GPU-h | Value | When |
 |---|---|---|---|---|
-| 1 | R1a: calibrated use check, offline on saved files (already computed, post hoc) | 0 | Answers the prof's "4 dozen read as 40" point honestly: it is a known limit, with offline evidence (hour>minute flagged at 0.53/0.32 while the bare quiz passed). | Report, as a limit plus a post hoc table |
+| 1 | R1a: calibrated use check, offline on saved files (already computed, post hoc) | 0 | Answers the "4 dozen read as 40" point honestly: it is a known limit, with offline evidence (hour>minute flagged at 0.53/0.32 while the bare quiz passed). | Report, as a limit plus a post hoc table |
 | 2 | R3: `practicality/` folder (uses, dose-sheet pack design, must-not-claim list) | 0 | Gives the dose-sheet idea a home, and Fahan asked for it. It is a plan, not evidence. | Now (repo notes only) |
 | 3 | R2a: MedCalc screen, think vs no-think on Qwen3-1.7B | 1-2 | The cheapest route to a real-world number. It also decides whether R2b is worth 8-12 h. | Optional before 28 Dec, else week 1 after |
-| 4 | R2b: REVERT with a formula/dose spec on MedCalc, before/after vs placebo | 8-12 | This is the step that could impress the prof: a fast-mode **accuracy** gain on a public medical benchmark, which is his "0.5% is a paper" test. It depends on R2a. | After the course |
-| 5 | R1b: live planted "recites right, misuses" model, plus an s1_check extension | 6-8 | Closes a reviewer attack, but the prof gains little from it. Share its cost by putting it in the same run as roadmap #4 (wrong-spec arm, clean-model arm). | After the course |
+| 4 | R2b: REVERT with a formula/dose spec on MedCalc, before/after vs placebo | 8-12 | This is the step that would give a fast-mode **accuracy** gain on a public medical benchmark, which is his "0.5% is a paper" test. It depends on R2a. | After the course |
+| 5 | R1b: live planted "recites right, misuses" model, plus an s1_check extension | 6-8 | Closes a reviewer attack. Share its cost by putting it in the same run as roadmap #4 (wrong-spec arm, clean-model arm). | After the course |
 
 ## Why this order
 - The 0-GPU-h items cost only writing time. Writing time is the real bottleneck before 28 Dec, and Fahan has to do that writing himself.

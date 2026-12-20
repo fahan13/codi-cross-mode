@@ -1,4 +1,4 @@
-# researcher-1 report: shortlist-novelty (new prior art, Oct-Dec 2026)
+# researcher-1 report: novelty-check (new prior art, Oct-Dec 2026)
 
 Scope: new papers (focus Oct-Dec 2026, especially after 2026-12-13) that pre-empt or come close to REVERT's core:
 (a) fault planted in fast/no-think or CODI latent mode that shows in the written mode; (b) own written mode + cheap
@@ -35,4 +35,4 @@ has not changed since 2026-12-17.
 - The name clash "REVERT" and spec-guided training families are researcher-2's scope, not checked here.
 
 ## Files I changed
-- workflow/tasks/2026-12-19-shortlist-novelty/researcher-1.md: this report (only file written).
+- workflow/tasks/2026-12-19-novelty-check/researcher-1.md: this report (only file written).

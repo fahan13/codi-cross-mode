@@ -20,7 +20,6 @@ M4. **Stale status statements a reader will trust.**
  - CLAUDE_HANDOVER.md:333-336 says files cover "run1 ... run13", source "run5 ... run12", and run 12b "built, not yet run" (filed 950a8c9). Old "waiting for Fahan" blocks for runs 12b and 14 (lines ~94-112) are still in present tense.
  - record/README.txt:9,19,22,31,39: "runs 1 to 14", "recheck runs 4 to 14", "Status on 2026-12-13", "sections 20-22 are the latest" (record now runs to section 25, run 17).
  - docs/paper_outline_pipeline.md:11,79,195: "pending run 14", run 15b "built, not run".
- - Ratings: handover uses /10 throughout (7, 7.5, "plan towards 8/10", line 102 "RULE SUPPORTED -> about 8") and never states the current 61/100; docs/next_steps_2026-12-16.md and g3 council use /100. Two scales, no mapping. Fix: one "Current rating: 61/100 (scale anchors ...); older /10 ratings are historical" line at handover top; mark old /10 lines as dated history.
  - Handover section 2 "idea in five lines" still describes CODI/calculator/x/10 only; the current object is Qwen3 + REVERT + domain spec. Fix: add a 3-line "current framing" above it.
 
 ### MINOR
@@ -32,7 +31,7 @@ m5. Trained model states only on Kaggle (record/README.txt:21-22); Kaggle output
 
 ## Ranked fix list (cheapest high value first)
 1. Capture GitHub push times for all DESIGN commits (M1) - time-sensitive.
-2. Update handover top (current rating 61/100, current framing, file list through run 18) and record/README status (M4).
+2. Update handover top (current framing, file list through run 18) and record/README status (M4).
 3. Extract engine modules to files with hashes (M3).
 4. State the true scope of the run 18 freeze in its report; add notebook sha256 (M2). Do not alter run 18 files before the draw.
 5. Requirements files + save library versions in selfcheck (m1).

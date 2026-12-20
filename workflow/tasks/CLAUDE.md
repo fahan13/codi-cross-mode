@@ -17,10 +17,11 @@ First task: the workflow setup itself (2026-12-19-workflow-setup/).
 - `2026-12-19-natural-dose-audit/`: run 20 natural dose/unit fault audit: brief, panels, idea_locked.md, researcher/critic/Prover/tester reports, summary.md (screen frozen)
 - `2026-12-20-why-revert/`: panel and MedCalc check for "why REVERT, not a script?" (head-to-head run 21c)
 - `2026-12-20-next-run/`: panel choosing the run after 20b (written-mode audit 21a, then wrong-sheet 21b)
-- `2026-12-19-rating-after-run19/`: council rating after run 19 (Skeptic, Scout, Alchemist, Strategist, INTJ, ISTJ): 66/100; answer in cross_mode_idea/docs/rating_2026-12-19.md
-- `2026-12-19-shortlist-novelty/`: research task: shortlist odds, novelty since 12-17, improvements (answer in cross_mode_idea/docs/shortlist_novelty_2026-12-19.md)
+- `2026-12-19-review-after-run19/`: council review after run 19 (Skeptic, Scout, Alchemist, Strategist, INTJ, ISTJ): findings, weaknesses, fixes; answer in cross_mode_idea/docs/review_after_run19_2026-12-19.md
+- `2026-12-19-novelty-check/`: research task: "mix and match" worry, novelty since 12-17, improvements (answer in cross_mode_idea/docs/novelty_mix_and_match_2026-12-19.md)
 
 ## Rules
 - Task folders have no CLAUDE.md of their own; list each one here with one line.
 - Never delete a task folder; mark superseded ones in their summary.md.
+- No ratings, scores, odds or course/instructor strategy in task files (Fahan's rule 2026-12-20): those go to chat or project memory.
 - Near the 90-line limit: move finished tasks into `archive-YYYY-MM/` and list the archive folder with one line.

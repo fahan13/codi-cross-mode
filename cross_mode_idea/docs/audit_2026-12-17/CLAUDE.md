@@ -1,12 +1,13 @@
 # cross_mode_idea/docs/audit_2026-12-17
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 Full project audit by 12 council / 16-minds agents (2026-12-17); start at 00_AUDIT_REPORT.md.
 
 ## Status
 Done; led to run 18's re-freeze.
+2026-12-20: score, rating and venue-score sections removed (Fahan's repo rule: research only); old text in git history.
 
 ## Files
 - `g3b/`: council review of the G3b design
@@ -16,7 +17,7 @@ Done; led to run 18's re-freeze.
 - `Craftsman_run18.md`: line-by-line correctness review of run 18 code
 - `Craftsman_runs11_17.md`: Craftsman_runs11_17: code review of runs 11-17 (focus: 15-17 and the frozen tool)
 - `ENTP_mind.md`: ENTP_mind: contrarian attack on the premise (2026-12-17)
-- `INTJ_mind.md`: INTJ_mind: one structural insight + plan to ICLR 2027 workshop (1 Feb 2027)
+- `INTJ_mind.md`: INTJ_mind: one structural insight + plan to a first paper
 - `ISTJ_mind.md`: ISTJ_mind: record-keeping and reproducibility audit
 - `Oracle_ideas.md`: Oracle_ideas: how to make the REVERT idea stronger (wave 2, research team)
 - `Prover_stats.md`: Prover_stats: statistics and experimental controls audit (focus: run 18 PASS rule)

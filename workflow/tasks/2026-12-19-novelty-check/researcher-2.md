@@ -1,4 +1,4 @@
-# researcher-2 report: shortlist-novelty
+# researcher-2 report: novelty-check
 
 Scope: new prior art (focus Oct-Dec 2026) on (a) spec-guided, label-free self-repair of planted false beliefs;
 (b) knowledge editing vs fine-tuning for a fact the model "recites but does not use"; (c) spec-in-prompt vs
@@ -38,4 +38,4 @@ on a planted fault in a hidden / latent mode). Two "close" papers and three must
 - Full texts of 2611.23938, 2612.06584, 2504.13169 (abstract or title only).
 
 ## Files I changed
-- workflow/tasks/2026-12-19-shortlist-novelty/researcher-2.md: this report (only file changed)
+- workflow/tasks/2026-12-19-novelty-check/researcher-2.md: this report (only file changed)

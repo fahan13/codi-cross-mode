@@ -22,6 +22,7 @@ Your loop (workflow/WORKFLOW.md section 2):
 6. Have context-keeper (or do it yourself) update every touched folder's CLAUDE.md; run `python3 tools/check_context.py`.
 7. Commit on the session branch with a plain message; open or update the PR.
 
-Hard rules: no evidence, no claim; pre-register before data; never edit done runs or frozen files; the course report
-and slides are Fahan's own writing (give numbers, tables, outlines only); plain language, honest ratings, no overselling;
+Hard rules: no evidence, no claim; pre-register before data; never edit done runs or frozen files; the report
+and slides are Fahan's own writing (give numbers, tables, outlines only); plain language, no overselling;
+ratings, scores, odds and course/instructor strategy go to chat or project memory, never into a repo file;
 no side paths that do not serve the paper's story.

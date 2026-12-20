@@ -150,7 +150,7 @@ comes back testable. The effects overlap, so do not add them up.
   - Packaging: pyproject.toml with pinned torch, transformers and peft; a 5-minute CPU demo on the tiny stand-in that already exists
     (make_tiny.py).
   - The research runners (xmodeNN) then import the library and keep only planting and read-out code.
-- **Why.** The professor wants a "showable tool". A second model family needs the HybridModel adapter anyway, so the refactor pays
+- **Why.** The project is framed as a "showable tool". A second model family needs the HybridModel adapter anyway, so the refactor pays
   for itself. The Checker protocol (W5) is what lets a non-unit family (for example calendar or chemistry lookup facts) plug in
   without touching the pipeline.
 - **Cost.**
@@ -158,7 +158,6 @@ comes back testable. The effects overlap, so do not add them up.
   - GPU ~3 h for regression on the real model: re-run 1 seed of TB and TP and require the same route, a kept set within +/-2% and the
     same gate verdict.
   - The second-model run itself is budgeted in the plan (~12-15 GPU-h).
-- **Effect.** +2 to +4 together with the second model: the TMLR reproducibility and "tool" framing. Alone, about +1.
 
 ### P6. One shared library plus per-run lock manifests, instead of copying files into each run; widen the freeze
 - **What.**

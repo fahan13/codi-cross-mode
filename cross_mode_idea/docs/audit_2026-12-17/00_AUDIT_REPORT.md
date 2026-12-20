@@ -16,11 +16,11 @@ Tier 3, twelve specialist agents. Their full reports are in this folder.
 | Evaluation | Prover_stats | statistics, controls, power of the PASS rule |
 | Evaluation | ISTJ_mind | record-keeping, pre-registration evidence, reproducibility |
 | Research | Scout_novelty | claims vs literature up to Dec 2026 (alphaXiv) |
-| Research | Strategist_paper | framing, overclaims, workshop gaps, venues, score |
+| Research | Strategist_paper | framing, overclaims, workshop gaps |
 | Research | Architect_design | tool architecture and experimental design choices |
 | Research | Oracle_ideas | idea improvements, baselines, new models |
 | Research | ENTP_mind | contrarian attack on the premise |
-| Research | INTJ_mind | plan to an ICLR 2027 workshop deadline |
+| Research | INTJ_mind | one structural insight + plan to a first paper |
 | Engineering | Coder + manager | run 18 fixes, re-freeze, re-test |
 
 ## 1. Bottom line
@@ -33,7 +33,6 @@ Tier 3, twelve specialist agents. Their full reports are in this folder.
   - the blind, beacon-drawn test.
   
   A close paper from Nov 2026 is not cited yet: 2611.06965, "When Can Self-Play Fix a False Belief?".
-- **The score stays 61/100 today.**
 
   | Outcome | Score |
   |---|---|
@@ -86,7 +85,7 @@ Disclosed in DESIGN18 section 7, not changed:
   - **G17 tally.** "10/11 fixed pass, 0/4 unfixed" counts the 3 clean controls as fixed. On repaired models it is 7/8, with one hard unfixed case.
   - **"Dozen ~25% left" (run 13).** Dozen is 48-57% left; the by-12 average hides it.
   - **Unreported finding.** Fast-only training puts the fault back into the thinking mode: in run 16's placebo NFB, thinking-mode dozen accuracy drops from 0.94 to 0.53. Worth a sentence in the paper.
-  - **Stale docs.** The handover file list stops at run 13. Its ratings are out of 10, not the current 61/100. record/README covers runs 1-14 only. The outline says "15b built, not run".
+  - **Stale docs.** The handover file list stops at run 13. record/README covers runs 1-14 only. The outline says "15b built, not run".
   - **Weak pre-registration evidence for runs 1-10b.** They were imported in one commit after they ran. Save GitHub's server-side push times before they expire (~90 days), and call runs 1-3 exploratory.
 
 ## 4. Statistics and controls
@@ -145,7 +144,6 @@ Disclosed in DESIGN18 section 7, not changed:
   - leading with run 11's post hoc filter (use run 17's pre-registered 1.7% vs 31.3%);
   - "label-free" (say "answer-key-free": the spec is supervision);
   - the contradictory accuracy-cost story.
-- **Venue:** ICLR 2027 workshops, deadline 1 Feb 2027 (verified). Best fit: "Responsible Reasoning in the Wild", but its page still said "proposed", so confirm it. Then TMLR after a second model family.
 
 ## 7. Design and idea improvements (research team)
 

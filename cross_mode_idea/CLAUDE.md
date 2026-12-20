@@ -9,7 +9,7 @@ Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fac
 
 ## Status
 Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS (last attempt).
-Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-only PASS; docs/rating_2026-12-19.md. Story so far, one line per run:
+Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/review_after_run19_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
 |---|---|---|
@@ -47,7 +47,6 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 - `reports/`: earlier results reports (historical)
 - `check_v0/`: first check prototype (historical)
 - `CLAUDE_HANDOVER.md`: long-form state, results table, pending items, lessons, log (80 KB: grep for the section you need)
-- `CODI_runner4.txt`: exported earlier Claude Code chat (historical)
 
 ## Rules
 - A new run = a new `runN/` folder made from workflow/templates/ (DESIGN, CLAUDE.md). Never edit a done run's results or code.

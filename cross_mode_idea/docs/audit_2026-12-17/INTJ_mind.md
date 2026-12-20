@@ -1,4 +1,4 @@
-# INTJ_mind: one structural insight + plan to ICLR 2027 workshop (1 Feb 2027)
+# INTJ_mind: one structural insight + plan to a first paper
 
 Date 2026-12-17. Inputs: CLAUDE_HANDOVER.md (top line, sec 3-5b), docs/next_steps_2026-12-16.md, run18/DESIGN18.md (cost line 93), audit wave 1 (Strategist_paper, Prover_stats, Scout_novelty, Alchemist_numbers). Read-only; no runs.
 
@@ -38,21 +38,20 @@ Do not add the wrong-spec arm to the frozen design; it goes in week 2 as a separ
 
 ## 4. Decision points on run 18
 
-| Outcome | Meaning | W3 action | Paper | Score (council anchor) |
-|---|---|---|---|---|
-| **A. PASS, natural F >= 0.5** | Tool generalises to randomly drawn facts | No new runs. Spend W3 writing. Optional: nothing. Second model family waits for ICML/TMLR. | Headline = blind test | 68-72 |
-| **B. PASS, natural not assessable / templated only** | Generalises on templates | Same as A; state plainly natural probes did not exist or did not plant | Headline = blind test, narrowed | 64-66 |
-| **C. FAIL or NOT TESTABLE because a fact did not plant** | Test validity failed, not the tool | Only if decided by Jan 3: **G3b**, new beacon draw, tool byte-identical, testability rule from Decision 0, ~22 GPU-h in W3 (two sessions, Jan 4-10). Report run 18 as-is beside it. If not decided by Jan 3: go to D's framing. | Blind test + honest first-draw failure | 62-68 |
-| **D. FAIL, facts planted, repair F < 0.7 on >= 2 facts** | Tool does not generalise | No recipe changes (would be post hoc). One diagnostic only (~2 h): does the post-step-1 thinking mode *use* the drawn facts on word problems (the step-1 check data already partly answers this)? | Re-spine around the law: "self-repair needs a channel that uses the fact; here is a blind test where it did not". Consider the 5-page WIP workshop as well. | 58-60 |
+| Outcome | Meaning | W3 action | Paper |
+|---|---|---|---|
+| **A. PASS, natural F >= 0.5** | Tool generalises to randomly drawn facts | No new runs. Spend W3 writing. Optional: nothing. Second model family comes later. | Headline = blind test |
+| **B. PASS, natural not assessable / templated only** | Generalises on templates | Same as A; state plainly natural probes did not exist or did not plant | Headline = blind test, narrowed |
+| **C. FAIL or NOT TESTABLE because a fact did not plant** | Test validity failed, not the tool | Only if decided by Jan 3: **G3b**, new beacon draw, tool byte-identical, testability rule from Decision 0, ~22 GPU-h in W3 (two sessions, Jan 4-10). Report run 18 as-is beside it. If not decided by Jan 3: go to D's framing. | Blind test + honest first-draw failure |
+| **D. FAIL, facts planted, repair F < 0.7 on >= 2 facts** | Tool does not generalise | No recipe changes (would be post hoc). One diagnostic only (~2 h): does the post-step-1 thinking mode *use* the drawn facts on word problems (the step-1 check data already partly answers this)? | Re-spine around the law: "self-repair needs a channel that uses the fact; here is a blind test where it did not". Consider the 5-page WIP workshop as well. |
 
-Any change to frozen files after the draw: forbidden in every branch (score <= 55).
+Any change to frozen files after the draw: forbidden in every branch.
 
 ## 5. What to cut (no GPU, no pages)
 
 - Second model family (SmolLM3): after 1 Feb. Not for this deadline.
 - Linear-probe baseline, retrained judge, natural-fault repair run, security add-on, ROME rerun, more gate hard-case studies beyond what run 18 gives.
 - CODI: one paragraph + appendix (runs 7/8). Runs 1-3, 5, 6, 9, 10, 10b, 11, 13, 14, 15a: ledger appendix only, marked pre-registered vs post hoc.
-- The "7.5/10" rating everywhere; use the council score.
 
 ## 6. Paper spine (4 pages, 2 figures, 2 tables)
 
