@@ -1,0 +1,5 @@
+POST HOC (2026-12-20, after 20c's verdict): why FIX A did not work. Step-1 labels on applied pool items (answer key for diagnosis only), 20b vs 20c:
+run20b {'n': 1800, 'right': 1107, 'closed': 1793, 'other wrong': 542, '=amount (no conversion)': 83, '=10x factor (worked example)': 20, '=factor': 48}
+run20c {'n': 1800, 'right': 729, 'closed': 1701, 'other wrong': 859, '=10x factor (worked example)': 56, '=factor': 84, '=amount (no conversion)': 72}
+
+Reading: the worked step-1 line made step-1 labels WORSE: right 1107 -> 729 of 1800 (0.62 -> 0.41); 'other wrong' 542 -> 859; unclosed traces 7 -> 99; 56 labels copied the worked example's own number (10 x factor). r3 still dropped 254 of 729 right labels (0.35 vs 0.40). FIX B worked: 0 kept labels equal the factor (20b: 47); r5 rejected 84.
