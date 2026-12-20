@@ -1,0 +1,16 @@
+Run 22 local tests, 2026-12-20 (CPU, tiny random Qwen3-layout model /tmp/tiny20; run 20b smoke output from drive20b.py as the attached 20b version: facts codeine, methadone, tramadol; seed 201)
+
+1. Frozen script on the pools (no model; answer key used only to score it)
+   full 8-fact pick, 64 items per format: A 64/64 right | Q 12/64 right, 52 wrong | W 0 right, 64 no label | C 11/64 right, 53 wrong
+   eval (32 per format): A 32 | Q 7 | W 0 | C 5 right
+   smoke (3 facts, 24 per format): A 24/24 | Q 6 | W 0 (24 no label) | C 5
+   bank20b's needs() detects the right fact on every item of every format.
+2. drive22.py (notebook's own cells; cell 2 replaced by N_GPU = 0): PREPARE eval 248, pool 156, items hash cb8ee60a...;
+   VERIFY hash 3a2f9563... = expected; jobs U, LAB22_s201, TOOL_s201, SCRIPT_s201, ORACLE_s201, PLAC_s201 all ran;
+   analysis: NOT ASSESSABLE (1 seed), as designed; chart and zip (0.2 MB) written. DRIVE22 DONE.
+3. Resume: earlier version attached with PLAC_s201 and ORACLE_s201 removed -> "resumed from ... ['LAB22_s201.json',
+   'SCRIPT_s201.json', 'TOOL_s201.json', 'U.json']"; only ORACLE and PLAC ran; items not re-made. DRIVE22 DONE.
+4. test_22.py on the drive's items22.json: REVERT right everywhere + script on A only -> REVERT REACHES FORMATS THE SCRIPT
+   CANNOT (diff 1.0, CI [1.0, 1.0]); REVERT = script -> NO GAIN; script table >= 0.8 on new formats -> MOOT; one seed ->
+   NOT ASSESSABLE; chart draws. TEST22 ALL OK.
+Not tested locally: the real model (whether the thinking mode handles q8h, number words, 10/325 traps), GPU memory, run time.

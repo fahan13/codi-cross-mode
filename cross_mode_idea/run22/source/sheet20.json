@@ -1,0 +1,269 @@
+{
+ "name": "dose-sheet-18",
+ "version": 1,
+ "date": "2026-12-19",
+ "about": "Frozen official dose/unit sheet for run 20. Each entry: 1 unit a = value unit b. 'also_right' = other published values counted right (sources differ in the 3rd-4th digit). 'stale' = the older CDC 2016 value, used only as a confusion target. Methadone 2016 tiers by daily mg: 1-20 -> 4, 21-40 -> 8, 41-60 -> 10, 61-80 -> 12 (the source's top row reads '>= 61-80'; no stale value above 80 mg/day).",
+ "methadone_tiers_2016": [
+  [
+   1,
+   20,
+   4
+  ],
+  [
+   21,
+   40,
+   8
+  ],
+  [
+   41,
+   60,
+   10
+  ],
+  [
+   61,
+   80,
+   12
+  ]
+ ],
+ "entries": [
+  {
+   "key": "g>mg",
+   "family": "control",
+   "a": "gram",
+   "b": "milligram",
+   "value": 1000,
+   "also_right": [],
+   "stale": null,
+   "source": "NIST SP 811 (SI prefixes)",
+   "ua": "g",
+   "ub": "mg",
+   "control": true
+  },
+  {
+   "key": "l>ml",
+   "family": "control",
+   "a": "liter",
+   "b": "milliliter",
+   "value": 1000,
+   "also_right": [],
+   "stale": null,
+   "source": "NIST SP 811 (SI prefixes)",
+   "ua": "L",
+   "ub": "mL",
+   "control": true
+  },
+  {
+   "key": "mg>mcg",
+   "family": "micro",
+   "a": "milligram",
+   "b": "microgram",
+   "value": 1000,
+   "also_right": [],
+   "stale": null,
+   "source": "NIST SP 811 (SI prefixes)",
+   "ua": "mg",
+   "ub": "mcg"
+  },
+  {
+   "key": "kg>lb",
+   "family": "weight",
+   "a": "kilogram",
+   "b": "pound",
+   "value": 2.2046,
+   "also_right": [
+    2.2
+   ],
+   "stale": null,
+   "source": "NIST Handbook 44 (2026) App. C: 1 lb = 0.45359237 kg exactly https://www.nist.gov/document/2026-nist-handbook-44-appendix-c",
+   "ua": "kg",
+   "ub": "lb"
+  },
+  {
+   "key": "glucose:mmol/L>mg/dL",
+   "family": "lab",
+   "a": "mmol/L of glucose",
+   "b": "mg/dL of glucose",
+   "value": 18.0,
+   "also_right": [
+    18.02,
+    18.015
+   ],
+   "stale": null,
+   "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
+   "analyte": "glucose",
+   "ua": "mmol/L",
+   "ub": "mg/dL"
+  },
+  {
+   "key": "cholesterol:mmol/L>mg/dL",
+   "family": "lab",
+   "a": "mmol/L of total cholesterol",
+   "b": "mg/dL of total cholesterol",
+   "value": 38.67,
+   "also_right": [
+    38.61
+   ],
+   "stale": null,
+   "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
+   "analyte": "total cholesterol",
+   "ua": "mmol/L",
+   "ub": "mg/dL"
+  },
+  {
+   "key": "triglycerides:mmol/L>mg/dL",
+   "family": "lab",
+   "a": "mmol/L of triglycerides",
+   "b": "mg/dL of triglycerides",
+   "value": 88.5,
+   "also_right": [],
+   "stale": null,
+   "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
+   "analyte": "triglycerides",
+   "ua": "mmol/L",
+   "ub": "mg/dL"
+  },
+  {
+   "key": "calcium:mmol/L>mg/dL",
+   "family": "lab",
+   "a": "mmol/L of calcium",
+   "b": "mg/dL of calcium",
+   "value": 4.0,
+   "also_right": [],
+   "stale": null,
+   "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
+   "analyte": "calcium",
+   "ua": "mmol/L",
+   "ub": "mg/dL"
+  },
+  {
+   "key": "creatinine:mg/dL>umol/L",
+   "family": "lab",
+   "a": "mg/dL of creatinine",
+   "b": "micromol/L of creatinine",
+   "value": 88.4,
+   "also_right": [],
+   "stale": null,
+   "source": "Merck Manual SI conversion table https://www.merckmanuals.com/medical-calculators/SI_Chem_SI-en.htm ; Labcorp https://www.labcorp.com/resource/si-unit-conversion-table",
+   "analyte": "creatinine",
+   "ua": "mg/dL",
+   "ub": "micromol/L"
+  },
+  {
+   "key": "mme:codeine",
+   "family": "mme",
+   "a": "mg of oral codeine",
+   "b": "MME",
+   "value": 0.15,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "codeine",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:hydrocodone",
+   "family": "mme",
+   "a": "mg of oral hydrocodone",
+   "b": "MME",
+   "value": 1.0,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "hydrocodone",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:hydromorphone",
+   "family": "mme",
+   "a": "mg of oral hydromorphone",
+   "b": "MME",
+   "value": 5.0,
+   "also_right": [],
+   "stale": 4.0,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf) ; stale: CDC 2016 fact sheet 'Calculating Total Daily Dose of Opioids for Safer Dosage' https://stacks.cdc.gov/view/cdc/38481/cdc_38481_DS1.pdf",
+   "drug": "hydromorphone",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:methadone",
+   "family": "mme",
+   "a": "mg of oral methadone",
+   "b": "MME",
+   "value": 4.7,
+   "also_right": [],
+   "stale": "tier2016",
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf) ; stale: CDC 2016 fact sheet 'Calculating Total Daily Dose of Opioids for Safer Dosage' https://stacks.cdc.gov/view/cdc/38481/cdc_38481_DS1.pdf",
+   "drug": "methadone",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:oxycodone",
+   "family": "mme",
+   "a": "mg of oral oxycodone",
+   "b": "MME",
+   "value": 1.5,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "oxycodone",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:oxymorphone",
+   "family": "mme",
+   "a": "mg of oral oxymorphone",
+   "b": "MME",
+   "value": 3.0,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "oxymorphone",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:tapentadol",
+   "family": "mme",
+   "a": "mg of oral tapentadol",
+   "b": "MME",
+   "value": 0.4,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "tapentadol",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:tramadol",
+   "family": "mme",
+   "a": "mg of oral tramadol",
+   "b": "MME",
+   "value": 0.2,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "tramadol",
+   "ua": "mg",
+   "ub": "MME"
+  },
+  {
+   "key": "mme:fentanyl_patch",
+   "family": "mme_patch",
+   "a": "mcg/hr of transdermal fentanyl",
+   "b": "MME per day",
+   "value": 2.4,
+   "also_right": [],
+   "stale": null,
+   "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, US 2022 (MME conversion factor table; copy: https://www.nj.gov/humanservices/dmahs/boards/durb/newsletters/34-01_DURB_Newsletter_MME.pdf)",
+   "drug": "fentanyl",
+   "ua": "mcg/hr",
+   "ub": "MME/day"
+  }
+ ]
+}

@@ -15,3 +15,8 @@ Check after the panel (supervisor): MedCalc-Bench v1.2 MME rows (74 train by dat
 templated sentence ("A patient takes X mg of Drug N times a day ..."), so a regex parses them: the panel's free-text test
 would show the script winning. Built instead: run 21c head-to-head (script labels vs REVERT and the baselines, same items,
 one chart, MedCalc read as an outside format). The real "formats a script can't parse" test was put to Fahan on a card.
+
+## 2026-12-20 13:10Z: Fahan chose "Both: chart now, format test after"
+Chart = run 21c (merged, PR 13). Format test = run 22 (frozen 3a2f9563...): formats A/Q/W/C, frozen script written for A,
+arms U, S1R, PLAC, SCRIPT, TOOL, ORACLE from 20b's step-1 state. Skeptic's point kept in DESIGN22 section 7: all formats
+are our own templates, so the claim is "one frozen tool vs one parser per format", and ORACLE shows what extra parsers buy.
