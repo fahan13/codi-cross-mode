@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK.
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER (20c's gate opens).
 Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-only PASS; docs/rating_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
@@ -34,7 +34,7 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 | 20c | Qwen3 (untouched) | the one follow-up after 20b's fail: REVERT + 2 diagnosed fixes (worked step-1 traces, checker rejects factor-as-answer), new seeds; gated on 21c's answer-key arm (F >= 0.6): frozen 2026-12-20 |
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
 | 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
-| 21c | Qwen3 (untouched) | head-to-head for 'why not a script?': script labels vs REVERT, placebo, sheet in prompt, unchecked labels on 20b's items + MedCalc MME read: frozen 2026-12-20 |
+| 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |
 | 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20 |
 
 ## Files

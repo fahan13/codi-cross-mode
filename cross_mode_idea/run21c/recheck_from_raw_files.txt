@@ -1,0 +1,7 @@
+Run 21c recheck from raw files, 2026-12-20 (own code, not analysis_x21c; run 20's frozen classify() only).
+REVERT = run 20b's TOOL rows (ref20b/results/TOOL_s*), script = results/KEY_s*; right share on the 660 eval applied items of the
+fast-faulty facts, seeds averaged per item; bootstrap clustered by number tuple (380 clusters, B 4000, own seed).
+RECHECK own code: REVERT 0.3520 script 0.4697 diff -0.1177 CI [-0.1587, -0.0766]
+analysis_x21c:    REVERT 0.352  script 0.4697 diff -0.1177 CI [-0.1579, -0.0776]  -> same point values; CI ends differ by < 0.001 (bootstrap draws)
+Verdict rule (DESIGN21c 5): CI not inside [-0.10, +0.10], upper end < 0 -> SCRIPT BETTER. Confirmed.
+Every arm's right share in offline_right_share21c.txt (descriptive) matches the report's table to 3 decimals.
