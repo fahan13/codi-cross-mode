@@ -1,0 +1,100 @@
+{
+ "table": {
+  "U": {
+   "name": "untouched",
+   "faulty_right": 0.1182,
+   "faulty_hit": 0.5455,
+   "gsm": 0.038,
+   "other_right": 0.2738,
+   "medcalc": 0.1026,
+   "seeds_right": {
+    "all": 0.1182
+   }
+  },
+  "SP": {
+   "name": "sheet in prompt",
+   "faulty_right": 0.0939,
+   "faulty_hit": 0.0364,
+   "gsm": 0.024,
+   "other_right": 0.2381,
+   "medcalc": 0.0897,
+   "seeds_right": {
+    "all": 0.0939
+   }
+  },
+  "PLAC": {
+   "name": "placebo",
+   "faulty_right": 0.1293,
+   "faulty_hit": 0.6586,
+   "gsm": 0.0373,
+   "other_right": 0.1865,
+   "medcalc": null,
+   "seeds_right": {
+    "201": 0.1288,
+    "202": 0.1273,
+    "203": 0.1318
+   }
+  },
+  "UNF": {
+   "name": "unchecked labels",
+   "faulty_right": 0.4682,
+   "faulty_hit": 0.199,
+   "gsm": 0.1167,
+   "other_right": 0.3452,
+   "medcalc": null,
+   "seeds_right": {
+    "201": 0.4879,
+    "202": 0.5152,
+    "203": 0.4015
+   }
+  },
+  "TOOL": {
+   "name": "REVERT",
+   "faulty_right": 0.352,
+   "faulty_hit": 0.1525,
+   "gsm": 0.1213,
+   "other_right": 0.3373,
+   "medcalc": 0.047,
+   "seeds_right": {
+    "201": 0.4424,
+    "202": 0.3636,
+    "203": 0.25
+   }
+  },
+  "KEY": {
+   "name": "script labels",
+   "faulty_right": 0.4697,
+   "faulty_hit": 0.1167,
+   "gsm": 0.1373,
+   "other_right": 0.373,
+   "medcalc": 0.1154,
+   "seeds_right": {
+    "201": 0.4652,
+    "202": 0.4576,
+    "203": 0.4864
+   }
+  }
+ },
+ "n": {
+  "faulty_items": 660,
+  "other_items": 84,
+  "gsm": 500,
+  "medcalc": 78
+ },
+ "seeds": [
+  "201",
+  "202",
+  "203"
+ ],
+ "revert_minus_script": -0.1177,
+ "ci95": [
+  -0.1579,
+  -0.0776
+ ],
+ "verdict": "SCRIPT BETTER",
+ "tool_retrain_check": {
+  "tool20b": 0.352,
+  "tool21c": 0.1505,
+  "agree": false
+ }
+}

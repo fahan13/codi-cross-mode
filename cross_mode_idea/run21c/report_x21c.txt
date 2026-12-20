@@ -1,0 +1,11 @@
+RUN 21c head-to-head (pre-registered, DESIGN21c.md) | verdict: SCRIPT BETTER
+REVERT - script labels, right share on the fast-faulty facts' eval items: -0.1177 95% CI [-0.1579, -0.0776] (band +-0.1) | seeds ['201', '202', '203']
+TOOL retrained here vs 20b's TOOL (right share): {'tool20b': 0.352, 'tool21c': 0.1505, 'agree': False}
+items: {'faulty_items': 660, 'other_items': 84, 'gsm': 500, 'medcalc': 78}
+arm | right on faulty facts | fault hits | right on other facts | GSM8K right | MedCalc MME right | per seed (faulty right)
+  untouched         | 0.1182 | 0.5455 | 0.2738 | 0.038 | 0.1026 | {'all': 0.1182}
+  sheet in prompt   | 0.0939 | 0.0364 | 0.2381 | 0.024 | 0.0897 | {'all': 0.0939}
+  placebo           | 0.1293 | 0.6586 | 0.1865 | 0.0373 | None | {'201': 0.1288, '202': 0.1273, '203': 0.1318}
+  unchecked labels  | 0.4682 | 0.199 | 0.3452 | 0.1167 | None | {'201': 0.4879, '202': 0.5152, '203': 0.4015}
+  REVERT            | 0.352 | 0.1525 | 0.3373 | 0.1213 | 0.047 | {'201': 0.4424, '202': 0.3636, '203': 0.25}
+  script labels     | 0.4697 | 0.1167 | 0.373 | 0.1373 | 0.1154 | {'201': 0.4652, '202': 0.4576, '203': 0.4864}
