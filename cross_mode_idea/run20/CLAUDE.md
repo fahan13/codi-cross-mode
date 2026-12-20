@@ -8,12 +8,20 @@ factors, lab SI factors, mg/mcg, kg/lb) wrong on its own? Phase 1 of the natural
 placebo vs spec-in-prompt) gets DESIGN20b.md after the screen. Idea and panels: workflow/tasks/2026-12-19-natural-dose-audit/.
 
 ## Status
-FROZEN 2026-12-19 (FREEZE.txt), RE-FROZEN ~19:45Z: the first Kaggle run stopped at verify before any model output (MedCalc v1.2 category is "lab test"; off-sheet flag read the explanation); only screen20.py changed. Waiting for Fahan's re-run (T4 x2, Internet ON, ~45-75 min).
+DONE 2026-12-20 (Kaggle run of the re-frozen notebook, 2 x T4, ~47 min). Pre-registered verdict **GO, AUDIT CHANGE NEEDED**: 11
+fast-faulty facts (2 BARE: hydromorphone, fentanyl patch; 9 MISUSE: g>mg control, calcium, 7 MME drugs); routes: g>mg self-repair,
+the other 10 two-step (thinking mode also wrong). Main fault: the fast mode gives the input dose unchanged as the MME ("none"
+family). THINK-only faulty: glucose, triglycerides. Prefill-only: g>mg, methadone. MedCalc side probe: MME 1/20 right FAST,
+2/20 THINK. Recheck from raw files: recheck_from_raw_files.txt. Phase 2 = ../run20b/ (frozen; Fahan decides to launch).
 
 ## Files
 - `DESIGN20.md`: pre-registered screen design: sheet, bank, fault rules, verdict words (fixed before any run-20 data)
 - `FREEZE.txt`: hash of the frozen files and the bank (nothing frozen may change after the run starts)
 - `screen20_runner.ipynb`: Kaggle notebook (built by source/build_nb20.py; Fahan runs it)
+- `report_x20.txt`: the analysis report printed on Kaggle (the pre-registered verdict and per-fact table)
+- `summary_x20.json`: machine-readable summary written by the analysis
+- `screen20_results.zip`: raw results zip from Kaggle (rows, logs, config)
+- `recheck_from_raw_files.txt`: own-code recheck from the raw rows (source/recheck20.py) and the supervisor's reading
 - `source/`: code of this run (sheet, bank maker, screen engine, analysis, notebook builder, local tests); see source/CLAUDE.md
 
 ## Rules
