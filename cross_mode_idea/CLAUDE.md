@@ -31,6 +31,7 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 | 19 | Qwen3 | G3b blind re-run: PASS (3 testable drawn facts, F_sh 1.00, recovery 1.44); spec in prompt does not match (0.32) |
 | 20 | Qwen3 (untouched) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 facts fast-faulty (fast mode gives the mg dose as the MME), 10 also wrong in thinking |
 | 20b | Qwen3 (untouched) | phase 2: REPAIR FAILS (near miss): REVERT F 0.55 (needed 0.6), recovery +0.31 (needed +0.36); fault share 1.00 -> ~0.3 on most MME facts, not methadone/fentanyl; = unchecked labels 0.55 > sheet in prompt 0.28 |
+| 20c | Qwen3 (untouched) | the one follow-up after 20b's fail: REVERT + 2 diagnosed fixes (worked step-1 traces, checker rejects factor-as-answer), new seeds; gated on 21c's answer-key arm (F >= 0.6): frozen 2026-12-20 |
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
 | 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
 | 21c | Qwen3 (untouched) | head-to-head for 'why not a script?': script labels vs REVERT, placebo, sheet in prompt, unchecked labels on 20b's items + MedCalc MME read: frozen 2026-12-20 |
@@ -38,7 +39,7 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run21a/` `run21b/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run21a/` `run21b/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`

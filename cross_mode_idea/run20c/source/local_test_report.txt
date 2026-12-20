@@ -1,0 +1,12 @@
+Run 20c local tests, 2026-12-20 (CPU; tiny random Qwen3-layout model /tmp/tiny20; real run 20b results unpacked from run20b/run20b_results.zip)
+
+1. unit20c: run 20b's checker unit tests pass; r5 rejects "4.7" for 95 mg methadone, keeps 446.5, keeps 4.7 when the amount is 1, ignores GSM items.
+2. r5 on 20b's real stored step-1 labels: rejects exactly the 47 kept labels that equal the factor, and no other kept label.
+3. test_gate20c.py on real 20b results: KEY = 20b's TOOL rows -> KEY F 0.547394 = 20b's TOOL F exactly, per-fact F equal, STOP;
+   KEY = gold everywhere -> F 1.0, GO, all 10 testable facts learnable; one KEY seed -> refused. TESTGATE20C ALL OK.
+4. analysis_x20c.py on real 20b output (+ a made-up gate file): primary verdict = 20b's (REPAIR FAILS, F 0.55); S3 reproduces the
+   diagnosis (right step-1 labels failing r3 447/1107 = 0.40; kept labels = factor 47); S2 TOOL - UNF -0.004.
+5. drive20c.py (notebook's own cells) with a smoke run-21c folder (2 KEY seeds): without FORCE the gate stops (exit 3, nothing
+   trained); with FORCE: gate logged FORCED, PREPARE seeds 204-206, VERIFY hash 042f1092... = expected, all 16 jobs ran,
+   step-1 used the worked traces (logged "(worked)"), labels carry r5, results record 20c's hash, analysis + zip written. DRIVE20C DONE.
+Not tested locally: the real model (whether worked step-1 traces keep the working in applied traces), GPU memory, run time.

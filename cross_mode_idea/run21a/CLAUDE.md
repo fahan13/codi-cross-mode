@@ -16,6 +16,7 @@ agrees with the screen 10/10. Bare quiz baseline 2/11. Panel (Skeptic, Strategis
 ## Files
 - `DESIGN21a.md`: pre-registered design (item status, flaggers W/D/K, verdict, baselines, readings)
 - `report_x21a.txt`, `summary_x21a.json`: the result (from run20b/run20b_results.zip)
+- `offline_21a_truth_definition.txt`: POST HOC: against 'untouched fast right share < 0.5' instead of the screen's target-hit rule, W gives recall 14/14, precision 14/16 (0.875)
 - `FREEZE.txt`: hash over the design, the analysis, its parser and the screen summary
 - `source/`: the analysis and its test; see source/CLAUDE.md
 

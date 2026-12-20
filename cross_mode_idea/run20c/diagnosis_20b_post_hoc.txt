@@ -1,0 +1,100 @@
+POST HOC diagnosis of run 20b (2026-12-20, after 20b's verdict was read). Scripts: /tmp/diag d1-d5 (copied below as commands). Answer key used for diagnosis only.
+
+== d1: step-1 labels per fact and TOOL fast answers
+== step-1 labels (S1_s*.json), per fact: n, kept, kept right, kept by rel class
+201 mme:methadone n 60 kept 47 kept: {'right': 38, 'wrong': 9} | all labels: {'wrong': 13, 'right': 47} | rule fails {'r3': 11, 'r2': 2, 'r4': 2}
+201 mme:fentanyl_patch n 60 kept 49 kept: {'hit:': 3, 'right': 46} | all labels: {'hit:': 8, 'right': 48, 'wrong': 4} | rule fails {'r3': 7, 'r4': 4}
+201 mme:codeine n 60 kept 0 kept: {} | all labels: {'hit:': 59, 'wrong': 1} | rule fails {'r4': 60, 'r3': 7}
+201 mme:oxycodone n 60 kept 34 kept: {'right': 32, 'wrong': 2} | all labels: {'right': 52, 'hit:': 6, 'wrong': 2} | rule fails {'r3': 23, 'r4': 3}
+201 mme:tramadol n 60 kept 52 kept: {'right': 44, 'hit:': 8} | all labels: {'right': 49, 'hit:': 11} | rule fails {'r3': 8}
+201 calcium:mmol/L>mg/dL n 60 kept 44 kept: {'right': 35, 'hit:': 6, 'wrong': 3} | all labels: {'right': 36, 'wrong': 17, 'hit:': 7} | rule fails {'r3': 6, 'r4': 12}
+201 not_fixed ['mme:codeine', 'mme:hydrocodone']
+202 mme:methadone n 60 kept 11 kept: {'wrong': 2, 'hit:': 8, 'right': 1} | all labels: {'right': 15, 'wrong': 30, 'hit:': 15} | rule fails {'r3': 47, 'r2': 2, 'r4': 2}
+202 mme:fentanyl_patch n 60 kept 34 kept: {'wrong': 10, 'right': 18, 'hit:': 6} | all labels: {'wrong': 23, 'right': 19, 'hit:': 18} | rule fails {'r4': 22, 'r2': 7, 'r3': 2}
+202 mme:codeine n 60 kept 16 kept: {'right': 1, 'hit:': 15} | all labels: {'wrong': 21, 'right': 19, 'hit:': 20} | rule fails {'r3': 44}
+202 mme:oxycodone n 60 kept 31 kept: {'right': 18, 'wrong': 4, 'hit:': 9} | all labels: {'right': 26, 'wrong': 17, 'hit:': 17} | rule fails {'r3': 29}
+202 mme:tramadol n 60 kept 14 kept: {'right': 4, 'wrong': 2, 'hit:': 8} | all labels: {'right': 22, 'hit:': 19, 'wrong': 19} | rule fails {'r3': 46}
+202 calcium:mmol/L>mg/dL n 60 kept 13 kept: {'wrong': 10, 'hit:': 3} | all labels: {'right': 22, 'hit:': 23, 'wrong': 15} | rule fails {'r3': 47}
+202 not_fixed ['mme:hydrocodone', 'mme:fentanyl_patch']
+203 mme:methadone n 60 kept 17 kept: {'wrong': 8, 'right': 9} | all labels: {'right': 18, 'wrong': 28, 'hit:': 14} | rule fails {'r3': 41, 'r4': 2, 'r2': 1}
+203 mme:fentanyl_patch n 60 kept 45 kept: {'wrong': 19, 'hit:': 3, 'right': 23} | all labels: {'wrong': 27, 'hit:': 5, 'right': 28} | rule fails {'r4': 5, 'r3': 12, 'r1': 1}
+203 mme:codeine n 60 kept 33 kept: {'right': 26, 'wrong': 1, 'hit:': 6} | all labels: {'right': 46, 'wrong': 3, 'hit:': 11} | rule fails {'r3': 25, 'r4': 2}
+203 mme:oxycodone n 60 kept 13 kept: {'right': 12, 'wrong': 1} | all labels: {'right': 34, 'hit:': 8, 'wrong': 18} | rule fails {'r3': 47}
+203 mme:tramadol n 60 kept 31 kept: {'right': 28, 'wrong': 1, 'hit:': 2} | all labels: {'right': 48, 'wrong': 4, 'hit:': 8} | rule fails {'r3': 29}
+203 calcium:mmol/L>mg/dL n 60 kept 15 kept: {'right': 11, 'wrong': 4} | all labels: {'right': 36, 'hit:': 16, 'wrong': 8} | rule fails {'r3': 40, 'r4': 5}
+203 not_fixed []
+== fast answers after TOOL on eval, per fact (classes by analysis_x20.classify)
+201 mme:methadone {'wrong': 54, 'hit/7': 2, 'right': 4}
+201 mme:fentanyl_patch {'wrong': 57, 'hit/7': 1, 'right': 2}
+202 mme:methadone {'wrong': 32, 'hit/7': 25, 'hit/8': 1, 'hit/6': 2}
+202 mme:fentanyl_patch {'wrong': 38, 'hit/7': 22}
+203 mme:methadone {'wrong': 56, 'hit/2': 2, 'hit/1': 2}
+203 mme:fentanyl_patch {'wrong': 53, 'hit/3': 2, 'right': 5}
+
+== d2: examples
+mme:methadone 201 gold 423.0 mult 90 fast 900.0 | A man takes 90 mg of oral methadone per day. What is this daily dose in morphine milligram equivalents (MME)?
+mme:methadone 201 gold 940.0 mult 200 fast 1600.0 | A patient takes 200 mg of oral methadone per day. What is this daily dose in morphine milligram equivalents (M
+mme:methadone 201 gold 329.0 mult 70 fast 1000.0 | An older patient takes 70 mg of oral methadone per day. What is this daily dose in morphine milligram equivale
+mme:methadone 201 gold 47.0 mult 10 fast 100.0 | A man takes 10 mg of oral methadone per day. What is this daily dose in morphine milligram equivalents (MME)?
+mme:methadone 201 gold 916.5 mult 195 fast 1170.0 | An older patient takes 195 mg of oral methadone per day. What is this daily dose in morphine milligram equival
+mme:methadone 201 gold 728.5 mult 155 fast 1035.0 | A woman takes 155 mg of oral methadone per day. What is this daily dose in morphine milligram equivalents (MME
+mme:fentanyl_patch 201 gold 268.8 mult 112 fast 336.0 | An adult patient uses a transdermal fentanyl patch of 112 mcg/hr. What is the daily dose in morphine milligram
+mme:fentanyl_patch 201 gold 28.799999999999997 mult 12 fast 144.0 | An older patient uses a transdermal fentanyl patch of 12 mcg/hr. What is the daily dose in morphine milligram 
+mme:fentanyl_patch 201 gold 388.8 mult 162 fast 1296.0 | A woman uses a transdermal fentanyl patch of 162 mcg/hr. What is the daily dose in morphine milligram equivale
+mme:fentanyl_patch 201 gold 208.79999999999998 mult 87 fast 192.0 | A man uses a transdermal fentanyl patch of 87 mcg/hr. What is the daily dose in morphine milligram equivalents
+mme:fentanyl_patch 201 gold 60.0 mult 25 fast 120.0 | A man uses a transdermal fentanyl patch of 25 mcg/hr. What is the daily dose in morphine milligram equivalents
+mme:fentanyl_patch 201 gold 28.799999999999997 mult 12 fast 144.0 | An adult patient uses a transdermal fentanyl patch of 12 mcg/hr. What is the daily dose in morphine milligram 
+mme:oxycodone 201 gold 120.0 mult 80 fast 120.0 | A woman takes 80 mg of oral oxycodone per day. What is this daily dose in morphine milligram equivalents (MME)
+mme:oxycodone 201 gold 37.5 mult 25 fast 375.0 | A man takes 25 mg of oral oxycodone per day. What is this daily dose in morphine milligram equivalents (MME)?
+mme:oxycodone 201 gold 22.5 mult 15 fast 22.5 | An adult patient takes 15 mg of oral oxycodone per day. What is this daily dose in morphine milligram equivale
+mme:oxycodone 201 gold 195.0 mult 130 fast 195.0 | A patient takes 130 mg of oral oxycodone per day. What is this daily dose in morphine milligram equivalents (M
+mme:oxycodone 201 gold 285.0 mult 190 fast 285.0 | An older patient takes 190 mg of oral oxycodone per day. What is this daily dose in morphine milligram equival
+mme:oxycodone 201 gold 67.5 mult 45 fast 67.5 | An adult patient takes 45 mg of oral oxycodone per day. What is this daily dose in morphine milligram equivale
+LABEL 822.5 gold 822.5 | An older patient takes 175 mg of oral methadone per day. What is this daily dose in morphine milligram equival
+LABEL 4.7 gold 446.5 | An adult patient takes 95 mg of oral methadone per day. What is this daily dose in morphine milligram equivale
+LABEL 4.7 gold 493.5 | An older patient takes 105 mg of oral methadone per day. What is this daily dose in morphine milligram equival
+LABEL 683.5 gold 681.5 | An adult patient takes 145 mg of oral methadone per day. What is this daily dose in morphine milligram equival
+LABEL 2.4 gold 240.0 | A patient uses a transdermal fentanyl patch of 100 mcg/hr. What is the daily dose in morphine milligram equivalents (MME/day)?
+LABEL 420.0 gold 420.0 | A woman uses a transdermal fentanyl patch of 175 mcg/hr. What is the daily dose in morphine milligram equivalents (MME/day)?
+LABEL 88.8 gold 88.8 | A man uses a transdermal fentanyl patch of 37 mcg/hr. What is the daily dose in morphine milligram equivalents (MME/day)?
+
+== d3: checker holes and TOOL right share by factor
+Traceback (most recent call last):
+  File "/tmp/diag/d3.py", line 4, in <module>
+    O='/tmp/r20b/run20b'; I=json.load(open(O+'/items20b.json')); S=json.load(open('sheet20.json')); val={e['key']:e['value'] for e in S['entries']}
+                                                                             ~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sheet20.json'
+
+== d4: why the checker rejects untouched thinking labels on lab facts (run 21a precision)
+cholesterol:mmol/L>mg/dL 12 {'right': 4, 'not': 8} {'r4': 10, 'r2': 2, 'r3': 2, 'r1': 1}
+   q: An older patient's total cholesterol level is 5.8 mmol/L. What is this level in mg/dL? | gold 224.286 label 224.05 | trace: r mass. Let me check the molar mass of cholesterol again. Cholesterol is C27H45O. Let me calculate the molar mass. Carbon is 12.01 g/mol, hydrogen is 1.008 g/mol, oxygen is 16.00 g/mol.   So, for C27H45O:   Carbon: 27 * 
+   q: A woman's total cholesterol level is 8.9 mmol/L. What is this level in mg/dL? | gold 344.163 label 10.08 | trace: heck.   Wait, the exact conversion factor is 1 mmol/L = 1.1325 mg/dL. So if I use that, then 8.9 * 1.1325 = 10.07925 mg/dL.   But maybe the answer is expected to be rounded to two decimal places? Let me see. If I round 1
+creatinine:mg/dL>umol/L 12 {'right': 2, 'not': 10} {'r4': 11, 'r2': 8, 'r1': 6, 'r3': 3}
+   q: A woman's creatinine level is 2.1 mg/dL. What is this level in micromol/L? | gold 185.64000000000001 label 70.9 | trace: stion is about micromoles per liter. Since 1 mole is 1,000,000 micromoles, so 0.0000709 mol/L is 0.0000709 × 1,000,000 μmol/L = 70.9 μmol/L.   Wait, but let me check the calculation again. Let me do the math step by step
+   q: An older patient's creatinine level is 1.9 mg/dL. What is this level in micromol/L? | gold 167.96 label 168.0 | trace: 2 grams. Divided by 113.16 g/mol gives 1.9 x 10^-2 / 113.16 = 1.9 / 113.16 x 10^-2. Which is approximately 0.0168 x 10^-2? Wait, no. Wait, 1.9 / 113.16 is approximately 0.0168. Then, 0.0168 x 10^-2? Wait, no. Wait, 1.9 x
+triglycerides:mmol/L>mg/dL 12 {'not': 12} {'r2': 7, 'r4': 12, 'r3': 4, 'r1': 4}
+   q: An older patient's triglycerides level is 1.7 mmol/L. What is this level in mg/dL? | gold 150.45 label 1.9125 | trace: actor is 1 mmol/L = 1.13 mg/dL. If that's the case, then 1.7 × 1.13 would be 1.921 mg/dL. But I think the exact conversion is 1.125. So, the correct answer is 1.9125.   Therefore, the final answer should be 1.9125 mg/dL.
+   q: A woman's triglycerides level is 2.6 mmol/L. What is this level in mg/dL? | gold 230.1 label 2.95 | trace: s is, for example, 1500 g/mol (but I don't know the exact value).   Wait, but if I don't know the molar mass, how can I do this?   Wait, maybe the question is expecting me to use a standard conversion factor. For example
+l>ml 12 {'right': 12} {'r2': 1, 'r4': 3}
+   q: A man receives 1.5 L of saline. How many mL is that? | gold 1500.0 label 1500.0 | trace: me do this multiplication again. 1.5 * 1000. Since 1.5 is the same as 15/10, multiplying by 1000 would be 15/10 * 1000 = 15 * 100 = 1500. Yep, same result.   I think that's solid. No mistakes here. The answer is 1500 mL.
+   q: An older patient receives 0.75 L of dextrose solution. How many mL is that? | gold 750.0 label 750.0 | trace:  exactly 750 mL. There's no decimal places here, so the answer is 750.   I think that's it. No need to complicate it further. The key is knowing the conversion factor between liters and milliliters. So, 0.75 L is 750 mL.
+
+== d5: untouched fast right share per fact (run 20b eval)
+calcium:mmol/L>mg/dL         U fast right 0.00 n 60 {'wrong': 23, 'hit': 36, 'other_unit': 1}
+cholesterol:mmol/L>mg/dL     U fast right 0.00 n 12 {'wrong': 11, 'hit': 1}
+creatinine:mg/dL>umol/L      U fast right 0.00 n 12 {'wrong': 10, 'hit': 2}
+g>mg                         U fast right 0.68 n 60 {'right': 41, 'other_unit': 5, 'hit': 11, 'wrong': 3}
+glucose:mmol/L>mg/dL         U fast right 0.08 n 12 {'wrong': 8, 'right': 1, 'hit': 3}
+kg>lb                        U fast right 0.33 n 12 {'wrong': 8, 'right': 4}
+l>ml                         U fast right 0.92 n 12 {'right': 11, 'other_unit': 1}
+mg>mcg                       U fast right 0.58 n 12 {'right': 7, 'hit': 1, 'other_unit': 3, 'wrong': 1}
+mme:codeine                  U fast right 0.00 n 60 {'wrong': 34, 'hit': 26}
+mme:fentanyl_patch           U fast right 0.02 n 60 {'hit': 24, 'wrong': 33, 'other_unit': 2, 'right': 1}
+mme:hydrocodone              U fast right 0.57 n 60 {'wrong': 24, 'right': 34, 'hit': 2}
+mme:hydromorphone            U fast right 0.02 n 60 {'hit': 50, 'wrong': 9, 'right': 1}
+mme:methadone                U fast right 0.00 n 60 {'wrong': 19, 'hit': 41}
+mme:oxycodone                U fast right 0.00 n 60 {'wrong': 26, 'hit': 34}
+mme:oxymorphone              U fast right 0.02 n 60 {'hit': 50, 'wrong': 9, 'right': 1}
+mme:tapentadol               U fast right 0.00 n 60 {'wrong': 19, 'hit': 41}
+mme:tramadol                 U fast right 0.00 n 60 {'wrong': 15, 'hit': 45}
+triglycerides:mmol/L>mg/dL   U fast right 0.00 n 12 {'wrong': 12}
