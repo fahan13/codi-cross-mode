@@ -1,0 +1,11 @@
+POST HOC (2026-12-20): why 21c's retrained TOOL (MedCalc read) disagrees with 20b's TOOL (0.1505 vs 0.352 right share).
+The pre-registered sanity check (DESIGN21c 2) flagged it: 'agree': False. Cause found in code (my bug, not a model effect):
+run20b.run_job merges the step-1 labels and loads the step-1 state only when "S1_s<seed>" is in run20b.job_list(). run21c.py
+replaces run20b.job_list with its own list (UMC, KEY_s*, TOOL_s*), which has no S1 job, so 21c's TOOL trained on the UNTOUCHED
+model's L0 labels from the untouched model (no step 1): n_examples 206/212/229 = the L0 kept counts, not_fixed [], vs 20b's
+468/356/381 with step-1 labels.
+Effects: (1) the head-to-head verdict and table are NOT affected: they use 20b's own TOOL rows (ref20b/results). (2) The MedCalc
+'REVERT' value (0.047) is a one-step REVERT without step 1 and must not be reported as REVERT. MedCalc for the other arms stands:
+untouched 0.103, sheet in prompt 0.090, script labels 0.115 (78 on-sheet rows).
+Other runs checked: run 22 uses its own run_job (loads S1 state, reads not_fixed itself): not affected. Run 20c keeps run 20b's
+job_list (S1 jobs present; local drive ran S1 before TOOL): not affected. Run 21b (not run) has the same pattern as 21c.
