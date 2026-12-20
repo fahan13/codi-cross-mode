@@ -1,0 +1,10 @@
+Run 21c local tests (cloud CPU, 2026-12-20), before the freeze. Python /tmp/venv20 (+ matplotlib for the chart test).
+1. test_21c.py on made-up arms: equal arms -> REVERT MATCHES THE SCRIPT (CI [0, 0]); table values as built (untouched 0, sheet in
+   prompt 0.5, REVERT 1.0 on faulty facts; MedCalc untouched 0, prompt 1, off-sheet row dropped); TOOL retrain check agrees;
+   REVERT right on half -> SCRIPT BETTER (CI [-0.57, -0.43]); script wrong -> REVERT BETTER; one seed -> NOT ASSESSABLE; chart drawn
+   -> TEST21C ALL OK.
+2. run21c.py CLI and drive21c.py (the notebook's own cells) with run 20b's local smoke output (tiny model, 1 seed) and small MedCalc
+   csv files made from the 20 test MME rows the screen already used (30 rows, 22 on-sheet): hash matches, prepare, verify, UMC,
+   KEY_s201 (72 script-labelled examples), TOOL_s201 run, analysis -> NOT ASSESSABLE (1 seed) as designed, chart saved -> DRIVE21C
+   DONE; resume with KEY removed re-ran only KEY_s201.
+Not run here: the real model, the real MedCalc train file (74 MME rows by the datasets-server statistics), GPU time (estimate only).
