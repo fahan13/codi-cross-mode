@@ -19,6 +19,7 @@ documented). Frozen 2026-12-19, crash fix re-frozen 2026-12-20 (FREEZE_correctio
 - `FREEZE_correction_2026-12-20.txt`: the current frozen hash after the checker crash fix (why: DESIGN20b 9c)
 - `run20b_results.zip`: Kaggle output (no step-1 states: they stay in the Kaggle version's output)
 - `report_x20b.txt`, `summary_x20b.json`: pre-registered analysis output
+- `offline_right_share.py`, `offline_right_share20b.txt`, `offline_right_share20b.png`: DESCRIPTIVE '% of dose questions right' per arm and fact with CIs (Fahan's plain view; post hoc, no verdict change). Untouched 11.8% -> REVERT 35.2% (placebo 12.9%, sheet in prompt 9.4%, unchecked labels 46.8%) on the 660 faulty-fact questions. Same script reads 20c and 21c outputs (adds the script arm)
 - `recheck_from_raw_files.txt`: own-code recheck (source/recheck20b.py)
 - `run20b_runner.ipynb`: Kaggle notebook (built by source/build_nb20b.py; Fahan runs it with the screen output attached)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
