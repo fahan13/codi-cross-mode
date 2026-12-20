@@ -7,7 +7,7 @@ Wrong-sheet arm: run 20b's REVERT pipeline again on the same items and seeds wit
 Does the fast mode learn the wrong values (repair follows the sheet) or repair to the truth anyway (training as such)?
 
 ## Status
-FROZEN 2026-12-20 (FREEZE.txt) before any run-20b result. Not run. Runs only if run 20b's verdict is REPAIR WORKS (FORCE
+NOT RUN: run 20b gave REPAIR FAILS (2026-12-20), so the gate stops it. FROZEN 2026-12-20 (FREEZE.txt) before any run-20b result. Runs only if run 20b's verdict is REPAIR WORKS (FORCE
 overrides, logged). Needs the finished run 20b version attached on Kaggle. About 5-7 GPU-h (guess), 3-4 h wall.
 
 ## Files

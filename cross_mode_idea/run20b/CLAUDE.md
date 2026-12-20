@@ -7,15 +7,19 @@ Phase 2 of the natural dose-fault audit: REVERT on the untouched Qwen3-1.7B's OW
 screen, vs a placebo, the sheet pasted in the prompt, and REVERT's labels without the checker; 3 seeds, fresh held-out items.
 
 ## Status
-FROZEN 2026-12-19 (FREEZE.txt) before the screen result was seen; pre-built so it can start on the screen's GO. Not run yet.
-Needs run 20's screen output attached on Kaggle; stops by itself if the screen verdict is STOP.
-Kaggle attempt 1 (2026-12-20) stopped in LAB_s201 on a checker crash (U, LAB_s202 done). Fixed and re-frozen
-(FREEZE_correction_2026-12-20.txt, DESIGN20b 9c); resume by attaching the failed version.
+DONE 2026-12-20, filed: pre-registered verdict REPAIR FAILS (near miss). TOOL pooled F 0.55 (needed 0.6; seeds 0.67/0.41/0.64),
+recovery +0.31 vs needed +0.36; parts 1, 3, 5 pass. Fault share on most MME facts 1.00 -> 0.2-0.5; methadone (F 0.11) and
+fentanyl patch (0.19) barely move. Step 2 adds a lot (TOOL - S1 F +0.54); checker adds nothing (UNF 0.55); sheet in prompt
+0.28. No damage. Recheck from raw files matches (recheck_from_raw_files.txt; per-seed floor variant differs < 0.001, as
+documented). Frozen 2026-12-19, crash fix re-frozen 2026-12-20 (FREEZE_correction_2026-12-20.txt), resumed on Kaggle.
 
 ## Files
 - `DESIGN20b.md`: pre-registered design (arms, items, checker, measures, verdict, readings, changes from run 19)
 - `FREEZE.txt`: hash of the first freeze (kept as the record)
 - `FREEZE_correction_2026-12-20.txt`: the current frozen hash after the checker crash fix (why: DESIGN20b 9c)
+- `run20b_results.zip`: Kaggle output (no step-1 states: they stay in the Kaggle version's output)
+- `report_x20b.txt`, `summary_x20b.json`: pre-registered analysis output
+- `recheck_from_raw_files.txt`: own-code recheck (source/recheck20b.py)
 - `run20b_runner.ipynb`: Kaggle notebook (built by source/build_nb20b.py; Fahan runs it with the screen output attached)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
 

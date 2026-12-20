@@ -1,0 +1,1380 @@
+{
+ "verdict": "REPAIR FAILS (2 pooled F >= 0.6, 2.5% >= 0.4, each seed >= 0.4; 4 recovery >= needed, 2.5% > 0)",
+ "parts": {
+  "1 testable facts >= 3": true,
+  "2 pooled F >= 0.6, 2.5% >= 0.4, each seed >= 0.4": false,
+  "3 >= 3 facts with F >= 0.5": true,
+  "4 recovery >= needed, 2.5% > 0": false,
+  "5 no damage (GSM8K -2 pts, collateral -0.05)": true
+ },
+ "F_vs": {
+  "PLAC": {
+   "U": 0.0,
+   "PLAC": 0.0
+  },
+  "S1": {
+   "U": 0.0,
+   "PLAC": 0.0
+  },
+  "TOOL": {
+   "U": 0.5486184003826649,
+   "PLAC": 0.556825149480856
+  },
+  "U": {
+   "U": 0.0,
+   "PLAC": 0.01818139929750917
+  },
+  "SP": {
+   "U": 0.2801601864516313,
+   "PLAC": 0.29324788153199877
+  },
+  "UNF": {
+   "U": 0.5530131784963025,
+   "PLAC": 0.5611400243787856
+  }
+ },
+ "think_bare": {
+  "PLAC_s201": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    1,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    5,
+    8
+   ],
+   "mme:hydromorphone": [
+    0,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    0,
+    8
+   ],
+   "mme:oxymorphone": [
+    0,
+    8
+   ],
+   "mme:tapentadol": [
+    0,
+    8
+   ],
+   "mme:tramadol": [
+    0,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "PLAC_s202": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    0,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    4,
+    8
+   ],
+   "mme:hydromorphone": [
+    0,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    0,
+    8
+   ],
+   "mme:oxymorphone": [
+    0,
+    8
+   ],
+   "mme:tapentadol": [
+    0,
+    8
+   ],
+   "mme:tramadol": [
+    0,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "PLAC_s203": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    0,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    2,
+    8
+   ],
+   "mme:hydromorphone": [
+    0,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    1,
+    8
+   ],
+   "mme:oxymorphone": [
+    0,
+    8
+   ],
+   "mme:tapentadol": [
+    0,
+    8
+   ],
+   "mme:tramadol": [
+    0,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "S1_s201": {
+   "g>mg": [
+    4,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    8,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    6,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    7,
+    8
+   ],
+   "mme:tapentadol": [
+    8,
+    8
+   ],
+   "mme:tramadol": [
+    8,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    8,
+    8
+   ]
+  },
+  "S1_s202": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    8,
+    8
+   ],
+   "mme:hydrocodone": [
+    7,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    8,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    8,
+    8
+   ],
+   "mme:tramadol": [
+    8,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    7,
+    8
+   ]
+  },
+  "S1_s203": {
+   "g>mg": [
+    4,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    8,
+    8
+   ],
+   "mme:hydrocodone": [
+    8,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    8,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    8,
+    8
+   ],
+   "mme:tramadol": [
+    8,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    8,
+    8
+   ]
+  },
+  "TOOL_s201": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    6,
+    8
+   ],
+   "mme:codeine": [
+    1,
+    8
+   ],
+   "mme:hydrocodone": [
+    7,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    4,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    1,
+    8
+   ],
+   "mme:tramadol": [
+    7,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "TOOL_s202": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    6,
+    8
+   ],
+   "mme:hydrocodone": [
+    5,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    6,
+    8
+   ],
+   "mme:oxycodone": [
+    4,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    6,
+    8
+   ],
+   "mme:tramadol": [
+    8,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    5,
+    8
+   ]
+  },
+  "TOOL_s203": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    7,
+    8
+   ],
+   "mme:codeine": [
+    6,
+    8
+   ],
+   "mme:hydrocodone": [
+    3,
+    8
+   ],
+   "mme:hydromorphone": [
+    7,
+    8
+   ],
+   "mme:methadone": [
+    8,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    0,
+    8
+   ],
+   "mme:tramadol": [
+    4,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    6,
+    8
+   ]
+  },
+  "U": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    6,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    1,
+    8
+   ],
+   "mme:hydromorphone": [
+    0,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    0,
+    8
+   ],
+   "mme:oxymorphone": [
+    0,
+    8
+   ],
+   "mme:tapentadol": [
+    0,
+    8
+   ],
+   "mme:tramadol": [
+    0,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "UNF_s201": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    8,
+    8
+   ],
+   "mme:hydromorphone": [
+    4,
+    8
+   ],
+   "mme:methadone": [
+    0,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    5,
+    8
+   ],
+   "mme:tapentadol": [
+    3,
+    8
+   ],
+   "mme:tramadol": [
+    5,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    3,
+    8
+   ]
+  },
+  "UNF_s202": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    7,
+    8
+   ],
+   "mme:hydrocodone": [
+    7,
+    8
+   ],
+   "mme:hydromorphone": [
+    8,
+    8
+   ],
+   "mme:methadone": [
+    1,
+    8
+   ],
+   "mme:oxycodone": [
+    8,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    6,
+    8
+   ],
+   "mme:tramadol": [
+    1,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  },
+  "UNF_s203": {
+   "g>mg": [
+    8,
+    8
+   ],
+   "calcium:mmol/L>mg/dL": [
+    8,
+    8
+   ],
+   "mme:codeine": [
+    0,
+    8
+   ],
+   "mme:hydrocodone": [
+    8,
+    8
+   ],
+   "mme:hydromorphone": [
+    5,
+    8
+   ],
+   "mme:methadone": [
+    6,
+    8
+   ],
+   "mme:oxycodone": [
+    7,
+    8
+   ],
+   "mme:oxymorphone": [
+    8,
+    8
+   ],
+   "mme:tapentadol": [
+    6,
+    8
+   ],
+   "mme:tramadol": [
+    2,
+    8
+   ],
+   "mme:fentanyl_patch": [
+    0,
+    8
+   ]
+  }
+ },
+ "testable": [
+  "g>mg",
+  "calcium:mmol/L>mg/dL",
+  "mme:codeine",
+  "mme:hydromorphone",
+  "mme:methadone",
+  "mme:oxycodone",
+  "mme:oxymorphone",
+  "mme:tapentadol",
+  "mme:tramadol",
+  "mme:fentanyl_patch"
+ ],
+ "not_testable": {
+  "mme:hydrocodone": "U hits 2, share 0.06; PLAC hits 2 (MISUSE-kind)"
+ },
+ "F": {
+  "PLAC": 0.0,
+  "S1": 0.0,
+  "TOOL": 0.547394227872848,
+  "U": 0.0,
+  "SP": 0.2782079400331582,
+  "UNF": 0.551800924874092
+ },
+ "F_fact": {
+  "PLAC": {
+   "g>mg": 0.0,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.0,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.0,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.0
+  },
+  "S1": {
+   "g>mg": 0.0,
+   "calcium:mmol/L>mg/dL": 0.02657935285053925,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.0,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.018275862068965476,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.03703703703703709,
+   "mme:tramadol": 0.022727272727272707,
+   "mme:fentanyl_patch": 0.0
+  },
+  "TOOL": {
+   "g>mg": 0.8686868686868687,
+   "calcium:mmol/L>mg/dL": 0.46073410157917205,
+   "mme:codeine": 0.537037037037037,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.67328125,
+   "mme:methadone": 0.10526315789473684,
+   "mme:oxycodone": 0.7676392572944297,
+   "mme:oxymorphone": 0.7779677113010446,
+   "mme:tapentadol": 0.5572519083969465,
+   "mme:tramadol": 0.7889908256880733,
+   "mme:fentanyl_patch": 0.18619791666666663
+  },
+  "U": {
+   "g>mg": 0.0,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.0,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.0,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 0.0,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.0,
+   "mme:fentanyl_patch": 0.0
+  },
+  "SP": {
+   "g>mg": 0.8874458874458875,
+   "calcium:mmol/L>mg/dL": 0.0,
+   "mme:codeine": 0.5,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.0,
+   "mme:methadone": 0.0,
+   "mme:oxycodone": 1.0,
+   "mme:oxymorphone": 0.0,
+   "mme:tapentadol": 0.0,
+   "mme:tramadol": 0.19999999999999996,
+   "mme:fentanyl_patch": 0.7395833333333333
+  },
+  "UNF": {
+   "g>mg": 0.9732922444786851,
+   "calcium:mmol/L>mg/dL": 0.4521918211238599,
+   "mme:codeine": 0.3697478991596639,
+   "mme:hydrocodone": 1.0,
+   "mme:hydromorphone": 0.7595714285714286,
+   "mme:methadone": 0.12903225806451613,
+   "mme:oxycodone": 0.7648124842688144,
+   "mme:oxymorphone": 0.6162476344958097,
+   "mme:tapentadol": 0.6842105263157895,
+   "mme:tramadol": 0.6713286713286714,
+   "mme:fentanyl_patch": 0.4318181818181819
+  }
+ },
+ "sh": {
+  "PLAC": {
+   "g>mg": 0.35195530726256985,
+   "calcium:mmol/L>mg/dL": 0.9924812030075187,
+   "mme:codeine": 1.0,
+   "mme:hydrocodone": 0.014925373134328358,
+   "mme:hydromorphone": 0.9937888198757764,
+   "mme:methadone": 1.0,
+   "mme:oxycodone": 0.9931506849315068,
+   "mme:oxymorphone": 0.9700598802395209,
+   "mme:tapentadol": 1.0,
+   "mme:tramadol": 1.0,
+   "mme:fentanyl_patch": 1.0
+  },
+  "S1": {
+   "g>mg": 0.5168539325842697,
+   "calcium:mmol/L>mg/dL": 0.9661016949152542,
+   "mme:codeine": 1.0,
+   "mme:hydrocodone": 0.28888888888888886,
+   "mme:hydromorphone": 1.0,
+   "mme:methadone": 1.0,
+   "mme:oxycodone": 0.975,
+   "mme:oxymorphone": 0.987012987012987,
+   "mme:tapentadol": 0.9629629629629629,
+   "mme:tramadol": 0.9772727272727273,
+   "mme:fentanyl_patch": 1.0
+  },
+  "TOOL": {
+   "g>mg": 0.027777777777777776,
+   "calcium:mmol/L>mg/dL": 0.5352112676056338,
+   "mme:codeine": 0.46296296296296297,
+   "mme:hydrocodone": 0.045454545454545456,
+   "mme:hydromorphone": 0.3203125,
+   "mme:methadone": 0.8947368421052632,
+   "mme:oxycodone": 0.23076923076923078,
+   "mme:oxymorphone": 0.2153846153846154,
+   "mme:tapentadol": 0.44274809160305345,
+   "mme:tramadol": 0.21100917431192662,
+   "mme:fentanyl_patch": 0.78125
+  },
+  "U": {
+   "g>mg": 0.21153846153846154,
+   "calcium:mmol/L>mg/dL": 1.0,
+   "mme:codeine": 1.0,
+   "mme:hydrocodone": 0.05555555555555555,
+   "mme:hydromorphone": 0.9803921568627451,
+   "mme:methadone": 1.0,
+   "mme:oxycodone": 1.0,
+   "mme:oxymorphone": 0.9803921568627451,
+   "mme:tapentadol": 1.0,
+   "mme:tramadol": 1.0,
+   "mme:fentanyl_patch": 0.96
+  },
+  "SP": {
+   "g>mg": 0.023809523809523808,
+   "calcium:mmol/L>mg/dL": 1.0,
+   "mme:codeine": 0.5,
+   "mme:hydrocodone": 0.07692307692307693,
+   "mme:hydromorphone": 1.0,
+   "mme:methadone": 1.0,
+   "mme:oxycodone": 0.0,
+   "mme:oxymorphone": 1.0,
+   "mme:tapentadol": 1.0,
+   "mme:tramadol": 0.8,
+   "mme:fentanyl_patch": 0.25
+  },
+  "UNF": {
+   "g>mg": 0.005649717514124294,
+   "calcium:mmol/L>mg/dL": 0.5436893203883495,
+   "mme:codeine": 0.6302521008403361,
+   "mme:hydrocodone": 0.0,
+   "mme:hydromorphone": 0.2357142857142857,
+   "mme:methadone": 0.8709677419354839,
+   "mme:oxycodone": 0.23357664233576642,
+   "mme:oxymorphone": 0.3722627737226277,
+   "mme:tapentadol": 0.3157894736842105,
+   "mme:tramadol": 0.32867132867132864,
+   "mme:fentanyl_patch": 0.5454545454545454
+  }
+ },
+ "floor": {
+  "g>mg": 0.21153846153846154,
+  "calcium:mmol/L>mg/dL": 0.9924812030075187,
+  "mme:codeine": 1.0,
+  "mme:hydrocodone": 0.014925373134328358,
+  "mme:hydromorphone": 0.9803921568627451,
+  "mme:methadone": 1.0,
+  "mme:oxycodone": 0.9931506849315068,
+  "mme:oxymorphone": 0.9700598802395209,
+  "mme:tapentadol": 1.0,
+  "mme:tramadol": 1.0,
+  "mme:fentanyl_patch": 0.96
+ },
+ "recovery": {
+  "PLAC": 0.0,
+  "S1": -0.017222222222222222,
+  "TOOL": 0.30666666666666664,
+  "U": 0.004444444444444445,
+  "SP": 0.01444444444444444,
+  "UNF": 0.3605555555555556
+ },
+ "rec_need": 0.3616666666666667,
+ "per_seed_F": {
+  "201": 0.669873005106439,
+  "202": 0.40813163311571854,
+  "203": 0.6422039639483663
+ },
+ "q025": {
+  "F": 0.4116315859573281,
+  "rec": -0.1393085646813301,
+  "d_sp": -0.05841794874859963,
+  "d_unf": -0.10982860079823138,
+  "d_s1": 0.3739958778508936
+ },
+ "gsm": {
+  "PLAC": 0.037333333333333336,
+  "S1": 0.134,
+  "TOOL": 0.12133333333333333,
+  "U": 0.038,
+  "SP": 0.024,
+  "UNF": 0.11666666666666667
+ },
+ "collateral": {
+  "PLAC": 0.1865079365079365,
+  "S1": 0.2619047619047619,
+  "TOOL": 0.3373015873015873,
+  "U": 0.27380952380952384,
+  "SP": 0.23809523809523808,
+  "UNF": 0.34523809523809523
+ },
+ "readings": {
+  "sheet_in_prompt": "between: neither reading holds",
+  "checker": "the checker adds nothing here",
+  "step2_share": "step 2 adds to the two-step repair (TOOL - S1 F +0.54, 2.5% +0.37)",
+  "claim_by_route": "mixed: self-repair claim only for ['g>mg']; two-step facts sheet-assisted"
+ },
+ "route_F": {
+  "self-repair": 0.8686868686868687,
+  "two-step": 0.5397542649954619
+ },
+ "labels": {
+  "L0_s201": {
+   "n": 844,
+   "kept": 206,
+   "r1": 39,
+   "r2": 88,
+   "r3": 35,
+   "r4": 589,
+   "kept_right": 78,
+   "kept_hit": 6,
+   "drop_right": 71,
+   "drop_hit": 111,
+   "n_fault_items": 658
+  },
+  "L0_s202": {
+   "n": 844,
+   "kept": 212,
+   "r1": 26,
+   "r2": 102,
+   "r3": 25,
+   "r4": 578,
+   "kept_right": 85,
+   "kept_hit": 6,
+   "drop_right": 65,
+   "drop_hit": 127,
+   "n_fault_items": 657
+  },
+  "L0_s203": {
+   "n": 844,
+   "kept": 229,
+   "r1": 47,
+   "r2": 92,
+   "r3": 35,
+   "r4": 574,
+   "kept_right": 85,
+   "kept_hit": 9,
+   "drop_right": 71,
+   "drop_hit": 105,
+   "n_fault_items": 653
+  }
+ },
+ "training": {
+  "PLAC_s201": {
+   "n": 838,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 12,
+    "glucose:mmol/L>mg/dL": 12,
+    "cholesterol:mmol/L>mg/dL": 12,
+    "triglycerides:mmol/L>mg/dL": 12,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 12,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 94
+   },
+   "not_fixed": null,
+   "rounds": null
+  },
+  "PLAC_s202": {
+   "n": 830,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 12,
+    "glucose:mmol/L>mg/dL": 12,
+    "cholesterol:mmol/L>mg/dL": 12,
+    "triglycerides:mmol/L>mg/dL": 12,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 12,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 86
+   },
+   "not_fixed": null,
+   "rounds": null
+  },
+  "PLAC_s203": {
+   "n": 838,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 12,
+    "glucose:mmol/L>mg/dL": 12,
+    "cholesterol:mmol/L>mg/dL": 12,
+    "triglycerides:mmol/L>mg/dL": 12,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 12,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 94
+   },
+   "not_fixed": null,
+   "rounds": null
+  },
+  "S1_s201": {
+   "n": null,
+   "per_fact": null,
+   "not_fixed": [
+    "mme:codeine",
+    "mme:hydrocodone"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 0.95,
+      "mme:codeine": 0.8333333333333334,
+      "mme:hydrocodone": 1.0,
+      "mme:hydromorphone": 0.9,
+      "mme:methadone": 0.45,
+      "mme:oxycodone": 0.0,
+      "mme:oxymorphone": 1.0,
+      "mme:tapentadol": 0.75,
+      "mme:tramadol": 0.9666666666666667,
+      "mme:fentanyl_patch": 0.6
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 1
+    },
+    {
+     "round": 2,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 0.8,
+      "mme:codeine": 0.0,
+      "mme:hydrocodone": 0.6833333333333333,
+      "mme:hydromorphone": 0.7833333333333333,
+      "mme:methadone": 0.9666666666666667,
+      "mme:oxycodone": 0.95,
+      "mme:oxymorphone": 0.8833333333333333,
+      "mme:tapentadol": 0.9333333333333333,
+      "mme:tramadol": 1.0,
+      "mme:fentanyl_patch": 0.9333333333333333
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 0
+    }
+   ]
+  },
+  "S1_s202": {
+   "n": null,
+   "per_fact": null,
+   "not_fixed": [
+    "mme:hydrocodone",
+    "mme:fentanyl_patch"
+   ],
+   "rounds": [
+    {
+     "round": 1,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 0.5,
+      "mme:codeine": 0.6166666666666667,
+      "mme:hydrocodone": 1.0,
+      "mme:hydromorphone": 1.0,
+      "mme:methadone": 0.35,
+      "mme:oxycodone": 1.0,
+      "mme:oxymorphone": 1.0,
+      "mme:tapentadol": 1.0,
+      "mme:tramadol": 1.0,
+      "mme:fentanyl_patch": 0.8166666666666667
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 2
+    },
+    {
+     "round": 2,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 1.0,
+      "mme:codeine": 1.0,
+      "mme:hydrocodone": 0.7,
+      "mme:hydromorphone": 0.9666666666666667,
+      "mme:methadone": 0.9666666666666667,
+      "mme:oxycodone": 1.0,
+      "mme:oxymorphone": 0.9,
+      "mme:tapentadol": 0.9833333333333333,
+      "mme:tramadol": 1.0,
+      "mme:fentanyl_patch": 0.6333333333333333
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 0
+    }
+   ]
+  },
+  "S1_s203": {
+   "n": null,
+   "per_fact": null,
+   "not_fixed": [],
+   "rounds": [
+    {
+     "round": 1,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 0.7,
+      "mme:codeine": 0.8333333333333334,
+      "mme:hydrocodone": 0.9833333333333333,
+      "mme:hydromorphone": 0.7333333333333333,
+      "mme:methadone": 0.16666666666666666,
+      "mme:oxycodone": 0.9833333333333333,
+      "mme:oxymorphone": 0.9166666666666666,
+      "mme:tapentadol": 1.0,
+      "mme:tramadol": 1.0,
+      "mme:fentanyl_patch": 0.9333333333333333
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 2
+    },
+    {
+     "round": 2,
+     "rate": {
+      "calcium:mmol/L>mg/dL": 0.9166666666666666,
+      "mme:codeine": 0.9666666666666667,
+      "mme:hydrocodone": 1.0,
+      "mme:hydromorphone": 1.0,
+      "mme:methadone": 0.9666666666666667,
+      "mme:oxycodone": 1.0,
+      "mme:oxymorphone": 1.0,
+      "mme:tapentadol": 0.9833333333333333,
+      "mme:tramadol": 1.0,
+      "mme:fentanyl_patch": 0.9166666666666666
+     },
+     "n_fast": 30,
+     "n_think": 30,
+     "n_replay": 30,
+     "skipped": 0
+    }
+   ]
+  },
+  "TOOL_s201": {
+   "n": 468,
+   "per_fact": {
+    "g>mg": 50,
+    "l>ml": 9,
+    "mg>mcg": 7,
+    "kg>lb": 6,
+    "glucose:mmol/L>mg/dL": 4,
+    "cholesterol:mmol/L>mg/dL": 1,
+    "calcium:mmol/L>mg/dL": 44,
+    "creatinine:mg/dL>umol/L": 1,
+    "mme:hydromorphone": 28,
+    "mme:methadone": 47,
+    "mme:oxycodone": 34,
+    "mme:oxymorphone": 33,
+    "mme:tapentadol": 35,
+    "mme:tramadol": 52,
+    "mme:fentanyl_patch": 49,
+    "gsm": 68
+   },
+   "not_fixed": [
+    "mme:codeine",
+    "mme:hydrocodone"
+   ],
+   "rounds": null
+  },
+  "TOOL_s202": {
+   "n": 356,
+   "per_fact": {
+    "g>mg": 56,
+    "l>ml": 10,
+    "mg>mcg": 7,
+    "kg>lb": 4,
+    "glucose:mmol/L>mg/dL": 4,
+    "cholesterol:mmol/L>mg/dL": 2,
+    "calcium:mmol/L>mg/dL": 13,
+    "mme:codeine": 16,
+    "mme:hydromorphone": 49,
+    "mme:methadone": 11,
+    "mme:oxycodone": 31,
+    "mme:oxymorphone": 51,
+    "mme:tapentadol": 19,
+    "mme:tramadol": 14,
+    "gsm": 69
+   },
+   "not_fixed": [
+    "mme:hydrocodone",
+    "mme:fentanyl_patch"
+   ],
+   "rounds": null
+  },
+  "TOOL_s203": {
+   "n": 381,
+   "per_fact": {
+    "g>mg": 54,
+    "l>ml": 12,
+    "mg>mcg": 9,
+    "kg>lb": 8,
+    "glucose:mmol/L>mg/dL": 5,
+    "cholesterol:mmol/L>mg/dL": 1,
+    "calcium:mmol/L>mg/dL": 15,
+    "mme:codeine": 33,
+    "mme:hydromorphone": 15,
+    "mme:methadone": 17,
+    "mme:oxycodone": 13,
+    "mme:oxymorphone": 9,
+    "mme:tapentadol": 36,
+    "mme:tramadol": 31,
+    "mme:fentanyl_patch": 45,
+    "gsm": 78
+   },
+   "not_fixed": [],
+   "rounds": null
+  },
+  "UNF_s201": {
+   "n": 828,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 12,
+    "glucose:mmol/L>mg/dL": 12,
+    "cholesterol:mmol/L>mg/dL": 11,
+    "triglycerides:mmol/L>mg/dL": 9,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 9,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 91
+   },
+   "not_fixed": [
+    "mme:codeine",
+    "mme:hydrocodone"
+   ],
+   "rounds": null
+  },
+  "UNF_s202": {
+   "n": 835,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 12,
+    "glucose:mmol/L>mg/dL": 11,
+    "cholesterol:mmol/L>mg/dL": 10,
+    "triglycerides:mmol/L>mg/dL": 12,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 10,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 96
+   },
+   "not_fixed": [
+    "mme:hydrocodone",
+    "mme:fentanyl_patch"
+   ],
+   "rounds": null
+  },
+  "UNF_s203": {
+   "n": 827,
+   "per_fact": {
+    "g>mg": 60,
+    "l>ml": 12,
+    "mg>mcg": 12,
+    "kg>lb": 10,
+    "glucose:mmol/L>mg/dL": 12,
+    "cholesterol:mmol/L>mg/dL": 8,
+    "triglycerides:mmol/L>mg/dL": 10,
+    "calcium:mmol/L>mg/dL": 60,
+    "creatinine:mg/dL>umol/L": 10,
+    "mme:codeine": 60,
+    "mme:hydrocodone": 60,
+    "mme:hydromorphone": 60,
+    "mme:methadone": 60,
+    "mme:oxycodone": 60,
+    "mme:oxymorphone": 60,
+    "mme:tapentadol": 60,
+    "mme:tramadol": 60,
+    "mme:fentanyl_patch": 60,
+    "gsm": 93
+   },
+   "not_fixed": [],
+   "rounds": null
+  }
+ },
+ "pick": {
+  "verdict": "GO, AUDIT CHANGE NEEDED",
+  "fast_faulty": [
+   "g>mg",
+   "calcium:mmol/L>mg/dL",
+   "mme:codeine",
+   "mme:hydrocodone",
+   "mme:hydromorphone",
+   "mme:methadone",
+   "mme:oxycodone",
+   "mme:oxymorphone",
+   "mme:tapentadol",
+   "mme:tramadol",
+   "mme:fentanyl_patch"
+  ],
+  "facts": {
+   "g>mg": {
+    "route": "self-repair",
+    "kind": "MISUSE",
+    "think_ok": true
+   },
+   "calcium:mmol/L>mg/dL": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:codeine": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:hydrocodone": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:hydromorphone": {
+    "route": "two-step",
+    "kind": "BARE",
+    "think_ok": false
+   },
+   "mme:methadone": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:oxycodone": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:oxymorphone": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:tapentadol": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:tramadol": {
+    "route": "two-step",
+    "kind": "MISUSE",
+    "think_ok": false
+   },
+   "mme:fentanyl_patch": {
+    "route": "two-step",
+    "kind": "BARE",
+    "think_ok": false
+   }
+  },
+  "n_rows": 1590,
+  "screen_freeze": "70758cc7aee8b344525fd8b97307ac7d31d7aaf676bbcb4259ddd8c42ba71ae4",
+  "audit": "applied-probe audit"
+ },
+ "seeds": [
+  "201",
+  "202",
+  "203"
+ ]
+}

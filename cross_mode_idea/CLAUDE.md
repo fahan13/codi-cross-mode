@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2, REVERT on the screen's faults) pre-built and frozen.
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK.
 Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-only PASS; docs/rating_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
@@ -30,9 +30,9 @@ Latest council rating (2026-12-19, after run 19): 66/100, run 19 = templated-onl
 | 18 | Qwen3 | G3 blind test: NOT TESTABLE (planting rule miscalibrated); exploratory |
 | 19 | Qwen3 | G3b blind re-run: PASS (3 testable drawn facts, F_sh 1.00, recovery 1.44); spec in prompt does not match (0.32) |
 | 20 | Qwen3 (untouched) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 facts fast-faulty (fast mode gives the mg dose as the MME), 10 also wrong in thinking |
-| 20b | Qwen3 (untouched) | phase 2 (REVERT vs placebo / sheet in prompt / unchecked labels on the screen's faults): frozen 2026-12-19; attempt 1 crashed in the checker, fixed and re-frozen 2026-12-20, resuming |
-| 21a | Qwen3 (untouched) | written-mode audit read from 20b's stored labels (no answer key, 0 GPU-h): frozen 2026-12-20 before 20b data |
-| 21b | Qwen3 (untouched) | wrong-sheet arm (does the repair follow the sheet? x1.3 values): frozen 2026-12-20, runs only if 20b gives REPAIR WORKS |
+| 20b | Qwen3 (untouched) | phase 2: REPAIR FAILS (near miss): REVERT F 0.55 (needed 0.6), recovery +0.31 (needed +0.36); fault share 1.00 -> ~0.3 on most MME facts, not methadone/fentanyl; = unchecked labels 0.55 > sheet in prompt 0.28 |
+| 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
+| 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
 | 21c | Qwen3 (untouched) | head-to-head for 'why not a script?': script labels vs REVERT, placebo, sheet in prompt, unchecked labels on 20b's items + MedCalc MME read: frozen 2026-12-20 |
 | 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20 |
 

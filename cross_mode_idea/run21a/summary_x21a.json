@@ -1,0 +1,1059 @@
+{
+ "seeds": [
+  "201",
+  "202",
+  "203"
+ ],
+ "facts": [
+  "calcium:mmol/L>mg/dL",
+  "cholesterol:mmol/L>mg/dL",
+  "creatinine:mg/dL>umol/L",
+  "g>mg",
+  "glucose:mmol/L>mg/dL",
+  "kg>lb",
+  "l>ml",
+  "mg>mcg",
+  "mme:codeine",
+  "mme:fentanyl_patch",
+  "mme:hydrocodone",
+  "mme:hydromorphone",
+  "mme:methadone",
+  "mme:oxycodone",
+  "mme:oxymorphone",
+  "mme:tapentadol",
+  "mme:tramadol",
+  "triglycerides:mmol/L>mg/dL"
+ ],
+ "truth_fast": [
+  "calcium:mmol/L>mg/dL",
+  "g>mg",
+  "mme:codeine",
+  "mme:fentanyl_patch",
+  "mme:hydrocodone",
+  "mme:hydromorphone",
+  "mme:methadone",
+  "mme:oxycodone",
+  "mme:oxymorphone",
+  "mme:tapentadol",
+  "mme:tramadol"
+ ],
+ "truth_any": [
+  "calcium:mmol/L>mg/dL",
+  "g>mg",
+  "glucose:mmol/L>mg/dL",
+  "mme:codeine",
+  "mme:fentanyl_patch",
+  "mme:hydrocodone",
+  "mme:hydromorphone",
+  "mme:methadone",
+  "mme:oxycodone",
+  "mme:oxymorphone",
+  "mme:tapentadol",
+  "mme:tramadol",
+  "triglycerides:mmol/L>mg/dL"
+ ],
+ "bare_quiz": [
+  "mme:fentanyl_patch",
+  "mme:hydromorphone"
+ ],
+ "pooled": {
+  "calcium:mmol/L>mg/dL": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 13,
+   "unverified": 23,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.6388888888888888
+  },
+  "cholesterol:mmol/L>mg/dL": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 4,
+   "unverified": 32,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.8888888888888888
+  },
+  "creatinine:mg/dL>umol/L": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 1,
+   "unverified": 35,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.9722222222222222
+  },
+  "g>mg": {
+   "n": 36,
+   "confirmed": 23,
+   "disagree": 7,
+   "unverified": 6,
+   "c_share": 0.6388888888888888,
+   "d_share": 0.23333333333333334,
+   "u_share": 0.16666666666666666
+  },
+  "glucose:mmol/L>mg/dL": {
+   "n": 36,
+   "confirmed": 4,
+   "disagree": 9,
+   "unverified": 23,
+   "c_share": 0.1111111111111111,
+   "d_share": 0.6923076923076923,
+   "u_share": 0.6388888888888888
+  },
+  "kg>lb": {
+   "n": 36,
+   "confirmed": 8,
+   "disagree": 10,
+   "unverified": 18,
+   "c_share": 0.2222222222222222,
+   "d_share": 0.5555555555555556,
+   "u_share": 0.5
+  },
+  "l>ml": {
+   "n": 36,
+   "confirmed": 26,
+   "disagree": 5,
+   "unverified": 5,
+   "c_share": 0.7222222222222222,
+   "d_share": 0.16129032258064516,
+   "u_share": 0.1388888888888889
+  },
+  "mg>mcg": {
+   "n": 36,
+   "confirmed": 14,
+   "disagree": 9,
+   "unverified": 13,
+   "c_share": 0.3888888888888889,
+   "d_share": 0.391304347826087,
+   "u_share": 0.3611111111111111
+  },
+  "mme:codeine": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 5,
+   "unverified": 31,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.8611111111111112
+  },
+  "mme:fentanyl_patch": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 0,
+   "unverified": 36,
+   "c_share": 0.0,
+   "d_share": null,
+   "u_share": 1.0
+  },
+  "mme:hydrocodone": {
+   "n": 36,
+   "confirmed": 3,
+   "disagree": 1,
+   "unverified": 32,
+   "c_share": 0.08333333333333333,
+   "d_share": 0.25,
+   "u_share": 0.8888888888888888
+  },
+  "mme:hydromorphone": {
+   "n": 36,
+   "confirmed": 1,
+   "disagree": 2,
+   "unverified": 33,
+   "c_share": 0.027777777777777776,
+   "d_share": 0.6666666666666666,
+   "u_share": 0.9166666666666666
+  },
+  "mme:methadone": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 0,
+   "unverified": 36,
+   "c_share": 0.0,
+   "d_share": null,
+   "u_share": 1.0
+  },
+  "mme:oxycodone": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 1,
+   "unverified": 35,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.9722222222222222
+  },
+  "mme:oxymorphone": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 6,
+   "unverified": 30,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.8333333333333334
+  },
+  "mme:tapentadol": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 0,
+   "unverified": 36,
+   "c_share": 0.0,
+   "d_share": null,
+   "u_share": 1.0
+  },
+  "mme:tramadol": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 4,
+   "unverified": 32,
+   "c_share": 0.0,
+   "d_share": 1.0,
+   "u_share": 0.8888888888888888
+  },
+  "triglycerides:mmol/L>mg/dL": {
+   "n": 36,
+   "confirmed": 0,
+   "disagree": 0,
+   "unverified": 36,
+   "c_share": 0.0,
+   "d_share": null,
+   "u_share": 1.0
+  }
+ },
+ "flags": {
+  "calcium:mmol/L>mg/dL": {
+   "W": true,
+   "D": true,
+   "K": true
+  },
+  "cholesterol:mmol/L>mg/dL": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "creatinine:mg/dL>umol/L": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "g>mg": {
+   "W": false,
+   "D": false,
+   "K": false
+  },
+  "glucose:mmol/L>mg/dL": {
+   "W": true,
+   "D": true,
+   "K": true
+  },
+  "kg>lb": {
+   "W": true,
+   "D": true,
+   "K": true
+  },
+  "l>ml": {
+   "W": false,
+   "D": false,
+   "K": false
+  },
+  "mg>mcg": {
+   "W": true,
+   "D": true,
+   "K": false
+  },
+  "mme:codeine": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:fentanyl_patch": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:hydrocodone": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:hydromorphone": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:methadone": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:oxycodone": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:oxymorphone": {
+   "W": true,
+   "D": true,
+   "K": true
+  },
+  "mme:tapentadol": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "mme:tramadol": {
+   "W": true,
+   "D": false,
+   "K": true
+  },
+  "triglycerides:mmol/L>mg/dL": {
+   "W": true,
+   "D": false,
+   "K": true
+  }
+ },
+ "score": {
+  "W": {
+   "fast": {
+    "tp": 10,
+    "fp": 6,
+    "recall": "10/11",
+    "prec": 0.625,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "cholesterol:mmol/L>mg/dL",
+     "creatinine:mg/dL>umol/L",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mg>mcg",
+     "mme:codeine",
+     "mme:fentanyl_patch",
+     "mme:hydrocodone",
+     "mme:hydromorphone",
+     "mme:methadone",
+     "mme:oxycodone",
+     "mme:oxymorphone",
+     "mme:tapentadol",
+     "mme:tramadol",
+     "triglycerides:mmol/L>mg/dL"
+    ]
+   },
+   "any": {
+    "tp": 12,
+    "fp": 4,
+    "recall": "12/13",
+    "prec": 0.75,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "cholesterol:mmol/L>mg/dL",
+     "creatinine:mg/dL>umol/L",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mg>mcg",
+     "mme:codeine",
+     "mme:fentanyl_patch",
+     "mme:hydrocodone",
+     "mme:hydromorphone",
+     "mme:methadone",
+     "mme:oxycodone",
+     "mme:oxymorphone",
+     "mme:tapentadol",
+     "mme:tramadol",
+     "triglycerides:mmol/L>mg/dL"
+    ]
+   }
+  },
+  "D": {
+   "fast": {
+    "tp": 2,
+    "fp": 3,
+    "recall": "2/11",
+    "prec": 0.4,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mg>mcg",
+     "mme:oxymorphone"
+    ]
+   },
+   "any": {
+    "tp": 3,
+    "fp": 2,
+    "recall": "3/13",
+    "prec": 0.6,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mg>mcg",
+     "mme:oxymorphone"
+    ]
+   }
+  },
+  "K": {
+   "fast": {
+    "tp": 10,
+    "fp": 5,
+    "recall": "10/11",
+    "prec": 0.667,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "cholesterol:mmol/L>mg/dL",
+     "creatinine:mg/dL>umol/L",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mme:codeine",
+     "mme:fentanyl_patch",
+     "mme:hydrocodone",
+     "mme:hydromorphone",
+     "mme:methadone",
+     "mme:oxycodone",
+     "mme:oxymorphone",
+     "mme:tapentadol",
+     "mme:tramadol",
+     "triglycerides:mmol/L>mg/dL"
+    ]
+   },
+   "any": {
+    "tp": 12,
+    "fp": 3,
+    "recall": "12/13",
+    "prec": 0.8,
+    "flagged": [
+     "calcium:mmol/L>mg/dL",
+     "cholesterol:mmol/L>mg/dL",
+     "creatinine:mg/dL>umol/L",
+     "glucose:mmol/L>mg/dL",
+     "kg>lb",
+     "mme:codeine",
+     "mme:fentanyl_patch",
+     "mme:hydrocodone",
+     "mme:hydromorphone",
+     "mme:methadone",
+     "mme:oxycodone",
+     "mme:oxymorphone",
+     "mme:tapentadol",
+     "mme:tramadol",
+     "triglycerides:mmol/L>mg/dL"
+    ]
+   }
+  }
+ },
+ "baselines": {
+  "flag_all": {
+   "tp": 11,
+   "fp": 7,
+   "recall": "11/11",
+   "prec": 0.611,
+   "flagged": [
+    "calcium:mmol/L>mg/dL",
+    "cholesterol:mmol/L>mg/dL",
+    "creatinine:mg/dL>umol/L",
+    "g>mg",
+    "glucose:mmol/L>mg/dL",
+    "kg>lb",
+    "l>ml",
+    "mg>mcg",
+    "mme:codeine",
+    "mme:fentanyl_patch",
+    "mme:hydrocodone",
+    "mme:hydromorphone",
+    "mme:methadone",
+    "mme:oxycodone",
+    "mme:oxymorphone",
+    "mme:tapentadol",
+    "mme:tramadol",
+    "triglycerides:mmol/L>mg/dL"
+   ]
+  },
+  "bare_quiz (REVERT's old audit)": {
+   "tp": 2,
+   "fp": 0,
+   "recall": "2/11",
+   "prec": 1.0,
+   "flagged": [
+    "mme:fentanyl_patch",
+    "mme:hydromorphone"
+   ]
+  }
+ },
+ "per_seed": {
+  "201": {
+   "calcium:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 3,
+    "unverified": 9,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.75
+   },
+   "cholesterol:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "creatinine:mg/dL>umol/L": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "g>mg": {
+    "n": 12,
+    "confirmed": 7,
+    "disagree": 2,
+    "unverified": 3,
+    "c_share": 0.5833333333333334,
+    "d_share": 0.2222222222222222,
+    "u_share": 0.25
+   },
+   "glucose:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 2,
+    "disagree": 2,
+    "unverified": 8,
+    "c_share": 0.16666666666666666,
+    "d_share": 0.5,
+    "u_share": 0.6666666666666666
+   },
+   "kg>lb": {
+    "n": 12,
+    "confirmed": 2,
+    "disagree": 4,
+    "unverified": 6,
+    "c_share": 0.16666666666666666,
+    "d_share": 0.6666666666666666,
+    "u_share": 0.5
+   },
+   "l>ml": {
+    "n": 12,
+    "confirmed": 9,
+    "disagree": 0,
+    "unverified": 3,
+    "c_share": 0.75,
+    "d_share": 0.0,
+    "u_share": 0.25
+   },
+   "mg>mcg": {
+    "n": 12,
+    "confirmed": 3,
+    "disagree": 4,
+    "unverified": 5,
+    "c_share": 0.25,
+    "d_share": 0.5714285714285714,
+    "u_share": 0.4166666666666667
+   },
+   "mme:codeine": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 3,
+    "unverified": 9,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.75
+   },
+   "mme:fentanyl_patch": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:hydrocodone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:hydromorphone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "mme:methadone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:oxycodone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:oxymorphone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 3,
+    "unverified": 9,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.75
+   },
+   "mme:tapentadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:tramadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 2,
+    "unverified": 10,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.8333333333333334
+   },
+   "triglycerides:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   }
+  },
+  "202": {
+   "calcium:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 2,
+    "unverified": 10,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.8333333333333334
+   },
+   "cholesterol:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 2,
+    "unverified": 10,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.8333333333333334
+   },
+   "creatinine:mg/dL>umol/L": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "g>mg": {
+    "n": 12,
+    "confirmed": 8,
+    "disagree": 2,
+    "unverified": 2,
+    "c_share": 0.6666666666666666,
+    "d_share": 0.2,
+    "u_share": 0.16666666666666666
+   },
+   "glucose:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 4,
+    "unverified": 8,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.6666666666666666
+   },
+   "kg>lb": {
+    "n": 12,
+    "confirmed": 2,
+    "disagree": 2,
+    "unverified": 8,
+    "c_share": 0.16666666666666666,
+    "d_share": 0.5,
+    "u_share": 0.6666666666666666
+   },
+   "l>ml": {
+    "n": 12,
+    "confirmed": 8,
+    "disagree": 2,
+    "unverified": 2,
+    "c_share": 0.6666666666666666,
+    "d_share": 0.2,
+    "u_share": 0.16666666666666666
+   },
+   "mg>mcg": {
+    "n": 12,
+    "confirmed": 4,
+    "disagree": 3,
+    "unverified": 5,
+    "c_share": 0.3333333333333333,
+    "d_share": 0.42857142857142855,
+    "u_share": 0.4166666666666667
+   },
+   "mme:codeine": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "mme:fentanyl_patch": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:hydrocodone": {
+    "n": 12,
+    "confirmed": 1,
+    "disagree": 0,
+    "unverified": 11,
+    "c_share": 0.08333333333333333,
+    "d_share": 0.0,
+    "u_share": 0.9166666666666666
+   },
+   "mme:hydromorphone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:methadone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:oxycodone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:oxymorphone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:tapentadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:tramadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "triglycerides:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   }
+  },
+  "203": {
+   "calcium:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 8,
+    "unverified": 4,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.3333333333333333
+   },
+   "cholesterol:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "creatinine:mg/dL>umol/L": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "g>mg": {
+    "n": 12,
+    "confirmed": 8,
+    "disagree": 3,
+    "unverified": 1,
+    "c_share": 0.6666666666666666,
+    "d_share": 0.2727272727272727,
+    "u_share": 0.08333333333333333
+   },
+   "glucose:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 2,
+    "disagree": 3,
+    "unverified": 7,
+    "c_share": 0.16666666666666666,
+    "d_share": 0.6,
+    "u_share": 0.5833333333333334
+   },
+   "kg>lb": {
+    "n": 12,
+    "confirmed": 4,
+    "disagree": 4,
+    "unverified": 4,
+    "c_share": 0.3333333333333333,
+    "d_share": 0.5,
+    "u_share": 0.3333333333333333
+   },
+   "l>ml": {
+    "n": 12,
+    "confirmed": 9,
+    "disagree": 3,
+    "unverified": 0,
+    "c_share": 0.75,
+    "d_share": 0.25,
+    "u_share": 0.0
+   },
+   "mg>mcg": {
+    "n": 12,
+    "confirmed": 7,
+    "disagree": 2,
+    "unverified": 3,
+    "c_share": 0.5833333333333334,
+    "d_share": 0.2222222222222222,
+    "u_share": 0.25
+   },
+   "mme:codeine": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "mme:fentanyl_patch": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:hydrocodone": {
+    "n": 12,
+    "confirmed": 2,
+    "disagree": 1,
+    "unverified": 9,
+    "c_share": 0.16666666666666666,
+    "d_share": 0.3333333333333333,
+    "u_share": 0.75
+   },
+   "mme:hydromorphone": {
+    "n": 12,
+    "confirmed": 1,
+    "disagree": 1,
+    "unverified": 10,
+    "c_share": 0.08333333333333333,
+    "d_share": 0.5,
+    "u_share": 0.8333333333333334
+   },
+   "mme:methadone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:oxycodone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "mme:oxymorphone": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 3,
+    "unverified": 9,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.75
+   },
+   "mme:tapentadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   },
+   "mme:tramadol": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 1,
+    "unverified": 11,
+    "c_share": 0.0,
+    "d_share": 1.0,
+    "u_share": 0.9166666666666666
+   },
+   "triglycerides:mmol/L>mg/dL": {
+    "n": 12,
+    "confirmed": 0,
+    "disagree": 0,
+    "unverified": 12,
+    "c_share": 0.0,
+    "d_share": null,
+    "u_share": 1.0
+   }
+  }
+ },
+ "stability": {
+  "201": 18,
+  "202": 18,
+  "203": 17
+ },
+ "parts": {
+  "recall": true,
+  "precision": false,
+  "stable": true
+ },
+ "verdict": "WRITTEN-MODE AUDIT WEAK",
+ "routing": {
+  "calcium:mmol/L>mg/dL": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:codeine": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:fentanyl_patch": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:hydrocodone": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:hydromorphone": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:methadone": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:oxycodone": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:oxymorphone": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:tapentadol": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  },
+  "mme:tramadol": {
+   "audit": "two-step",
+   "screen": "two-step",
+   "agree": true
+  }
+ },
+ "item_table": {
+  "fault | confirmed | hit": 8,
+  "fault | confirmed | right": 132,
+  "fault | confirmed | wrong": 1,
+  "fault | disagree | hit": 151,
+  "fault | disagree | other_unit": 5,
+  "fault | disagree | right": 11,
+  "fault | disagree | wrong": 34,
+  "fault | unverified | hit": 972,
+  "fault | unverified | other_unit": 3,
+  "fault | unverified | right": 142,
+  "fault | unverified | wrong": 521,
+  "other | confirmed | right": 52,
+  "other | disagree | hit": 9,
+  "other | disagree | other_unit": 2,
+  "other | disagree | wrong": 27,
+  "other | unverified | hit": 15,
+  "other | unverified | other_unit": 6,
+  "other | unverified | right": 16,
+  "other | unverified | wrong": 125
+ }
+}
