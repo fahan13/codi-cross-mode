@@ -1,0 +1,65 @@
+RECHECK 20b (own code, no bootstrap) on /tmp/r20b/run20b | seeds ['201', '202', '203'] | summary_x20b.json found
+  testable facts                                       recheck ['calcium:mmol/L>mg/dL', 'g>mg', 'mme:codeine', 'mme:fentanyl_patch', 'mme:hydromorphone', 'mme:methadone', 'mme:oxycodone', 'mme:oxymorphone', 'mme:tapentadol', 'mme:tramadol'] | summary ['calcium:mmol/L>mg/dL', 'g>mg', 'mme:codeine', 'mme:fentanyl_patch', 'mme:hydromorphone', 'mme:methadone', 'mme:oxycodone', 'mme:oxymorphone', 'mme:tapentadol', 'mme:tramadol']
+  floor g>mg                                           recheck       0.211538 | summary       0.211538
+  floor calcium:mmol/L>mg/dL                           recheck       0.992481 | summary       0.992481
+  floor mme:codeine                                    recheck       1.000000 | summary       1.000000
+  floor mme:hydrocodone                                recheck       0.014925 | summary       0.014925
+  floor mme:hydromorphone                              recheck       0.980392 | summary       0.980392
+  floor mme:methadone                                  recheck       1.000000 | summary       1.000000
+  floor mme:oxycodone                                  recheck       0.993151 | summary       0.993151
+  floor mme:oxymorphone                                recheck       0.970060 | summary       0.970060
+  floor mme:tapentadol                                 recheck       1.000000 | summary       1.000000
+  floor mme:tramadol                                   recheck       1.000000 | summary       1.000000
+  floor mme:fentanyl_patch                             recheck       0.960000 | summary       0.960000
+  pooled F U                                           recheck       0.000000 | summary       0.000000
+  pooled F SP                                          recheck       0.278208 | summary       0.278208
+  pooled F PLAC                                        recheck       0.000000 | summary       0.000000
+  pooled F S1                                          recheck       0.000000 | summary       0.000000
+  pooled F TOOL                                        recheck       0.547394 | summary       0.547394
+  pooled F UNF                                         recheck       0.551801 | summary       0.551801
+  TOOL F g>mg                                          recheck       0.868687 | summary       0.868687
+  TOOL F calcium:mmol/L>mg/dL                          recheck       0.460734 | summary       0.460734
+  TOOL F mme:codeine                                   recheck       0.537037 | summary       0.537037
+  TOOL F mme:hydrocodone                               recheck       0.000000 | summary       0.000000
+  TOOL F mme:hydromorphone                             recheck       0.673281 | summary       0.673281
+  TOOL F mme:methadone                                 recheck       0.105263 | summary       0.105263
+  TOOL F mme:oxycodone                                 recheck       0.767639 | summary       0.767639
+  TOOL F mme:oxymorphone                               recheck       0.777968 | summary       0.777968
+  TOOL F mme:tapentadol                                recheck       0.557252 | summary       0.557252
+  TOOL F mme:tramadol                                  recheck       0.788991 | summary       0.788991
+  TOOL F mme:fentanyl_patch                            recheck       0.186198 | summary       0.186198
+  TOOL F seed 201 (design: pooled floor)               recheck       0.669873 | summary       0.669873
+  TOOL F seed 202 (design: pooled floor)               recheck       0.408132 | summary       0.408132
+  TOOL F seed 203 (design: pooled floor)               recheck       0.642204 | summary       0.642204
+  TOOL F seed 201 (floor from this seed's PLAC)        recheck       0.670184 | summary       0.669873   <-- DIFFERS
+  TOOL F seed 202 (floor from this seed's PLAC)        recheck       0.408383 | summary       0.408132   <-- DIFFERS
+  TOOL F seed 203 (floor from this seed's PLAC)        recheck       0.641349 | summary       0.642204   <-- DIFFERS
+  recovery U                                           recheck       0.004444 | summary       0.004444
+  recovery SP                                          recheck       0.014444 | summary       0.014444
+  recovery PLAC                                        recheck       0.000000 | summary       0.000000
+  recovery S1                                          recheck      -0.017222 | summary      -0.017222
+  recovery TOOL                                        recheck       0.306667 | summary       0.306667
+  recovery UNF                                         recheck       0.360556 | summary       0.360556
+  recovery needed                                      recheck       0.361667 | summary       0.361667
+  GSM8K FAST accuracy PLAC                             recheck       0.037333 | summary       0.037333
+  GSM8K FAST accuracy S1                               recheck       0.134000 | summary       0.134000
+  GSM8K FAST accuracy TOOL                             recheck       0.121333 | summary       0.121333
+  GSM8K FAST accuracy U                                recheck       0.038000 | summary       0.038000
+  GSM8K FAST accuracy SP                               recheck       0.024000 | summary       0.024000
+  GSM8K FAST accuracy UNF                              recheck       0.116667 | summary       0.116667
+  collateral right share PLAC                          recheck       0.186508 | summary       0.186508
+  collateral right share S1                            recheck       0.261905 | summary       0.261905
+  collateral right share TOOL                          recheck       0.337302 | summary       0.337302
+  collateral right share U                             recheck       0.273810 | summary       0.273810
+  collateral right share SP                            recheck       0.238095 | summary       0.238095
+  collateral right share UNF                           recheck       0.345238 | summary       0.345238
+  verdict parts (point values; bootstrap conditions NOT rechecked):
+    part 1: yes
+    part 2 (point only: F >= 0.6 and each seed >= 0.4, design floor): NO
+    part 2 (point only, seed floor as analysis_x20b): NO
+    part 3: yes
+    part 4 (point only: recovery >= needed): NO
+    part 5: yes
+  summary parts: {'1 testable facts >= 3': True, '2 pooled F >= 0.6, 2.5% >= 0.4, each seed >= 0.4': False, '3 >= 3 facts with F >= 0.5': True, '4 recovery >= needed, 2.5% > 0': False, '5 no damage (GSM8K -2 pts, collateral -0.05)': True}
+  summary verdict: REPAIR FAILS (2 pooled F >= 0.6, 2.5% >= 0.4, each seed >= 0.4; 4 recovery >= needed, 2.5% > 0)
+RECHECK DONE: 3 differences (per-seed lines: only one of the two per-seed variants can match)
