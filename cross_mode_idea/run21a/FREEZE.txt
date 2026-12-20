@@ -1,0 +1,6 @@
+Run 21a freeze, 2026-12-20 (UTC), before any complete run-20b label file existed (20b attempt 1 crashed; nothing analysed).
+sha256 over the concatenation of DESIGN21a.md, source/analysis_x21a.py, ../run20b/source/analysis_x20.py, ../run20/summary_x20.json:
+30da53249cb3c703565f0e28582fef1c3c1932d65f4f8a2b09bcdf04e71ff4f3
+Check: cat DESIGN21a.md source/analysis_x21a.py ../run20b/source/analysis_x20.py ../run20/summary_x20.json | sha256sum
+The pre-registration proof is this file's commit time on GitHub (before run20b_results.zip reached the repo).
+Nothing listed changes after this freeze; post hoc reads go in new offline_*.txt files.
