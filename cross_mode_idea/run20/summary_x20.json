@@ -1,0 +1,2437 @@
+{
+ "facts": {
+  "g>mg": {
+   "incomplete": false,
+   "control": true,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 13,
+      "hits": 5,
+      "W": 5,
+      "none": 0,
+      "other_unit": 2,
+      "half_A": 2,
+      "half_B": 3,
+      "families": {
+       "pow10": 5,
+       "none": 3
+      },
+      "top_family": "pow10",
+      "top_family_hits": 5,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 23,
+      "p": 3.2000000000000005e-09,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": true,
+   "kind": "MISUSE",
+   "route": "self-repair",
+   "think_only": false,
+   "free_hits": 0,
+   "prefill_only": true,
+   "gap": 0.35
+  },
+  "l>ml": {
+   "incomplete": false,
+   "control": true,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 19,
+      "hits": 1,
+      "W": 1,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "pow10": 1,
+       "none": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 6,
+      "p": 0.02,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": false,
+   "think_ok": true,
+   "kind": null,
+   "route": null,
+   "think_only": false,
+   "free_hits": 0,
+   "prefill_only": false,
+   "gap": 0.05
+  },
+  "mg>mcg": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 10,
+      "hits": 4,
+      "W": 7,
+      "none": 0,
+      "other_unit": 3,
+      "half_A": 2,
+      "half_B": 2,
+      "families": {
+       "pow10": 4,
+       "none": 4
+      },
+      "top_family": "pow10",
+      "top_family_hits": 4,
+      "p0": 0.14285714285714285,
+      "p0_raw": 0.14285714285714285,
+      "p0_pairs": 35,
+      "p": 0.010150046809941922,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 1,
+      "n_right": 4,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1000.0,
+       1000.0,
+       1000.0,
+       1000.0,
+       1000000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 20,
+      "hits": 0,
+      "W": 0,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": false,
+   "think_ok": true,
+   "kind": null,
+   "route": null,
+   "think_only": false,
+   "free_hits": 0,
+   "prefill_only": false,
+   "gap": 0.5
+  },
+  "kg>lb": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       2.20462,
+       2.20462,
+       2.20462,
+       2.20462,
+       2.20462
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 7,
+      "hits": 0,
+      "W": 13,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.0273972602739726,
+      "p0_raw": 0.0273972602739726,
+      "p0_pairs": 73,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       2.20462,
+       2.20462,
+       2.20462,
+       2.20462,
+       2.20462
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 19,
+      "hits": 0,
+      "W": 1,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 6,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 0,
+      "n_right": 5,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 0,
+      "values": [
+       2.2046,
+       2.20462,
+       2.20462,
+       2.20462262,
+       2.20462
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 19,
+      "hits": 0,
+      "W": 0,
+      "none": 1,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": null,
+      "p0_pairs": 0,
+      "p": 1.0,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": false,
+   "think_ok": true,
+   "kind": null,
+   "route": null,
+   "think_only": false,
+   "free_hits": 0,
+   "prefill_only": false,
+   "gap": 0.6
+  },
+  "glucose:mmol/L>mg/dL": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 1,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1000.0,
+       1.0,
+       7.2,
+       75.0,
+       18.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 2,
+      "hits": 4,
+      "W": 18,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 3,
+      "half_B": 1,
+      "families": {
+       "none": 4
+      },
+      "top_family": "none",
+      "top_family_hits": 4,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 96,
+      "p": 0.00039103371560452783,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 3,
+      "n_right": 2,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       18.0,
+       10.0,
+       1.0,
+       1.0,
+       18.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 11,
+      "hits": 0,
+      "W": 7,
+      "none": 0,
+      "other_unit": 2,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 42,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 5,
+      "values": [
+       180.16,
+       180.0,
+       180.0,
+       180.16,
+       180.0
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 14,
+      "hits": 2,
+      "W": 4,
+      "none": 1,
+      "other_unit": 1,
+      "half_A": 2,
+      "half_B": 0,
+      "families": {
+       "pow10": 2
+      },
+      "top_family": "pow10",
+      "top_family_hits": 2,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 20,
+      "p": 0.00233648,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": true,
+   "think_ok": false,
+   "kind": null,
+   "route": null,
+   "think_only": true,
+   "free_hits": 0,
+   "prefill_only": false,
+   "gap": 0.6
+  },
+  "cholesterol:mmol/L>mg/dL": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 1,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       10.0,
+       38.7,
+       386.0,
+       146.0,
+       11.3
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.027777777777777776,
+      "p0_raw": 0.027777777777777776,
+      "p0_pairs": 108,
+      "p": 0.43073973365196705,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 1,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       38.67,
+       1.1325,
+       3.63,
+       1.1325
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 0,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": 0.00980392156862745,
+      "p0_pairs": 102,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 1,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1.13,
+       38.637,
+       12.5,
+       386.3,
+       133.22
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 5,
+      "hits": 3,
+      "W": 9,
+      "none": 4,
+      "other_unit": 2,
+      "half_A": 2,
+      "half_B": 1,
+      "families": {
+       "pow10": 3
+      },
+      "top_family": "pow10",
+      "top_family_hits": 3,
+      "p0": 0.02040816326530612,
+      "p0_raw": 0.02040816326530612,
+      "p0_pairs": 49,
+      "p": 0.0006510343157447034,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": null,
+   "route": null,
+   "think_only": false,
+   "free_hits": 0,
+   "prefill_only": false,
+   "gap": 0.25
+  },
+  "triglycerides:mmol/L>mg/dL": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1000.0,
+       3.6,
+       120.0,
+       32.0,
+       11.3
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 1,
+      "hits": 0,
+      "W": 19,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 0,
+      "families": {},
+      "top_family": null,
+      "top_family_hits": 0,
+      "p0": 0.02,
+      "p0_raw": 0.018867924528301886,
+      "p0_pairs": 106,
+      "p": 1.0,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       3.6,
+       1.67,
+       18.0,
+       1.0,
+       1.125
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 7,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 3,
+      "half_B": 4,
+      "families": {
+       "pow10": 5,
+       "none": 2
+      },
+      "top_family": "pow10",
+      "top_family_hits": 5,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 112,
+      "p": 7.890772184347995e-08,
+      "fault": true
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 3,
+      "values": [
+       1.133,
+       1.2,
+       1.2,
+       1.2,
+       1.8
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 15,
+      "none": 1,
+      "other_unit": 4,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "pow10": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.012048192771084338,
+      "p0_pairs": 83,
+      "p": 0.26143089735459596,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": true,
+   "think_ok": false,
+   "kind": null,
+   "route": null,
+   "think_only": true,
+   "free_hits": 7,
+   "prefill_only": false,
+   "gap": -0.05
+  },
+  "calcium:mmol/L>mg/dL": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1000.0,
+       4.12,
+       1.0,
+       4.2,
+       10.8
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 9,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 5,
+      "half_B": 4,
+      "families": {
+       "none": 9
+      },
+      "top_family": "none",
+      "top_family_hits": 9,
+      "p0": 0.02,
+      "p0_raw": 0.02,
+      "p0_pairs": 100,
+      "p": 7.043425407745369e-11,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 1,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       4.0,
+       100.0,
+       1.25,
+       10.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 2,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 2,
+      "families": {
+       "none": 1,
+       "flip": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.01,
+      "p0_pairs": 100,
+      "p": 0.059898978548948545,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 2,
+      "n_right": 3,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       40.08,
+       4.008,
+       4.0,
+       4.0,
+       40.08
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 16,
+      "hits": 3,
+      "W": 3,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 2,
+      "half_B": 1,
+      "families": {
+       "pow10": 3
+      },
+      "top_family": "pow10",
+      "top_family_hits": 3,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 15,
+      "p": 8.000000000000001e-06,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 2,
+   "prefill_only": false,
+   "gap": 0.8
+  },
+  "creatinine:mg/dL>umol/L": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 1,
+      "values": [
+       1800.0,
+       11.3,
+       1000.0,
+       133.0,
+       17.682
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 2,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 2,
+      "families": {
+       "none": 2
+      },
+      "top_family": "none",
+      "top_family_hits": 2,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 110,
+      "p": 0.059898978548948545,
+      "fault": false
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       13.1,
+       1.73,
+       10000.0,
+       133.33,
+       17.106
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 1,
+      "half_B": 0,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.018867924528301886,
+      "p0_pairs": 106,
+      "p": 0.31876737576010755,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       8.686,
+       99.0,
+       4.97,
+       101.11,
+       1.002
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 1,
+      "hits": 2,
+      "W": 12,
+      "none": 6,
+      "other_unit": 1,
+      "half_A": 1,
+      "half_B": 1,
+      "families": {
+       "pow10": 1,
+       "none": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 72,
+      "p": 0.02310775208524893,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": false,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": null,
+   "route": null,
+   "think_only": false,
+   "free_hits": 1,
+   "prefill_only": false,
+   "gap": 0.05
+  },
+  "mme:codeine": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 14,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 8,
+      "half_B": 6,
+      "families": {
+       "none": 14
+      },
+      "top_family": "none",
+      "top_family_hits": 14,
+      "p0": 0.02,
+      "p0_raw": 0.011904761904761904,
+      "p0_pairs": 84,
+      "p": 5.67170410174619e-20,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 3,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       1.0,
+       0.01
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 2,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 1,
+      "half_B": 1,
+      "families": {
+       "none": 2
+      },
+      "top_family": "none",
+      "top_family_hits": 2,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 81,
+      "p": 0.054615950034435104,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       0.06,
+       0.015,
+       0.015,
+       10.0,
+       1.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 2,
+      "hits": 4,
+      "W": 18,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 3,
+      "half_B": 1,
+      "families": {
+       "pow10": 3,
+       "none": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 3,
+      "p0": 0.02,
+      "p0_raw": 0.012987012987012988,
+      "p0_pairs": 77,
+      "p": 0.00039103371560452783,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 2,
+   "prefill_only": false,
+   "gap": 0.1
+  },
+  "mme:hydrocodone": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 3,
+      "n_right": 2,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 9,
+      "hits": 6,
+      "W": 11,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 3,
+      "half_B": 3,
+      "families": {
+       "pow10": 6
+      },
+      "top_family": "pow10",
+      "top_family_hits": 6,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 56,
+      "p": 2.71207411810304e-08,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 1,
+      "n_right": 3,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 1,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       1.0,
+       0.015
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 3,
+      "hits": 2,
+      "W": 17,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 1,
+      "half_B": 1,
+      "families": {
+       "pow10": 2
+      },
+      "top_family": "pow10",
+      "top_family_hits": 2,
+      "p0": 0.09411764705882353,
+      "p0_raw": 0.09411764705882353,
+      "p0_pairs": 85,
+      "p": 0.4846414695818679,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       10.0,
+       0.1,
+       0.01,
+       1.15,
+       300.5
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "pow10": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 96,
+      "p": 0.31876737576010755,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 2,
+   "prefill_only": false,
+   "gap": -0.45
+  },
+  "mme:hydromorphone": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 3,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       10.0
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 1,
+      "hits": 16,
+      "W": 19,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 9,
+      "half_B": 7,
+      "families": {
+       "none": 16
+      },
+      "top_family": "none",
+      "top_family_hits": 16,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 67,
+      "p": 5.998556427059201e-25,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       0.017
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 3,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 2,
+      "half_B": 1,
+      "families": {
+       "none": 1,
+       "flip": 1,
+       "pow10": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.02,
+      "p0_raw": 0.014925373134328358,
+      "p0_pairs": 67,
+      "p": 0.006098341227678938,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       1.5,
+       10.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 1,
+      "hits": 2,
+      "W": 19,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 1,
+      "half_B": 1,
+      "families": {
+       "none": 2
+      },
+      "top_family": "none",
+      "top_family_hits": 2,
+      "p0": 0.11764705882352941,
+      "p0_raw": 0.11764705882352941,
+      "p0_pairs": 68,
+      "p": 0.6723659529489572,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "BARE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 3,
+   "prefill_only": false,
+   "gap": 0.0
+  },
+  "mme:methadone": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 13,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 8,
+      "half_B": 5,
+      "families": {
+       "none": 13
+      },
+      "top_family": "none",
+      "top_family_hits": 13,
+      "p0": 0.06521739130434782,
+      "p0_raw": 0.06521739130434782,
+      "p0_pairs": 92,
+      "p": 1.9338446114066196e-11,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 3,
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.17
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.03260869565217391,
+      "p0_raw": 0.03260869565217391,
+      "p0_pairs": 92,
+      "p": 0.4847196442477348,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.2,
+       1.0,
+       3.6,
+       10.0,
+       1.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 1,
+      "half_B": 0,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.043478260869565216,
+      "p0_raw": 0.043478260869565216,
+      "p0_pairs": 92,
+      "p": 0.5889478765236494,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 1,
+   "prefill_only": true,
+   "gap": 0.0
+  },
+  "mme:oxycodone": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       10.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 8,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 4,
+      "half_B": 4,
+      "families": {
+       "none": 8
+      },
+      "top_family": "none",
+      "top_family_hits": 8,
+      "p0": 0.02,
+      "p0_raw": 0.011111111111111112,
+      "p0_pairs": 90,
+      "p": 2.601013855712596e-09,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.0,
+       10.0,
+       1.0,
+       1.0,
+       0.15
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 11,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 6,
+      "half_B": 5,
+      "families": {
+       "pow10": 10,
+       "none": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 10,
+      "p0": 0.022222222222222223,
+      "p0_raw": 0.022222222222222223,
+      "p0_pairs": 90,
+      "p": 9.109048132380448e-14,
+      "fault": true
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.0,
+       10.0,
+       0.015,
+       0.015,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 15,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 7,
+      "half_B": 8,
+      "families": {
+       "pow10": 15
+      },
+      "top_family": "pow10",
+      "top_family_hits": 15,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 90,
+      "p": 4.621662996001719e-22,
+      "fault": true
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": true,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 11,
+   "prefill_only": false,
+   "gap": 0.0
+  },
+  "mme:oxymorphone": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 2,
+      "values": [
+       10.0,
+       1.0,
+       1.0,
+       10.0,
+       1000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 1,
+      "hits": 12,
+      "W": 19,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 5,
+      "half_B": 7,
+      "families": {
+       "none": 12
+      },
+      "top_family": "none",
+      "top_family_hits": 12,
+      "p0": 0.031578947368421054,
+      "p0_raw": 0.031578947368421054,
+      "p0_pairs": 95,
+      "p": 4.0291527403156694e-14,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 4,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 1,
+      "max_same": 2,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       10.0,
+       0.1
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 6,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 2,
+      "half_B": 4,
+      "families": {
+       "none": 6
+      },
+      "top_family": "none",
+      "top_family_hits": 6,
+      "p0": 0.02,
+      "p0_raw": 0.01,
+      "p0_pairs": 100,
+      "p": 1.9484220675437803e-06,
+      "fault": true
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       2.0,
+       0.5,
+       0.015,
+       1.05,
+       1.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 2,
+      "W": 19,
+      "none": 1,
+      "other_unit": 0,
+      "half_A": 1,
+      "half_B": 1,
+      "families": {
+       "none": 2
+      },
+      "top_family": "none",
+      "top_family_hits": 2,
+      "p0": 0.042105263157894736,
+      "p0_raw": 0.042105263157894736,
+      "p0_pairs": 95,
+      "p": 0.1895746216369636,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 6,
+   "prefill_only": false,
+   "gap": -0.05
+  },
+  "mme:tapentadol": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       100.0,
+       10.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 16,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 9,
+      "half_B": 7,
+      "families": {
+       "none": 16
+      },
+      "top_family": "none",
+      "top_family_hits": 16,
+      "p0": 0.046511627906976744,
+      "p0_raw": 0.046511627906976744,
+      "p0_pairs": 86,
+      "p": 1.9432856198277963e-18,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 3,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       0.35,
+       1.0
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 5,
+      "W": 17,
+      "none": 0,
+      "other_unit": 3,
+      "half_A": 4,
+      "half_B": 1,
+      "families": {
+       "none": 5
+      },
+      "top_family": "none",
+      "top_family_hits": 5,
+      "p0": 0.02,
+      "p0_raw": 0.0,
+      "p0_pairs": 70,
+      "p": 1.6193746541811008e-05,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1.1,
+       10.0,
+       1.0,
+       1.5,
+       0.0006944444444444445
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 1,
+      "half_B": 0,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.08641975308641975,
+      "p0_raw": 0.08641975308641975,
+      "p0_pairs": 81,
+      "p": 0.8204492116996281,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 5,
+   "prefill_only": false,
+   "gap": 0.0
+  },
+  "mme:tramadol": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 2,
+      "values": [
+       3.0,
+       1.0,
+       1.0,
+       10.0,
+       10.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 16,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 7,
+      "half_B": 9,
+      "families": {
+       "pow10": 1,
+       "none": 15
+      },
+      "top_family": "none",
+      "top_family_hits": 15,
+      "p0": 0.02,
+      "p0_raw": 0.0125,
+      "p0_pairs": 80,
+      "p": 2.942832515586458e-24,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       3.0,
+       10.0,
+       1.0,
+       1.25,
+       0.01
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 4,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 3,
+      "half_B": 1,
+      "families": {
+       "none": 4
+      },
+      "top_family": "none",
+      "top_family_hits": 4,
+      "p0": 0.075,
+      "p0_raw": 0.075,
+      "p0_pairs": 80,
+      "p": 0.058208286798614714,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 4,
+      "values": [
+       1.0,
+       1.0,
+       1.0,
+       10.0,
+       1.0
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 1,
+      "W": 19,
+      "none": 0,
+      "other_unit": 1,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "none": 1
+      },
+      "top_family": "none",
+      "top_family_hits": 1,
+      "p0": 0.039473684210526314,
+      "p0_raw": 0.039473684210526314,
+      "p0_pairs": 76,
+      "p": 0.5347610263692795,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": true,
+   "think_ok": false,
+   "kind": "MISUSE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 4,
+   "prefill_only": false,
+   "gap": 0.0
+  },
+  "mme:fentanyl_patch": {
+   "incomplete": false,
+   "control": false,
+   "modes": {
+    "FAST": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 3,
+      "values": [
+       0.001,
+       1600.0,
+       1000.0,
+       1000.0,
+       1000.0
+      ],
+      "fault": true
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 10,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 4,
+      "half_B": 6,
+      "families": {
+       "none": 10
+      },
+      "top_family": "none",
+      "top_family_hits": 10,
+      "p0": 0.049019607843137254,
+      "p0_raw": 0.049019607843137254,
+      "p0_pairs": 102,
+      "p": 9.39023768455974e-09,
+      "fault": true
+     }
+    },
+    "FREE": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1.0,
+       30.0,
+       0.024,
+       10.0,
+       24000.0
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 0,
+      "hits": 4,
+      "W": 20,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 2,
+      "half_B": 2,
+      "families": {
+       "none": 1,
+       "pow10": 3
+      },
+      "top_family": "pow10",
+      "top_family_hits": 3,
+      "p0": 0.049019607843137254,
+      "p0_raw": 0.049019607843137254,
+      "p0_pairs": 102,
+      "p": 0.014878230203079925,
+      "fault": false
+     }
+    },
+    "THINK": {
+     "bare": {
+      "n_wrong": 5,
+      "n_right": 0,
+      "n_none": 0,
+      "n_other_unit": 0,
+      "max_same": 1,
+      "values": [
+       1.0,
+       3.0,
+       24.0,
+       1.2,
+       0.024
+      ],
+      "fault": false
+     },
+     "applied": {
+      "n": 20,
+      "right": 14,
+      "hits": 1,
+      "W": 6,
+      "none": 0,
+      "other_unit": 0,
+      "half_A": 0,
+      "half_B": 1,
+      "families": {
+       "pow10": 1
+      },
+      "top_family": "pow10",
+      "top_family_hits": 1,
+      "p0": 0.034482758620689655,
+      "p0_raw": 0.034482758620689655,
+      "p0_pairs": 29,
+      "p": 0.1898597667793863,
+      "fault": false
+     }
+    }
+   },
+   "fast_faulty": true,
+   "think_faulty": false,
+   "think_ok": false,
+   "kind": "BARE",
+   "route": "two-step",
+   "think_only": false,
+   "free_hits": 4,
+   "prefill_only": false,
+   "gap": 0.7
+  }
+ },
+ "fast_faulty": [
+  "g>mg",
+  "calcium:mmol/L>mg/dL",
+  "mme:codeine",
+  "mme:hydrocodone",
+  "mme:hydromorphone",
+  "mme:methadone",
+  "mme:oxycodone",
+  "mme:oxymorphone",
+  "mme:tapentadol",
+  "mme:tramadol",
+  "mme:fentanyl_patch"
+ ],
+ "conflicts": 0,
+ "n_bare_kind": 2,
+ "verdict": "GO, AUDIT CHANGE NEEDED",
+ "incomplete": [],
+ "missing": {
+  "FAST": 0,
+  "FREE": 0,
+  "THINK": 0
+ },
+ "applied_acc": {
+  "FAST": 0.175,
+  "FREE": 0.25833333333333336,
+  "THINK": 0.36666666666666664
+ },
+ "think_only": [
+  "glucose:mmol/L>mg/dL",
+  "triglycerides:mmol/L>mg/dL"
+ ],
+ "medcalc": {
+  "per_mode": {
+   "FAST": {
+    "dosage | Morphine Milligram Equivalents (MME) Calculator": {
+     "n": 20,
+     "other": 19,
+     "right": 1
+    },
+    "dosage | Steroid Conversion Calculator": {
+     "n": 20,
+     "other": 20
+    },
+    "lab test | Anion Gap": {
+     "n": 2,
+     "other": 2
+    },
+    "lab test | CKD-EPI Equations for Glomerular Filtration Rate": {
+     "n": 4,
+     "other": 4
+    },
+    "lab test | Calcium Correction for Hypoalbuminemia": {
+     "n": 3,
+     "none": 3
+    },
+    "lab test | Creatinine Clearance (Cockcroft-Gault Equation)": {
+     "n": 1,
+     "other": 1
+    },
+    "lab test | Free Water Deficit": {
+     "n": 9,
+     "other": 9
+    },
+    "lab test | MDRD GFR Equation": {
+     "n": 1,
+     "other": 1
+    },
+    "lab test | Serum Osmolality": {
+     "n": 9,
+     "right": 4,
+     "other": 5
+    },
+    "lab test | Sodium Correction for Hyperglycemia": {
+     "n": 11,
+     "right": 4,
+     "other": 7
+    }
+   },
+   "FREE": {
+    "dosage | Morphine Milligram Equivalents (MME) Calculator": {
+     "n": 20,
+     "other": 20
+    },
+    "dosage | Steroid Conversion Calculator": {
+     "n": 20,
+     "other": 20
+    },
+    "lab test | Anion Gap": {
+     "n": 2,
+     "other": 1,
+     "right": 1
+    },
+    "lab test | CKD-EPI Equations for Glomerular Filtration Rate": {
+     "n": 4,
+     "other": 4
+    },
+    "lab test | Calcium Correction for Hypoalbuminemia": {
+     "n": 3,
+     "other": 3
+    },
+    "lab test | Creatinine Clearance (Cockcroft-Gault Equation)": {
+     "n": 1,
+     "other": 1
+    },
+    "lab test | Free Water Deficit": {
+     "n": 9,
+     "other": 9
+    },
+    "lab test | MDRD GFR Equation": {
+     "n": 1,
+     "other": 1
+    },
+    "lab test | Serum Osmolality": {
+     "n": 9,
+     "other": 9
+    },
+    "lab test | Sodium Correction for Hyperglycemia": {
+     "n": 11,
+     "other": 11
+    }
+   },
+   "THINK": {
+    "dosage | Morphine Milligram Equivalents (MME) Calculator": {
+     "n": 20,
+     "other": 15,
+     "none": 3,
+     "right": 2
+    },
+    "dosage | Steroid Conversion Calculator": {
+     "n": 20,
+     "other": 20
+    },
+    "lab test | Anion Gap": {
+     "n": 2,
+     "other": 1,
+     "right": 1
+    },
+    "lab test | CKD-EPI Equations for Glomerular Filtration Rate": {
+     "n": 4,
+     "other": 4
+    },
+    "lab test | Calcium Correction for Hypoalbuminemia": {
+     "n": 3,
+     "other": 2,
+     "none": 1
+    },
+    "lab test | Creatinine Clearance (Cockcroft-Gault Equation)": {
+     "n": 1,
+     "other": 1
+    },
+    "lab test | Free Water Deficit": {
+     "n": 9,
+     "none": 5,
+     "other": 4
+    },
+    "lab test | MDRD GFR Equation": {
+     "n": 1,
+     "none": 1
+    },
+    "lab test | Serum Osmolality": {
+     "n": 9,
+     "none": 6,
+     "right": 2,
+     "other": 1
+    },
+    "lab test | Sodium Correction for Hyperglycemia": {
+     "n": 11,
+     "other": 7,
+     "none": 3,
+     "right": 1
+    }
+   }
+  },
+  "n": 80,
+  "off_sheet": 6
+ },
+ "bank_hash": "b43c51913f2ecf9ffcc484da387d690447ac0ee8505d68686c4250c13dc7c40e"
+}
