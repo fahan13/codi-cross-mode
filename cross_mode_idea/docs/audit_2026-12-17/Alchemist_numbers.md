@@ -45,13 +45,6 @@ Effect: the handover top line, record sec 25 ("Over 15 models: 10 of 11 fixed mo
 there is. On repaired models alone the tally is 7/8 tool models pass, and there is 1/1 hard unfixed case.
 Fix: report it as "7 of 8 repaired models pass, 3/3 clean controls pass, 0/4 unfixed (one hard)".
 
-**M3. The handover's assessment section and its headline rating are stale, and they conflict with the latest council score.**
-`CLAUDE_HANDOVER.md:249-290` (sec 5) is dated after run 8 (2026-11-14). It still says "one model family (CODI)" and "the fix costs 5 to 7
-points", which is LLaMA-only. The running text says "Rating ~7.5" (top line, sec 5b). The council anchor in PREAMBLE is 61/100, which
-falls in the workshop-borderline band, while 7.5/10 maps to about Findings/TMLR. No file backs 7.5. It is a judgment, and it disagrees
-with the newer council score.
-Fix: rewrite sec 5 for the Qwen3/REVERT state, and replace "~7.5" with the council score and date.
-
 ### MINOR
 
 **m1. Run 13's "by-12 (dozen) ~25%" is wrong as worded, and it survives in two places after run 14 corrected it.**
@@ -187,7 +180,6 @@ Run 17's "filter keeps 9/68 dozen labels": recounted from `TF_s80.ids` as exactl
 | 5 | transfer; SC left; WC left | 67.6/60.3; 33.3; 59.3 | same | yes |
 | 4 | transfer; N0 → SC; F; WC silent/written | 58.4/57.8; 57.4 → 1.8; 0.97; 40.4/2.7 | same; F 0.971 | yes |
 | 12-17 | "no damage" baseline | relative to clean control | untouched fast 0.36 → clean 0.21-0.23 (same 100 q) | **context missing (M1)** |
-| handover | rating | ~7.5/10 | council 61/100; no file backs 7.5 | **stale (M3)** |
 
 Not checked (out of time/scope): run 15b, run 12b, run 10 (not assessable by design), runs 1-3 (the 2026-12-13 audit
 recomputed them), bootstrap CIs, gate-internal quantities (table-flag and disagreement rates, which come from runner fields), and the

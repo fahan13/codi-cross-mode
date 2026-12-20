@@ -1,6 +1,6 @@
 # workflow
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 How work is done in this repo: roles, the task loop, playbooks for runs / fixes / research / audits, swarm rules,
@@ -11,6 +11,8 @@ Set up 2026-12-19 and tried once end to end (tester + council Skeptic dry run fo
 agents now confirmed to load by name (tester smoke test).
 2026-12-19 later: WORKFLOW.md step 2 = path navigation (skip when the file is known; depth-first along the path); panels scaled to the stakes.
 Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
+2026-12-20: WORKFLOW.md section "What stays out of the repo" added (ratings, odds, DCW/course/instructor talk go to chat or
+memory); critic and supervisor agents and step 10 follow it.
 
 ## Files
 - `WORKFLOW.md`: roles (supervisor = Fahan's single contact, teaches stuck workers), optional council / 16-minds panels per gate, the 7-step loop, playbooks A-E, swarm rules

@@ -5,7 +5,7 @@
   "is 12 written down?", not "is 12 used?". Fahan's example ("dozen is 12 ... 4 x 10") passes by your own admission.
   The calibrated variant drops every fact that is noisy on the clean model, so it raises no false alarms partly because
   it skips the hard facts.
-- **R2 assumes the prof wants a race with GPT-4.** REVERT does not raise accuracy, so 50.9% is the wrong number to beat.
+- **R2 assumes the goal is a race with GPT-4.** REVERT does not raise accuracy, so 50.9% is the wrong number to beat.
   Even a fair head-to-head (our 1.7B on MedCalc) may sit near floor on long patient notes, and then the gap is noise.
 - **R3 pitch borrows a number we did not earn.** "A CoT monitor flags 13%" comes from another setup (Thought Crime).
   Putting it beside a dose audit we have not run reads like a win we do not have.
@@ -17,7 +17,7 @@ A. **Applied probes.** For each spec fact, write 3-5 template word problems ("4 
    them, so it is GPU work, not post hoc.
 B. **MedCalc as a fault finder, not a leaderboard.** Screen fast vs think on the dosage/unit calculators. Pre-register a
    kill rule (e.g. gap < 5 points -> drop). If the gap is real, the claim is a *delta*: "REVERT closes X of Y points vs
-   placebo". That is the prof's "0.5% paper" shape, measured on a public benchmark.
+   placebo". That is the "0.5% gain" paper shape, measured on a public benchmark.
 C. **Dose sheet as an ideas file only.** Keep practicality/ as one file of uses and do-not-claims, not a work stream
    (one-story rule).
 

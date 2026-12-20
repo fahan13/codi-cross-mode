@@ -1,9 +1,10 @@
 # workflow/templates
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 Starting points for task folders, worker reports, run designs and folder context files.
+2026-12-20: TASK_BRIEF.md constraints line now says no ratings/odds/course strategy in repo files.
 
 ## Files
 - `TASK_BRIEF.md`: brief the supervisor writes at the start of every task (goal, done means, scope, gates, workers)

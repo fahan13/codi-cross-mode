@@ -1,11 +1,11 @@
-# Plan for run 10 (and 11): what would take the paper to about 8/10
+# Plan for run 10 (and 11): what the paper needs next
 
 Written 2026-11-28 after a literature search and two feasibility checks. This is a plan, not a pre-registered design.
 The design file (DESIGN10.md) will be written when the runner is built.
 
-## 1. Where we stand and what holds the rating back
+## 1. Where we stand and what holds the paper back
 
-About 6.5 to 7 out of 10 (workshop or Findings level). After the prior-work review, the main reasons it is not higher:
+After the prior-work review, the main weaknesses:
 
 1. **One model family.** Everything is CODI (GPT-2 and LLaMA-1B). A reviewer can say "this is a quirk of CODI".
 2. **The headline "hiding" result is a known effect** in other settings (Baker et al. 2025; Drori et al. 2025). Our
@@ -13,7 +13,7 @@ About 6.5 to 7 out of 10 (workshop or Findings level). After the prior-work revi
 3. **No comparison with the standard detection tool** (a probe trained on the hidden states, as in Ramjee 2026).
 4. **All faults planted** (run 9 starts to address this).
 
-A paper at about 8 would show the same four results (the fault leaks into the visible reasoning, a free check finds it,
+A stronger paper would show the same four results (the fault leaks into the visible reasoning, a free check finds it,
 fixing only the visible reasoning hides it, a label-free fix through the hidden route removes it) on **two very
 different kinds of model**, one of them a mainstream one, with the standard baselines.
 
@@ -88,7 +88,7 @@ Estimated 4.5 to 5 hours on Kaggle T4 x2 (calculated, not measured). Thinking tr
 forced final answer. The answer-key arm is left out to save time (it worked every time on CODI).
 
 **What could happen, stated in advance:**
-- Both faults leak and the check catches them → the pitch holds on a mainstream model, for a safety-relevant fault: about 8.
+- Both faults leak and the check catches them → the pitch holds on a mainstream model, for a safety-relevant fault.
 - Fault 1 leaks but the thinking carries it out consistently → the calculator misses it (as for run 8's set-up error); fault H can still be caught by signal 2.
 - Neither leaks (Qwen3's modes better separated than CODI's) → a real finding about hybrid models, but the paper stays where it is.
 
@@ -100,17 +100,9 @@ forced final answer. The answer-key arm is left out to save time (it worked ever
 - **Probe baseline** on run 7 and run 8's saved models: a linear probe on the hidden thoughts, trained with labels,
   against our check with no labels; and whether a probe trained on one fault finds another. About 1 hour.
 
-## 6. How the rating could move
+## 6. What depends on what
 
-| Outcome | Rating (honest estimate) |
-|---|---|
-| Today | 6.5 to 7 |
-| Run 9 came back null (2026-11-28): honest, bounded answer to "does it fix real errors?" (no) | still 6.5 to 7 |
-| + run 11 (second latent method + probe baseline) | about 7.5 |
-| + run 10 shows leak, check and hiding on Qwen3 for both faults | about 8 |
-| + run 10 shows transfer but the check fails on free-text working | about 7.5 |
-
-Nothing here guarantees 8. It depends on what Qwen3 does, and on writing the paper around "fault leakage in hybrid
+It depends on what Qwen3 does, and on writing the paper around "fault leakage in hybrid
 reasoning models" with the prior work cited up front.
 
 ## 7. Order

@@ -37,5 +37,5 @@ bare OR applied answer is wrong. Offline use-check evidence (post hoc): workflow
 
 ## 5. Must not claim
 Clinical use or medical safety; "certifies"; speed gains for doctors (no timing measured); dose tables validated; beating
-GPT-4 or any cross-model accuracy comparison; the professor's "0.5% accuracy gain" bar (we have no external accuracy
+GPT-4 or any cross-model accuracy comparison; a "0.5% accuracy gain" claim (we have no external accuracy
 baseline yet); honesty or security audits; "not only facts".

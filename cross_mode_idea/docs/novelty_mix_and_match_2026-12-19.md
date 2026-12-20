@@ -1,28 +1,21 @@
-# Shortlist chances, the "mix and match" worry, and what would make the project better (2026-12-19)
+# Novelty check: the "mix and match" worry, new papers, and what would make the project better (2026-12-19)
 
-Task folder: `workflow/tasks/2026-12-19-shortlist-novelty/` (brief, researcher-1, researcher-2, critic).
-Asked by Fahan while run 19 runs. Not report prose: numbers, tables and items only.
+Task folder: `workflow/tasks/2026-12-19-novelty-check/` (brief, researcher-1, researcher-2, critic).
+Numbers, tables and items only.
 
-## 0. Update after run 19 (2026-12-19, evening): G3b PASS
+## 0. Update after run 19 (2026-12-19, evening): G3b PASS on templated shapes
 
-> **Correction (2026-12-19, council rating, `rating_2026-12-19.md`):** the score below (70-72) and the odds (70-75%) are
-> withdrawn. Run 19 is a PASS on templated shapes only (natural 0 assessed, report_x19.txt:70), which the audit priced at
-> 64-66; the six-member council gives **66/100**, shortlist odds ~60% (guess). Section 3's table is the older 12-19 morning view.
-
-Source: run19/report_x19.txt (PR 3; recheck from raw files matches).
+Source: run19/report_x19.txt (PR 3; recheck from raw files matches). Further review: `review_after_run19_2026-12-19.md`.
 - Pre-registered **PASS**: 3/4 drawn facts testable (yard>foot did not plant on 2 seeds), pooled F_sh 1.00 [0.99, 1.00],
   recovery 1.44 [0.81, 1.84], fast accuracy drop <= 0.4 pts. Routes picked as predicted 6/6 (F self-repair, B two-step).
+  The pass is on held-out templated shapes only (natural 0 assessed, report_x19.txt:70).
 - **Spec in the prompt does not match the tool**: pooled F_sh 0.32 [0.16, 0.53] (pre-registered reading). This was the
-  biggest risk to the headline (section 4, move 2); it no longer holds, and it answers part of the 2611.12016 attack.
-- Score (audit anchor for "PASS + spec-in-prompt baseline"): about **70-72/100**, up from 61. Shortlist odds: about **70-75%**
-  (critic's PASS row, nudged up for the baseline; still a guess, class and rubric unknown).
-- What it does NOT fix (say these yourself before Sir does): the faults are planted by our procedure (blind to which fact,
-  not to the kind of fault); one model (Qwen3-1.7B); multiplier lookup facts only; 3 seeds; gate G17 passed only 1/5 fixed
-  models; the clean control's fast accuracy (0.158) is far below the untouched model (0.413), so "no damage" is relative to
-  an already-trained control.
+  biggest risk to the headline (section 3, move 2); it no longer holds, and it answers part of the 2611.12016 attack.
+- What it does NOT fix: the faults are planted by our procedure (blind to which fact, not to the kind of fault); one
+  model (Qwen3-1.7B); multiplier lookup facts only; 3 seeds; gate G17 passed only 1/5 fixed models; the clean control's
+  fast accuracy (0.158) is far below the untouched model (0.413), so "no damage" is relative to an already-trained control.
 - The "mix and match" answer is now stronger: the own result (two-step repair) held on facts nobody chose, and the cheap
   alternative (paste the spec) does not do it.
-
 
 ## 1. Is the "just mix and match" worry valid?
 
@@ -49,7 +42,7 @@ same model. That turns the closest paper into the setup, not a threat.
 
 ## 2. New papers since the 2026-12-17 audit (none pre-empts the core)
 
-| Paper | Link (opened) | Why it matters | Rating |
+| Paper | Link (opened) | Why it matters | Closeness |
 |---|---|---|---|
 | To Fool a Judge, Fool Yourself (2612.29341, 17 Dec) | https://arxiv.org/abs/2612.29341 | RL-learned biases mostly do not show in CoT | close: limit on our leak claim; say "SFT-planted faults" |
 | Known by Construction (2612.01670) | https://arxiv.org/abs/2612.01670 | planted-state audits need a control trained the same way without the fault | close on blind-test method |
@@ -61,21 +54,7 @@ same model. That turns the closest paper into the setup, not a threat.
 Name clash: no LLM method called REVERT found (REVERSE 2504.13169 is the nearest, not opened).
 Not checked: papers after ~17 Dec (alphaXiv index edge), OpenReview submissions.
 
-## 3. Odds (critic's judgment, not measured; class and rubric unknown)
-
-| State | Strict score | Top 2-3 odds |
-|---|---|---|
-| Now | 61 | ~45% |
-| Run 19 PASS | 68-70 | ~70% |
-| PASS on some facts only | ~64-66 | ~50% |
-| FAIL with diagnosis | 58-60 | ~35% |
-| NOT TESTABLE again (no G3c allowed, DESIGN19 stop rule) | ~58 | ~25% |
-
-ICML 2027 main track: full-paper deadline 22 Jan 2027, workshops 5-6 Aug (https://icml.cc/Conferences/2027/Dates, opened).
-Main track needs roughly 85+ on this scale. A DCW project starting next semester most likely targets an ICML workshop or a
-later venue. Ask Sir which.
-
-## 4. What would make the project better (ranked, one story only)
+## 3. What would make the project better (ranked, one story only)
 
 | # | Move | GPU-h | Answers |
 |---|---|---|---|
@@ -86,6 +65,5 @@ later venue. Ask Sir which.
 | 5 | "Just think" cost: tokens and latency, thinking vs fast, from saved logs | 0-1 | why repair the fast mode at all |
 | 6 | Neighbour over-correction probe on repaired models (exploratory) | 1-2 | 2611.06965's main attack |
 | 7 | Same-fine-tune control (placebo already does this: say so explicitly) | 0 | 2612.01670 |
-| 8 | After the course: second hybrid family (SmolLM3-3B / Qwen3-4B leak screen, then tool) | 15-20 | "one model"; needed for anything above workshop |
+| 8 | Later: second hybrid family (SmolLM3-3B / Qwen3-4B leak screen, then tool) | 15-20 | "one model" |
 
-Kaggle: run 19 uses ~25 of ~30 h this week, so before 28 Dec only items 1, 2, 4, 5, 7 fit (plus 3 or 6 if quota resets).
