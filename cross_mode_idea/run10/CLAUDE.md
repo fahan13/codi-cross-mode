@@ -1,6 +1,6 @@
 # cross_mode_idea/run10
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 Protect: read-only
 
 ## Purpose
@@ -8,6 +8,8 @@ Qwen3-1.7B (fast/no-think vs thinking mode), Nov 29. First mainstream hybrid mod
 
 ## Status
 NOT ASSESSABLE (setup failure): training the fast mode on 'The answer is N.' broke the thinking mode in every trained model. Superseded by run 10b.
+2026-12-20: PLAN10.md edited with Fahan's approval (repo rule: no ratings): its /10 rating lines were removed; the old text is
+in git history.
 
 ## Files
 - `second_run/`: an accidental second run of the same notebook (a repeat, not a new experiment)

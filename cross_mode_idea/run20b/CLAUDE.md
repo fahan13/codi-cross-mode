@@ -12,6 +12,8 @@ recovery +0.31 vs needed +0.36; parts 1, 3, 5 pass. Fault share on most MME fact
 fentanyl patch (0.19) barely move. Step 2 adds a lot (TOOL - S1 F +0.54); checker adds nothing (UNF 0.55); sheet in prompt
 0.28. No damage. Recheck from raw files matches (recheck_from_raw_files.txt; per-seed floor variant differs < 0.001, as
 documented). Frozen 2026-12-19, crash fix re-frozen 2026-12-20 (FREEZE_correction_2026-12-20.txt), resumed on Kaggle.
+Note 2026-12-20: DESIGN20b.md line 5 cites ../docs/rating_2026-12-19.md; that file is now
+../docs/review_after_run19_2026-12-19.md (score parts cut, finding and fix numbers kept: "rating row N" = finding N).
 
 ## Files
 - `DESIGN20b.md`: pre-registered design (arms, items, checker, measures, verdict, readings, changes from run 19)

@@ -1,33 +1,32 @@
-# Roadmap after the course (living list)
+# Roadmap (living list)
 
-Last updated: 2026-12-19 (after run 19 PASS; council rating 66/100 added). Started on Fahan's ask: a plan that shows where REVERT goes after the course (DCW / ICML 2027 track).
+Last updated: 2026-12-20 (ratings and DCW/course notes moved out of the repo). Started on Fahan's ask: a plan that shows where REVERT goes next.
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
-GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured. "Gain" = audit's score estimate on
-the 100-point scale (not additive).
+GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured.
 
 ## Phase 1: close the obvious gaps (first weeks)
 
-| # | Step | Answers | GPU-h | Gain | Source |
-|---|---|---|---|---|---|
-| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | +3..4 | Oracle I1; spec-in-prompt DONE in run 19 (0.32 vs tool 1.00); rest open |
-| 2 | 4-row ablation: spec in prompt / spec self-distillation without the check / REVERT / answer key | "just context distillation + filter" (2611.12016) | 2-4 | - | shortlist_novelty_2026-12-19.md |
-| 3 | Neighbour over-correction probe on repaired models (pre-declared) | 2611.06965 replacement rules | <1-2 | +1 | Scout M3, Oracle I9 |
-| 4 | Missing controls: wrong-spec arm (does repair follow the spec?), tool on a clean model (does it harm a healthy one?) | "it just trains toward anything" | ~7-8 with 3 | - | audit sec 4 |
-| 5 | Cost-latency-quality table for the deployment story | "why repair the fast mode at all" | from logs + 1 | +1 | Oracle I10 |
+| # | Step | Answers | GPU-h | Source |
+|---|---|---|---|---|
+| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | Oracle I1; spec-in-prompt DONE in run 19 (0.32 vs tool 1.00); rest open |
+| 2 | 4-row ablation: spec in prompt / spec self-distillation without the check / REVERT / answer key | "just context distillation + filter" (2611.12016) | 2-4 | novelty_mix_and_match_2026-12-19.md |
+| 3 | Neighbour over-correction probe on repaired models (pre-declared) | 2611.06965 replacement rules | <1-2 | Scout M3, Oracle I9 |
+| 4 | Missing controls: wrong-spec arm (does repair follow the spec?), tool on a clean model (does it harm a healthy one?) | "it just trains toward anything" | ~7-8 with 3 | audit sec 4 |
+| 5 | Cost-latency-quality table for the deployment story | "why repair the fast mode at all" | from logs + 1 | Oracle I10 |
 
-## Phase 2: generality (the main post-course work)
+## Phase 2: generality (the main next work)
 
-| # | Step | Answers | GPU-h | Gain | Source |
-|---|---|---|---|---|---|
-| 6 | Second hybrid family: leak screen on SmolLM3-3B and Qwen3-4B, then the frozen tool on whichever leaks (pin SmolLM3's revision) | "one model" (biggest remaining attack) | 4-6 + 10-15 | +3..5 | Oracle I2 |
-| 7 | Natural (unplanted) faults: on untouched models keep items where thinking is right and fast is wrong; self-repair route with placebo, held-out split. First read run 18/19 SCREEN for free | "planted faults only" | 4-8 | +3..4 if positive | Oracle I5; run 9 failed on CODI because labels were poor |
-| 8 | Procedural rule faults with an executable spec (leap-year century rule, rounding rule, percent-of vs percent-change) | "only unit-multiplier lookup facts" | 8-12 | +1..3 | Oracle I6a |
-| 9 | Non-numeric facts (wrong symbol or capital, fast-only), leak screen first | "only arithmetic" | 2 + 8-12 | +1..3 | Oracle I6b |
-| 10 | Leak-vs-scale curve (0.6B to 4B) | "small models only" | 5-7 (shares 6) | +1..2 | Oracle I8 |
-| 11 | More seeds (5+) on the headline runs; more blind facts (run 19: 3/4 testable, yard>foot did not plant) | "3 seeds = worst-seed bound" | per run | - | audit sec 4 |
+| # | Step | Answers | GPU-h | Source |
+|---|---|---|---|---|
+| 6 | Second hybrid family: leak screen on SmolLM3-3B and Qwen3-4B, then the frozen tool on whichever leaks (pin SmolLM3's revision) | "one model" (biggest remaining attack) | 4-6 + 10-15 | Oracle I2 |
+| 7 | Natural (unplanted) faults: on untouched models keep items where thinking is right and fast is wrong; self-repair route with placebo, held-out split. First read run 18/19 SCREEN for free | "planted faults only" | 4-8 | Oracle I5; run 9 failed on CODI because labels were poor |
+| 8 | Procedural rule faults with an executable spec (leap-year century rule, rounding rule, percent-of vs percent-change) | "only unit-multiplier lookup facts" | 8-12 | Oracle I6a |
+| 9 | Non-numeric facts (wrong symbol or capital, fast-only), leak screen first | "only arithmetic" | 2 + 8-12 | Oracle I6b |
+| 10 | Leak-vs-scale curve (0.6B to 4B) | "small models only" | 5-7 (shares 6) | Oracle I8 |
+| 11 | More seeds (5+) on the headline runs; more blind facts (run 19: 3/4 testable, yard>foot did not plant) | "3 seeds = worst-seed bound" | per run | audit sec 4 |
 
-## Phase 3: depth (if time; pick by venue)
+## Phase 3: depth (if time)
 
 | # | Step | Answers | GPU-h | Source |
 |---|---|---|---|---|
@@ -53,7 +52,7 @@ the 100-point scale (not additive).
 - Medical dose/unit spec pack (UCUM, MedCalc-style pool) as candidate second pack and natural-fault source for #7/#8.
 - Out of scope for this mechanism: honesty/sycophancy, triggered backdoors, open diagnosis; policy deny-lists only if on-story.
 
-## Additions from the council rating after run 19 (2026-12-19, rating_2026-12-19.md; score 66/100)
+## Additions from the council review after run 19 (2026-12-19, review_after_run19_2026-12-19.md)
 - Word run 19 as a templated-only PASS (natural 0 assessed); report audit recall 5/9 planted cells.
 - No-damage reference: read the untouched model in prefilled FAST mode on the 600 normal questions (~0.2 GPU-h); 0.413 was a read with written working, trained arms answer number-only.
 - DESIGN20b must fix: a floor for F (no clean model for natural faults), damage vs the untouched model, spec-in-prompt co-primary, a decimal-aware dose checker + sheet adapter (the frozen tool takes whole-number facts only), same fresh items across arms.

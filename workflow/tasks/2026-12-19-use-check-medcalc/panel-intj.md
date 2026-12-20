@@ -21,4 +21,4 @@ replace the planted "recites right, misuses" model.
 
 ## Hard line
 GPT-4's 50.9% is context only, one sentence. Our number is the before/after accuracy change inside one model. That is
-the "0.5%"-style result the professor means. A cross-model comparison is not.
+the "0.5% gain"-style result. A cross-model comparison is not.

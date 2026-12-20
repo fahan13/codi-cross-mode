@@ -28,15 +28,15 @@ Confounds the council raised (all real, and they decide what to test first):
 
 ## Ranked options
 
-| rank | option | rating /10 | Kaggle hours | what it adds |
-|---|---|---|---|---|
-| 1 | Is the dozen fault deeper, or just under-trained? (diagnosis + dose control) | 7 | 3-4 | answers the first reviewer question; explains the partial repair |
-| 2 | Pre-registered test of "repair works only if one mode keeps the true fact" (now with an edit-planted, model-wide recipe; see the weight-edits section) | 8-8.5 (if it holds) | 12-16 | turns the post hoc reading into the paper's main rule and a triage step for the tool |
-| 3 | Knowledge-editing branch for faults both modes share | 6.5 | 3-5 (+ engineering risk) | a "what to do instead" route; links to the knowledge-editing literature |
-| 4 | Second hybrid-thinking model family | 5.5 | 12-15 | generality only, no new idea |
-| - | Run 12b re-run (already built) | - | ~2 | not new; finishes the judge question |
+| rank | option | Kaggle hours | what it adds |
+|---|---|---|---|
+| 1 | Is the dozen fault deeper, or just under-trained? (diagnosis + dose control) | 3-4 | answers the first reviewer question; explains the partial repair |
+| 2 | Pre-registered test of "repair works only if one mode keeps the true fact" (now with an edit-planted, model-wide recipe; see the weight-edits section) | 12-16 | turns the post hoc reading into the paper's main rule and a triage step for the tool |
+| 3 | Knowledge-editing branch for faults both modes share | 3-5 (+ engineering risk) | a "what to do instead" route; links to the knowledge-editing literature |
+| 4 | Second hybrid-thinking model family | 12-15 | generality only, no new idea |
+| - | Run 12b re-run (already built) | ~2 | not new; finishes the judge question |
 
-### 1. Is the dozen fault deeper, or just under-trained? (rating 7, about 3-4 h)
+### 1. Is the dozen fault deeper, or just under-trained? (about 3-4 h)
 
 One short run on run 12's saved states (A4U, A5U) and run 13's filtered labels; no new fault training.
 - **Dose control:** repeat SCF at 100, 300 and 750 steps (3 seeds). If dozen falls with more steps, the "stored model-wide"
@@ -51,7 +51,7 @@ One short run on run 12's saved states (A4U, A5U) and run 13's filtered labels; 
 - Adds: a clean answer to "was it just under-trained?" and a mechanism figure. Does not add a new method.
 - Risk: probes on two facts can be read to fit any story; keep the patching (a causal test) as the main readout.
 
-### 2. Pre-registered test of the rule (rating about 8 if it holds, 10-14 h)
+### 2. Pre-registered test of the rule (10-14 h)
 
 Plant **4 or more new calculator-blind wrong facts** (for example a week = 5 days, a pound = 10 ounces, a yard = 4 feet,
 a century = 1,000 years; final list chosen so numbers tokenise alike), with two planting recipes:
@@ -65,7 +65,7 @@ low where both modes hold the wrong one.
 - Risks: "spread to both modes" may fail to happen with recipe B (check it before repair, or the contrast is empty); a null
   result (no difference) is honest but weaker. Do it after option 1, because a "train longer" answer there changes the design.
 
-### 3. Knowledge-editing branch (rating 6.5, 3-5 h plus engineering risk)
+### 3. Knowledge-editing branch (3-5 h plus engineering risk)
 
 For a fact that both modes hold wrongly, the checker already names it. Edit that fact directly with a locate-and-edit method
 (MEMIT or AlphaEdit, via EasyEdit, on the merged model), and compare with self-training: does "dozen = 12" carry over into
@@ -80,7 +80,7 @@ word problems in both modes?
 - Risks: these tools are built for subject-relation-object facts, not numbers; a failed edit could be a tooling failure rather
   than a finding. Needs the outside fact (so it is not label-free). Worth it only after option 2 shows the both-modes case.
 
-### 4. Second model family (rating 5.5, 12-15 h)
+### 4. Second model family (12-15 h)
 
 Repeat run 11 + run 13 on another hybrid thinking model (for example SmolLM3-3B with /think and /no_think). Answers the
 "one model" weakness a reviewer will raise, but adds no new idea and costs the most. Do it last, once the story is settled.
@@ -143,15 +143,13 @@ facts the thinking mode still knows (hour = 60), and there the ordinary self-rep
 ### Effect on the ranking
 
 Option 2 gains a third planting recipe (edit-planted, model-wide) and a new question (does the checker see an edit-planted fault
-through the thinking trace?). That makes option 2 more controlled and adds a security angle, so I would now rate it about
-8-8.5 if the rule holds, at about 12-16 Kaggle hours. Options 1, 3 and 4 are unchanged.
+through the thinking trace?). That makes option 2 more controlled and adds a security angle, at about 12-16 Kaggle hours. Options 1, 3 and 4 are unchanged.
 
-## Suggested order and what it does to the rating
+## Suggested order
 
 12b re-run (already built) -> option 1 -> option 2 -> option 3 only if option 2 confirms the rule -> option 4 if time is left.
-Honest rating path: option 1 alone keeps the project about 7.5. Options 1 + 2 with the rule holding: about 8, because the paper
-then has a pre-registered rule for when label-free repair works and when it cannot. If option 2 comes back null, still about
-7.5, with a cleaner limits section.
+Options 1 + 2 with the rule holding would give the paper a pre-registered rule for when label-free repair works and when
+it cannot; a null option 2 gives a cleaner limits section.
 
 ## Sources
 

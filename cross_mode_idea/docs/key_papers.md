@@ -1,7 +1,7 @@
 # Key papers for REVERT, ranked by importance (living list)
 
 Last updated: 2026-12-19 (after run 19). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
-finds a paper, add or move it here in the same commit. Rank = how much a reviewer (or Sir) will use it against or for us.
+finds a paper, add or move it here in the same commit. Rank = how much a reviewer will use it against or for us.
 "Checked in" = where the paper was opened and described; do not cite a paper marked "abstract only" for specifics.
 Links: https://arxiv.org/abs/<id> unless given.
 
@@ -31,8 +31,8 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 15 | STaR (2022) / ReST (2023) | 2203.14465 / 2308.08998 | filtered self-training | the filter step; ids not re-checked 2026-12-19 | filtered_self_training_related_work.md |
 | 16 | The Second Loop (2026) | zenodo 10.5281/zenodo.21845022 | same-family checker caps at its own accuracy; outside source needed | supports spec over self-judging; weak paper | researcher-1, -2 (full text) |
 | 16a | Evading CoT Monitoring Through Model Poisoning (2026) | 2608.02820 | SFT makes backdoors with benign traces (3.8-12B); CoT-only judges near chance, answer-vs-trace inconsistency catches them; limits a "security audit" claim | researcher-1 audit-tool-scope (full text, intro) |
-| 16c | SkipStop: Self-Distilling Whether and How Long to Think without a Verifier (15 Dec 2026) | 2612.25461 | frozen self as teacher distils after-thinking answers into no-think answers, no reference answers or verifier: the self-repair route on natural faults is close to it; answer = spec audit + spec filter + two-step route (an unfiltered-thinking-label arm would show it) | rating_2026-12-19 Scout (read); supervisor opened |
-| 16d | The Last Mile of Model Safety: Targeted Model Repair (2026) | 2612.19057 | audit -> scoped repair -> regression test against a spec already exists as a workflow; cite for the deployment framing, claim only the mechanism | rating_2026-12-19 Scout (abstract, contribution, prior-work lines) |
+| 16c | SkipStop: Self-Distilling Whether and How Long to Think without a Verifier (15 Dec 2026) | 2612.25461 | frozen self as teacher distils after-thinking answers into no-think answers, no reference answers or verifier: the self-repair route on natural faults is close to it; answer = spec audit + spec filter + two-step route (an unfiltered-thinking-label arm would show it) | review_after_run19 Scout (read); supervisor opened |
+| 16d | The Last Mile of Model Safety: Targeted Model Repair (2026) | 2612.19057 | audit -> scoped repair -> regression test against a spec already exists as a workflow; cite for the deployment framing, claim only the mechanism | review_after_run19 Scout (abstract, contribution, prior-work lines) |
 | 16b | Right Diagnoses, Decorative Reasoning (2026) | 2608.24790 | medical CoT decoupled from answer in 72.9% of destructive edits; attacks a diagnosis-style "medical audit" | researcher-1 audit-tool-scope (abstract) |
 
 ## Tier 3: background for one claim
@@ -51,12 +51,12 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 26 | Hidden Reasoning Must Leak, but Need Not Be Readable (2026) | 2609.37312 | leak only guaranteed when task is hard for the model; simple lookups can stay covert | researcher-1 audit-tool-scope (abstract, intro) |
 | 27 | Monitoring Reasoning Models for Misbehavior (Baker et al. 2025) | 2503.11926 | CoT monitor beats action monitor on reward hacking; CoT pressure causes obfuscation | researcher-1 audit-tool-scope (report) |
 | 28 | MedHELM (2025) / LEST spec-based testing (2026) / Clinician checkable rules (2026) | 2505.23802 / 2610.14443 / 2610.30690 | prior art for sectioned audits and spec-as-oracle; all check answers, not a hidden mode via traces | researcher-1 audit-tool-scope (abstracts) |
-| 29a | Prompt engineering and opioid equipotency conversion (medRxiv May 2026, not peer-reviewed) | doi 10.64898/2026.05.06.26352590 | 13 LLMs repeat the same wrong conversion ratio; a reference table in the prompt helped 11 of 13: supports run 20's premise, warns that spec-in-prompt may be strong on natural dose faults | rating_2026-12-19 Scout (two quotes checked; re-read before quoting numbers) |
-| 29b | Language Models Reject Claims Made in Their Own Explanations (14 Dec 2026) | 2612.22117 | bare quiz and in-use answers can disagree (recite vs use, case b2) | rating_2026-12-19 Scout |
+| 29a | Prompt engineering and opioid equipotency conversion (medRxiv May 2026, not peer-reviewed) | doi 10.64898/2026.05.06.26352590 | 13 LLMs repeat the same wrong conversion ratio; a reference table in the prompt helped 11 of 13: supports run 20's premise, warns that spec-in-prompt may be strong on natural dose faults | review_after_run19 Scout (two quotes checked; re-read before quoting numbers) |
+| 29b | Language Models Reject Claims Made in Their Own Explanations (14 Dec 2026) | 2612.22117 | bare quiz and in-use answers can disagree (recite vs use, case b2) | review_after_run19 Scout |
 | 29 | MedCalc-Bench (2024) / DoseBench (2026) | 2406.12036 / 2606.04262 | LLMs err on checkable dosing/calculator tasks (GPT-4 50.9%; 7-32B models approve 14-60.5% of prohibited doses) | researcher-1 audit-tool-scope (report / abstract) |
 
 ## Change log
-- 2026-12-19: rating after run 19 (Scout) added 16c SkipStop, 16d Targeted Model Repair, 29a opioid preprint, 29b 2612.22117. SkipStop was filed "different" unopened in the shortlist task; it is close to the natural self-repair route.
+- 2026-12-19: review after run 19 (Scout) added 16c SkipStop, 16d Targeted Model Repair, 29a opioid preprint, 29b 2612.22117. SkipStop was filed "different" unopened in the novelty-check task; it is close to the natural self-repair route.
 - 2026-12-19: audit-tool-scope researcher-1 added 16a, 16b, 26-29 and a note on #2.
 - 2026-12-19: #5 note updated with run 19's spec-in-prompt result (0.32).
-- 2026-12-19: list started from prior_work.html sec 0, audit_2026-12-17/Scout_novelty.md and task 2026-12-19-shortlist-novelty.
+- 2026-12-19: list started from prior_work.html sec 0, audit_2026-12-17/Scout_novelty.md and task 2026-12-19-novelty-check.

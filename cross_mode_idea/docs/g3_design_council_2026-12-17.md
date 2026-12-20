@@ -22,6 +22,3 @@ Council: Skeptic, Scout, Strategist, Alchemist, on brief /tmp/council/brief_g3.m
 
 ## Cost
 Per seed: plant F ~50 min, plant B ~70, clean ~50, tool on F ~75, tool on B ~85, placebo F/B ~40 each, step-1 read ~10 -> ~7 h. Three seeds + screening/draw ~21.5 GPU-h, ~11 h wall on 2 GPUs (most of one week's quota). The one-model design (~12.5 GPU-h) was rejected because it cannot test the router.
-
-## Expected score (now 61/100)
-Pass with natural probes agreeing: 69-74. Pass on templates only: 66-68. Honest fail with a diagnosis: 59-63. Any change after the draw: 55-58.

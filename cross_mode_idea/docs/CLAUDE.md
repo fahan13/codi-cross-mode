@@ -1,12 +1,13 @@
 # cross_mode_idea/docs
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
 
 ## Status
-Latest rating: rating_2026-12-19.md (council after run 19: 66/100, run-20 scenarios, fixes by score per GPU-h). Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty/odds check: shortlist_novelty_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
+Latest review: review_after_run19_2026-12-19.md (council after run 19: findings, weaknesses, numbered fixes). Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty check: novelty_mix_and_match_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
+2026-12-20: ratings, scores, odds and DCW/course/instructor notes cut from this folder (Fahan's repo rule); they live in project memory and git history.
 
 ## Files
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
@@ -18,13 +19,14 @@ Latest rating: rating_2026-12-19.md (council after run 19: 66/100, run-20 scenar
 - `key_papers.md`: living ranked list of the most important related papers (update whenever a paper is found)
 - `next_steps_2026-12-13.md`: Next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: Next steps after run 16 (council, 2026-12-16)
-- `roadmap_after_course.md`: living post-course plan (gaps, generality, depth), each step tied to a reviewer attack
-- `shortlist_novelty_2026-12-19.md`: Shortlist odds, mix-and-match verdict, new papers, ranked improvements (2026-12-19)
-- `rating_2026-12-19.md`: council rating after run 19 (66/100), run-20 scenario scores, new findings, fixes ranked by score per GPU-h
+- `roadmap_after_course.md`: living plan (gaps, generality, depth), each step tied to a reviewer attack
+- `novelty_mix_and_match_2026-12-19.md`: mix-and-match verdict, new papers, ranked improvements (2026-12-19)
+- `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
 - Any novelty check, audit or researcher worker that finds a relevant paper adds or re-ranks it in key_papers.md.
 - When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
+- No ratings, scores, odds or DCW/course/instructor strategy here (Fahan, 2026-12-20): chat or project memory only.
 - Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).

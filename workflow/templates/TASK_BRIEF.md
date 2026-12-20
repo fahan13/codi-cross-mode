@@ -21,4 +21,4 @@ Date: YYYY-MM-DD   Requested by: Fahan   Playbook: A new run | B fix | C researc
 | 1 | researcher | <question> | researcher-1.md |
 
 ## Constraints
-Kaggle T4 x2 ~30 h/week, notebook < 1 MB; course report is Fahan's own writing; no evidence, no claim.
+Kaggle T4 x2 ~30 h/week, notebook < 1 MB; report and slide prose is Fahan's own writing; no evidence, no claim; no ratings/odds/course strategy in repo files.

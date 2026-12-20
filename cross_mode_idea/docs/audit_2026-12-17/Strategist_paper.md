@@ -109,31 +109,3 @@ Checked and fine: the outline's "what we must not claim" list (outline:44-53) an
 | 11 | **Probe baseline** (Ramjee-style linear probe) | Nice to have | ~2-3 GPU-h | Only needed if the paper claims "cheaper than probes". Otherwise phrase it as a cost argument (no activations, no labelled fault examples). |
 
 Cut: security add-on (outline 4.8), and a judge retrained as a checker.
-
----
-
-## 5. Candidate venues (checked on the web on 2026-12-17 where marked)
-
-1. **ICLR 2027 workshops**: ICLR 2027 workshops run Apr 29-30, 2027. The suggested workshop paper deadline is **1 Feb 2027**, with accepted-paper notification by 26 Feb 2027 (verified: iclr.cc/Conferences/2027/CallForWorkshops and /Dates). Fitting workshops found:
-   - **Responsible Reasoning in the Wild** (ICLR 2027): reasoning, interpretability, safety, faithfulness. Deadline 1 Feb 2027 AoE, notification 26 Feb 2027 (verified on its site; the page still says "proposed", so confirm it is on ICLR's accepted list). **Best fit.**
-   - **WIP: Workshop on Interpretability in Progress** (ICLR 2027): includes "repairing or steering training". Deadline 1 Feb 2027, short paper 5 pages, notification 24 Feb 2027 (verified). Weaker fit.
-   - **Efficient Reasoning** (ICLR 2027): its page exists but did not load, so the deadline is **unverified**. It fits the "fast mode is cheap but unreadable" motivation.
-   - **Agents in the Wild: Safety, Security** (AIWILD), deadline 2 Feb 2027 (verified via aiworkshoptracker). Poor fit (agents).
-2. **ICML 2027 workshops**: ICML workshops are Aug 5-6, 2027 (verified: icml.cc/Conferences/2027/Dates). Workshop paper deadlines are not posted yet. By past pattern, expect late May to early June 2027: **unverified**. This is the natural slot after the second model family.
-3. **NeurIPS 2027 workshops**: not checked. Typically late Aug to Sep deadlines: **unverified**.
-4. **TMLR**: rolling. Non-archival workshop versions are allowed (verified: jmlr.org/tmlr/editorial-policies.html). Target after G3 plus the second model family.
-
-Plan: submit to ICLR 2027 Responsible Reasoning (1 Feb) with the run 18 result, as a non-archival workshop paper. Then go to TMLR (or an ICML 2027 workshop) with the second model family. The 1 Feb deadline leaves about 6 weeks after run 18 returns. The spec-in-prompt baseline and the cost table fit inside that; the second family probably does not.
-
----
-
-## 6. Honest score (anchor: 55-64 borderline workshop, 65-74 solid workshop / weak TMLR, 75-84 Findings/TMLR). Today: 61.
-
-| Run 18 outcome | Score | Notes |
-|---|---|---|
-| **PASS with natural probes agreeing** (natural F >= 0.5 on drawn facts with >= 40 natural items) | **68-70** (72 with the spec-in-prompt baseline, cost table and public package) | A solid workshop paper. The headline "facts drawn at random after the freeze from official sheets" answers the main attack. Held back by one model, planted faults only, and multiplier facts only. I am at the low end of the council's 69-74 because the prompt baseline is missing. |
-| **PASS on templated probes only** (no drawn fact had >= 40 natural items, so rule 5 is empty) | **64-66** | It passes, but a reviewer can say the model memorised the template shapes. The held-out probe shapes help. State plainly that natural probes did not exist. Note: if natural items exist and natural F < 0.5, the pre-registered rule says FAIL, not "templated-only PASS". Report it that way. |
-| **FAIL, reported honestly with a diagnosis** | **58-60** | Still a borderline workshop paper built on run 17 plus the negative blind test. It is a credible "limits of self-repair" paper only if the failure is diagnosed (for example, step 1 recites but does not use the fact, as with F dozen s80). |
-| Any change after the draw | 55 or below | Do not do it. |
-
-Bottom line: the project's value hinges on run 18 and on one cheap baseline (spec in the prompt) that is not planned anywhere yet. Add that baseline before writing the paper.

@@ -1,12 +1,13 @@
 # cross_mode_idea/docs/audit_2026-12-17/g3b
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 Council review of the G3b (run 19) design draft.
 
 ## Status
 Done; approved with changes, built as run19/.
+2026-12-20: Strategist.md score-by-outcome section removed (Fahan's repo rule: research only); old text in git history.
 
 ## Files
 - `Alchemist.md`: data/experiment review of the G3b draft (2026-12-17)

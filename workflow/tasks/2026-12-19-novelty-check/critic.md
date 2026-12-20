@@ -1,6 +1,6 @@
-# critic report: shortlist-novelty
+# critic report: novelty-check
 
-Scope: play the instructor on "it just mixes and matches"; shortlist odds per run 19 outcome; cheapest moves before 28/30 Dec.   Date: 2026-12-19
+Scope: play a strict reviewer on "it just mixes and matches".   Date: 2026-12-19
 
 ## Verdict
 PROBLEMS FOUND. The worry is **half valid**. Every ingredient is borrowed, and the project's own record says so. One mechanism result is genuinely its own, but today it is buried in a 19-run history. The risk is mostly framing, plus one missing baseline.
@@ -34,26 +34,6 @@ Own pieces, ranked:
 ## 2. The one own idea that survives the strongest charge
 A hybrid model cannot repair a planted fault from its own outputs, but a short spec can fix its readable mode first, and that mode then repairs the hidden mode as well as an answer key would (runs 14, 16, 17).
 
-## 3. Shortlist odds (my judgment, not measured)
-Assumption: most class projects are reproductions. Not checked: class size, rival projects, the instructor's rubric.
-
-| State | Odds of top 2-3 | Reason |
-|---|---|---|
-| Now | ~45% | Original, pre-registered, audited (00_AUDIT_REPORT.md:28), but the headline blind test has no result |
-| Run 19 PASS | ~70% | The one fault the authors did not choose. Workshop score 68-70 (Strategist_paper.md:134) |
-| PASS on some facts only (= FAIL under the AND rule, DESIGN19.md:47-58) | ~50% | Per-fact effect sizes still carry the story if reported honestly |
-| FAIL with a diagnosis | ~35% | 58-60 (Strategist_paper.md:136). A "limits of self-repair" story |
-| NOT TESTABLE again | ~25% | Two blind tests that cannot be scored, with no G3c allowed (DESIGN19.md:71), reads as "the method cannot be evaluated" |
-
-ICML main-track gap: the Strategist scale stops at 75-84 = Findings/TMLR (Strategist_paper.md:130). Main track needs roughly 85+. Even after a PASS, 15+ points are missing:
-- one model, Qwen3-1.7B (00_AUDIT_REPORT.md:143);
-- loud SFT-planted faults only (ENTP_mind.md:28);
-- unit-multiplier facts only (DESIGN19.md:78);
-- no win on natural faults (run 9);
-- 3 seeds.
-
-Also check the timeline: the ICML 2027 full-paper deadline is **22 Jan 2027** (icml.cc/Conferences/2027/Dates, opened). A DCW project that starts next semester most likely targets ICML workshops (5-6 Aug) or a later venue. Ask the instructor which one is meant.
-
 ## Findings
 | # | sev | finding | evidence | fix |
 |---|---|---|---|---|
@@ -63,21 +43,10 @@ Also check the timeline: the ICML 2027 full-paper deadline is **22 Jan 2027** (i
 | 4 | major | prior_work.html still says the run 14 finding "also looks new" | prior_work.html "Safe to claim" item 5; Scout_novelty.md:54 | Restate as consistent with 2611.06965, plus a new way to build the teacher |
 | 5 | major | The own idea rests on 2 facts on one model (hour, dozen) | handover:3 | The run 19 per-fact table is what widens it |
 | 6 | minor | Run 18 probe shapes: clean model only 14-37% right, so the shares rest on a minority of answers | run18/offline_posthoc_planting_and_repair.txt:19-27 | Report the fault-or-right n per cell |
-| 7 | minor | Budget: run 19 needs ~25 GPU-h (DESIGN19.md:82) of the ~30 h/week | root CLAUDE.md | Plan at most ~5 GPU-h before 28 Dec unless the quota resets |
-
-## 4. Cheapest moves before 28/30 Dec (items for Fahan, not prose)
-1. **"Theirs vs ours" slide**: one row per paper in the section 1 table, with what we add. 0 GPU-h. This answers the charge head-on.
-2. **Spec-in-prompt read-out** from run 19 (already inside its planting jobs). 0 extra GPU-h. If run 19 fails, run it on run 17's saved models as a new pre-registered `offline_*`: ~1-2 GPU-h.
-3. **Per-fact effect-size table** for run 19, next to the AND verdict (ENTP_mind.md:32). 0 GPU-h, CPU.
-4. **"Just think" cost**: thinking vs fast tokens and latency on probes, from saved logs. 0-1 GPU-h. It justifies repairing the fast mode at all.
-5. **Neighbour over-correction probe** on run 19's tool models, labelled exploratory. ~1-2 GPU-h. It pre-empts the main attack from 2611.06965 (Scout_novelty.md:62-68).
-
-Total ≤ 5 GPU-h.
 
 ## Not checked
 - The researcher-1/2 new-paper searches (not filed yet). The novelty table above relies on the 12-17 Scout audit.
-- Class competitors and the instructor's criteria.
 - When the Kaggle quota resets.
 
 ## Files I changed
-- workflow/tasks/2026-12-19-shortlist-novelty/critic.md (this report)
+- workflow/tasks/2026-12-19-novelty-check/critic.md (this report)

@@ -1,9 +1,7 @@
-# Summary: rating after run 19 (2026-12-19)
+# Summary: review after run 19 (2026-12-19)
 
-Decision: **66/100** now (6/6 panel members). Run 20 scenarios: STOP 65 | GO only 67 | GO, audit change 66 |
-phase 2 beats placebo and spec-in-prompt 71-72 | phase 2 loses to placebo 62. Result doc:
-`cross_mode_idea/docs/rating_2026-12-19.md` (scores per member, findings, ranked fixes, plan per outcome).
-The earlier ~70-72 (Claude's estimate after run 19, not a council) is corrected: run 19 is a templated-only PASS.
+Decision: run 19 is a PASS on held-out templated shapes only (natural 0 assessed). Result doc:
+`cross_mode_idea/docs/review_after_run19_2026-12-19.md` (findings, weaknesses, numbered fixes).
 
 ## Supervisor re-checks (one or more per worker)
 | Worker | Evidence re-run | Result |
@@ -21,6 +19,6 @@ ISTJ's freeze-hash and GitHub push-time results (report only); Alchemist's power
 papers (2612.19057, opioid preprint, 2612.22117, 2612.17319) beyond the reports; INTJ's read_after_step1 ablation idea.
 
 ## Context updated
-docs/rating_2026-12-19.md (new), docs/CLAUDE.md, docs/key_papers.md (SkipStop, Targeted Model Repair, opioid preprint,
-2612.22117), docs/roadmap_after_course.md, docs/shortlist_novelty_2026-12-19.md (correction note), workflow/tasks/CLAUDE.md,
-CLAUDE_HANDOVER.md log, root CLAUDE.md status; project memory publishability-rating.md.
+docs/review_after_run19_2026-12-19.md (new; first filed as rating_2026-12-19.md), docs/CLAUDE.md, docs/key_papers.md (SkipStop, Targeted Model Repair, opioid preprint,
+2612.22117), docs/roadmap_after_course.md, docs/novelty_mix_and_match_2026-12-19.md (correction note), workflow/tasks/CLAUDE.md,
+CLAUDE_HANDOVER.md log, root CLAUDE.md status.

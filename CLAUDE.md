@@ -1,15 +1,14 @@
 # CODI cross-mode / REVERT: repo rules for Claude
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
-ATML course project (Fall 2026) aiming at ICML 2027 via the professor's DCW shortlist: check and repair a model's hidden
+ATML course project (Fall 2026), aimed at a paper: check and repair a model's hidden
 reasoning mode through its written mode (method REVERT). This file is loaded first in every session: it says how to
 find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-19 done; run 19 (G3b blind re-run) PASS (templated shapes only), filed 2026-12-19. No G3c (stop rule). Run 20 (natural
-dose-fault screen) frozen, waiting for Kaggle. Latest council rating: 66/100 (cross_mode_idea/docs/rating_2026-12-19.md). Course: report due Mon 28 Dec 23:55, presentations Wed 30 Dec.
+Runs 1-20b, 21a and 21c done (21b not run, gate); 20c (next) and 22 frozen, waiting for Kaggle. Run index and verdicts: cross_mode_idea/CLAUDE.md.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)
@@ -41,9 +40,11 @@ Every request (new run, fix, research question, audit, write-up support) follows
   (FREEZE.txt) never change after a draw. Post hoc analyses are labelled post hoc (`offline_*.txt`).
 - **Done runs are read-only, run 19 is frozen** (`Protect:` line in their CLAUDE.md). Fixes go in a new run or a NEW
   `offline_*.txt` plus a note in the run's CLAUDE.md; the edit guard, the git hook and CI refuse changes to existing files.
-- **Course report is Fahan's own writing.** The instructor zeroes reports with substantial AI writing. Agents give
+- **Research only in the repo.** Others will get access. Ratings, scores, odds, DCW / course / instructor
+  talk and personal planning go to chat or project memory, never into a repo file, commit or PR (workflow/WORKFLOW.md).
+- **Report and slide prose is Fahan's own writing.** Agents give
   numbers, tables, figures, checks and outlines; they never draft report or slide prose for submission.
-- **Honest and plain.** Fahan wants plain language, short answers, honest ratings, no overselling. Never invent a
+- **Honest and plain.** Fahan wants plain language, short answers, honest verdicts, no overselling. Never invent a
   number, citation or result; a citation needs a link that was opened.
 - **One story.** No side paths that do not serve the paper's story (Fahan's standing rule).
 - Compute is free Kaggle (T4 x2, ~30 h/week). Fahan runs notebooks; Claude builds and analyses. Notebook < 1 MB.

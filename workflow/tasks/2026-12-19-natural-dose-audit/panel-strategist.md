@@ -19,7 +19,7 @@ caught/fixed card, MedCalc beyond the side probe, and an applied-misuse detector
 (b) Faults show only as applied misuse (bare quiz right, wrong unit factor in word problems): this is a finding in its
   own right, "it can recite the fact but misuses it". But REVERT's audit today checks only the bare quiz, so it would
   catch nothing. Report it honestly as a gap the tool has. Do NOT build a new misuse detector before 28 Dec; that is
-  new method work. Keep it as future work and an ICML item.
+  new method work. Keep it as future work and a paper item.
 (c) Too few faults: still reportable, as a short negative result together with run 19: "a 1.7B model knows these unit
   facts in both modes; its dose errors are arithmetic, not unit facts, so a unit audit finds nothing to fix here." That
   is honest, and it scopes where REVERT applies. It is not the headline. Stop the run and do not hunt for more facts
