@@ -1,0 +1,4 @@
+Run 20c (the one follow-up after run 20b's REPAIR FAILS) freeze, 2026-12-20 (UTC), after run 20b's result and before any run-21c or run-20c data.
+frozen files' hash (run20c.freeze_hash over sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, analysis_x20b.py, run20c.py, analysis_x20c.py): 042f1092e135f42a9a3ef9692fec782d71ec82feec50f872c7723ce74220f23c
+The first eight are byte copies of run 20b's corrected frozen files (20b hash ebb7393c...). Gate: run 21c's KEY pooled F >= 0.60 (run20c.gate).
+The notebook (run20c_runner.ipynb) stops unless its files give this hash. Nothing listed changes after Fahan starts the Kaggle run; a crash fix needs a dated FREEZE_correction_*.txt and a DESIGN20c note; post hoc reads go in offline_*.txt.
