@@ -1,0 +1,12 @@
+POST HOC REPORT, 2026-12-21 (no pre-registered verdict changes). Two things run 20d's report does not show.
+Source: run20d_results.zip, own scorer; scripts in ../docs/audit_2026-12-21/checks/ (setup.sh, then sup_recheck_20d_22_22b.py and t2_facts.py).
+
+1. Bare fact questions (the read was pre-registered in DESIGN20d_main.md and never reported). Fast mode, 6 fresh facts, 18 questions, 3 seeds for trained arms:
+   untouched 1/18 | placebo 0/54 | REVERT 22/54 | script labels 26/54
+   Betamethasone: REVERT 88% right on dose questions, 0/9 on the bare fact. So the repair is on dose questions and only partly on the fact itself.
+
+2. Intervals when the facts are resampled too (the filed ones resample questions and seeds only, and all seeds share one label set):
+   REVERT % right          65.9, facts only [48, 84]
+   REVERT - script labels -12.5, facts only [-22.8, -2.3]; facts, seeds and questions [-24.7, +0.5]
+   REVERT - placebo        facts, seeds and questions [+47, +84]
+   Five of the six facts are one drug family, so these are wide on purpose and still do not cover new kinds of facts.

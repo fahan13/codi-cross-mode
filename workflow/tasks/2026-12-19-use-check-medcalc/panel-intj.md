@@ -8,7 +8,7 @@ numeric answer. So the MedCalc screen is not a side comparison. It is the live t
 replace the planted "recites right, misuses" model.
 
 ## Plan (in order)
-1. **Before 28 Dec, 0 GPU-h.** Put R1 in the report as a known limit, with the offline calibrated use-check numbers marked
+1. **Now, 0 GPU-h.** Put R1 in the report as a known limit, with the offline calibrated use-check numbers marked
    post hoc. Create `cross_mode_idea/practicality/` (R3) with notes only: the uses, the dose-sheet pack design and the
    list of things we must not claim. Drop the Thought Crime "13%" pitch until we run it. A number we have not produced
    is a liability.

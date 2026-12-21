@@ -26,15 +26,8 @@ Do not add the wrong-spec arm to the frozen design; it goes in week 2 as a separ
 
 ## 3. Week plan (~30 Kaggle GPU-h/week)
 
-| Week | Dates | GPU | Work |
-|---|---|---|---|
-| W0 | Dec 17-20 | ~11-12 | Decision 0. Launch run 18, session 1. Meanwhile (no GPU) fix the text items below. |
-| W1 | Dec 21-27 | ~11-12 | Run 18 session 2. Analysis + recheck from raw files. Verdict filed by Dec 27. |
-| W2 | Dec 28-Jan 3 | ~6-8 | **Secondary batch R18s**, pre-registered before launch, on run 18's saved planted models: (1) spec-in-prompt baseline, fast mode, no retraining (~1 h, MUST: first reviewer question); (2) wrong-spec arm on model B, 1 seed (~2 h; the only test that the spec causes the repair); (3) tool on a clean model (~1.5 h; price of a false alarm); (4) thinking vs fast tokens/latency + accuracy on probes (~0.5 h, may come from saved traces); (5) decoy/undrawn-fact read-out from saved states (~1 h). |
-| W3 | Jan 4-10 | 0-22 | Branch by outcome (sec 4). Figures 1-2, Tables 1-2 drafted. |
-| W4 | Jan 11-17 | 0 | **Number freeze Jan 17.** Full draft. No new runs after this date except reruns of a crashed job. |
-| W5 | Jan 18-24 | 0 | Council review of the draft (Skeptic + Prover lenses). Public anonymous repo: revert.py, spec_official18.json, candidates18.json, FREEZE.txt + beacon value, per-question results, recheck scripts. |
-| W6 | Jan 25-31 | 0 | Final pass, submit Jan 30 (one day buffer before 1 Feb AoE). |
+(Week-by-week dates cut 2026-12-21, research-only rule.)
+- **Secondary batch R18s**, pre-registered before launch, on run 18's saved planted models: (1) spec-in-prompt baseline, fast mode, no retraining (~1 h, MUST: first reviewer question); (2) wrong-spec arm on model B, 1 seed (~2 h; the only test that the spec causes the repair); (3) tool on a clean model (~1.5 h; price of a false alarm); (4) thinking vs fast tokens/latency + accuracy on probes (~0.5 h, may come from saved traces); (5) decoy/undrawn-fact read-out from saved states (~1 h).
 
 ## 4. Decision points on run 18
 
@@ -42,14 +35,14 @@ Do not add the wrong-spec arm to the frozen design; it goes in week 2 as a separ
 |---|---|---|---|
 | **A. PASS, natural F >= 0.5** | Tool generalises to randomly drawn facts | No new runs. Spend W3 writing. Optional: nothing. Second model family comes later. | Headline = blind test |
 | **B. PASS, natural not assessable / templated only** | Generalises on templates | Same as A; state plainly natural probes did not exist or did not plant | Headline = blind test, narrowed |
-| **C. FAIL or NOT TESTABLE because a fact did not plant** | Test validity failed, not the tool | Only if decided by Jan 3: **G3b**, new beacon draw, tool byte-identical, testability rule from Decision 0, ~22 GPU-h in W3 (two sessions, Jan 4-10). Report run 18 as-is beside it. If not decided by Jan 3: go to D's framing. | Blind test + honest first-draw failure |
+| **C. FAIL or NOT TESTABLE because a fact did not plant** | Test validity failed, not the tool | **G3b**, new beacon draw, tool byte-identical, testability rule from Decision 0, ~22 GPU-h in W3 (two sessions). Report run 18 as-is beside it. Otherwise go to D's framing. | Blind test + honest first-draw failure |
 | **D. FAIL, facts planted, repair F < 0.7 on >= 2 facts** | Tool does not generalise | No recipe changes (would be post hoc). One diagnostic only (~2 h): does the post-step-1 thinking mode *use* the drawn facts on word problems (the step-1 check data already partly answers this)? | Re-spine around the law: "self-repair needs a channel that uses the fact; here is a blind test where it did not". Consider the 5-page WIP workshop as well. |
 
 Any change to frozen files after the draw: forbidden in every branch.
 
 ## 5. What to cut (no GPU, no pages)
 
-- Second model family (SmolLM3): after 1 Feb. Not for this deadline.
+- Second model family (SmolLM3): later.
 - Linear-probe baseline, retrained judge, natural-fault repair run, security add-on, ROME rerun, more gate hard-case studies beyond what run 18 gives.
 - CODI: one paragraph + appendix (runs 7/8). Runs 1-3, 5, 6, 9, 10, 10b, 11, 13, 14, 15a: ledger appendix only, marked pre-registered vs post hoc.
 
@@ -73,5 +66,4 @@ Any change to frozen files after the draw: forbidden in every branch.
 
 ## Risks I am accepting
 
-- Kaggle accounting: if T4x2 bills double, run 18 alone takes ~22 of 30 h in W0-W1 and G3b (branch C) becomes infeasible before Jan 10. Then C collapses into D's framing. Check the quota meter after session 1.
-- Workshop "Responsible Reasoning in the Wild" is still marked "proposed" (Strategist). Confirm by Jan 10; fallback WIP (5 pages, same deadline).
+- Kaggle accounting: if T4x2 bills double, run 18 alone takes ~22 of 30 h in W0-W1 and G3b (branch C) becomes infeasible. Then C collapses into D's framing. Check the quota meter after session 1.

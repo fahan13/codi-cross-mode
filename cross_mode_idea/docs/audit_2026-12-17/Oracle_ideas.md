@@ -8,7 +8,7 @@ Where a "think/no-think toggle" is claimed for a model below, the repo's existen
 toggle itself comes from my knowledge of the model cards, not from reading the card today: re-read each chat template before building.
 
 Scope: this is about the IDEA, not bugs.
-Budget assumption: run 18 eats ~21.5 GPU-h this week. Between Dec 21 and Feb 1 there are ~6 Kaggle weeks (~180 GPU-h nominal,
+Budget assumption: run 18 eats ~21.5 GPU-h this week. After that there are ~6 Kaggle weeks (~180 GPU-h nominal,
 I plan with ~100 realistic, given 12 h sessions, OOM re-runs and Fahan's time). Paper writing needs the last ~10 days.
 
 ---
@@ -157,7 +157,7 @@ Ranked by value/cost; each is ~8-12 GPU-h with the existing plant/repair code:
 
 ## 3. Top 10 ranked (value per GPU-hour, given run 18 outcome is unknown)
 
-| Rank | Idea | GPU-h | Risk | Before Feb 1? |
+| Rank | Idea | GPU-h | Risk | First? |
 |---|---|---|---|---|
 | 1 | I1 inference baselines (spec-in-prompt/RAG, self-consistency, route-to-thinking) | 3-4 | low | **MUST** |
 | 2 | F1/F2 framing: decorrelated teacher grown from a spec; slow mode as the entry point for corrections | 0 | low | **MUST** |
@@ -167,11 +167,11 @@ Ranked by value/cost; each is ~8-12 GPU-h with the existing plant/repair code:
 | 6 | I9 neighbour / over-correction probe | <1 | low | yes (cheap) |
 | 7 | I7 baseline table + MEMIT | 0-3 | low | table yes; MEMIT optional |
 | 8 | I10 cost-latency-quality table | ~0 | low | yes (merge with I1) |
-| 9 | I5 natural "think-right fast-wrong" repair (= think-to-fast distillation baseline) | 4-8 | high | after Feb 1 (TMLR) |
-| 10 | I6a procedural rule faults (then I6c triggered, I6d dosing framing) | 8-12 each | medium | after Feb 1 |
+| 9 | I5 natural "think-right fast-wrong" repair (= think-to-fast distillation baseline) | 4-8 | high | later |
+| 10 | I6a procedural rule faults (then I6c triggered, I6d dosing framing) | 8-12 each | medium | later |
 | (11) | I8 leak-vs-scale curve | 5-7 | low-med | after, unless shared with I2 |
 
-### The 3 must-dos before the 1 Feb 2027 deadline
+### The 3 must-dos first
 1. **I1 inference baselines** (~4 GPU-h). Without the spec-in-prompt row the paper gets the "why not just paste the table?"
    rejection. Run it on the run 18 adapters right after run 18 returns.
 2. **F1 framing rewrite** (0 GPU-h). Recast the contribution around 2611.06965: a hybrid model can grow its own decorrelated

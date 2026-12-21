@@ -1,7 +1,7 @@
 # Explainer examples: what REVERT does, shown on real questions
 
 Last updated: 2026-12-21. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
-who does not know it (TA, professor). Material for Fahan's report and talk: exact questions, real model outputs and
+who does not know it. Material for Fahan's report and talk: exact questions, real model outputs and
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
 Rules for this file: only numbers that are in a filed report or recheck; say which example was picked by hand; keep
@@ -83,7 +83,7 @@ answer dose questions such as "total daily MME of this regimen", because it is q
 - How it is done today: (a) experts label training answers (slow, costly), or (b) a script computes labels from the
   sheet, which only works for wordings it was written for (Example 1: 0.34 on new formats).
 - What REVERT does: the model's own written mode reads the sheet and works the answer out; those answers become the fast
-  mode's training labels. No expert labels.
+  mode's training labels. No human-labelled answers; an expert-made sheet is needed.
 - Real numbers: the written mode's labels were 92% right on run 20b's dose questions (run 20d pilot, 202/220).
 - Training length matters: a fast mode trained on perfect (script) labels got 41% right at 150 steps and 89% at 2400
   steps (run 20d pilot, report_x20dp.txt); runs 20b/20c trained 150 steps and failed.
@@ -92,22 +92,22 @@ answer dose questions such as "total daily MME of this regimen", because it is q
 **Honest limits**
 - Facts come from a fixed sheet we give it; this checks and fixes "look-up and arithmetic" faults, not medical judgment.
 - One model (Qwen3-1.7B); templated questions; no safety claim.
-- The repair on the fresh 20d facts is still running (add here when filed).
+- Repair on fresh facts: Example 5.
 
 ---
 
-## Example 3: the same answer, at what cost? (run 20d screen timing; run 22b will measure every arm)
+## Example 3: the same answer, at what cost? (run 22b timing)
 
-**The question a TA may ask:** "If the thinking mode with the sheet gets it right, why not just use that?"
+**A likely question:** "If the thinking mode with the sheet gets it right, why not just use that?"
 
-**What we measured so far** (run 20d screen on Kaggle T4 x2, Kaggle log of attempt 1, lines 45 and 47):
-the same 138 questions took the fast mode 0.2 min and the thinking mode 12.6 min, about 60x longer.
+**What we measured** (run 22b, 96 notes, every arm at one batch size; report_x22b.txt): thinking + sheet 8.3 seconds per answer,
+REVERT 0.07, so 119x longer.
 
 **What REVERT does with that:** it pays the slow thinking cost once, while making labels (about 31 min per seed in
 run 22 v2), and then every answer is a fast-mode answer (training took about 7 min per seed, also paid once).
 
 **Honest limits**
-- The 60x figure mixes batch sizes and budgets; run 22b times every arm at one batch size on the same questions.
+- Thinking was capped at 1,024 tokens and 43 of 96 answers did not finish, so its accuracy and its time could both go up.
 - REVERT's fast answers are still less accurate than its teacher (run 22: teacher labels ~99% right on A/Q/W; REVERT 0.57
   on the new formats).
 
@@ -115,7 +115,7 @@ run 22 v2), and then every answer is a fast-mode answer (training took about 7 m
 
 ## Example 4: notes no method ever saw, and the cost of each answer (run 22b)
 
-**The question a TA may ask:** "Your formats are your own templates. What about a real-looking note, and why not just put
+**A likely question:** "Your formats are your own templates. What about a real-looking note, and why not just put
 the sheet in the prompt?"
 
 **One held-out note** (hand-picked: one of only 2 of 96 notes where REVERT and thinking + sheet are right and both fast +
@@ -169,7 +169,8 @@ answer on a T4; report_x22b.txt, rechecked from raw rows):
 
 The untouched model's fast mode was screened on 11 fresh facts (run 20's frozen rule, inside the notebook). 6 came out
 fast-faulty: 5 steroid conversions (prednisone-equivalent doses) and one lab unit (cortisol mcg/dL to nmol/L). All settings
-(2400-step training scaled to the pool, labels from the thinking mode reading the sheet) were fixed on other facts first.
+(2400-step training scaled to the pool, labels from the thinking mode reading the sheet) were fixed on other facts first. This was the third attempt: runs 20b and 20c failed their pre-registered bars (150 steps, too few), and
+a written "no 20d" rule was reversed.
 
 One exact eval question, **picked by hand** (items20d.json, id E2040_18_0_007; raw rows in results/*.json):
 "A man takes 160 mg of oral hydrocortisone per day. What is the equivalent daily dose of oral prednisone, in mg?"
@@ -194,12 +195,14 @@ rows in recheck_main_from_raw_files.txt):
 | **REVERT** | **65.9** |
 | script labels from the sheet | 78.4 |
 
-Pre-registered verdict: **REPAIR WORKS** (F 0.92: the known fault is mostly gone; at least 0.70 on every fresh fact; GSM8K not
-hurt). Gone does not mean right: REVERT's answers are 65.9% right, 6.6% the known fault, 27.5% wrong in another way. REVERT - placebo +65.8 points (CI +61.9 to +69.9).
+Pre-registered verdict: **REPAIR WORKS** (F 0.92: the known fault is mostly gone; at least 0.70 on every fresh fact; no drop on
+GSM8K, though at 3.8% that test has little room to show one). Gone does not mean right: REVERT's answers are 65.9% right, 6.6% the known fault, 27.5% wrong in another way (script labels: 21.0%). REVERT - placebo +65.8 points (CI +61.9 to +69.9).
 
 **Honest limits**
 - The sheet-in-the-prompt row is not a fair reading of that method (cut-off answers count as wrong; run20d/offline_sheet_prompt_cut.txt).
   The verdict does not use it.
+- Asked for the bare fact instead of a dose, REVERT is right 22 of 54 times (script 26, placebo 0; run20d/offline_bare_and_fact_spread20d.txt).
+- Five of the six facts are steroid conversions. Counting the choice of facts as uncertain too, the 65.9% has an interval of 48% to 84%.
 - Cortisol: the known fault is gone (F 1.00) but only 27% of answers are right; script labels also reach only 27%
   (run20d/offline_right_share20d.txt).
 - On these templated questions, labels from a script written for the sheet are still better (REVERT - script -12.5 points,

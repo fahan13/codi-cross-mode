@@ -1,19 +1,26 @@
-# CODI cross-mode: checking and fixing a hidden reasoning mode through the written one
+# CODI cross-mode / REVERT: when can a model's thinking mode repair its fast mode?
 
-ATML course project (Fall 2026), aiming at a paper. CODI-style models can solve a problem in a **written mode**
-(visible working) or a **hidden mode** (latent thoughts), with shared weights. A fault planted in the hidden mode
-shows up in the written working, where a calculator can catch it, and the written working can produce labels to
-repair the hidden mode without an answer key.
+ATML course project (Fall 2026), aiming at a paper. Some models can answer in two ways with the same weights: a **thinking mode** (visible working) and a
+**fast mode** (a direct answer, or hidden thoughts in CODI models). The fast mode gets some facts wrong and nobody can see why.
 
-**Start here:** [`cross_mode_idea/CLAUDE_HANDOVER.md`](cross_mode_idea/CLAUDE_HANDOVER.md) (current state, results
-table, what is pending, lessons). Full numbers: `cross_mode_idea/record/00_project_record.pdf`.
+**REVERT** (Repair Errors Via Explicit Reasoning Traces), as it stands after run 20d:
+1. quiz the fast mode with questions built from an expert fact sheet and list the facts it fails;
+2. let the same model, thinking with that sheet in its prompt, answer new questions on those facts;
+3. retrain the fast mode on those answers.
+
+Main result so far (run 20d, Qwen3-1.7B, 6 fresh dose and lab facts): fast answers go from 0% to 65.9% right, against 0.1% for a placebo and 78.4% for labels
+from a script. It is one small model, and a fair test against pasting the sheet into the prompt is still open (run 24). Runs 1-19 developed the idea on
+faults we planted, with a checker that filtered the labels; the current version no longer uses that checker.
+
+**Start here:** [`cross_mode_idea/docs/revert_definition.md`](cross_mode_idea/docs/revert_definition.md) (definition, results with limits), then
+[`cross_mode_idea/CLAUDE.md`](cross_mode_idea/CLAUDE.md) (one line per run). Numbers: `cross_mode_idea/record/00_project_record.pdf` and each run's `report_*.txt`.
 
 ## Layout
 
 - `cross_mode_idea/runN/`: one folder per run (design file, runner notebook, results zip, report, recheck,
   `offline_*.txt` analyses, `source/` code).
 - `cross_mode_idea/record/`: project record and per-run PDFs; sources and builder in `record/build/`.
-- `cross_mode_idea/docs/`: surveys and notes between runs (e.g. `checker_survey_2026-12.md`, checkers for wrong-fact faults).
+- `cross_mode_idea/docs/`: definition, audits, roadmap, paper list and notes between runs; `archive/` = old state files.
 - `cross_mode_idea/proposal/`, `reports/`, `check_v0/`: proposals, earlier reports, first check prototype.
 
 The single-zip bundle (`CODI_cross_mode_bundle.zip`) is not committed; rebuild it with

@@ -17,4 +17,4 @@ xmode2_runner_later_edit_not_run.ipynb (a later edit never run; xmode2_runner.ip
 - `xmode2_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

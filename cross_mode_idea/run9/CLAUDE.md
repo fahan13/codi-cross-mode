@@ -1,6 +1,6 @@
 # cross_mode_idea/run9
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
@@ -18,4 +18,4 @@ Done. No effect vs placebo; side result: lr 2e-5 removes the cost of retraining.
 - `xmode9_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

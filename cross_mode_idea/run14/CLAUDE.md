@@ -1,6 +1,6 @@
 # cross_mode_idea/run14
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
@@ -21,4 +21,4 @@ Done (42/42). RULE NOT SUPPORTED (F 0.80 vs 0.78); the tool as is on B DOES NOT 
 - `xmode14_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

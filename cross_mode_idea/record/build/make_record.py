@@ -1,5 +1,6 @@
 # make_record.py — build the project record PDFs and (optionally) the single bundle zip.
 #   python make_record.py            -> record/00_project_record.pdf, record/runN_design_and_report.pdf, record/analyses_between_runs.pdf, record/prior_work_review.pdf
+#   python make_record.py --only=20,20b -> the record and prior-work PDFs plus only these per-run PDFs
 #   python make_record.py --zip      -> also ATML_project/CODI_cross_mode_bundle.zip (PDFs + every run's results zip, design and notebook)
 # Needs: pip install weasyprint markdown
 import os, sys, glob, html, zipfile, datetime
@@ -123,20 +124,40 @@ RUNS = {
              extra=["offline_posthoc_planting_and_repair.txt", "offline_step1_check_on_run17.txt"]),
     19: dict(title="Run 19 (G3b): the blind test, re-run (Qwen3-1.7B)", when="2026-12-18/19, Qwen3-1.7B, seeds 93-95, beacon draw 2026-12-18T03:00Z, 22 of 22 jobs", design="DESIGN19.md", zip="xmode19_results.zip", report="report_x19.txt",
              extra=["recheck_from_raw_files.txt"]),
+    20: dict(title="Run 20: which facts does the untouched fast mode get wrong? (Qwen3-1.7B)", when="2026-12-19/20, natural dose and lab-unit facts, no training", design="DESIGN20.md", zip="screen20_results.zip", report="report_x20.txt",
+             extra=["recheck_from_raw_files.txt"]),
+    "20b": dict(title="Run 20b: REVERT on natural faults, first attempt (Qwen3-1.7B)", when="2026-12-20, seeds 201-203; REPAIR FAILS", design="DESIGN20b.md", zip="run20b_results.zip", report="report_x20b.txt",
+             extra=["recheck_from_raw_files.txt", "offline_right_share20b.txt"]),
+    "20c": dict(title="Run 20c: the follow-up with two fixes (Qwen3-1.7B)", when="2026-12-20, seeds 204-206; REPAIR FAILS", design="DESIGN20c.md", zip="run20c_results.zip", report="report_x20c.txt",
+             extra=["recheck_from_raw_files.txt", "offline_right_share20c.txt", "offline_fixA_backfired.txt"]),
+    "20d": dict(title="Run 20d: sheet-reading labels and longer training, verdict on fresh facts (Qwen3-1.7B)", when="2026-12-21, seeds 211-213; REPAIR WORKS on 6 fresh facts; the pilot's design is run20d/DESIGN20d.md", design="DESIGN20d_main.md", zip="run20d_results.zip", report="report_x20d.txt",
+             extra=["report_x20dp.txt", "report_screen20d.txt", "recheck_main_from_raw_files.txt", "offline_right_share20d.txt", "offline_sheet_prompt_cut.txt", "offline_bare_and_fact_spread20d.txt"]),
+    "21a": dict(title="Run 21a: finding the faults from the thinking traces alone", when="2026-12-20, reads run 20b's saved traces, no GPU; WRITTEN-MODE AUDIT WEAK", design="DESIGN21a.md", zip=None, report="report_x21a.txt",
+             extra=["offline_21a_truth_definition.txt"]),
+    # run 21c has no PDF: its frozen design holds course talk (repo rule); design and report are in run21c/
+    22: dict(title="Run 22 (v2): four question formats (Qwen3-1.7B)", when="2026-12-21, seeds 201-203; the first design is run22/DESIGN22.md", design="DESIGN22_v2.md", zip="run22v2_results.zip", report="report_x22.txt",
+             extra=["recheck_from_raw_files_v2.txt", "offline_gold_in_training22.txt"]),
+    "22b": dict(title="Run 22b: missing baselines and 96 free-written notes, timed (Qwen3-1.7B)", when="2026-12-21, seeds 201-203", design="DESIGN22b.md", zip="run22b_results.zip", report="report_x22b.txt",
+             extra=["recheck_from_raw_files.txt"]),
 }
 
 
 def run_pdf(n):
     r = RUNS[n]; d = os.path.join(ROOT, f"run{n}")
-    zp = os.path.join(d, r["zip"]); dp = os.path.join(d, r["design"])
+    zp = os.path.join(d, r["zip"]) if r["zip"] else ""; dp = os.path.join(d, r["design"])
     if not os.path.exists(dp):
         return None
     have = os.path.exists(zp)
+    if not r["zip"]:   # an analysis run without its own results zip: the report file is in the run folder
+        rep_only = read(os.path.join(d, r["report"]))
     body = [f"<h1>{html.escape(r['title'])}</h1><p class='sub'>{html.escape(r['when'])} &nbsp;|&nbsp; design and full report, word for word &nbsp;|&nbsp; built {TODAY}</p>",
             "<div class='box'>This file holds the two source documents of the run: the design that was fixed before the run, and the report its analysis script printed. "
             "The explanation of what the numbers mean is in <b>00_project_record.pdf</b>. Every per-problem answer is in the results zip next to this file."
-            + ("" if have else " <b>This run has not been run yet: only the design is here.</b>") + "</div>",
+            + ("" if have or not r["zip"] else " <b>This run has not been run yet: only the design is here.</b>") + "</div>",
             "<h2>Design (fixed before the run)</h2>", markdown.markdown(read(dp), extensions=["tables", "fenced_code"])]
+    if not r["zip"]:
+        body.append(verbatim(f"Full report ({r['report']})", rep_only))
+        body += [verbatim(f"Offline analysis ({e})", read(os.path.join(d, e))) for e in r.get("extra", [])]
     if have:
         rep = zip_text(zp, r["report"])
         with zipfile.ZipFile(zp) as z:
@@ -161,8 +182,9 @@ def main():
     made = []
     out = os.path.join(REC, "00_project_record.pdf")
     pdf(read(os.path.join(HERE, "project_record.html")).replace("{{CHART}}", chart()), out, "CODI cross-mode study: project record"); made.append(out)
+    only = [a[7:].split(",") for a in sys.argv if a.startswith("--only=")]   # e.g. --only=20,20b : rebuild just these per-run PDFs
     for n in RUNS:
-        p = run_pdf(n)
+        p = os.path.join(REC, f"run{n}_design_and_report.pdf") if only and str(n) not in only[0] else run_pdf(n)
         if p: made.append(p)
     body = ["<h1>Analyses between runs</h1><p class='sub'>Computed offline from saved per-problem files; no new model runs &nbsp;|&nbsp; built " + TODAY + "</p>",
             "<div class='box'>Word-for-word outputs of the analyses that shaped the later runs. They are explained in sections 6 and 9 of <b>00_project_record.pdf</b>.</div>"]

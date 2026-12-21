@@ -1,12 +1,13 @@
 # cross_mode_idea/record
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 
 ## Purpose
 Project record (all numbers) and per-run PDFs, built from build/.
 
 ## Status
-00_project_record.pdf is the full record (sections up to run 19, rebuilt 2026-12-19); rebuild with build/make_record.py.
+00_project_record.pdf is the full record (runs 1-22b, rebuilt 2026-12-21 with the audit's corrections); rebuild with build/make_record.py.
+Run 21c has no PDF; see run21c/ itself.
 
 ## Files
 - `build/`: sources and builder for this folder's documents
@@ -26,6 +27,13 @@ Project record (all numbers) and per-run PDFs, built from build/.
 - `run17_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run18_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run19_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run20_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run20b_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run20c_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run20d_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run21a_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run22_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
+- `run22b_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run1_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run2_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py
 - `run3_design_and_report.pdf`: per-run PDF (design + report), built by build/make_record.py

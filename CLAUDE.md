@@ -3,19 +3,24 @@
 Last updated: 2026-12-21
 
 ## Purpose
-ATML course project (Fall 2026), aimed at a paper: check and repair a model's hidden
-reasoning mode through its written mode (method REVERT). This file is loaded first in every session: it says how to
-find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
+ATML course project (Fall 2026), aimed at a paper: when can a model's thinking mode repair its fast (no-thinking) mode? Method: REVERT. Its one
+definition, results with limits and do-not-claim list: cross_mode_idea/docs/revert_definition.md. This file is loaded first in every
+session: it says how to find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-20c, 21a and 21c done (21b not run, gate; its files removed 2026-12-21, in git history); 20d pilot done (CEILING GO, 2400 steps, tutor labels); 20d main done (REPAIR WORKS on 6 fresh facts); 22 v2 done (REVERT REACHES FORMATS THE SCRIPT CANNOT); 22b done (held-out notes: REVERT BEATS FAST + SHEET; vs placebo UNCLEAR; thinking + sheet better but 119x slower); 23 v2 (REVERT trained on ~1,600 teacher-labelled notes, fresh confirm set; re-frozen before data) and 24 (fair sheet-in-prompt reads, no training) frozen, waiting for Kaggle: 24 first. Run index and verdicts: cross_mode_idea/CLAUDE.md.
+- Planted faults (runs 1-19): repaired when the fault is only in the fast mode, or when a written spec is given; blind test PASS (19, templated questions).
+- Natural dose faults: 20b and 20c REPAIR FAILS (too few training steps); 20d REPAIR WORKS on 6 fresh facts, 0% to 65.9% right (script labels 78.4%).
+- 22 v2: REACHES FORMATS THE SCRIPT CANNOT (a parser per format is better). 22b, free-written notes: 19% right, vs placebo UNCLEAR; its "beats fast + sheet"
+  holds only under a 16-token cap that cut 45 of 96 of that baseline's answers.
+- Waiting for Kaggle: 24 (fair sheet-in-prompt reads, no training; first), then 23 v2 (training on ~1,600 teacher-labelled notes).
+- Full audit 2026-12-21: recipe frozen, claims open until 24 is back (cross_mode_idea/docs/audit_2026-12-21/). Next steps: docs/roadmap_after_course.md there.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)
 1. Read this file, then the CLAUDE.md of the folder you will work in. Each folder has one; they are short on purpose.
 2. Open big files only when the folder CLAUDE.md says you need them. Never read a whole notebook (.ipynb, 100-400 KB) or
    results zip: build notebooks from `source/build_nb*.py`, read results through the run's report / recheck files.
-3. `cross_mode_idea/CLAUDE_HANDOVER.md` is long-form history (80 KB): grep it for a run or topic, do not read it whole.
+3. `cross_mode_idea/docs/archive/` is old history (the former 80 KB handover): grep it for a run or topic; never take the current state from it.
 4. Project memory (claude.ai) holds decisions and preferences; the repo holds everything else.
 
 ## How work is done: the workflow

@@ -2,15 +2,15 @@
 
 Source read: brief.md, practicality/why_needed_numbers.md. No notebooks or zips.
 
-## 1. Smallest version by ~22 Dec, and what waits
+## 1. Smallest version first, and what waits
 The MVP is the screen alone: untouched Qwen3-1.7B, think and fast modes, on one frozen sheet and one frozen bank.
 - Sheet: about 12-15 facts that run 19 has NOT already shown the model knows (see 4).
 - Bank: per fact, a bare quiz in 3 phrasings plus about 10 templated applied items. Gold comes from the sheet. One seed.
 - Output: one table, one row per fact: bare right/wrong per mode; applied correct / unit-signature / other-error per mode.
 - Before Kaggle: the templates need a decimal-safe gold and parser (factors like 18, 88.4, 2.2, 1.5). This is the one
   real build cost; the brief already lists it. Test it locally.
-For the report on 28 Dec: the screen table plus at most ONE small REVERT demo (one seed, tool vs placebo) if outcome (a)
-holds by 23 Dec. Wait until after 28 Dec: 3 seeds, the spec-in-prompt arm, the clean-fact no-damage arm, the full
+First: the screen table plus at most ONE small REVERT demo (one seed, tool vs placebo) if outcome (a)
+holds. Later: 3 seeds, the spec-in-prompt arm, the clean-fact no-damage arm, the full
 caught/fixed card, MedCalc beyond the side probe, and an applied-misuse detector in REVERT.
 
 ## 2. What each outcome means for the story
@@ -18,7 +18,7 @@ caught/fixed card, MedCalc beyond the side probe, and an applied-misuse detector
   then repaired." Fast-only faults use the self-repair route; faults in both modes use the spec route. Go.
 (b) Faults show only as applied misuse (bare quiz right, wrong unit factor in word problems): this is a finding in its
   own right, "it can recite the fact but misuses it". But REVERT's audit today checks only the bare quiz, so it would
-  catch nothing. Report it honestly as a gap the tool has. Do NOT build a new misuse detector before 28 Dec; that is
+  catch nothing. Report it honestly as a gap the tool has. Do NOT build a new misuse detector now; that is
   new method work. Keep it as future work and a paper item.
 (c) Too few faults: still reportable, as a short negative result together with run 19: "a 1.7B model knows these unit
   facts in both modes; its dose errors are arithmetic, not unit facts, so a unit audit finds nothing to fix here." That

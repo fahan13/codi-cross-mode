@@ -1,5 +1,7 @@
 # G3 blind test: council decision (2026-12-17)
 
+> **Finished plan, kept as history (2026-12-21).** Current plan: roadmap_after_course.md.
+
 Council: Skeptic, Scout, Strategist, Alchemist, on brief /tmp/council/brief_g3.md (copied below in short form). Fahan's open question: draw the faults from an official sheet and use that sheet, frozen, as the domain spec.
 
 ## Decisions (majority view; disagreements noted)

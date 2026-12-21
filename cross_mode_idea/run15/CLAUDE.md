@@ -1,13 +1,13 @@
 # cross_mode_idea/run15
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 13-15. 15a: repair a both-mode fact from the domain spec (spec-prompted labels SP, bare-fact examples FS, placebo). 15b: ROME weight edit.
 
 ## Status
-Done. 15a H1 REPAIRS (by-60 share 0.93); H2 dozen UNCLEAR; FS fixes the thinking mode (post hoc). 15b EDIT TAKES BUT STAYS LOCAL (recites dozen=12, word problems unchanged).
+Done. 15a H1 REPAIRS (by-60 share 0.93); H2 dozen UNCLEAR; FS fixes the thinking mode (post hoc). SPF lost 26.7 points in thinking mode on normal questions: "no damage" is fast mode only. 15b EDIT TAKES BUT STAYS LOCAL (recites dozen=12, word problems unchanged).
 
 ## Files
 - `source/`: code of this run (engine, analysis, notebook builder, local tests); see source/CLAUDE.md
@@ -31,4 +31,4 @@ Done. 15a H1 REPAIRS (by-60 share 0.93); H2 dozen UNCLEAR; FS fixes the thinking
 - `xmode15b_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

@@ -1,6 +1,7 @@
 # cross_mode_idea/run20d
 
 Last updated: 2026-12-21
+Protect: read-only
 
 ## Purpose
 One more, fairly tested attempt to make REVERT repair the natural dose faults (Fahan asked 2026-12-20 to keep trying until
@@ -25,7 +26,10 @@ labels 78.4 (REVERT - script -12.5 [-18.0, -7.3]; REVERT - placebo +65.8 [+61.9,
 LIMIT (post hoc, offline_sheet_prompt_cut.txt): 307 of the 360 sheet-in-prompt answers were cut at 16 tokens before a number, so 1.9 is
 not a fair reading of that baseline. The verdict does not use it.
 LIMIT (post hoc, offline_right_share20d.txt): F ignores wrong answers that are on no confusion value. Fresh facts: 65.9% right, 6.6%
-known fault, 27.5% other wrong; cortisol F 1.00 but 27% right; dev tramadol F 0.76 but 9% right (6/59 teacher labels right).
+known fault, 27.5% other wrong (script labels 21.0% other wrong); cortisol F 1.00 but 27% right; dev tramadol F 0.76 but 9% right (6/59 teacher labels right).
+LIMIT (post hoc, offline_bare_and_fact_spread20d.txt): bare fact questions REVERT 22/54, script 26/54, placebo 0/54; with facts resampled
+REVERT is 65.9 [48, 84]. All seeds share one label set. Settings were picked with right answers on the dev facts, none for the fresh labels.
+GSM8K is 3.8% untouched, so "not down" shows little; thinking mode was not read after the repair. A written "no 20d" rule (20c) was reversed.
 
 ## Files
 - `DESIGN20d.md`: pre-registered design: why, offline findings, prior work, pilot rules (section P), fixed parts of the main run (section M)
@@ -37,6 +41,7 @@ known fault, 27.5% other wrong; cortisol F 1.00 but 27% right; dev tramadol F 0.
 - `run20d_pilot_results.zip`, `report_x20dp.txt`, `summary_x20dp.json`: the pilot's Kaggle output and its pre-registered report
 - `report_screen20d_attempt1.txt`: the main run's confirm-screen report (GO, 6 fresh facts), copied from attempt 1's log
 - `run20d_results.zip`, `report_x20d.txt`, `summary_x20d.json`, `head_to_head_20d.png`, `report_screen20d.txt`: the main run's Kaggle output (resume), its pre-registered report, head-to-head chart and confirm-screen report
+- `offline_bare_and_fact_spread20d.txt`: POST HOC: the unreported bare-fact read, and intervals that resample facts
 - `offline_right_share20d.txt`: POST HOC: % right / known fault / other wrong per fact, and the teacher's labels per fact
 - `offline_sheet_prompt_cut.txt`: POST HOC: the sheet-in-prompt answers cut off before a number in runs 20b, 20c, 20d, 22b, and what that limits
 - `recheck_main_from_raw_files.txt`: Claude's recheck of the main run (frozen analysis re-run + own count, source/recheck20d.py)

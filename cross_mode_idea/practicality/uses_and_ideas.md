@@ -7,7 +7,8 @@ tested unless a run is named. Never quote anything below in the report or paper 
 A team builds a domain model (e.g. medical) with a fast hidden/no-think mode for quick answers and a written thinking mode.
 Before deployment they run REVERT: audit packs per domain section, repair what fails, re-check, ship.
 - Audit pack = domain spec (fact table or rule set) + pool of unlabelled domain questions + mechanical checker.
-- Tested so far: ONE pack type (unit / multiplier facts + arithmetic), planted faults, Qwen3-1.7B (runs 17-19).
+- Tested so far: ONE pack type (unit / multiplier facts + arithmetic), planted faults (runs 17-19) and natural dose and lab-unit faults (runs 20-22b), Qwen3-1.7B.
+  Current recipe and limits: docs/revert_definition.md.
 - Which sections fit: docs/audit_tool_scope_2026-12-19.md (units/dose maths fit; lookup tables need a new pack;
   honesty, sycophancy, backdoors, open diagnosis are out of reach for this mechanism).
 
@@ -36,6 +37,6 @@ Applied probes: per spec fact, 3-5 templated word problems, both modes, graded o
 bare OR applied answer is wrong. Offline use-check evidence (post hoc): workflow/tasks/2026-12-19-use-check-medcalc/.
 
 ## 5. Must not claim
-Clinical use or medical safety; "certifies"; speed gains for doctors (no timing measured); dose tables validated; beating
+Clinical use or medical safety; "certifies"; speed gains for doctors (22b timed the model only); dose tables validated; beating
 GPT-4 or any cross-model accuracy comparison; a "0.5% accuracy gain" claim (we have no external accuracy
 baseline yet); honesty or security audits; "not only facts".

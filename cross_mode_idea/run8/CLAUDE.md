@@ -1,6 +1,6 @@
 # cross_mode_idea/run8
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
@@ -19,4 +19,4 @@ Done. A HOLDS IN PART (recall 54%, share 0.56). B: the check sees what confidenc
 - `xmode8_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

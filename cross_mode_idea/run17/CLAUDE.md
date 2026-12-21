@@ -1,10 +1,10 @@
 # cross_mode_idea/run17
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
-Qwen3-1.7B, Dec 16-17. G1: the frozen REVERT tool (source/revert.py + spec_units24.json, one code path) on the 3 known faults with fresh training seeds.
+Qwen3-1.7B, Dec 16-17. G1: the frozen REVERT tool (source/revert.py + spec_units24.json, one code path) on the 3 known faults: same faulty models and questions as before, new repair seeds (not an independent replication).
 
 ## Status
 Done (24/24). G1 PASS (P 0.98, B hour 0.99, B dozen 0.94, F hour 1.00); router 9/9; recovery 0.83-0.91; no damage; F dozen UNCLEAR (s80); keep lr 1e-4.
@@ -21,4 +21,4 @@ Done (24/24). G1 PASS (P 0.98, B hour 0.99, B dozen 0.94, F hour 1.00); router 9
 - `xmode17_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

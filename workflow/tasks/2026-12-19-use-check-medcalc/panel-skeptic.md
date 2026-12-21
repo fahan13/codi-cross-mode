@@ -13,7 +13,7 @@ Sources: draft_recommendations.md, tester-1.md. I did not re-run offline_use_che
 - **No like-for-like comparison exists (Critical).** GPT-4's number is accuracy on 55 calculators with long patient notes. Ours are fault shares on planted unit faults. Any sentence like "beats GPT-4's 51%" is a false comparison and would cost the paper its credibility.
 - **Check the version (High).** v1.2 exists because earlier labels had errors. If GPT-4's 50.9% is on v1.0, it cannot sit next to a v1.2 number. Before the figure is quoted, someone has to open the paper link and note the version (CLAUDE.md citation rule).
 - **Floor-effect risk for the screen (High).** Qwen3-1.7B may score near zero in both modes on long notes. Most errors would then be extraction and reasoning, which a formula or dose spec cannot fix. Before spending 8-12 GPU-h, pre-register a go/no-go rule: think accuracy must be at least X, and the fast-minus-think gap at least Y on dose/unit items. The Dosage category has only 40 items, so expect wide intervals.
-- Not before 28 Dec. It is a separate story line until the screen passes.
+- Not now. It is a separate story line until the screen passes.
 
 ## R3. Practicality folder: KEEP the folder. DROP the pitch line.
 - The folder is fine if it is clearly labelled "ideas, not results". The owner asked for it.

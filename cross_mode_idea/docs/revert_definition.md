@@ -1,0 +1,50 @@
+# What REVERT is now (the one definition)
+
+Last updated: 2026-12-21, on Fahan's yes to the audit of the same day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Facts and claim limits for the write-up, not prose for it.
+
+## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
+**REVERT = Repair Errors Via Explicit Reasoning Traces.** (Until 2026-12-21 the letters stood for "Recognize Errors Via Explicit traces, Repair Them".
+The errors are now found by quizzing the fast mode, not in the traces, so the expansion changed. Filed runs keep the old one.)
+1. **Screen.** Quiz the fast mode with questions built from an expert fact sheet; a rule fixed beforehand lists the facts it fails.
+2. **Label.** The same model, thinking with the sheet in its prompt, answers new questions on those facts. No human labels its answers.
+3. **Repair.** Retrain the fast mode on the question and the final answer only. At use time there is no sheet and no thinking.
+
+Settings from the 20d pilot: 2,400 steps for a pool of 844 questions, scaled with pool size; one greedy label per question; no vote; the checker only flags.
+
+## Older versions (what the earlier runs tested)
+| Version | Runs | Find the fault | Labels | Checker filter |
+|---|---|---|---|---|
+| V1 | 4-9 (CODI) | calculator on the written working | calculator finishes the working | yes |
+| V2 | 10b-14 (Qwen3) | checker on the thinking trace | thinking mode | from run 11 on |
+| V3 | 15a-20c | bare quiz of both modes (applied quiz from run 20) | thinking mode, helped by the spec (from run 16: bare facts fix thinking first) | yes |
+| **V4, current** | 20d, 22 v2, 22b | applied quiz of the fast mode | thinking mode reading the sheet | no, flags only |
+
+Why parts were dropped: unfiltered labels did as well as filtered ones on natural faults (20b: F 0.55 both; pilot: filter +0.038 label precision); fixing thinking first
+made labels worse in 20c; the trace audit was no better than flagging every fact (21a: precision 0.625 vs 0.611).
+
+## The question all runs answer: when can a model's thinking mode repair its fast mode?
+| Case | Outcome | Run |
+|---|---|---|
+| Fault only in the fast mode (planted) | its own filtered thinking labels repair it, F 0.96 | 11 |
+| Fault in both modes (planted) | own labels fail, F 0.03 | 14 |
+| Fault in both modes, plus a written spec | repaired, F 0.93-0.97; blind re-test PASS on templated questions | 15a, 16, 19 |
+| Natural faults, fact missing in both modes, plus a sheet | partly repaired: 0% to 65.9% right | 20d |
+
+Limits: the first three rows filter labels with a checker, the last does not; they are separate run families, not one matched experiment.
+
+## Always say next to the result
+- 20d fresh facts: REVERT 65.9% right, 6.6% known fault, 27.5% other wrong. Script labels 78.4% (21.0% other wrong), placebo 0.1%, untouched 0%. Never F alone.
+- It came after two pre-registered fails (20b, 20c) and a written "no 20d" rule that was reversed on 2026-12-20.
+- Bare fact questions: REVERT 22/54, script 26/54, untouched 1/18, placebo 0/54 (run20d/offline_bare_and_fact_spread20d.txt).
+- Free-written notes (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
+- One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
+- Side effects: no drop seen, but the GSM8K read has almost no room to fall (3.8% untouched), and thinking mode was not read after the 20d repair.
+
+## Do not claim
+- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation (2607.22629, on this model).
+- "Beats the sheet in the prompt": those answers were cut at 16 tokens. Open until run 24 is back.
+- "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
+- "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
+  right answers computed from the sheet.
+- "A checker catches it in the written mode" for runs 20d, 22 or 22b.

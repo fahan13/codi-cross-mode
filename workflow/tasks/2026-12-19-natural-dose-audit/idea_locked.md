@@ -41,7 +41,7 @@ Does the untouched Qwen3-1.7B, in its fast mode, get facts on a frozen official 
 ## Outcomes and what they mean (Strategist)
 - (a) >= 3 fast-faulty facts -> full run (tool / placebo / spec-in-prompt / clean-fact, 3 seeds; one-seed demo before
   28 Dec only if the screen is back by ~22-23 Dec).
-- (b) only applied misuse -> report "recites but misuses"; Fahan decides on the applied-probe audit (after the course).
+- (b) only applied misuse -> report "recites but misuses"; Fahan decides on the applied-probe audit.
 - (c) too few -> stop; honest negative with run 19: "the 1.7B model knows these facts; its dose errors are arithmetic".
   No adding facts until one breaks (that would be fishing).
 

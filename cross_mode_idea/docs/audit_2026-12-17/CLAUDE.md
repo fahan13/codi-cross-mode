@@ -1,13 +1,13 @@
 # cross_mode_idea/docs/audit_2026-12-17
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Purpose
 Full project audit by 12 council / 16-minds agents (2026-12-17); start at 00_AUDIT_REPORT.md.
 
 ## Status
 Done; led to run 18's re-freeze.
-2026-12-20: score, rating and venue-score sections removed (Fahan's repo rule: research only); old text in git history.
+2026-12-20: score, rating and venue-score sections removed (Fahan's repo rule: research only); old text in git history. 2026-12-21: the last score table, dates and venue lines cut too.
 
 ## Files
 - `g3b/`: council review of the G3b design

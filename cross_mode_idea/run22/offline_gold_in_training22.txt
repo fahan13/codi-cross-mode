@@ -1,0 +1,16 @@
+POST HOC, 2026-12-21 (no pre-registered verdict changes). Does run 22's margin rest on answer numbers seen in training?
+Source: run22v2_results.zip; scripts in ../docs/audit_2026-12-21/checks/ (sup_recheck_20d_22_22b.py, t2_last.py, t2_overlap.py).
+
+No eval question or number combination is in any training pool. But 81 of the 96 new-format questions (Q, W, C) have the same drug and the same right answer
+as some pool question. Split by whether the answer number is in that seed's pool (question x seed pairs):
+
+                         in the pool (187)        not in the pool (101)
+  REVERT right           0.668                    0.396
+  script right           0.358                    0.307
+  parser right           0.786                    0.564
+  REVERT - script        +0.310 [0.21, 0.41]      +0.089 [-0.01, 0.19]
+  REVERT - placebo       +0.62                    +0.337 [0.22, 0.47]
+
+Reading: where the number was not seen, REVERT's margin over the script is small and not clearly above zero; the margin over the placebo holds.
+The split is mixed up with difficulty (the parser drops as well). The same question compared across seeds shows +5.4 points [-12, 23] for REVERT, so
+memorising is not shown. State it as a limit; the filed verdict (REACHES FORMATS THE SCRIPT CANNOT) stays.

@@ -12,3 +12,7 @@ thinking with and without the sheet; run 19 spec-in-prompt completeness; which m
 **Corrected in worker reports:** researcher-1's model for 2607.22629 (it is Qwen3-1.7B); docs-1 section 7 cut to file:line only (repo rule).
 
 **Not done on purpose:** no existing claim or document changed; proposed corrections wait for Fahan. run23/ untouched (another thread).
+
+**Update 2026-12-21, evening:** Fahan chose "Apply all corrections". Applied: docs/revert_definition.md (new), README, root and research CLAUDE.md, examples, reviewer points,
+paper list, roadmap, notes on superseded documents, handover archived, two new offline notes (20d, 22), Protect lines, record section 28 and PDFs, research-only lines.
+Not changed: results, frozen files (two frozen designs keep one line of course talk each), the course proposals, per-run PDFs of runs 1-19.

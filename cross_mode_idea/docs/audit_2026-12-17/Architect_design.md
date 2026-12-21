@@ -75,8 +75,7 @@ Structural weak points (W1-W6):
 
 ## 2. Proposals, ranked (top 8)
 
-Cost: GPU-h on T4x2, and developer hours (Claude and Fahan). Score effect is my estimate on the council's 0-100 scale, assuming run 18
-comes back testable. The effects overlap, so do not add them up.
+Cost: GPU-h on T4x2, and developer hours (Claude and Fahan). (Score estimates cut 2026-12-21, research-only rule.)
 
 ### P1. Pre-register run 18b now: the tool on a clean model, and the tool with no spec (two missing controls)
 - **What.** Using run 18's saved states, no new planting:
@@ -87,7 +86,7 @@ comes back testable. The effects overlap, so do not add them up.
 - **Why.** A tool paper is judged on false positives and on whether the claimed ingredient is causal. Prover lists both as missing.
   Run 14's SCFB is old-fact evidence only.
 - **Cost.** ~7-8 GPU-h (6 jobs of 60-120 min), one Kaggle session. Dev 4 h (a runner variant; the analysis is a few lines).
-- **Effect.** +2 to +3. It answers two reviewer questions that would otherwise go into the limits section.
+- **Effect.** It answers two reviewer questions that would otherwise go into the limits section.
 
 ### P2. A route-by-use audit: merge the router and the step-1 check into one loop
 - **What.**
@@ -104,7 +103,7 @@ comes back testable. The effects overlap, so do not add them up.
 - **Validation for 0 GPU.** Run 17's saved labels hold the start-model labels (`src14/labels/LABB_*`, LABU, LABP) and the step-2 labels
   `labels/L2_*`. Check offline that the new router reproduces 9/9 routes and flags F s80's dozen.
 - **Cost.** 0 GPU-h to validate. Dev 4-6 h. Use it in the next frozen run, not run 18.
-- **Effect.** +1. It is a cleaner method section, and it pre-empts "your router was fooled by recitation".
+- **Effect.** It is a cleaner method section, and it pre-empts "your router was fooled by recitation".
 
 ### P3. An offline sensitivity sweep and gate ROC over every post hoc threshold
 - **What.**
@@ -115,7 +114,6 @@ comes back testable. The effects overlap, so do not add them up.
   - Also report the corrected re-analyses that wave 1 asked for: Craftsman M1, Prover M1/M2, Skeptic M1 leak size.
 - **Why.** It turns "chosen after run 16" from a weakness into a robustness result. It costs nothing.
 - **Cost.** 0 GPU-h. Dev 3-4 h.
-- **Effect.** +1 to +2.
 
 ### P4. Make "no answer key" hold by construction: a typed boundary and an explicit Spec object
 - **What.**
@@ -128,7 +126,7 @@ comes back testable. The effects overlap, so do not add them up.
 - **Why.** It fixes W1 and W2. The paper's central guarantee becomes a property you can check in code, not one maintained by care.
 - **Cost.** 0 GPU-h. Dev 5-8 h, plus a regression check: the refactored code reproduces run 17's kept sets and gate parts from saved
   labels, offline.
-- **Effect.** +1 directly (it removes the leak caveat from the next run). It is also the foundation for P5.
+- **Effect.** It is also the foundation for P5.
 
 ### P5. Extract `revert` as a small installable library, built as part of the second-model-family run (plan step 4)
 - **What.** A package with this layout:
@@ -172,7 +170,7 @@ comes back testable. The effects overlap, so do not add them up.
   - It removes about 40 duplicate files.
   - A reviewer can check provenance in one file.
 - **Cost.** 0 GPU-h. Dev 4-6 h.
-- **Effect.** +0.5 to +1 (artifact quality; it closes the freeze-scope hole before the next blind run).
+- **Effect.** Artifact quality; it closes the freeze-scope hole before the next blind run.
 
 ### P7. A planting dose-response and wrong-value ablation (justifies the arbitrary planting choices)
 - **What.** On one drawn fact from run 18 (chosen by a pre-written rule, for example the first in draw order):
@@ -185,7 +183,6 @@ comes back testable. The effects overlap, so do not add them up.
   - It shows where self-repair hits Chauhan et al.'s "pass band" (2611.06965, Scout). A curve reads much more like science than a
     single point.
 - **Cost.** ~10-12 GPU-h (4 plants of ~60 min, 4 tool runs of 75-120 min, 4 placebos of 40 min). Dev 4 h.
-- **Effect.** +1 to +2.
 
 ### P8. Separate planting variance from repair variance, and name the bound honestly
 - **What.**
@@ -195,7 +192,6 @@ comes back testable. The effects overlap, so do not add them up.
 - **Why.** Prover showed the "95% bound" is in effect the worst seed. A reviewer will ask whether the tool is unstable or the planting
   is. The split answers that directly.
 - **Cost.** Wording: 0. The seed extension is ~14-16 GPU-h (one Kaggle session plus some), so do it only if P1 and P7 are done first.
-- **Effect.** +0.5 (wording) to +1.5 (with the extra seeds).
 
 ## 3. Ideas I considered and would not do now
 

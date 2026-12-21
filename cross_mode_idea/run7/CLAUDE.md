@@ -1,6 +1,6 @@
 # cross_mode_idea/run7
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
@@ -20,4 +20,4 @@ Done. A confirmed (64.9 -> 2.5%, share 0.96); B holds (share 0.99); C no better 
 - `xmode7b_completion.ipynb`: Kaggle completion notebook (finishes jobs a first session did not)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

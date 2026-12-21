@@ -16,7 +16,7 @@ Tier 3, twelve specialist agents. Their full reports are in this folder.
 | Evaluation | Prover_stats | statistics, controls, power of the PASS rule |
 | Evaluation | ISTJ_mind | record-keeping, pre-registration evidence, reproducibility |
 | Research | Scout_novelty | claims vs literature up to Dec 2026 (alphaXiv) |
-| Research | Strategist_paper | framing, overclaims, workshop gaps |
+| Research | Strategist_paper | framing, overclaims, gaps |
 | Research | Architect_design | tool architecture and experimental design choices |
 | Research | Oracle_ideas | idea improvements, baselines, new models |
 | Research | ENTP_mind | contrarian attack on the premise |
@@ -34,12 +34,6 @@ Tier 3, twelve specialist agents. Their full reports are in this folder.
   
   A close paper from Nov 2026 is not cited yet: 2611.06965, "When Can Self-Play Fix a False Belief?".
 
-  | Outcome | Score |
-  |---|---|
-  | Run 18 PASS | 68-70 |
-  | Run 18 PASS, plus a spec-in-prompt baseline, a cost table and a public package | about 72 |
-  | Run 18 PASS on templated questions only | 64-66 |
-  | Run 18 honest FAIL with a diagnosis | 58-60 |
 
 ## 2. Run 18: what was found and what was done
 
@@ -157,7 +151,7 @@ Disclosed in DESIGN18 section 7, not changed:
    
    About 7-8 GPU-h.
 3. **The reframe in section 5.** Free.
-4. **Second hybrid model:** a leak check on SmolLM3-3B and Qwen3-4B, then the tool on whichever leaks. About 15-20 GPU-h plus porting. Needed for TMLR, not for the workshop. Pin SmolLM3's revision; its card changed on 12-15.
+4. **Second hybrid model:** a leak check on SmolLM3-3B and Qwen3-4B, then the tool on whichever leaks. About 15-20 GPU-h plus porting. Pin SmolLM3's revision; its card changed on 12-15.
 
 **Architecture** (Architect; after run 18, not before):
 - pass the spec as an object, not as global state;
@@ -176,18 +170,10 @@ Two ideas for later:
 - make the planted fault hide from the thinking mode (a safety result either way);
 - run the tool on the untouched model, with no planting.
 
-**Plan** (INTJ; all agents agree on the order):
+**Plan** (INTJ): run 18 first, then baselines and side runs (~7 GPU-h), then branch on the outcome. Dates cut 2026-12-21 (research-only rule).
 
-| When | What |
-|---|---|
-| Dec 18-27 | run 18 over two sessions |
-| W2 (~7 GPU-h) | baselines and side runs |
-| W3 | branch on the run 18 outcome |
-| Jan 17 | numbers frozen |
-| Jan 30 | submit |
-
-- If a fact fails to plant: a second blind draw with the tool unchanged, only if decided by Jan 3.
-- Cut until after Feb 1: the second family, natural-fault runs, ROME reruns, and more CODI.
+- If a fact fails to plant: a second blind draw with the tool unchanged.
+- Later: the second family, natural-fault runs, ROME reruns, and more CODI.
 
 ## 8. Ranked to-do
 
@@ -205,8 +191,8 @@ Two ideas for later:
 3. **After run 18:**
    - baselines and side runs (~10 GPU-h);
    - cost table;
-   - write the 4-page paper.
-4. **Before TMLR:**
+   - write it up.
+4. **Later:**
    - second hybrid family;
    - the `revert` package;
    - public adapters and per-question results.

@@ -1,6 +1,6 @@
 # Strategist position: R1 / R2 / R3 ranked by value per GPU-hour (2026-12-19)
 
-**Core recommendation:** Before 28 Dec, spend 0 GPU-h, with one optional exception: the R2a screen (1-2 GPU-h), and only if Fahan wants it and it is back by about 22 Dec. Everything else goes after the course.
+**Core recommendation:** For now spend 0 GPU-h, with one optional exception: the R2a screen (1-2 GPU-h), if Fahan wants it. Everything else later.
 
 ## Ranking (value per GPU-h, highest first)
 
@@ -8,12 +8,12 @@
 |---|---|---|---|---|
 | 1 | R1a: calibrated use check, offline on saved files (already computed, post hoc) | 0 | Answers the "4 dozen read as 40" point honestly: it is a known limit, with offline evidence (hour>minute flagged at 0.53/0.32 while the bare quiz passed). | Report, as a limit plus a post hoc table |
 | 2 | R3: `practicality/` folder (uses, dose-sheet pack design, must-not-claim list) | 0 | Gives the dose-sheet idea a home, and Fahan asked for it. It is a plan, not evidence. | Now (repo notes only) |
-| 3 | R2a: MedCalc screen, think vs no-think on Qwen3-1.7B | 1-2 | The cheapest route to a real-world number. It also decides whether R2b is worth 8-12 h. | Optional before 28 Dec, else week 1 after |
+| 3 | R2a: MedCalc screen, think vs no-think on Qwen3-1.7B | 1-2 | The cheapest route to a real-world number. It also decides whether R2b is worth 8-12 h. | Optional now, else later |
 | 4 | R2b: REVERT with a formula/dose spec on MedCalc, before/after vs placebo | 8-12 | This is the step that would give a fast-mode **accuracy** gain on a public medical benchmark, which is his "0.5% is a paper" test. It depends on R2a. | After the course |
 | 5 | R1b: live planted "recites right, misuses" model, plus an s1_check extension | 6-8 | Closes a reviewer attack. Share its cost by putting it in the same run as roadmap #4 (wrong-spec arm, clean-model arm). | After the course |
 
 ## Why this order
-- The 0-GPU-h items cost only writing time. Writing time is the real bottleneck before 28 Dec, and Fahan has to do that writing himself.
+- The 0-GPU-h items cost only writing time. Writing time is the real bottleneck.
 - R2a is a go/no-go gate. A 1-2 h screen protects the 8-12 h R2b. R2b only fits our story if the fast mode's MedCalc errors are **fact/unit/constant errors** (a wrong conversion factor, a wrong dose limit), not long-note reading or arithmetic. REVERT repairs facts. The screen therefore has to tag error types, not just measure the accuracy gap. If most of the gap is reasoning errors, drop R2b. Otherwise it becomes a side path, which breaks the one-story rule.
 - Expect low absolute accuracy from a 1.7B model on long patient notes. Frame any result as a fast-vs-think gap and its repair. Never compare it to GPT-4.
 
@@ -28,4 +28,4 @@
 
 ## Dependencies
 - Skeptic/Prover: confirm the calibrated use-check rule (facts with use-rate <= 0.10 on the untouched model) is not tuned to run 17.
-- Fahan: yes or no on the 1-2 h screen before 28 Dec.
+- Fahan: yes or no on the 1-2 h screen.

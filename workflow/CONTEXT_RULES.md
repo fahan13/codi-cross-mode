@@ -1,7 +1,7 @@
 # Rules for folder context files (CLAUDE.md)
 
 Why: Claude Code loads the root CLAUDE.md at start and a folder's CLAUDE.md when it touches a file in that folder.
-Short, current folder files let an agent work in one folder without reading the 35 KB handover or whole notebooks.
+Short, current folder files let an agent work in one folder without reading long history files or whole notebooks.
 
 ## Format (checked by tools/check_context.py)
 ```
@@ -37,7 +37,7 @@ and CI always runs.
 | Change | Update |
 |---|---|
 | file added / removed / renamed | its line in `## Files` |
-| a run's result comes back | run folder Status, the run index row in `cross_mode_idea/CLAUDE.md`, handover top line + log |
+| a run's result comes back | run folder Status, the run index row in `cross_mode_idea/CLAUDE.md`, docs/roadmap_after_course.md, and docs/revert_definition.md if a claim or limit changes |
 | a run is frozen | Status says FROZEN and what may not change |
 | code change in `runN/source/` | `runN/source/CLAUDE.md` line of that file (+ Status if behaviour changed) |
 | a decision or new rule for the folder | `## Rules` |

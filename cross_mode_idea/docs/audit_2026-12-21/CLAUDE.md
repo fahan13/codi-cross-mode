@@ -7,7 +7,7 @@ Full project audit after run 22b: do the results, claims, designs, idea and docu
 
 ## Status
 Done 2026-12-21. Verdict: results stand; the 20d recipe can be frozen; the claims and the comparison table are not final.
-Section 5 (document corrections) waits for Fahan's yes; nothing in it is applied yet.
+Section 5 (document corrections): Fahan said yes on 2026-12-21; applied the same day (definition: ../revert_definition.md). The report itself is kept as written.
 
 ## Files
 - `00_AUDIT_REPORT.md`: verdict, what stands, what does not as worded, next steps, proposed corrections, not checked

@@ -12,7 +12,7 @@ the same loop. The main Claude session is the **supervisor**. Workers are subage
 | coder | `.claude/agents/coder.md` | builds a run's code, notebook builder, local CPU stand-in test; fixes bugs | the live `runN/`; new files only in protected (done / frozen) runs |
 | tester | `.claude/agents/tester.md` | runs tests, hunts bugs, rechecks results from raw files with its own code | its task file, `runN/source/test_*.py`, `recheck*.py` |
 | critic | `.claude/agents/critic.md` | red team: design, statistics, overclaiming, paper story | its task file |
-| context-keeper | `.claude/agents/context-keeper.md` | brings every touched folder's CLAUDE.md, the handover and the run index up to date; runs the checker | `CLAUDE.md` files, handover |
+| context-keeper | `.claude/agents/context-keeper.md` | brings every touched folder's CLAUDE.md, the run index, the roadmap and revert_definition.md up to date; runs the checker | `CLAUDE.md` files, those two docs |
 
 Subagents cannot start other subagents, so only the supervisor fans out.
 
@@ -48,7 +48,7 @@ code or results, needs a gate, or needs more than one worker.
    path to the target: root CLAUDE.md -> the CLAUDE.md of each folder on the path (e.g. cross_mode_idea/ -> runN/ ->
    runN/source/) -> only the files those point to. Go breadth-first (read sibling folders' CLAUDE.md, one level at a
    time) only when the target is unknown, and stop at the first folder whose Purpose matches. Never open a raw file
-   (notebook, zip, handover, big report) that no CLAUDE.md points to; grep it for the section you need instead.
+   (notebook, zip, archive, big report) that no CLAUDE.md points to; grep it for the section you need instead.
    Give workers the same rule plus the exact paths you already found, so they do not re-walk the tree.
 3. **Fan out.** Send workers with the Agent tool. Each prompt names: the brief path, the worker's scope (files /
    question), and the output file `workflow/tasks/<task>/<role>[-n].md`. Use `templates/WORKER_REPORT.md`.
@@ -56,7 +56,7 @@ code or results, needs a gate, or needs more than one worker.
    a file:line). Findings without evidence are dropped and listed as "not checked".
 5. **Decide and act.** Supervisor merges, writes `summary.md` in the task folder (decision, what was verified, what is open).
 6. **Update context.** context-keeper (or the supervisor) updates every touched folder's CLAUDE.md, the run index in
-   `cross_mode_idea/CLAUDE.md`, and the handover log when a run or decision changes. `python3 tools/check_context.py` passes.
+   `cross_mode_idea/CLAUDE.md`, and the roadmap when a run or decision changes. `python3 tools/check_context.py` passes.
 7. **Commit and report.** One commit per logical step on the session branch; PR to main. Tell Fahan the result in plain words.
 
 ## 3. Playbooks
@@ -72,7 +72,7 @@ code or results, needs a gate, or needs more than one worker.
 | 6 freeze (if pre-registered draw) | supervisor | `FREEZE.txt` |
 | 7 Kaggle | Fahan | results zip back |
 | 8 recheck | tester, own code, from raw files | **G-result**: headline numbers match the notebook's report |
-| 9 file | supervisor + context-keeper | report, recheck, record section, handover, run index, memory |
+| 9 file | supervisor + context-keeper | report, recheck, record section, run index, roadmap, revert_definition.md, memory |
 | 10 review / next | critic + Strategist | weaknesses, ranked next steps (any rating: chat or memory only) |
 
 Tester swarm slices for G-build (pick the ones that apply; one tester each, run in parallel):

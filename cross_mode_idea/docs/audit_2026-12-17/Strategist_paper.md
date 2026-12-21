@@ -1,6 +1,6 @@
 # Strategist_paper: paper framing audit (2026-12-17)
 
-Scope: paper framing and what is missing for a workshop submission. I read CLAUDE_HANDOVER.md (all 451 lines), docs/paper_outline_pipeline.md, docs/next_steps_2026-12-16.md, docs/g3_design_council_2026-12-17.md, proposal/build/proposal_v2.html, run18/DESIGN18.md sec 5, run17/report_x17.txt (damage lines), and skimmed record/build/project_record.html (sections 1, 12, 25). All paths below are under /home/claude/repo/cross_mode_idea/. No runs, no edits to the repo.
+Scope: paper framing and what is missing for a paper. I read CLAUDE_HANDOVER.md (all 451 lines), docs/paper_outline_pipeline.md, docs/next_steps_2026-12-16.md, docs/g3_design_council_2026-12-17.md, proposal/build/proposal_v2.html, run18/DESIGN18.md sec 5, run17/report_x17.txt (damage lines), and skimmed record/build/project_record.html (sections 1, 12, 25). All paths below are under /home/claude/repo/cross_mode_idea/. No runs, no edits to the repo.
 
 ---
 
@@ -30,7 +30,7 @@ The spine (each point is one sentence in the paper):
 3. Tool: one frozen code path routes and repairs (run 17 G1), and is tested blind (run 18 G3).
 4. Lessons that limit or justify the design: (a) fixing only the written reasoning hides the fault (runs 4, 7, 8); (b) self-repair needs one mode that still holds the true fact, which is why the spec supplies examples (runs 14 and 16); (c) reciting the right fact is not compliance, so the gate must read worked problems (run 15b ROME, run 17 TF s80).
 
-### Minimal 4-page workshop paper (2 figures, 2 tables)
+### Minimal 4-page paper (2 figures, 2 tables)
 - **Fig 1.** Pipeline diagram (audit, route, repair, gate), with one real leaked trace from run 12 ("Since 1 hour is 100 minutes").
 - **Table 1.** Checker comparison on the leaked traces (run 12b): calculator, judges at 0.6B/1.7B/4B, fact table. Recall and false alarm.
 - **Table 2.** Main result. Run 18 G3 per drawn fact (placebo / tool / clean fault rate, F, natural-probe F, normal-accuracy change), plus run 17 G1 as a pilot row block. This table is the paper.
@@ -92,9 +92,9 @@ Checked and fine: the outline's "what we must not claim" list (outline:44-53) an
 
 ---
 
-## 4. What is missing for a workshop (ranked by value per GPU-hour)
+## 4. What is missing for a paper (ranked by value per GPU-hour)
 
-| # | Gap | Must for workshop? | Cost | Why |
+| # | Gap | Must? | Cost | Why |
 |---|---|---|---|---|
 | 1 | **Spec-in-prompt baseline (RAG-with-spec):** give the fast mode the 29-line official spec in its prompt at inference, with no retraining. Measure F on the same probes. | **MUST** | ~1 GPU-h, inference only, can reuse run 18's planted models | First reviewer question: "why retrain when you can paste the table?" Run 15a H2 hints that prompting fails on a reading habit ("told dozen is 12, still computes x10"), but that was the thinking mode during labelling, not a fast-mode baseline. If prompting fails, it is a strong point for us; if it works, we must know before reviewers do. |
 | 2 | **Fine-tune on spec facts alone** (bare-fact Q/A only) | Already partly done | 0 | Run 15a FS: fast mode PARTIAL 0.37. Report it as a baseline row. If affordable, rerun it on G3 facts (~2 GPU-h). |
@@ -104,7 +104,7 @@ Checked and fine: the outline's "what we must not claim" list (outline:44-53) an
 | 6 | **Cost/accuracy table**: GPU-min per audit and per repair; normal accuracy fast and thinking vs the untouched model | MUST | from logs | Fixes M1 and M7. |
 | 7 | **Limitations section** rewritten for REVERT | MUST | 0 | Planted faults only; multiplier lookup facts only; one model, 1.7B; 3 seeds (lower bound close to the worst seed); clean tabular spec; natural-error repair failed (run 9); fails when the written mode recites but does not use the fact (F dozen s80); thresholds for G17 chosen after run 16. |
 | 8 | **Reproducibility package** | MUST for camera-ready | ~1 day of packaging | Repo is private and states live only in Kaggle outputs. Need a public repo (or anonymous mirror) with revert.py, spec_official18.json, candidates18.json, FREEZE.txt and the beacon pulse value, per-question result files, recheck scripts, and LoRA adapters on the HF Hub. The freeze-and-beacon draw is a selling point only if outsiders can verify it. |
-| 9 | **Second model family** (e.g. SmolLM3-3B or another hybrid) | Not for workshop; MUST for TMLR | ~12-15 GPU-h | Biggest remaining reviewer attack after G3. Say "one model" in the abstract until then. |
+| 9 | **Second model family** (e.g. SmolLM3-3B or another hybrid) | Later | ~12-15 GPU-h | Biggest remaining reviewer attack after G3. Say "one model" in the abstract until then. |
 | 10 | **Natural faults** | No (limit) | free check | Run 18's SCREEN records whether the untouched model's written mode misses any official-sheet fact. If it does, that is a free natural-fault observation: report it. Do not plan a new run for it. |
 | 11 | **Probe baseline** (Ramjee-style linear probe) | Nice to have | ~2-3 GPU-h | Only needed if the paper claims "cheaper than probes". Otherwise phrase it as a cost argument (no activations, no labelled fault examples). |
 
