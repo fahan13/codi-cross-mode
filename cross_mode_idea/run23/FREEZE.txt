@@ -1,0 +1,8 @@
+Run 23 frozen 2026-12-21 (UTC), before any model read the run 23 notes (no Kaggle output exists).
+Frozen files' hash (run23.freeze_hash over run23.FROZEN23, as the notebook's cell 3 checks it):
+e127953129e82985cfde6572a299be4e2d561040a4bb34c58606d6057df44d73
+FROZEN23 = run 22b's frozen files (byte copies) + bank23.py, notes23_confirm.json, notes23_train.b64, run23.py, analysis_x23.py.
+Notes hashes: NOTES_FREEZE.txt (frozen 14:54Z, before this). Design: DESIGN23.md.
+Changes after the tester review (before this freeze): the label shards are gated too and the cheap reads run while the gate
+trains (no GPU-time lost on a CAPACITY STOP); verify refuses resumed results made by other files; design's time estimate
+raised to ~4-4.5 h and the placebo / gate-leniency points written in.

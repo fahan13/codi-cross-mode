@@ -8,7 +8,7 @@ reasoning mode through its written mode (method REVERT). This file is loaded fir
 find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-20c, 21a and 21c done (21b not run, gate; its files removed 2026-12-21, in git history); 20d pilot done (CEILING GO, 2400 steps, tutor labels); 20d main resuming after a crash; 22 v2 done (REVERT REACHES FORMATS THE SCRIPT CANNOT); 22b done (held-out notes: REVERT BEATS FAST + SHEET; vs placebo UNCLEAR; thinking + sheet better but 119x slower). Run index and verdicts: cross_mode_idea/CLAUDE.md.
+Runs 1-20c, 21a and 21c done (21b not run, gate; its files removed 2026-12-21, in git history); 20d pilot done (CEILING GO, 2400 steps, tutor labels); 20d main resuming after a crash; 22 v2 done (REVERT REACHES FORMATS THE SCRIPT CANNOT); 22b done (held-out notes: REVERT BEATS FAST + SHEET; vs placebo UNCLEAR; thinking + sheet better but 119x slower); 23 (REVERT trained on ~1,600 teacher-labelled notes, fresh confirm set) frozen, waiting for Kaggle. Run index and verdicts: cross_mode_idea/CLAUDE.md.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)
