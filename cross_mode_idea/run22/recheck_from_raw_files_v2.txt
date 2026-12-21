@@ -1,0 +1,19 @@
+Run 22 v2: recheck from raw files, 2026-12-21 (UTC), by Claude with own code (source/recheck22v2.py: last number in the FAST
+text, 1% tolerance; own bootstrap over seeds and eval questions, 4000 draws). Not the pre-registered analysis.
+
+arm | A | Q | W | C | new (Q+W+C)
+  untouched                | 0.000 | 0.000 | 0.094 | 0.000 | 0.031
+  placebo                  | 0.062 | 0.000 | 0.115 | 0.042 | 0.052
+  script labels            | 0.740 | 0.281 | 0.635 | 0.104 | 0.340
+  REVERT                   | 0.812 | 0.552 | 0.750 | 0.417 | 0.573
+  parser for every format  | 0.792 | 0.594 | 0.865 | 0.646 | 0.701
+REVERT - SCRIPT on new formats: +0.233 [+0.132, +0.344] (seeds ['201', '202', '203'], 96 questions)
+REVERT - PLAC on new formats: +0.521 [+0.427, +0.618] (seeds ['201', '202', '203'], 96 questions)
+L22_s201.json tutor labels per format [n, labelled, right]: {'A': [64, 64, 64], 'Q': [64, 64, 64], 'W': [64, 64, 63], 'C': [64, 60, 40]}
+L22_s202.json tutor labels per format [n, labelled, right]: {'A': [64, 64, 64], 'Q': [64, 64, 64], 'W': [64, 64, 62], 'C': [64, 58, 42]}
+L22_s203.json tutor labels per format [n, labelled, right]: {'A': [64, 64, 64], 'Q': [64, 64, 64], 'W': [64, 64, 62], 'C': [64, 58, 39]}
+
+Report (analysis_x22): REVERT 0.573, script 0.340, placebo 0.052, parser for every format 0.708 on new formats;
+REVERT - script +0.233 [0.149, 0.313]; REVERT - placebo +0.521 [0.438, 0.597]. Same points for REVERT, script and placebo;
+own intervals a little wider (different resampling), both above 0. Untouched / parser differ slightly (rougher reader).
+Logs: no Traceback in worker0.out / worker1.out; all 16 jobs have results. Verdict stands: REVERT REACHES FORMATS THE SCRIPT CANNOT.
