@@ -6,12 +6,13 @@ Last updated: 2026-12-21
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
 
 ## Status
-Latest review: review_after_run19_2026-12-19.md (council after run 19: findings, weaknesses, numbered fixes). Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-17/; latest novelty check: novelty_mix_and_match_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
+Latest review: review_after_run19_2026-12-19.md (council after run 19: findings, weaknesses, numbered fixes). Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-21/ (its corrections wait for Fahan's yes); latest novelty check: novelty_mix_and_match_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
 2026-12-20: ratings, scores, odds and DCW/course/instructor notes cut from this folder (Fahan's repo rule); they live in project memory and git history.
 
 ## Files
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit
+- `audit_2026-12-21/`: full audit after run 22b: what stands, what must be reworded, is REVERT final, next steps
 - `audit_2026-12-13.md`: Code and data audit, 2026-12-13 (asked by Fahan before runs 15a/15b)
 - `checker_survey_2026-12.md`: Which checker could catch a wrong-fact fault?
 - `filtered_self_training_related_work.md`: Related work: filtered self-training, and what our repair step owes to it
