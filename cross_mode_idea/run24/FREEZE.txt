@@ -1,0 +1,7 @@
+Run 24 frozen 2026-12-21 (UTC), before any of its reads was made (no Kaggle output exists). The questions and REVERT's answers to
+them were already filed (runs 20d, 22b); the sheet reads of DESIGN24.md are new.
+Frozen files' hash (run24.freeze_hash over run24.FROZEN24, as the notebook's cell 3 checks it):
+fd4caeb4acb034a454945105acecb4a015e6130efe89fceb11af1d2de2cacaa5
+FROZEN24 = run 20b's shared modules, pilot20d.py, analysis_x20dp.py, sheet20d_cand.json, ext20d.py (byte copies of run 20d's) + items24.json,
+run24.py, analysis_x24.py.
+Changes after the tester review, before this freeze: the clock restarts when a read is retried at a smaller batch.
