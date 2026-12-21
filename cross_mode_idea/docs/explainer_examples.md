@@ -96,6 +96,24 @@ answer dose questions such as "total daily MME of this regimen", because it is q
 
 ---
 
+## Example 3: the same answer, at what cost? (run 20d screen timing; run 22b will measure every arm)
+
+**The question a TA may ask:** "If the thinking mode with the sheet gets it right, why not just use that?"
+
+**What we measured so far** (run 20d screen on Kaggle T4 x2, Kaggle log of attempt 1, lines 45 and 47):
+the same 138 questions took the fast mode 0.2 min and the thinking mode 12.6 min, about 60x longer.
+
+**What REVERT does with that:** it pays the slow thinking cost once, while making labels (about 31 min per seed in
+run 22 v2), and then every answer is a fast-mode answer (training took about 7 min per seed, also paid once).
+
+**Honest limits**
+- The 60x figure mixes batch sizes and budgets; run 22b times every arm at one batch size on the same questions.
+- REVERT's fast answers are still less accurate than its teacher (run 22: teacher labels ~99% right on A/Q/W; REVERT 0.57
+  on the new formats).
+
+---
+
 ## To add
+- Run 22b result: one table, accuracy and seconds per answer for fast, fast + sheet, thinking, thinking + sheet, REVERT.
 - Run 20d main result (repair on the fresh steroid / cortisol facts): one exact question per fact, untouched vs REVERT
   vs script answer, and the verdict.
