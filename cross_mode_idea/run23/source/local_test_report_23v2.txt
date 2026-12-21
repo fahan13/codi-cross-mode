@@ -1,0 +1,10 @@
+Local tests of run 23 v2, 2026-12-21 (CPU, frozen hash 085adf06...; no real model, no GPU)
+- drive23v2.py run23v2_runner.ipynb <work> <tiny run 22b output>: every cell runs, 19 jobs, 0 tracebacks, chart and zip written. The tiny model
+  hits CAPACITY STOP, as expected.
+- Same output with FORCE_GATE set and the skipped jobs redone: labels, NTOOL, NPLAC, NORACLE, the AFTER read and the saved adapters all run; 0 tracebacks.
+- run23v2.py prepare + verify on the real run 22b output: pool 1,916, notes steps 5,448, v2 steps 899, 23 jobs, items and unit checks ok.
+- test_23v2.py: PASS (H1-H3, intervals and table identical to analysis_x23.py, with and without the extra reads; known differences come out).
+- test_23.py (the six verdict cases of the first freeze): PASS.
+- Tester reviews: ../../../workflow/tasks/2026-12-21-review-of-calls/tester-1.md, tester-2.md.
+Not checked: the real model, T4 memory and speed, the 7-8 h estimate. If the teacher runs out of memory at batch 16, as in run 20d, labelling can take
+up to about twice as long (run 20d: 20.7 s per label with a 29-fact sheet; run 22b: 8.35 s with this 18-fact sheet); a stopped run resumes.

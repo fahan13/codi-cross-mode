@@ -1,0 +1,6 @@
+Run 23 re-frozen 2026-12-21 (UTC) as run 23 v2, before any model read the run 23 notes (the first notebook was never run).
+Frozen files' hash (run23v2.freeze_hash over run23v2.FROZEN23V2, as the notebook's cell 3 checks it):
+085adf06e0b6ce37ec94e53c689b1d4549fde3eb461e7ff9a87c418480404314
+FROZEN23V2 = every file of FREEZE.txt, unchanged (hash e127953129e82985cfde6572a299be4e2d561040a4bb34c58606d6057df44d73), + run23v2.py, analysis_x23v2.py.
+What changed and why: DESIGN23_v2.md (training steps 2,400 -> 5,448; extra descriptive reads). Notes: NOTES_FREEZE.txt, unchanged.
+Run run23v2_runner.ipynb. Do not run run23_runner.ipynb.

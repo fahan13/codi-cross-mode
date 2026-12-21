@@ -1,0 +1,6 @@
+Local tests of run 24, 2026-12-21 (CPU, frozen hash fd4caeb4...; no real model, no GPU)
+- drive24.py run24_runner.ipynb <work> <tiny model>: every cell runs on all 456 questions, 13 jobs, 0 tracebacks, chart and zip written.
+- drive24.py ... resume <that output>: finished jobs are taken over, 0 tracebacks.
+- test_24.py: PASS (all four verdicts, upper bound, sheets of 29 and 18 facts, the one line per question, filed shares equal the filed reports').
+- Tester review: ../../../workflow/tasks/2026-12-21-review-of-calls/tester-2.md.
+Not checked: the real model, T4 memory and speed, the 1-1.5 h estimate.

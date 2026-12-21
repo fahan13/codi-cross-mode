@@ -7,7 +7,7 @@ Protect: frozen
 Notes, code, tests and notebook builder for run 23 (../DESIGN23.md).
 
 ## Status
-Frozen 2026-12-21 (../FREEZE.txt, ../NOTES_FREEZE.txt). CPU tests and tester review pass (local_test_report_23.txt).
+Re-frozen 2026-12-21 as v2 (../FREEZE_correction_2026-12-21.txt, ../NOTES_FREEZE.txt); the first files stay unchanged under it. CPU tests and tester review pass (local_test_report_23.txt).
 
 ## Files
 - `notes23_confirm.json`: 144 fresh confirm notes (hand-written, 4 held-out styles), frozen
@@ -18,6 +18,8 @@ Frozen 2026-12-21 (../FREEZE.txt, ../NOTES_FREEZE.txt). CPU tests and tester rev
 - `analysis_x23.py`: table, H1-H3 verdicts, label accuracy, one-off cost and break-even, chart accuracy_vs_cost_23.png
 - `build_nb23.py`: builds ../run23_runner.ipynb (`python build_nb23.py ../../run10b/xmode10b_completion.ipynb . ..`)
 - `drive23.py`: local CPU rehearsal of the notebook with a tiny model; `test_23.py`: verdicts on made-up arms
+- `run23v2.py`, `analysis_x23v2.py`: v2 on top of run23.py / analysis_x23.py: training steps, extra reads, saved adapters, their report and the chart
+- `build_nb23v2.py`, `drive23v2.py`, `test_23v2.py`: builder, CPU rehearsal and analysis tests of v2; `local_test_report_23v2.txt`: v2's test results
 - `local_test_report_23.txt`: what was tested and the results; `tester_report_23.txt`: the tester's G-build review
 - Byte copies of ../../run22b/source and ../../run22/source (do not edit): `sheet20.json`, `bank20.py`, `bank20b.py`, `bank22.py`, `bank22b.py`, `notes22b.json`, `analysis_x20.py`, `analysis_x20b.py`, `analysis_x20dp.py`, `analysis_x22.py`, `analysis_x22b.py`, `check20b.py`, `qmodel.py`, `run20b.py`, `run22.py`, `run22b.py`, `pilot20d.py`, `make_tiny20.py`, `build_nb22.py`
 

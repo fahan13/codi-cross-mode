@@ -38,10 +38,12 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 | 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |
 | 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20; re-frozen 2026-12-21 with the 20d pilot's settings (run22v2; v1 notebook removed as unused after the pilot's CEILING GO); v2 done 2026-12-21: REVERT REACHES FORMATS THE SCRIPT CANNOT (new formats Q+W+C: REVERT 0.573, script 0.340, placebo 0.052, parser for every format 0.708; REVERT - script +0.233 [0.149, 0.313]) |
 | 22b | Qwen3 (untouched) | reviewer baselines on 22 v2's labels: fast/thinking + sheet, script as calculator, 96 held-out notes, every read timed: done: notes REVERT 0.19, fast+sheet 0.01 (BEATS), placebo 0.03 (UNCLEAR), thinking+sheet 0.55 at 119x time |
+| 23 | Qwen3 (untouched) | REVERT trained on ~1,600 teacher-labelled notes, read on 144 fresh notes; re-frozen as v2 before data; waiting for Kaggle |
+| 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT's filed answers; no training; frozen, waiting for Kaggle |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`
