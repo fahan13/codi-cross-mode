@@ -5,7 +5,7 @@ who does not know it. Material for Fahan's report and talk: exact questions, rea
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
 Rules for this file: only numbers that are in a filed report or recheck; say which example was picked by hand; keep
-the limits next to the claim.
+the limits next to the claim; for trained arms show all three seeds, not one.
 
 ---
 
@@ -32,6 +32,16 @@ What each fast mode answered on those four questions (seed 201; raw rows in resu
 | labels from a script written for format A | **270** | 60 | **270** | 1487.5 |
 | REVERT labels (written mode reads the dose sheet) | **270** | **180** | **270** | 67.5 |
 | true answer for every format (ceiling) | **270** | **180** | **270** | 67.5 |
+
+**All three training seeds** (201, 202, 203; added 2026-12-21 from the same raw rows). The table above is one seed only, and
+it is REVERT's best one here, so show this one or the percentages below, not the single-seed table:
+
+| fast mode trained with | A (270) | Q (180) | W (270) | C (101.25) |
+|---|---|---|---|---|
+| its own answers (placebo) | 180, 180, 180 | 400, 240, 240 | 270, 270, 225 | 150, 120, 120 |
+| labels from a script written for format A | 270, 270, 270 | 60, 60, 60 | 270, 67.5, 67.5 | 1487.5, 1462.5, 1462.5 |
+| REVERT labels | 270, 270, 900 | 180, 180, 360 | 270, 67.5, 270 | 67.5, 3, 33.75 |
+| true answer for every format (ceiling) | 270, 90, 270 | 180, 180, 180 | 270, 270, 270 | 67.5, 33.75, 33.75 |
 
 Why the script fails (pool questions from items22.json, seed 201; the script's own label vs the right answer):
 - Q: "codeine 40 mg PO q6h" -> script 6.0, right 24 (it misses "q6h" = 4 times a day).
@@ -136,6 +146,15 @@ Right answer: 5 mg x 6 a day = 30 mg x 3 (oxymorphone) = **90**.
 | **REVERT** | **90** |
 | fast trained on true answers (parser) | 90 |
 | thinking + sheet (REVERT's teacher) | 90 |
+
+**This note is not stable over seeds** (added 2026-12-21 from the same raw rows): REVERT answers 90, 42, 142 for seeds 201,
+202, 203, so only one of three is right. Over all 96 notes REVERT is right in all three seeds on 2, in two on 9, in one on 31,
+in none on 54. The two stable notes (still picked by hand) are better examples:
+
+| Note (id) | Right | untouched | placebo (3 seeds) | script labels (3 seeds) | REVERT (3 seeds) | thinking + sheet |
+|---|---|---|---|---|---|---|
+| hydromorphone 8 mg by mouth three times a day, home visit (N22B_036) | 120 | 24 | 8, 24, 240 | 24, 12, 12 | 120, 120, 120 | right |
+| oxymorphone ER 5 mg q12h, triage call (N22B_065) | 30 | 20 | 100, 225, 120 | 60, 15, 15 | 30, 30, 30 | right |
 
 **All 96 notes** (12 per drug, written before any model read them; share right, 3 seeds for trained arms; seconds per
 answer on a T4; report_x22b.txt, rechecked from raw rows):
