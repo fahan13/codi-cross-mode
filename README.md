@@ -15,7 +15,6 @@ table, what is pending, lessons). Full numbers: `cross_mode_idea/record/00_proje
 - `cross_mode_idea/record/`: project record and per-run PDFs; sources and builder in `record/build/`.
 - `cross_mode_idea/docs/`: surveys and notes between runs (e.g. `checker_survey_2026-12.md`, checkers for wrong-fact faults).
 - `cross_mode_idea/proposal/`, `reports/`, `check_v0/`: proposals, earlier reports, first check prototype.
-- `earlier_idea_answer_selection/`: an older, dropped idea.
 
 The single-zip bundle (`CODI_cross_mode_bundle.zip`) is not committed; rebuild it with
 `record/build/make_record.py --zip`. Trained model states live on Kaggle.

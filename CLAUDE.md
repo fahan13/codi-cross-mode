@@ -1,6 +1,6 @@
 # CODI cross-mode / REVERT: repo rules for Claude
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Purpose
 ATML course project (Fall 2026), aimed at a paper: check and repair a model's hidden
@@ -8,7 +8,7 @@ reasoning mode through its written mode (method REVERT). This file is loaded fir
 find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-20c, 21a and 21c done (21b not run, gate); 20d pilot running on Kaggle; 20d main and 22 (re-frozen) wait for it. Run index and verdicts: cross_mode_idea/CLAUDE.md.
+Runs 1-20c, 21a and 21c done (21b not run, gate; its files removed 2026-12-21, in git history); 20d pilot running on Kaggle; 20d main and 22 (re-frozen) wait for it. Run index and verdicts: cross_mode_idea/CLAUDE.md.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)
@@ -53,8 +53,8 @@ Every request (new run, fix, research question, audit, write-up support) follows
 - `cross_mode_idea/`: the research (runs, docs, record); start at its CLAUDE.md
 - `workflow/`: how work is done (WORKFLOW.md, CONTEXT_RULES.md, templates, task folders)
 - `tools/`: context checker, scaffold, git hook, their tests
-- `earlier_idea_answer_selection/`: older dropped idea (read-only)
 - `README.md`: human-facing overview of the repo
+- Removed 2026-12-21 as unused (git history keeps them): the older dropped idea (earlier_idea_answer_selection), run 21b, superseded drafts
 - `.gitignore`: ignores caches, checkpoints and the rebuildable bundle zip
 - (also `.claude/` = agent definitions + session hook, `.github/` = CI; described in workflow/ and tools/ CLAUDE.md)
 

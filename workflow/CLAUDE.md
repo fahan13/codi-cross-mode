@@ -1,6 +1,6 @@
 # workflow
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Purpose
 How work is done in this repo: roles, the task loop, playbooks for runs / fixes / research / audits, swarm rules,
@@ -13,6 +13,7 @@ agents now confirmed to load by name (tester smoke test).
 Evidence (25 tests, blocked commits, 4 green CI runs, dry run, and what is NOT yet verified): VERIFICATION.md.
 2026-12-20: WORKFLOW.md section "What stays out of the repo" added (ratings, odds, DCW/course/instructor talk go to chat or
 memory); critic and supervisor agents and step 10 follow it.
+2026-12-21: CONTEXT_RULES.md R7 example no longer names earlier_idea_answer_selection (folder removed as unused).
 
 ## Files
 - `WORKFLOW.md`: roles (supervisor = Fahan's single contact, teaches stuck workers), optional council / 16-minds panels per gate, the 7-step loop, playbooks A-E, swarm rules
