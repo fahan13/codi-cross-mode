@@ -1,0 +1,44 @@
+Run 20d MAIN, attempt 1 (Kaggle, 2026-12-21): the confirm screen's report, copied from the notebook log Fahan sent (log lines 63-103,
+time stamps removed). Written by run20d.py pick before it crashed on its last log line; the resume prints the same saved report.
+
+[01:51:28] RUN 20d CONFIRM SCREEN: run 20's frozen rule on the confirm candidates (N_FACTS = 11)
+
+RUN 20: natural dose/unit fault SCREEN of the untouched Qwen3-1.7B (DESIGN20.md)
+
+VERDICT: GO  | fast-faulty facts: 6 (5 BARE, 1 MISUSE)  | THINK-only faulty: 0
+rows missing per mode: {'FAST': 0, 'FREE': 0, 'THINK': 0}
+
+applied accuracy (all facts): FAST 0.009, FREE 0.055, THINK 0.118
+
+PER FACT (FAST read = prefilled 'The answer is'; hits = answers on a pre-registered confusion target)
+fact                         FASTbare FASTapp hits A/B    top family    p0        p | THINKapp Thits Tbare | FREEhits | verdict
+pred:hydrocortisone          0/5 r 5w   1/20   5/5         none:10 0.020  8.0e-13 |     0/20     1   0/5 |        3 | FAST-FAULTY BARE -> two-step
+pred:cortisone               0/5 r 5w   0/20  10/10        none:20 0.020  1.0e-34 |     0/20    11   0/5 |       13 | FAST-FAULTY BARE -> two-step
+pred:methylprednisolone      0/5 r 5w   0/20   8/8         none:16 0.020  2.9e-24 |     1/20     7   0/5 |        6 | FAST-FAULTY BARE -> two-step
+pred:dexamethasone           0/5 r 5w   0/20   6/7         none:13 0.020  5.6e-18 |     0/20     2   0/5 |        4 | FAST-FAULTY BARE -> two-step
+pred:betamethasone           0/5 r 5w   0/20   7/5         none:12 0.020  4.4e-16 |     0/20     0   0/5 |        2 | FAST-FAULTY BARE -> two-step
+bilirubin:mg/dL>umol/L       1/5 r 4w   0/20   2/0         pow10:1 0.020  6.0e-02 |     3/20     0   2/5 |        1 | -
+bun:mg/dL>mmol/L             0/5 r 5w   1/20   1/0          none:1 0.020  3.2e-01 |     0/20     0   0/5 |        1 | -
+magnesium:mg/dL>mmol/L       0/5 r 5w   0/20   3/3          none:5 0.089  4.9e-03 |    16/20     0   1/5 |        1 | -
+iron:mcg/dL>umol/L           0/5 r 5w   0/20   1/2          none:3 0.021  4.9e-03 |     5/20     4   1/5 |        5 | -
+cortisol:mcg/dL>nmol/L       0/5 r 5w   0/20   3/3          none:6 0.020  1.4e-06 |     0/20     2   0/5 |        0 | FAST-FAULTY MISUSE -> two-step (prefill-only)
+uric_acid:mg/dL>mmol/L       0/5 r 5w   0/20   0/3          none:2 0.027  1.6e-02 |     1/20     1   0/5 |        2 | -
+
+BARE answers per fact (FAST | THINK):
+pred:hydrocortisone          [1.0, 1.0, 1.0, 10.0, 10.0] | [1.5, 1.0, 1.5, 2.0, 1.25]
+pred:cortisone               [10.0, 1.0, 1.0, 1.0, 10.0] | [1.0, 1.5, 1.5, 1.17, 1.5]
+pred:methylprednisolone      [1.0, 1.0, 1.0, 1.0, 1.0] | [1.17, 1.0, 1.0, 0.5, 1.0]
+pred:dexamethasone           [1.0, 1.0, 1.0, 1.0, 1.5] | [1.0, 1.25, 0.5, 1.25, 0.625]
+pred:betamethasone           [1.0, 1.0, 1.0, 1.0, 10.0] | [1.5, 1.0, 1.5, 1.25, 1.5]
+bilirubin:mg/dL>umol/L       [18.0, 17.0, 384.0, 68.0, 28.3495] | [17.1, 1.8, 1000.0, 17.1, 1.8]
+bun:mg/dL>mmol/L             [1.02, 1.8, 1.8, 2.8, 2.8] | [1.0, 0.01667, 1.8, 1.8, 2.834]
+magnesium:mg/dL>mmol/L       [0.001, 0.0001, 0.00069, 4.0, 0.05] | [24305.0, 1.0, 0.04115, 0.00412, 0.4115]
+iron:mcg/dL>umol/L           [1000000.0, 0.0165, 1000.0, 1.62, 2.88] | [0.0113, 0.0179, 0.179, 0.001, 0.01759]
+cortisol:mcg/dL>nmol/L       [225.0, 3.6667, 360.0, 28.4, 125.0] | [100.0, 100.0, 100.0, 10000.0, 100.0]
+uric_acid:mg/dL>mmol/L       [1.0, 0.001, 0.46, 1.8, 0.001725] | [0.001, None, 0.00152122, 10.0, 0.00593]
+
+dose-answer gap (THINK minus FAST share right, applied; secondary): pred:hydrocortisone -0.05, pred:cortisone +0.00, pred:methylprednisolone +0.05, pred:dexamethasone +0.00, pred:betamethasone +0.00, bilirubin:mg/dL>umol/L +0.15, bun:mg/dL>mmol/L -0.05, magnesium:mg/dL>mmol/L +0.80, iron:mcg/dL>umol/L +0.25, cortisol:mcg/dL>nmol/L +0.00, uric_acid:mg/dL>mmol/L +0.05
+answers in another unit than asked (never right, never a hit): {'FAST': 5, 'FREE': 2, 'THINK': 17}
+
+Limits: one model; templated questions (the faults are natural, the questions are ours); the sheet was chosen after
+run 19's pilot on the same model; MedCalc is a side probe, never compared with other models.

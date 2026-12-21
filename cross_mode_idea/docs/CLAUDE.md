@@ -1,6 +1,6 @@
 # cross_mode_idea/docs
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Purpose
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
@@ -23,10 +23,12 @@ Latest review: review_after_run19_2026-12-19.md (council after run 19: findings,
 - `novelty_mix_and_match_2026-12-19.md`: mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
+- `explainer_examples.md`: plain real-question examples of what REVERT does (run 22 formats, hospital MME scenario), each number with its source; add one per filed result
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
 - Any novelty check, audit or researcher worker that finds a relevant paper adds or re-ranks it in key_papers.md.
+- When a run result is filed, add its plain example to explainer_examples.md (Fahan, 2026-12-21).
 - When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
 - No ratings, scores, odds or DCW/course/instructor strategy here (Fahan, 2026-12-20): chat or project memory only.
 - Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).

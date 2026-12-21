@@ -1,0 +1,101 @@
+# Explainer examples: what REVERT does, shown on real questions
+
+Last updated: 2026-12-21. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
+who does not know it (TA, professor). Material for Fahan's report and talk: exact questions, real model outputs and
+numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
+
+Rules for this file: only numbers that are in a filed report or recheck; say which example was picked by hand; keep
+the limits next to the claim.
+
+---
+
+## Example 1: one dose fact, four ways of writing it (run 22 v2)
+
+The fact is the CDC 2022 opioid conversion factor: oxycodone 1 mg = 1.5 MME (morphine milligram equivalents).
+Here is the same kind of question in run 22's four formats. These are exact eval questions from `run22/run22v2_results.zip`
+(items22.json, all oxycodone; each format has its own numbers):
+
+| format | exact question | right answer |
+|---|---|---|
+| A (the wording the script was written for) | A man takes 60 mg of oral oxycodone 3 times a day. What is the total daily dose in morphine milligram equivalents (MME)? | 270 |
+| Q (order shorthand) | Medication order: oxycodone 40 mg PO q8h. Calculate the patient's total daily MME. | 180 |
+| W (number words) | An adult patient takes forty-five milligrams of oral oxycodone every six hours. What is the patient's total daily morphine milligram equivalent dose? | 270 |
+| C (chart note with distractors, combination tablet) | Note: 31-year-old patient, weight 101 kg, creatinine clearance 60 mL/min. Current regimen: oxycodone/acetaminophen 7.5/325 mg tablets, 3 tablets by mouth 3 times a day. What is the total daily MME of this regimen? | 101.25 |
+
+What each fast mode answered on those four questions (seed 201; raw rows in results/*.json). These four questions were
+**picked by hand** to show one drug across formats; the table after this one has the full counts.
+
+| fast mode trained with | A (270) | Q (180) | W (270) | C (101.25) |
+|---|---|---|---|---|
+| nothing (untouched model) | 180 | 240 | "270 mg/day" (stated in mg, not MME: scored wrong) | 180 |
+| its own answers (placebo) | 180 | 400 | 270 | 150 |
+| labels from a script written for format A | **270** | 60 | **270** | 1487.5 |
+| REVERT labels (written mode reads the dose sheet) | **270** | **180** | **270** | 67.5 |
+| true answer for every format (ceiling) | **270** | **180** | **270** | 67.5 |
+
+Why the script fails (pool questions from items22.json, seed 201; the script's own label vs the right answer):
+- Q: "codeine 40 mg PO q6h" -> script 6.0, right 24 (it misses "q6h" = 4 times a day).
+- C: "codeine/acetaminophen 30/300 mg tablets, 1 tablet by mouth 4 times a day" -> script 180, right 18 (it reads the
+  acetaminophen 300 mg as the opioid dose).
+- W: number words -> the script gives no label at all (0 of 192 pool questions).
+- The script's labels on the training pools: right on A 192/192, Q 35/192, W 0/192 (no label), C 26/192.
+
+Full result, share of fast-mode answers right (32 eval questions per format, 3 seeds; report_x22.txt, rechecked in
+recheck_from_raw_files_v2.txt):
+
+| fast mode trained with | A | Q | W | C | new formats Q+W+C |
+|---|---|---|---|---|---|
+| untouched | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 |
+| placebo | 0.06 | 0.00 | 0.11 | 0.04 | 0.05 |
+| script labels | 0.75 | 0.28 | 0.64 | 0.10 | 0.34 |
+| REVERT | 0.81 | 0.55 | 0.75 | 0.42 | 0.57 |
+| true answer for every format | 0.79 | 0.60 | 0.86 | 0.66 | 0.71 |
+
+REVERT minus script on new formats: +0.23 [0.15, 0.31]; REVERT minus placebo: +0.52 [0.44, 0.60]. Pre-registered
+verdict: REVERT REACHES FORMATS THE SCRIPT CANNOT.
+
+Limits to say next to it:
+- All four formats are our own templates, not real hospital notes.
+- A parser written for every format still beats REVERT (0.71 vs 0.57).
+- REVERT is weakest on C: its written mode got about 63% of the C labels right (e.g. "codeine/acetaminophen 15/300 mg,
+  3 tablets twice a day" -> label 1.0, right 13.5), against about 99% on A, Q and W.
+- Same model, one family of facts (MME).
+
+---
+
+## Example 2: a hospital "fast answer" assistant (scenario; numbers from runs 20, 20d pilot, 22)
+
+Scenario (illustrative, not something we deployed): a hospital wants a small model's fast mode (no written working) to
+answer dose questions such as "total daily MME of this regimen", because it is quick.
+
+**Step 1: is the fast mode wrong, and where? (the audit)**
+- How it is done today: experts write test questions with right answers, or a calculator is run beside the model.
+- What REVERT does: ask both modes the same facts and question shapes from a frozen official sheet (here the CDC 2022
+  MME factors) and count, by a rule fixed before the data, which facts the fast mode gets wrong.
+- Real result (run 20 screen, untouched Qwen3-1.7B): 11 of 18 sheet facts are fast-faulty. The main habit: the fast mode
+  returns the mg dose as the MME (as in Example 1, row "untouched").
+- Same audit on fresh facts no design step had seen (run 20d confirm screen, steroid prednisone-equivalent doses from a
+  published table, and lab unit conversions): 6 of 11 fast-faulty (run20d/report_screen20d_attempt1.txt). Example:
+  asked the bare hydrocortisone-to-prednisone conversion (right 0.25), the fast mode answered 1, 1, 1, 10, 10 and the
+  written mode 1.5, 1, 1.5, 2, 1.25. Both modes are wrong, so the written mode needs the sheet to fix it.
+
+**Step 2: fix it (the repair)**
+- How it is done today: (a) experts label training answers (slow, costly), or (b) a script computes labels from the
+  sheet, which only works for wordings it was written for (Example 1: 0.34 on new formats).
+- What REVERT does: the model's own written mode reads the sheet and works the answer out; those answers become the fast
+  mode's training labels. No expert labels.
+- Real numbers: the written mode's labels were 92% right on run 20b's dose questions (run 20d pilot, 202/220).
+- Training length matters: a fast mode trained on perfect (script) labels got 41% right at 150 steps and 89% at 2400
+  steps (run 20d pilot, report_x20dp.txt); runs 20b/20c trained 150 steps and failed.
+- On new wordings (Example 1): REVERT 0.57 vs script 0.34 vs placebo 0.05.
+
+**Honest limits**
+- Facts come from a fixed sheet we give it; this checks and fixes "look-up and arithmetic" faults, not medical judgment.
+- One model (Qwen3-1.7B); templated questions; no safety claim.
+- The repair on the fresh 20d facts is still running (add here when filed).
+
+---
+
+## To add
+- Run 20d main result (repair on the fresh steroid / cortisol facts): one exact question per fact, untouched vs REVERT
+  vs script answer, and the verdict.

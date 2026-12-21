@@ -27,6 +27,7 @@ locally (source/crash_pick_test20d.py + drive20d.py resume). Frozen hash unchang
 - `FREEZE_main.txt`: hash of the main run's frozen files
 - `run20d_runner.ipynb`: Kaggle notebook of the main run (built by source/build_nb20d.py; attach the FINISHED pilot version)
 - `run20d_pilot_results.zip`, `report_x20dp.txt`, `summary_x20dp.json`: the pilot's Kaggle output and its pre-registered report
+- `report_screen20d_attempt1.txt`: the main run's confirm-screen report (GO, 6 fresh facts), copied from attempt 1's log
 - `recheck_pilot_from_raw_files.txt`: Claude's recheck (frozen rules re-run + own count, source/recheck20dp.py)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
 
