@@ -1,0 +1,26 @@
+RUN 20d PILOT (development only; MME/dose facts of run 20b, seed 201; pre-registered picks, DESIGN20d.md section P)
+
+CEILING: GO | S* (training steps for run 20d) = 2400
+
+Q1 script labels vs placebo, same steps (run 20b's measures on its testable facts; one seed):
+  steps | KEY F | facts F>=0.5 | recovery / needed | % right KEY / PLAC / U | GSM8K KEY / U | other facts KEY / U | passes | margin
+    150 | 0.618 |  7 | +0.345 / 0.364 | 41.2 / 6.7 / 7.3 | 0.160 / 0.038 | 0.298 / 0.274 | False | -0.019
+    600 | 0.951 | 10 | +0.712 / 0.315 | 79.7 / 8.5 / 7.3 | 0.110 / 0.038 | 0.512 / 0.274 | True | +0.351
+   1200 | 0.946 | 10 | +0.772 / 0.325 | 85.7 / 8.5 / 7.3 | 0.070 / 0.038 | 0.440 / 0.274 | True | +0.346
+   2400 | 0.998 | 10 | +0.808 / 0.316 | 89.0 / 8.2 / 7.3 | 0.106 / 0.038 | 0.512 / 0.274 | True | +0.398
+  150 steps: parts {'F >= 0.6': np.True_, '>= 3 facts F >= 0.5': np.True_, 'recovery >= needed': np.False_, 'no damage': True} | KEY F per fact {'g>mg': 1.0, 'calcium:mmol/L>mg/dL': 1.0, 'mme:codeine': 0.429, 'mme:hydromorphone': 0.592, 'mme:methadone': 0.0, 'mme:oxycodone': 0.805, 'mme:oxymorphone': 1.0, 'mme:tapentadol': 0.2, 'mme:tramadol': 0.688, 'mme:fentanyl_patch': 0.792}
+     KEY wrong answers by kind: [('hit:none', 38), ('wrong ratio 0.5', 32), ('wrong ratio 2.0', 29), ('hit:pow10', 24), ('wrong ratio 0.6', 19), ('wrong ratio 0.64', 15), ('wrong ratio 0.75', 14), ('wrong ratio 0.3', 13)]
+  600 steps: parts {'F >= 0.6': np.True_, '>= 3 facts F >= 0.5': np.True_, 'recovery >= needed': np.True_, 'no damage': True} | KEY F per fact {'g>mg': 1.0, 'calcium:mmol/L>mg/dL': 1.0, 'mme:codeine': 0.979, 'mme:hydromorphone': 0.904, 'mme:methadone': 0.735, 'mme:oxycodone': 0.982, 'mme:oxymorphone': 1.0, 'mme:tapentadol': 0.981, 'mme:tramadol': 0.976, 'mme:fentanyl_patch': 1.0}
+     KEY wrong answers by kind: [('hit:pow10', 18), ('wrong ratio 0.5', 14), ('wrong ratio 1.5', 7), ('wrong ratio 2.0', 6), ('wrong ratio 0.91', 6), ('wrong ratio 1.04', 5), ('wrong ratio 0.67', 5), ('wrong ratio 0.83', 5)]
+  1200 steps: parts {'F >= 0.6': np.True_, '>= 3 facts F >= 0.5': np.True_, 'recovery >= needed': np.True_, 'no damage': True} | KEY F per fact {'g>mg': 1.0, 'calcium:mmol/L>mg/dL': 1.0, 'mme:codeine': 0.981, 'mme:hydromorphone': 1.0, 'mme:methadone': 0.957, 'mme:oxycodone': 0.576, 'mme:oxymorphone': 1.0, 'mme:tapentadol': 1.0, 'mme:tramadol': 1.0, 'mme:fentanyl_patch': 1.0}
+     KEY wrong answers by kind: [('hit:pow10', 27), ('wrong ratio 0.98', 11), ('wrong ratio 1.03', 8), ('wrong ratio 1.04', 4), ('wrong ratio 0.91', 3), ('wrong ratio 0.96', 3), ('wrong ratio 0.51', 3), ('wrong ratio 1.09', 3)]
+  2400 steps: parts {'F >= 0.6': np.True_, '>= 3 facts F >= 0.5': np.True_, 'recovery >= needed': np.True_, 'no damage': True} | KEY F per fact {'g>mg': 1.0, 'calcium:mmol/L>mg/dL': 1.0, 'mme:codeine': 1.0, 'mme:hydromorphone': 1.0, 'mme:methadone': 1.0, 'mme:oxycodone': 1.0, 'mme:oxymorphone': 1.0, 'mme:tapentadol': 0.983, 'mme:tramadol': 1.0, 'mme:fentanyl_patch': 1.0}
+     KEY wrong answers by kind: [('wrong ratio 0.96', 11), ('wrong ratio 0.83', 6), ('wrong ratio 1.02', 5), ('wrong ratio 0.5', 4), ('wrong ratio 1.06', 4), ('wrong ratio 1.09', 4), ('wrong ratio 1.33', 4), ('wrong ratio 0.92', 3)]
+  reproduction check (not a rule): {'KEY 150 right share (run 21c KEY_s201)': 0.4652, 'PLAC 150 right share (run 20b PLAC_s201)': 0.1288}
+
+Q2 tutor (written mode reads the sheet in its prompt; 220 pool questions):
+  greedy: precision 0.918 of 220 labels {'right': 202, 'other': 17, 'hit': 1}
+  vote (4 samples, >= 3 agree): precision 0.972, coverage 0.96 {'right': 205, 'other': 6}
+  -> GREEDY | checker filter: precision 0.956 of 158 vs 0.918 of 220 -> FLAGS ONLY
+  final label precision 0.918 -> LABELS: sheet-reading tutor
+  chosen labels per fact: {'g>mg': {'right': 20}, 'calcium:mmol/L>mg/dL': {'right': 17, 'other': 3}, 'mme:codeine': {'right': 20}, 'mme:hydrocodone': {'right': 20}, 'mme:hydromorphone': {'right': 20}, 'mme:methadone': {'right': 20}, 'mme:oxycodone': {'right': 20}, 'mme:oxymorphone': {'right': 20}, 'mme:tapentadol': {'right': 20}, 'mme:tramadol': {'other': 4, 'right': 15, 'hit': 1}, 'mme:fentanyl_patch': {'other': 10, 'right': 10}}
