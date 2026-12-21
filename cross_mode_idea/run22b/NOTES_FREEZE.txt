@@ -1,0 +1,5 @@
+Run 22b held-out notes frozen 2026-12-21 (UTC), before any model read them (no model output on them exists).
+source/notes22b.json sha256: 3b19e58f44872c30dcbb3ec0f429aae499287ffce75996e66bdd5e0077d4e3f2
+96 notes, 12 per drug (codeine, hydrocodone, hydromorphone, methadone, oxycodone, oxymorphone, tapentadol, tramadol); answers are
+computed by source/bank22b.py from each note's fields and the frozen sheet (CDC 2022 factors). Written by a Claude worker given
+only the three run 22 template patterns to avoid; checked by Claude (one fill count fixed before freezing). Not real patient text.

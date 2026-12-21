@@ -1,0 +1,14 @@
+Run 22b local CPU tests (2026-12-21, tiny random Qwen3-shaped model /tmp/tiny20, no GPU). Commands from cross_mode_idea/run22b:
+1. Full notebook rehearsal: python source/drive22b.py run22b_runner.ipynb /tmp/d22b <tiny finished run 22 v2 output (drive22v2.py greedy)>
+   -> prepare (v2 items + labels reused, 96 notes added), verify, 8 jobs (U, UFS, UT, UTS, TOOL/SCRIPT/ORACLE/PLAC_s201), analysis,
+   chart, zip; 0 Tracebacks; DRIVE22B DONE. Every read's batch = THINK_BATCH (4 in the tiny config) after the batch fix.
+2. Resume: python source/drive22b.py run22b_runner.ipynb /tmp/d22b_r <same> resume /tmp/d22b_first -> "resumed from ... 8 finished
+   jobs", no job rerun, DRIVE22B DONE. (Tester: with 2 results removed, only those 2 reran.)
+3. Verdicts on made-up arms: python source/test_22b.py /tmp/d22b/run22b -> 5 cases (REVERT wins / nothing carries / fast + sheet
+   better / small sure loss / small sure win) give the pre-registered verdicts, timing ratio 60.0, closed share read, chart drawn:
+   TEST22B PASS.
+4. Tester (G-build, 2026-12-21): trained arms rebuilt from the REAL run 22 v2 labels match v2's example counts per arm, seed and
+   format (e.g. TOOL_s201 310), 899 steps, same training seeds, hint=False; copied modules byte-identical; on the REAL v2 items no
+   note text, id or tkey in any pool, no 8-word overlap with pool questions; 96/96 golds recomputed independently; each thinking arm
+   reads 224 items (128 eval dose + 96 notes), prompt + budget ~1.8k tokens (estimate). Not checked: real Qwen token counts, GPU
+   memory and timing on a T4.
