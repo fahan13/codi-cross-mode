@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS; run 20d (new attempt at Fahan's ask, verdict on fresh facts): pilot frozen 2026-12-20 and running; main run and run 22's re-freeze built 2026-12-21, waiting for the pilot.
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS; run 20d (new attempt at Fahan's ask, verdict on fresh facts): pilot done 2026-12-21 (CEILING GO: 2400 steps, sheet-reading labels 92% right, no vote, checker flags only); main run and run 22 v2 frozen 2026-12-21, launching with these picks.
 Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/review_after_run19_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
@@ -32,7 +32,7 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 | 20 | Qwen3 (untouched) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 facts fast-faulty (fast mode gives the mg dose as the MME), 10 also wrong in thinking |
 | 20b | Qwen3 (untouched) | phase 2: REPAIR FAILS (near miss): REVERT F 0.55 (needed 0.6), recovery +0.31 (needed +0.36); fault share 1.00 -> ~0.3 on most MME facts, not methadone/fentanyl; = unchecked labels 0.55 > sheet in prompt 0.28 |
 | 20c | Qwen3 (untouched) | the one follow-up (2 diagnosed fixes, new seeds; gate opened): REPAIR FAILS again: F 0.49, % right untouched 12.4% -> REVERT 34.0% (20b 35.2%); fix to the checker worked, fix to step 1 made labels worse; last attempt |
-| 20d | Qwen3 (untouched) | new attempt (Fahan, 2026-12-20; 20b/20c stay fails): dev pilot on 20b's facts (longer training vs perfect-label ceiling; written mode reads the sheet while labelling) frozen 2026-12-20; main run (frozen 2026-12-21) takes the pilot's picks itself, verdict on 11 fresh screened facts (steroid doses, lab SI) |
+| 20d | Qwen3 (untouched) | new attempt (Fahan, 2026-12-20; 20b/20c stay fails): dev pilot on 20b's facts (longer training vs perfect-label ceiling; written mode reads the sheet while labelling) frozen 2026-12-20, done 2026-12-21: CEILING GO, S* 2400 (script labels 89% right vs placebo ~8%), tutor labels 0.918; main run (frozen 2026-12-21) takes the pilot's picks itself, verdict on 11 fresh screened facts (steroid doses, lab SI) |
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
 | 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
 | 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |

@@ -1,0 +1,17 @@
+Run 20d PILOT: recheck from raw files, 2026-12-21 (UTC), by Claude (own code + the frozen rules re-run).
+1. Frozen pick rules re-run on the raw results (run20d.pilot_picks and run22v2.pilot_picks, which assert the re-run equals
+   summary_x20dp.json and the pilot freeze 40f6dcf2...):
+    {'ceiling_go': True, 's_star': 2400, 'use_vote': False, 'use_checker': False, 'route': 'tutor', 'tutor_precision': 0.9181818181818182, 'n_pool_pilot': 844, 'pilot_freeze': '40f6dcf21425efa8fa8eef2bebfc6a8f0582a60e061345db07d7556876acece6'}
+2. Own-code count (source/recheck20dp.py; last number in the text, 1% tolerance; faulty-fact applied eval questions):
+   TG: 202/220 right labels = 0.918
+   TS1: 207/220 right labels = 0.941
+   U: % right on faulty-fact applied eval = 9.4 (n=660)
+   PLAC_2400: % right on faulty-fact applied eval = 13.5 (n=660)
+   KEY_150: % right on faulty-fact applied eval = 39.5 (n=660)
+   KEY_600: % right on faulty-fact applied eval = 81.5 (n=660)
+   KEY_2400: % right on faulty-fact applied eval = 89.8 (n=660)
+   Report says: tutor greedy 202/220 = 0.918 (same); % right KEY 150/600/2400 = 41.2/79.7/89.0, PLAC ~8, U 7.3 on run 20b's
+   testable facts. The own-code numbers use all 11 faulty facts and a rougher parser; placebo differs most (13.5
+   vs 8.2). The frozen analysis is the one that counts; the picks do not depend on these own-code counts.
+3. Logs: no Traceback in logs/worker0.out or worker1.out; all 15 jobs have results.
+Verdict: the picks stand: CEILING GO, S* = 2400 steps, labels = sheet-reading tutor (greedy), no vote, checker flags only.

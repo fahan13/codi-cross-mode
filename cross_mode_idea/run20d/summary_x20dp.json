@@ -1,0 +1,405 @@
+{
+ "ceiling": {
+  "150": {
+   "F": 0.617854361917575,
+   "F_fact": {
+    "g>mg": 1.0,
+    "calcium:mmol/L>mg/dL": 1.0,
+    "mme:codeine": 0.429,
+    "mme:hydromorphone": 0.592,
+    "mme:methadone": 0.0,
+    "mme:oxycodone": 0.805,
+    "mme:oxymorphone": 1.0,
+    "mme:tapentadol": 0.2,
+    "mme:tramadol": 0.688,
+    "mme:fentanyl_patch": 0.792
+   },
+   "n_facts_F05": 7,
+   "recovery": 0.34500000000000003,
+   "rec_need": 0.3641666666666667,
+   "right_key": 0.4116666666666667,
+   "right_plac": 0.06666666666666667,
+   "right_u": 0.07333333333333333,
+   "gsm": {
+    "U": 0.038,
+    "SP": 0.0,
+    "PLAC": 0.022,
+    "KEY": 0.16
+   },
+   "coll": {
+    "U": 0.27380952380952384,
+    "SP": 0.0,
+    "PLAC": 0.19047619047619047,
+    "KEY": 0.2976190476190476
+   },
+   "parts": {
+    "F >= 0.6": "True",
+    ">= 3 facts F >= 0.5": "True",
+    "recovery >= needed": "False",
+    "no damage": true
+   },
+   "passes": false,
+   "margin": -0.019166666666666665,
+   "top_errors": [
+    [
+     "hit:none",
+     38
+    ],
+    [
+     "wrong ratio 0.5",
+     32
+    ],
+    [
+     "wrong ratio 2.0",
+     29
+    ],
+    [
+     "hit:pow10",
+     24
+    ],
+    [
+     "wrong ratio 0.6",
+     19
+    ],
+    [
+     "wrong ratio 0.64",
+     15
+    ],
+    [
+     "wrong ratio 0.75",
+     14
+    ],
+    [
+     "wrong ratio 0.3",
+     13
+    ]
+   ]
+  },
+  "600": {
+   "F": 0.9514230796523577,
+   "F_fact": {
+    "g>mg": 1.0,
+    "calcium:mmol/L>mg/dL": 1.0,
+    "mme:codeine": 0.979,
+    "mme:hydromorphone": 0.904,
+    "mme:methadone": 0.735,
+    "mme:oxycodone": 0.982,
+    "mme:oxymorphone": 1.0,
+    "mme:tapentadol": 0.981,
+    "mme:tramadol": 0.976,
+    "mme:fentanyl_patch": 1.0
+   },
+   "n_facts_F05": 10,
+   "recovery": 0.7116666666666667,
+   "rec_need": 0.315,
+   "right_key": 0.7966666666666666,
+   "right_plac": 0.085,
+   "right_u": 0.07333333333333333,
+   "gsm": {
+    "U": 0.038,
+    "SP": 0.0,
+    "PLAC": 0.06,
+    "KEY": 0.11
+   },
+   "coll": {
+    "U": 0.27380952380952384,
+    "SP": 0.0,
+    "PLAC": 0.27380952380952384,
+    "KEY": 0.5119047619047619
+   },
+   "parts": {
+    "F >= 0.6": "True",
+    ">= 3 facts F >= 0.5": "True",
+    "recovery >= needed": "True",
+    "no damage": true
+   },
+   "passes": true,
+   "margin": 0.35142307965235775,
+   "top_errors": [
+    [
+     "hit:pow10",
+     18
+    ],
+    [
+     "wrong ratio 0.5",
+     14
+    ],
+    [
+     "wrong ratio 1.5",
+     7
+    ],
+    [
+     "wrong ratio 2.0",
+     6
+    ],
+    [
+     "wrong ratio 0.91",
+     6
+    ],
+    [
+     "wrong ratio 1.04",
+     5
+    ],
+    [
+     "wrong ratio 0.67",
+     5
+    ],
+    [
+     "wrong ratio 0.83",
+     5
+    ]
+   ]
+  },
+  "1200": {
+   "F": 0.9462815601795411,
+   "F_fact": {
+    "g>mg": 1.0,
+    "calcium:mmol/L>mg/dL": 1.0,
+    "mme:codeine": 0.981,
+    "mme:hydromorphone": 1.0,
+    "mme:methadone": 0.957,
+    "mme:oxycodone": 0.576,
+    "mme:oxymorphone": 1.0,
+    "mme:tapentadol": 1.0,
+    "mme:tramadol": 1.0,
+    "mme:fentanyl_patch": 1.0
+   },
+   "n_facts_F05": 10,
+   "recovery": 0.7716666666666667,
+   "rec_need": 0.325,
+   "right_key": 0.8566666666666667,
+   "right_plac": 0.085,
+   "right_u": 0.07333333333333333,
+   "gsm": {
+    "U": 0.038,
+    "SP": 0.0,
+    "PLAC": 0.042,
+    "KEY": 0.07
+   },
+   "coll": {
+    "U": 0.27380952380952384,
+    "SP": 0.0,
+    "PLAC": 0.27380952380952384,
+    "KEY": 0.44047619047619047
+   },
+   "parts": {
+    "F >= 0.6": "True",
+    ">= 3 facts F >= 0.5": "True",
+    "recovery >= needed": "True",
+    "no damage": true
+   },
+   "passes": true,
+   "margin": 0.34628156017954115,
+   "top_errors": [
+    [
+     "hit:pow10",
+     27
+    ],
+    [
+     "wrong ratio 0.98",
+     11
+    ],
+    [
+     "wrong ratio 1.03",
+     8
+    ],
+    [
+     "wrong ratio 1.04",
+     4
+    ],
+    [
+     "wrong ratio 0.91",
+     3
+    ],
+    [
+     "wrong ratio 0.96",
+     3
+    ],
+    [
+     "wrong ratio 0.51",
+     3
+    ],
+    [
+     "wrong ratio 1.09",
+     3
+    ]
+   ]
+  },
+  "2400": {
+   "F": 0.9981661579077167,
+   "F_fact": {
+    "g>mg": 1.0,
+    "calcium:mmol/L>mg/dL": 1.0,
+    "mme:codeine": 1.0,
+    "mme:hydromorphone": 1.0,
+    "mme:methadone": 1.0,
+    "mme:oxycodone": 1.0,
+    "mme:oxymorphone": 1.0,
+    "mme:tapentadol": 0.983,
+    "mme:tramadol": 1.0,
+    "mme:fentanyl_patch": 1.0
+   },
+   "n_facts_F05": 10,
+   "recovery": 0.8083333333333333,
+   "rec_need": 0.31583333333333335,
+   "right_key": 0.89,
+   "right_plac": 0.08166666666666667,
+   "right_u": 0.07333333333333333,
+   "gsm": {
+    "U": 0.038,
+    "SP": 0.0,
+    "PLAC": 0.032,
+    "KEY": 0.106
+   },
+   "coll": {
+    "U": 0.27380952380952384,
+    "SP": 0.0,
+    "PLAC": 0.23809523809523808,
+    "KEY": 0.5119047619047619
+   },
+   "parts": {
+    "F >= 0.6": "True",
+    ">= 3 facts F >= 0.5": "True",
+    "recovery >= needed": "True",
+    "no damage": true
+   },
+   "passes": true,
+   "margin": 0.3981661579077167,
+   "top_errors": [
+    [
+     "wrong ratio 0.96",
+     11
+    ],
+    [
+     "wrong ratio 0.83",
+     6
+    ],
+    [
+     "wrong ratio 1.02",
+     5
+    ],
+    [
+     "wrong ratio 0.5",
+     4
+    ],
+    [
+     "wrong ratio 1.06",
+     4
+    ],
+    [
+     "wrong ratio 1.09",
+     4
+    ],
+    [
+     "wrong ratio 1.33",
+     4
+    ],
+    [
+     "wrong ratio 0.92",
+     3
+    ]
+   ]
+  }
+ },
+ "s_star": 2400,
+ "ceiling_go": true,
+ "tutor": {
+  "n_items": 220,
+  "greedy": {
+   "precision": 0.9181818181818182,
+   "n": 220,
+   "classes": {
+    "right": 202,
+    "other": 17,
+    "hit": 1
+   }
+  },
+  "vote": {
+   "precision": 0.9715639810426541,
+   "n": 211,
+   "coverage": 0.9590909090909091,
+   "classes": {
+    "right": 205,
+    "other": 6
+   },
+   "samples": 4
+  },
+  "use_vote": false,
+  "chosen": {
+   "precision": 0.9181818181818182,
+   "n": 220,
+   "classes": {
+    "right": 202,
+    "other": 17,
+    "hit": 1
+   }
+  },
+  "checked": {
+   "precision": 0.9556962025316456,
+   "n": 158,
+   "classes": {
+    "right": 151,
+    "other": 7
+   }
+  },
+  "use_checker": false,
+  "final_precision": 0.9181818181818182,
+  "labels": "sheet-reading tutor",
+  "per_fact": {
+   "g>mg": {
+    "right": 20
+   },
+   "calcium:mmol/L>mg/dL": {
+    "right": 17,
+    "other": 3
+   },
+   "mme:codeine": {
+    "right": 20
+   },
+   "mme:hydrocodone": {
+    "right": 20
+   },
+   "mme:hydromorphone": {
+    "right": 20
+   },
+   "mme:methadone": {
+    "right": 20
+   },
+   "mme:oxycodone": {
+    "right": 20
+   },
+   "mme:oxymorphone": {
+    "right": 20
+   },
+   "mme:tapentadol": {
+    "right": 20
+   },
+   "mme:tramadol": {
+    "other": 4,
+    "right": 15,
+    "hit": 1
+   },
+   "mme:fentanyl_patch": {
+    "other": 10,
+    "right": 10
+   }
+  }
+ },
+ "minutes": {
+  "F0": 0.8,
+  "KEY_1200": 9.9,
+  "KEY_150": 2.1,
+  "KEY_2400": 19.4,
+  "KEY_600": 5.7,
+  "PLAC_1200": 9.8,
+  "PLAC_150": 2.0,
+  "PLAC_2400": 19.6,
+  "PLAC_600": 5.3,
+  "TG": 21.3,
+  "TS1": 20.7,
+  "TS2": 20.2,
+  "TS3": 20.8,
+  "TS4": 22.4,
+  "U": 1.5
+ }
+}
