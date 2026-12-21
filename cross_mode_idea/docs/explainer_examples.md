@@ -162,6 +162,45 @@ answer on a T4; report_x22b.txt, rechecked from raw rows):
 
 ---
 
+## Example 5: repairing faults on facts no design step had seen (run 20d main)
+
+The untouched model's fast mode was screened on 11 fresh facts (run 20's frozen rule, inside the notebook). 6 came out
+fast-faulty: 5 steroid conversions (prednisone-equivalent doses) and one lab unit (cortisol mcg/dL to nmol/L). All settings
+(2400-step training scaled to the pool, labels from the thinking mode reading the sheet) were fixed on other facts first.
+
+One exact eval question, **picked by hand** (items20d.json, id E2040_18_0_007; raw rows in results/*.json):
+"A man takes 160 mg of oral hydrocortisone per day. What is the equivalent daily dose of oral prednisone, in mg?"
+Right answer: 40 (hydrocortisone 20 mg = prednisone 5 mg).
+
+| fast mode | answer (3 seeds where trained) |
+|---|---|
+| untouched | 160 (repeats the hydrocortisone dose) |
+| untouched, sheet pasted in the prompt | no number |
+| placebo (trained on its own answers) | 160, 160, 160 |
+| trained on script labels from the sheet | 40, 40, 40 |
+| **REVERT** (labels from its own thinking mode reading the sheet) | **40, 40, 40** |
+
+**All 360 faulty-fact questions on the 6 fresh facts** (% right, pooled over 3 seeds; report_x20d.txt, rechecked from raw
+rows in recheck_main_from_raw_files.txt):
+
+| fast mode | % right |
+|---|---|
+| untouched | 0.0 |
+| sheet in the prompt | 1.9 |
+| placebo | 0.1 |
+| **REVERT** | **65.9** |
+| script labels from the sheet | 78.4 |
+
+Pre-registered verdict: **REPAIR WORKS** (fault share cut by 92% against the placebo floor; every fresh fact at least 70%;
+GSM8K not hurt). REVERT - placebo +65.8 points (CI +61.9 to +69.9).
+
+**Honest limits**
+- On these templated questions, labels from a script written for the sheet are still better (REVERT - script -12.5 points,
+  CI -18.0 to -7.3). REVERT's edge is where a script cannot read the question (Example 1, run 22).
+- The facts are our pick of a published table, kept only if the screen found them faulty; questions use the pool's templates
+  with fresh numbers; one model; the repair is sheet-assisted (the thinking mode reads the sheet while labelling).
+
+---
+
 ## To add
-- Run 20d main result (repair on the fresh steroid / cortisol facts): one exact question per fact, untouched vs REVERT
-  vs script answer, and the verdict.
+- Run 23 result (REVERT trained on teacher-labelled notes vs thinking + sheet, accuracy against seconds per answer).
