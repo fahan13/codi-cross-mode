@@ -24,7 +24,7 @@ Latest review: review_after_run19_2026-12-19.md (council after run 19: findings,
 - `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
 - `explainer_examples.md`: plain real-question examples of what REVERT does (run 22 formats, hospital MME scenario, cost of thinking + sheet), each number with its source; add one per filed result
-- `reviewer_points_2026-12-21.md`: outside reviewer's points one by one: facts and files we have, what to change, what run 22b adds
+- `reviewer_points_2026-12-21.md`: outside reviewer's points one by one: facts and files we have, what to change, what run 22b adds (buprenorphine source and citation records checked 2026-12-21)
 - `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
 ## Rules
