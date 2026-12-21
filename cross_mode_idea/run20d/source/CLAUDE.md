@@ -23,7 +23,7 @@ Pilot frozen 2026-12-20 (../FREEZE_pilot.txt); main run frozen 2026-12-21 (../FR
 - `build_nb20d.py`, `drive20d.py`: main notebook builder; local CPU test of it (forces picks / screen list in the test only)
 - `test_analysis20d.py`: main analysis on made-up arms (REPAIR WORKS / FAILS, head-to-head, chart)
 - `recheck20dp.py`: own-code recheck of the pilot from its raw files (written after the results; not pre-registered)
-- `local_test_report.txt`: what was tested locally before each freeze
+- `local_test_report.txt`: what was tested locally before each freeze; per-branch rehearsal results added 2026-12-21
 
 ## Rules
 - Files in pilot20d.FROZEN_P never change after ../FREEZE_pilot.txt; files in run20d.FROZEN_M never change after ../FREEZE_main.txt.

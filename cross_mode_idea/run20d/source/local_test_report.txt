@@ -36,3 +36,10 @@ run 20d MAIN — local tests before its freeze (2026-12-21, cloud container, CPU
    fixed or disclosed before the freeze (uric acid has no also-right value; 'iron' matches one GSM8K eval question, where the
    checker is not applied).
 Not tested locally: the real model's speed and memory with the 29-fact sheet in the prompt (Kaggle only).
+Results per branch (2026-12-21, after the tester fixes, frozen hash 6b6b8a35...):
+- greedy (tutor labels, no vote, no filter = the branch the pilot picked): every cell ran; a container restart mid-test was
+  resumed from the saved results (resume path works); 13 jobs (U, F0, TG_c0-1, KEY/PLAC/TOOL x 3 seeds), analysis (NOT
+  TESTABLE, expected for random weights) and zip. DRIVE20D DONE greedy.
+- vote and route20b: no errors up to the tutor samples / step 1; stopped once the pilot picked greedy (not the chosen branch).
+  The tiny model makes no parseable labels, so TOOL trained on none here; real labels are floats like the script arm's
+  (pilot labels/TG.json), so TOOL builds its examples by the same call as KEY.
