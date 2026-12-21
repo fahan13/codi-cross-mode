@@ -18,6 +18,10 @@ MAIN RUN attempt 1 (2026-12-21): the screen finished (GO, 6 fresh facts: 5 stero
 step crashed on its last log line (job_list read OUT_DIR, unset on the pick path) AFTER writing items20d.json and config.json.
 No code change: the resume (same notebook + the failed version attached) skips the pick and reuses the screen; tested
 locally (source/crash_pick_test20d.py + drive20d.py resume). Frozen hash unchanged.
+MAIN RESULT (resume, Kaggle ~7.5 h, 2026-12-21; rechecked from raw rows, matches): REPAIR WORKS on the 6 fresh facts (pooled F
+0.92, each seed >= 0.89, every fact F >= 0.70, recovery +0.658 vs 0.344 needed, GSM8K not down); dev facts also REPAIR WORKS
+(F 0.94). % right on the 360 fresh faulty-fact questions: untouched 0.0, sheet in prompt 1.9, placebo 0.1, REVERT 65.9, script
+labels 78.4 (REVERT - script -12.5 [-18.0, -7.3]; REVERT - placebo +65.8 [+61.9, +69.9]). Labels 88% right on fresh facts.
 
 ## Files
 - `DESIGN20d.md`: pre-registered design: why, offline findings, prior work, pilot rules (section P), fixed parts of the main run (section M)
@@ -28,6 +32,8 @@ locally (source/crash_pick_test20d.py + drive20d.py resume). Frozen hash unchang
 - `run20d_runner.ipynb`: Kaggle notebook of the main run (built by source/build_nb20d.py; attach the FINISHED pilot version)
 - `run20d_pilot_results.zip`, `report_x20dp.txt`, `summary_x20dp.json`: the pilot's Kaggle output and its pre-registered report
 - `report_screen20d_attempt1.txt`: the main run's confirm-screen report (GO, 6 fresh facts), copied from attempt 1's log
+- `run20d_results.zip`, `report_x20d.txt`, `summary_x20d.json`, `head_to_head_20d.png`, `report_screen20d.txt`: the main run's Kaggle output (resume), its pre-registered report, head-to-head chart and confirm-screen report
+- `recheck_main_from_raw_files.txt`: Claude's recheck of the main run (frozen analysis re-run + own count, source/recheck20d.py)
 - `recheck_pilot_from_raw_files.txt`: Claude's recheck (frozen rules re-run + own count, source/recheck20dp.py)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
 

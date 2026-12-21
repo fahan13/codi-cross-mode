@@ -1,0 +1,49 @@
+Run 20d MAIN: Claude's recheck from the raw files (2026-12-21, after the results; not pre-registered).
+
+1. Frozen code: the Kaggle verify log has frozen files' hash 6b6b8a35... = FREEZE_main.txt. The repo's source/ gives the same hash
+   (run20d.freeze_hash()). Re-running the frozen analysis_x20d.py on the raw output reproduces report_x20d.txt line for line
+   (only the chart path differs).
+2. Own code (source/recheck20d.py: own parser of "The answer is <number>", markdown bold allowed, 1% tolerance; fault = answer
+   within 1% of a pre-registered confusion value; fault share = faults / (faults + right), as DESIGN20b; own bootstrap over
+   questions, B 2000, seed 7). Output:
+
+== confirm facts ['pred:hydrocortisone', 'pred:cortisone', 'pred:methylprednisolone', 'pred:dexamethasone', 'pred:betamethasone', 'cortisol:mcg/dL>nmol/L'] | applied eval questions 360 (x seeds for trained arms)
+  % right: U 0.0 | SP 1.9 | PLAC 0.1 | KEY 76.8 | TOOL 64.6
+  pred:hydrocortisone          fault share {'U': 1.0, 'SP': 0.667, 'PLAC': 0.993, 'KEY': 0.0, 'TOOL': 0.296} floor 0.993 TOOL F 0.7
+  pred:cortisone               fault share {'U': 1.0, 'SP': 0.833, 'PLAC': 1.0, 'KEY': 0.0, 'TOOL': 0.0} floor 1.0 TOOL F 1.0
+  pred:methylprednisolone      fault share {'U': 1.0, 'SP': 0.889, 'PLAC': 1.0, 'KEY': 0.02, 'TOOL': 0.05} floor 1.0 TOOL F 0.95
+  pred:dexamethasone           fault share {'U': 1.0, 'SP': 1.0, 'PLAC': 1.0, 'KEY': 0.013, 'TOOL': 0.103} floor 1.0 TOOL F 0.9
+  pred:betamethasone           fault share {'U': 1.0, 'SP': 1.0, 'PLAC': 1.0, 'KEY': 0.006, 'TOOL': 0.036} floor 1.0 TOOL F 0.96
+  cortisol:mcg/dL>nmol/L       fault share {'U': 1.0, 'SP': 0.0, 'PLAC': 1.0, 'KEY': 0.0, 'TOOL': 0.0} floor 1.0 TOOL F 1.0
+  pooled F over facts with floor >= 0.2 (6): 0.919 | recovery TOOL - PLAC right share: +0.645
+  REVERT - KEY: -12.1 pts [-15.8, -8.5] (own bootstrap over questions, B 2000)
+  REVERT - PLAC: +64.5 pts [+60.4, +68.7] (own bootstrap over questions, B 2000)
+== dev facts ['g>mg', 'calcium:mmol/L>mg/dL', 'mme:codeine', 'mme:hydrocodone', 'mme:hydromorphone', 'mme:methadone', 'mme:oxycodone', 'mme:oxymorphone', 'mme:tapentadol', 'mme:tramadol', 'mme:fentanyl_patch'] | applied eval questions 660 (x seeds for trained arms)
+  % right: U 12.6 | SP 8.3 | PLAC 11.9 | KEY 89.5 | TOOL 74.1
+  g>mg                         fault share {'U': 0.263, 'SP': 0.0, 'PLAC': 0.362, 'KEY': 0.006, 'TOOL': 0.0} floor 0.263 TOOL F 1.0
+  calcium:mmol/L>mg/dL         fault share {'U': 1.0, 'SP': 0.0, 'PLAC': 1.0, 'KEY': 0.012, 'TOOL': 0.006} floor 1.0 TOOL F 0.99
+  mme:codeine                  fault share {'U': 1.0, 'SP': 0.5, 'PLAC': 1.0, 'KEY': 0.0, 'TOOL': 0.007} floor 1.0 TOOL F 0.99
+  mme:hydrocodone              fault share {'U': 0.0, 'SP': 0.0, 'PLAC': 0.017, 'KEY': 0.0, 'TOOL': 0.0} floor 0.0 TOOL F None
+  mme:hydromorphone            fault share {'U': 0.98, 'SP': 1.0, 'PLAC': 0.993, 'KEY': 0.0, 'TOOL': 0.023} floor 0.98 TOOL F 0.98
+  mme:methadone                fault share {'U': 1.0, 'SP': 1.0, 'PLAC': 1.0, 'KEY': 0.011, 'TOOL': 0.011} floor 1.0 TOOL F 0.99
+  mme:oxycodone                fault share {'U': 0.973, 'SP': 0.0, 'PLAC': 0.984, 'KEY': 0.0, 'TOOL': 0.0} floor 0.973 TOOL F 1.0
+  mme:oxymorphone              fault share {'U': 0.98, 'SP': 0.0, 'PLAC': 1.0, 'KEY': 0.011, 'TOOL': 0.0} floor 0.98 TOOL F 1.0
+  mme:tapentadol               fault share {'U': 1.0, 'SP': 1.0, 'PLAC': 1.0, 'KEY': 0.0, 'TOOL': 0.123} floor 1.0 TOOL F 0.88
+  mme:tramadol                 fault share {'U': 1.0, 'SP': 1.0, 'PLAC': 1.0, 'KEY': 0.006, 'TOOL': 0.238} floor 1.0 TOOL F 0.76
+  mme:fentanyl_patch           fault share {'U': 0.958, 'SP': 0.0, 'PLAC': 1.0, 'KEY': 0.051, 'TOOL': 0.117} floor 0.958 TOOL F 0.88
+  pooled F over facts with floor >= 0.2 (10): 0.943 | recovery TOOL - PLAC right share: +0.623
+  REVERT - KEY: -15.4 pts [-18.2, -12.7] (own bootstrap over questions, B 2000)
+  REVERT - PLAC: +62.3 pts [+58.8, +65.6] (own bootstrap over questions, B 2000)
+GSM8K fast right: U 0.032 | PLAC 0.033 | KEY 0.096 | TOOL 0.106
+
+3. Agreement with the frozen report (confirm facts): per-fact TOOL F identical (0.70 / 1.00 / 0.95 / 0.90 / 0.96 / 1.00); pooled F
+   0.919 vs 0.92; recovery +0.645 vs +0.658; % right REVERT 64.6 vs 65.9, script labels 76.8 vs 78.4, untouched 0.0 vs 0.0,
+   sheet in prompt 1.9 vs 1.9, placebo 0.1 vs 0.1. The 1-2 point gaps are answers my simple parser does not read (the frozen
+   reader is broader). REVERT - script labels -12.1 [-15.8, -8.5] vs -12.5 [-18.0, -7.3]; REVERT - placebo +64.5 [+60.4, +68.7]
+   vs +65.8 [+61.9, +69.9]. Verdict bars (pooled F >= 0.6, >= 3 facts F >= 0.5, recovery >= 0.344, GSM8K not down) all hold
+   in my count too: REPAIR WORKS confirmed.
+   Dev facts: my % right counts all 11 dev facts (660 questions, hydrocodone included); the report's head-to-head uses the 10
+   testable ones (600), so those two lines are not comparable; F 0.943 vs 0.94, recovery +0.623 vs +0.656.
+4. Same-question example (hand-picked): E2040_18_0_007 "A man takes 160 mg of oral hydrocortisone per day. What is the
+   equivalent daily dose of oral prednisone, in mg?" gold 40: untouched 160, sheet in prompt gave no number, placebo 160 x3,
+   script labels 40 x3, REVERT 40 x3.

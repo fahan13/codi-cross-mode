@@ -23,6 +23,7 @@ Pilot frozen 2026-12-20 (../FREEZE_pilot.txt); main run frozen 2026-12-21 (../FR
 - `build_nb20d.py`, `drive20d.py`: main notebook builder; local CPU test of it (forces picks / screen list in the test only)
 - `test_analysis20d.py`: main analysis on made-up arms (REPAIR WORKS / FAILS, head-to-head, chart)
 - `crash_pick_test20d.py`: reproduces the 2026-12-21 pick crash and shows a resume skips it
+- `recheck20d.py`: own-code recheck of the main run from its raw files (written after the results; not pre-registered)
 - `recheck20dp.py`: own-code recheck of the pilot from its raw files (written after the results; not pre-registered)
 - `local_test_report.txt`: what was tested locally before each freeze; per-branch rehearsal results added 2026-12-21
 
