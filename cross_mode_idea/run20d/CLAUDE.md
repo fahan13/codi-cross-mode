@@ -11,6 +11,9 @@ FRESH facts no design step has seen. Rules: DESIGN20d.md.
 Pilot (section P) frozen 2026-12-20 (FREEZE_pilot.txt); Fahan started it on Kaggle 2026-12-20 23:22Z. Main run built
 2026-12-21 while the pilot ran (DESIGN20d_main.md; FREEZE_main.txt): it reads the pilot's picks from the attached pilot
 output itself, screens 11 fresh candidate facts in-notebook, and stops early on CEILING STOP or NOT TESTABLE.
+PILOT RESULT (2026-12-21, rechecked): CEILING GO; S* = 2400 steps (script labels % right 41/80/86/89 at 150/600/1200/2400,
+placebo ~8); labels = sheet-reading tutor, greedy (precision 0.918; vote +0.054 < 0.10; checker filter +0.038 < 0.05 -> flags
+only). Main run and run 22 v2 launch with these picks.
 
 ## Files
 - `DESIGN20d.md`: pre-registered design: why, offline findings, prior work, pilot rules (section P), fixed parts of the main run (section M)
@@ -19,6 +22,8 @@ output itself, screens 11 fresh candidate facts in-notebook, and stops early on 
 - `DESIGN20d_main.md`: pre-registered main run (settings from the pilot, fresh confirm facts, arms, verdict, head-to-head)
 - `FREEZE_main.txt`: hash of the main run's frozen files
 - `run20d_runner.ipynb`: Kaggle notebook of the main run (built by source/build_nb20d.py; attach the FINISHED pilot version)
+- `run20d_pilot_results.zip`, `report_x20dp.txt`, `summary_x20dp.json`: the pilot's Kaggle output and its pre-registered report
+- `recheck_pilot_from_raw_files.txt`: Claude's recheck (frozen rules re-run + own count, source/recheck20dp.py)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
 
 ## Rules
