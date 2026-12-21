@@ -24,7 +24,7 @@ Protect: read-only|frozen   (optional: done runs read-only, frozen runs frozen)
 - R7 a folder whose CLAUDE.md, or a parent's, has `Protect: read-only` or `Protect: frozen` takes NEW files only:
   changing, renaming or deleting an existing file there is refused (its CLAUDE.md itself stays editable). Protection
   is read from the version before the change, so deleting the Protect line does not lift it. Done runs = read-only,
-  run 19 = frozen, earlier_idea_answer_selection = read-only.
+  run 19 = frozen.
 - The pre-commit hook reads CLAUDE.md files from the git index (what will be committed), not the working tree.
 
 Where it is enforced: `tools/githooks/pre-commit` (R1-R7 on staged changes), GitHub Actions on every push and PR

@@ -1,15 +1,14 @@
 # cross_mode_idea/reports
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 
 ## Purpose
-Earlier results reports (v2, v3).
+Earlier results report (v3).
 
 ## Status
-Historical; superseded by record/.
+Historical; superseded by record/. v2 (superseded by v3) removed 2026-12-21 (git history).
 
 ## Files
-- `CODI_cross_mode_results_v2.pdf`: PDF document
 - `CODI_cross_mode_results_v3.pdf`: PDF document
 
 ## Rules

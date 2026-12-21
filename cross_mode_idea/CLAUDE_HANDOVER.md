@@ -353,7 +353,7 @@ copy is a clone at `~/Desktop/ATML/codi-cross-mode` (update with `git pull`). Ol
   the run 6 notebook (9 states), the first run 7 notebook, the run 8 notebook, the run 10 / 10b / 10b completion
   notebooks (Qwen3 adapters; run 11 reads the 10b completion output), the run 11 and run 12 notebooks (run 12's
   A4U/A5U/LAB states).
-- `earlier_idea_answer_selection/` (repo root): an older, dropped idea.
+- `earlier_idea_answer_selection/` (repo root): an older, dropped idea; removed from the repo 2026-12-21 (git history).
 
 ## 8. How the code is built (for making the next runner)
 

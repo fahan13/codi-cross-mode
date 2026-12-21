@@ -34,17 +34,18 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 | 20c | Qwen3 (untouched) | the one follow-up (2 diagnosed fixes, new seeds; gate opened): REPAIR FAILS again: F 0.49, % right untouched 12.4% -> REVERT 34.0% (20b 35.2%); fix to the checker worked, fix to step 1 made labels worse; last attempt |
 | 20d | Qwen3 (untouched) | new attempt (Fahan, 2026-12-20; 20b/20c stay fails): dev pilot on 20b's facts (longer training vs perfect-label ceiling; written mode reads the sheet while labelling) frozen 2026-12-20, done 2026-12-21: CEILING GO, S* 2400 (script labels 89% right vs placebo ~8%), tutor labels 0.918; main run (frozen 2026-12-21) takes the pilot's picks itself, verdict on 11 fresh screened facts (steroid doses, lab SI) |
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
-| 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS) |
+| 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS); folder removed 2026-12-21 as unused (git history, commit 44f88b2) |
 | 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |
-| 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20; re-frozen 2026-12-21 with the 20d pilot's settings (run22v2), not run |
+| 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20; re-frozen 2026-12-21 with the 20d pilot's settings (run22v2; v1 notebook removed as unused after the pilot's CEILING GO), not run |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21b/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: notes between runs (surveys, audits, council decisions, next-step plans, paper outline)
 - `record/`: full project record PDF (runs 1-19) + per-run PDFs; sources and builder in `record/build/`
 - `proposal/`: course proposals (v2 current)
+- Removed 2026-12-21 as unused (git history): run21b (never run), run 22's v1 notebook, run 2's first design draft and unrun notebook edit, the superseded v1 2-page proposal and v2 results report
 - `reports/`: earlier results reports (historical)
 - `check_v0/`: first check prototype (historical)
 - `CLAUDE_HANDOVER.md`: long-form state, results table, pending items, lessons, log (80 KB: grep for the section you need)
