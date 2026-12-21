@@ -8,7 +8,7 @@ reasoning mode through its written mode (method REVERT). This file is loaded fir
 find context cheaply and how work is done here. Research index: cross_mode_idea/CLAUDE.md.
 
 ## Status
-Runs 1-20c, 21a and 21c done (21b not run, gate); 20d pilot and 22 frozen, waiting for Kaggle. Run index and verdicts: cross_mode_idea/CLAUDE.md.
+Runs 1-20c, 21a and 21c done (21b not run, gate); 20d pilot running on Kaggle; 20d main and 22 (re-frozen) wait for it. Run index and verdicts: cross_mode_idea/CLAUDE.md.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)

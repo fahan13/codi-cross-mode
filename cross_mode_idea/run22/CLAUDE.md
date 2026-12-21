@@ -1,6 +1,6 @@
 # cross_mode_idea/run22
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 Protect: frozen
 
 ## Purpose
@@ -10,13 +10,17 @@ run 20b's step-1 state, the fast mode is trained on frozen-script labels (writte
 answers (placebo), or the true answer for every format (ceiling). One table and one chart.
 
 ## Status
-FROZEN 2026-12-20 (FREEZE.txt) before any run-20b result. Not run. No gate on 20b's verdict; needs the finished run 20b
+FROZEN 2026-12-20 (FREEZE.txt) before any run-20b result. Not run. RE-FROZEN 2026-12-21 (FREEZE_correction_2026-12-21.txt,
+DESIGN22_v2.md): held for the run 20d pilot; run22v2_runner.ipynb takes the pilot's steps and label source, all else as frozen;
+on CEILING STOP the original notebook stands. No gate on 20b's verdict; needs the finished run 20b
 version (with states/) attached on Kaggle. About 5 GPU-h for 3 seeds (guess), 2.5-3 h wall.
 
 ## Files
 - `DESIGN22.md`: pre-registered design (formats, frozen script and its pool table, arms, verdict, limits, cost)
 - `FREEZE.txt`: hash of the frozen files
 - `run22_runner.ipynb`: Kaggle notebook (built by source/build_nb22.py)
+- `DESIGN22_v2.md`, `FREEZE_correction_2026-12-21.txt`: the re-freeze with the run 20d pilot's settings (what changed, new hash)
+- `run22v2_runner.ipynb`: Kaggle notebook of the re-freeze (built by source/build_nb22v2.py; attach the pilot AND run 20b)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
 
 ## Rules

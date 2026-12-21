@@ -1,0 +1,6 @@
+run 20d MAIN frozen 2026-12-21 (UTC), before the pilot's results were read and before any main-run data.
+Frozen files (run20d.FROZEN_M): sheet20.json bank20.py analysis_x20.py qmodel.py bank20b.py check20b.py run20b.py analysis_x20b.py pilot20d.py analysis_x20dp.py screen20.py sheet20d_cand.json ext20d.py run20d.py analysis_x20d.py
+sha256 (run20d.freeze_hash): 6b6b8a35b6b0d312c71d89478a49b6270051bcd1d7a0e409250e015f39a3898b
+Notebook: run20d_runner.ipynb (built by source/build_nb20d.py; checks this hash in cell 3).
+Input: the FINISHED run 20d pilot Kaggle version. Rules: DESIGN20d_main.md. Settings (steps, labels, checker) are read from the
+pilot's raw results by its frozen rules; confirm facts come from the in-notebook screen. Pilot freeze 40f6dcf2... unchanged.
