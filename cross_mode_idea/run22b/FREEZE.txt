@@ -1,0 +1,8 @@
+Run 22b frozen 2026-12-21 (UTC), before any run 22b data (no model has read the notes; run 22 v2's own outputs are reused, not re-read).
+Frozen files' hash (run22b.freeze_hash over the files in run22b.FROZEN22B, in that order): 18123282ea82107d4495550fc0a81c7eccfb3e0cb3254a88771c6e8114362b1f
+Files: run 22's frozen modules (byte copies, see source/CLAUDE.md) + pilot20d.py, analysis_x20dp.py, notes22b.json, bank22b.py,
+run22b.py, analysis_x22b.py. Notes: NOTES_FREEZE.txt (sha256 3b19e58f...). Rules: DESIGN22b.md.
+Before freezing: tester review (G-build) found 2 issues, both fixed before this freeze: (1) fast reads could run at different batch
+sizes (run20b._gen keeps the last batch in cfg) -> every fast read now at one size (THINK_BATCH, as run 22 v2's trained arms);
+(2) the H2 wording overlapped -> fixed order (a CI clear of 0 decides either way), DESIGN22b section 4.
+Notebook: run22b_runner.ipynb (built by source/build_nb22b.py; cell 1 checks this hash).
