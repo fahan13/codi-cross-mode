@@ -2,7 +2,10 @@
 
 Notes for the write-up and talk: each point lists the facts, the filed file they come from, and what changes.
 Numbers only from filed files. Fahan writes the report and slide prose; this file gives facts, tables and outlines only.
-"22b" = run 22b, frozen 2026-12-21 (run22b/DESIGN22b.md). It is not run yet; its rows fill in when it is filed.
+"22b" = run 22b, frozen 2026-12-21 (run22b/DESIGN22b.md), DONE 2026-12-21 (run22b/report_x22b.txt, rechecked). On the 96
+held-out notes: REVERT 0.19, placebo 0.03 (H1 UNCLEAR: +0.16 [0.10, 0.22], bar 0.20), fast + sheet 0.01 (H2 REVERT BEATS
+FAST + SHEET: +0.18 [0.13, 0.24]), thinking 0.02, thinking + sheet 0.55, script labels 0.06, parser 0.25. Seconds per answer:
+REVERT 0.07, fast + sheet 0.28, thinking + sheet 8.3 (119x REVERT). On run 22's new formats thinking + sheet 0.88 vs REVERT 0.53.
 
 ## 1. Missing baselines: sheet in the prompt at inference (fast, and thinking)
 - Have: fast + sheet in prompt (SP) on run 20b's questions: pooled F 0.28 vs REVERT 0.55. Recovery +0.014 vs REVERT +0.307

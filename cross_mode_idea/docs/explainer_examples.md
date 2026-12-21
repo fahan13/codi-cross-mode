@@ -113,7 +113,55 @@ run 22 v2), and then every answer is a fast-mode answer (training took about 7 m
 
 ---
 
+## Example 4: notes no method ever saw, and the cost of each answer (run 22b)
+
+**The question a TA may ask:** "Your formats are your own templates. What about a real-looking note, and why not just put
+the sheet in the prompt?"
+
+**One held-out note** (hand-picked: one of only 2 of 96 notes where REVERT and thinking + sheet are right and both fast +
+sheet and script labels are wrong; seed 201; run22b/run22b_results.zip):
+
+> Medication reconciliation table (pre-op clinic):
+> [1] oxymorphone IR 5 mg tab, 1 tab, PO, q4h scheduled, last fill 12/01
+> [2] amlodipine 10 mg, 1 tab, PO, daily ... Pt 69 y/o male, 74 kg. What is his total daily MME?
+
+Right answer: 5 mg x 6 a day = 30 mg x 3 (oxymorphone) = **90**.
+
+| Method | Answer |
+|---|---|
+| untouched fast | 740 |
+| fast + sheet in the prompt | starts explaining, no number in its short answer |
+| placebo | 1200 |
+| fast trained on script labels | 300 |
+| **REVERT** | **90** |
+| fast trained on true answers (parser) | 90 |
+| thinking + sheet (REVERT's teacher) | 90 |
+
+**All 96 notes** (12 per drug, written before any model read them; share right, 3 seeds for trained arms; seconds per
+answer on a T4; report_x22b.txt, rechecked from raw rows):
+
+| Method | Notes right | Seconds per answer |
+|---|---|---|
+| untouched fast | 0.00 | 0.11 |
+| fast + sheet in the prompt | 0.01 | 0.28 |
+| thinking (no sheet) | 0.02 | 6.3 |
+| placebo | 0.03 | 0.07 |
+| fast trained on script labels | 0.06 | 0.07 |
+| **REVERT** | **0.19** | **0.07** |
+| fast trained on true answers (parser) | 0.25 | 0.07 |
+| thinking + sheet | 0.55 | 8.3 |
+
+**What it shows:** putting the sheet in the fast mode's prompt does not help (0.01); REVERT beats it (+0.18, CI 0.13 to
+0.24, pre-registered). Thinking + sheet is far more accurate (0.55) but 119x slower per answer.
+
+**Honest limits**
+- REVERT gets only 19% of the notes right: it carries to free-written notes only partly. Against placebo it is +0.16
+  (CI 0.10 to 0.22), below our pre-registered 0.20 bar, so that verdict is UNCLEAR.
+- Even training on the true answer for every pool question reaches only 0.25 on these notes.
+- The notes were written by a Claude worker, not real patient text. One model.
+
+---
+
 ## To add
-- Run 22b result: one table, accuracy and seconds per answer for fast, fast + sheet, thinking, thinking + sheet, REVERT.
 - Run 20d main result (repair on the fresh steroid / cortisol facts): one exact question per fact, untouched vs REVERT
   vs script answer, and the verdict.
