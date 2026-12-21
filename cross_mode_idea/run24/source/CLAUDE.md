@@ -14,6 +14,7 @@ Frozen 2026-12-21 (../FREEZE.txt). CPU rehearsal, unit tests and tester review p
 - `make_items24.py`: made items24.json from the unpacked run 20d and run 22b results
 - `run24.py`: prepare, verify, jobs (one per read and question set; nothing is trained)
 - `analysis_x24.py`: table, verdicts, per-fact shares, chart accuracy_vs_cost_24.png
+- `facts24.py`: secondary interval over facts and questions (../DESIGN24_addendum.md), run on the results afterwards
 - `build_nb24.py`: builds ../run24_runner.ipynb (`python build_nb24.py ../../run10b/xmode10b_completion.ipynb . ..`)
 - `drive24.py`: local CPU rehearsal of the notebook with a tiny model; `test_24.py`: verdict cases, prompts, filed shares
 - `local_test_report_24.txt`: what was tested and the results

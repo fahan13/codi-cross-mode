@@ -13,6 +13,7 @@ FROZEN 2026-12-21 (FREEZE.txt) before any of its reads. Waiting for Fahan's Kagg
 
 ## Files
 - `DESIGN24.md`: pre-registered design (items, seven reads, verdict rules, what each outcome means)
+- `DESIGN24_addendum.md`: two reading rules added before any data (lookup consequence; interval over facts), applied after the notebook
 - `FREEZE.txt`: frozen files' hash
 - `run24_runner.ipynb`: Kaggle notebook (built by source/build_nb24.py)
 - `source/`: code, items, tests, builder; see source/CLAUDE.md
