@@ -1,0 +1,16 @@
+Run 23 local CPU tests (2026-12-21, tiny random Qwen3-shaped model /tmp/tiny20, no GPU). From cross_mode_idea/run23:
+1. Full notebook rehearsal: python source/drive23.py run23_runner.ipynb /tmp/d23 <finished tiny run 22b output>
+   -> prepare (1600 train + 144 confirm + 96 dev items, checks pass), verify, 9 jobs, analysis, chart, zip; 0 Tracebacks;
+   DRIVE23 DONE. The tiny model fails the capacity gate (0.0 on dev), so LAB23a/b, NTOOL, NPLAC are written as skipped and the
+   verdicts say NOT ASSESSABLE: CAPACITY STOP; U, UFS, UTS, V2TOOL still ran (as DESIGN23 section 4).
+2. Resume: same notebook with the first output attached and U, UTS results removed -> only U and UTS reran; DRIVE23 DONE.
+   verify refuses a resumed result whose freeze23 differs ("STOP: earlier results were made by other files").
+3. FORCE_GATE path with made-up kept labels (/tmp/d23f): LAB23b, NTOOL_s201, NPLAC_s201 ran and logged the override; NTOOL and
+   NPLAC trained on the 4 kept notes (+ v2 pool); analysis reads gate forced = True.
+4. Verdicts on made-up arms: python source/test_23.py /tmp/d23/run23 -> MATCHES / BEATS / COMES CLOSE / GAP REMAINS / NO GAIN /
+   CAPACITY STOP cases give the pre-registered verdicts; label precision, one-off cost and break-even read; chart drawn: TEST23 PASS.
+5. Tester (G-build, tester_report_23.txt): leakage OK (14 confirm notes share an 8-word run with training, 0 with run 22 items),
+   golds recomputed independently 0 mismatches (144 + 1600 + 96), verdict rules = DESIGN in 40/40 random cases, V2TOOL = run 22b
+   TOOL (899 steps, seed 201027), prepare + verify pass on the REAL run 22b output (v2-pool examples per seed: TOOL 310/310/309,
+   PLAC 314/312/314, ORACLE 316). Its blocker (notebook built before the last analysis edit) and R1-R3, R4, R6, R7 were fixed or
+   written into DESIGN23 before the freeze. Not checked: T4 memory and speed, whether the real model passes the gate.

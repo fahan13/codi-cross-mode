@@ -1,0 +1,18 @@
+Run 23 notes frozen 2026-12-21 14:54 UTC, before any model read them (no model output on either file exists).
+
+CONFIRM set (primary read, never trained on, never used to pick anything):
+source/notes23_confirm.json sha256: 366026228d0c049568d4cce0cc2f6997201967a6ebf61d9a2499677bfcd808a9
+144 notes, 18 per drug (codeine, hydrocodone, hydromorphone, methadone, oxycodone, oxymorphone, tapentadol, tramadol),
+18 per style. Held-out styles (in no training note): nursing_home_mar, ems_handover, case_manager_note,
+occupational_health_clearance. Shared styles: discharge_med_list, patient_portal, pharmacist_consult, primary_care_note.
+Hand-written by a separate Claude worker (not the training generators); every note read and checked by Claude against
+its fields. Overlap with training, counted before freezing and to be reported: 14 confirm notes share an 8-word run with
+a training note (8 with run 22b's notes); 131 of 144 confirm regimens (drug, mg per unit, units, doses per day) also occur
+in training (standard doses repeat).
+
+TRAINING notes (teacher-labelled; their gold answers are used only by the ORACLE arm and to score label accuracy):
+source/notes23_train.json sha256: 4b0811741646ce1d765a5acfbc5b2d7f132864772e3e477a41072c49b7858fc8
+1600 notes, 200 per drug, 25 styles, made by randomized template/fragment generators (not hand-written one by one).
+
+DEV set = run 22b's 96 notes (source/notes22b.json, sha256 3b19e58f...), already read by models in run 22b.
+Answers for all sets are computed in code from each note's fields and the frozen CDC 2022 sheet. Not real patient text.

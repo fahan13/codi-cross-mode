@@ -1,0 +1,872 @@
+{
+ "name": "run 22b held-out dose notes",
+ "version": "notes22b v1 (2026-12-21)",
+ "made": "written 2026-12-21 by a Claude worker that was shown only the three run 22 template patterns to avoid, not run 22 questions; read and checked by Claude (one fill count fixed: #180 -> #540 in N22B_057) before any model read them",
+ "rules": "one scheduled opioid per note (8 CDC 2022 sheet drugs, 12 each); daily opioid mg = mg_per_unit x units_per_dose x doses_per_day; answer = daily mg x the sheet factor (computed in bank22b.py, not stored)",
+ "notes": [
+  {
+   "id": "N22B_001",
+   "drug": "codeine",
+   "style": "discharge_med_list",
+   "text": "DISCHARGE MEDICATIONS (s/p R knee arthroscopy, discharged 11/03)\n1. Acetaminophen-codeine 300/30 mg tab: take 1 tab PO four times daily, scheduled\n2. Docusate 100 mg cap PO BID\n3. Lisinopril 20 mg tab PO daily\n4. Metformin 500 mg tab PO BID with meals\nFollow up ortho in 14 days. What is the total daily MME for this patient?",
+   "mg_per_unit": 30,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_002",
+   "drug": "codeine",
+   "style": "patient_portal",
+   "text": "Hi Dr. Okafor, quick question before my refill. I'm taking the Tylenol #3 (codeine 30 mg with acetaminophen 300 mg) that you gave me, 2 tablets three times a day like the label says. I also take my gabapentin 300 mg at night. My knee is around a 5 out of 10 most days. My pharmacist asked me what my MME is per day and I didn't know. Can you tell me?",
+   "mg_per_unit": 30,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_003",
+   "drug": "codeine",
+   "style": "pharmacist_consult",
+   "text": "Pharmacy consult - opioid stewardship review. 71 y/o F, wt 58 kg, SCr 1.1, eGFR 49. Active order: codeine sulfate 60 mg tab, 1 tab PO q6h around the clock. Also on amlodipine 5 mg daily, ondansetron 4 mg ODT q8h scheduled, senna 8.6 mg 2 tabs qHS. Please calculate the patient's morphine milligram equivalents per day.",
+   "mg_per_unit": 60,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_004",
+   "drug": "codeine",
+   "style": "nurse_handoff",
+   "text": "SBAR handoff, Rm 412B. S: 44M, POD 2 s/p lap chole, pain 4/10. B: hx HTN, T2DM (A1c 7.2). A: VSS, BP 134/82, HR 76. Tolerating diet. Pain regimen is codeine 15 mg tabs, giving 2 tabs TID, last given 1400. Also ibuprofen 400 mg q8h with food. R: continue current plan. Question for the team: how many MME/day is he getting?",
+   "mg_per_unit": 15,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_005",
+   "drug": "codeine",
+   "style": "phone_triage",
+   "text": "Phone triage 09:40. Caller is daughter of 82 y/o pt (Mrs. Lindqvist). Pt is taking codeine 30 mg tablets, one at breakfast, one at lunch, one at dinner and one at bedtime. Daughter reports constipation x4 days, last BM Sunday. Pt also on furosemide 40 mg daily and potassium 20 mEq daily. Advised fluids, call back if no BM by tomorrow. Daughter asks: what is her mother's daily MME?",
+   "mg_per_unit": 30,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_006",
+   "drug": "codeine",
+   "style": "palliative_note",
+   "text": "Palliative care progress note. 67 y/o M with metastatic NSCLC, ECOG 3. Comfortable today, dyspnea improved on 2 L NC. Analgesia: codeine 30 mg PO q4h around the clock, well tolerated, no sedation. Bowel regimen: senna 17.2 mg qHS, PEG 17 g daily. Dexamethasone 4 mg daily. Calculate total daily morphine milligram equivalents.",
+   "mg_per_unit": 30,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_007",
+   "drug": "codeine",
+   "style": "pain_clinic",
+   "text": "Pain clinic f/u, 3 mo visit. 52F, chronic low back pain, L4-5 DDD. PEG score 6. Current: APAP/codeine 300 mg/30 mg, 2 tabs PO BID (AM and HS). Duloxetine 60 mg daily, cyclobenzaprine 10 mg qHS. UDS consistent. PDMP reviewed 12/02. What is her total MME per day?",
+   "mg_per_unit": 30,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_008",
+   "drug": "codeine",
+   "style": "ed_course",
+   "text": "ED course: 38M presented with acute L flank pain, CT neg for stone. Home meds reviewed with pt: codeine 60 mg tab PO three times daily (prescribed by outside dentist after extraction), omeprazole 20 mg daily. Given ketorolac 15 mg IV x1 in ED with relief, pain 8 -> 3. Discharged. For the record, what was his home MME/day?",
+   "mg_per_unit": 60,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_009",
+   "drug": "codeine",
+   "style": "med_rec_text",
+   "text": "Medication reconciliation, admission 10/27:\n- levothyroxine 75 mcg | PO | daily | continue\n- atorvastatin 40 mg | PO | qHS | continue\n- codeine 15 mg tab | 1 tab PO | q8h | continue\n- calcium carbonate 500 mg | PO | BID | continue\nPt 79 y/o, 61 kg. Determine total daily MME.",
+   "mg_per_unit": 15,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_010",
+   "drug": "codeine",
+   "style": "primary_care_note",
+   "text": "Subjective: Pt is a 59 y/o woman here for HTN f/u and refill. BP 142/88 today, was 150/90 last visit. Takes codeine-acetaminophen 30/300 one tab every 6 hours, scheduled, for chronic shoulder pain since rotator cuff tear in 2024. Also lisinopril 10 mg, HCTZ 12.5 mg. A1c 5.9. How many morphine milligram equivalents is she taking per day?",
+   "mg_per_unit": 30,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_011",
+   "drug": "codeine",
+   "style": "patient_portal",
+   "text": "hello, this is Marcus. the urgent care gave me codeine 30 mg pills for my back, i take one in the morning and one at night, every day. i also take 800 mg ibuprofen at lunch. i weigh about 95 kg if that matters. my work clinic wants to know my mme a day, whats the number?",
+   "mg_per_unit": 30,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_012",
+   "drug": "codeine",
+   "style": "home_health_note",
+   "text": "Home health RN visit, 12/09. 88 y/o F, lives with son, BP 118/64, SpO2 95% RA, pain 3/10. Med box checked: codeine 30 mg tablets, 2 tablets at 6am, 12pm, 6pm and 12am, all compartments emptied correctly this week. Also donepezil 10 mg qHS, metoprolol 25 mg BID. What is her total daily MME?",
+   "mg_per_unit": 30,
+   "units_per_dose": 2,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_013",
+   "drug": "hydrocodone",
+   "style": "discharge_med_list",
+   "text": "Discharge Med List - Pt: 34 y/o M, s/p ORIF L ankle (DOS 12/01)\nNEW: hydrocodone/APAP 5/325 mg tab, 1 tab by mouth every 6 hours, scheduled x 5 days\nNEW: cephalexin 500 mg cap QID x 7 days\nCONTINUE: sertraline 50 mg daily\nWhat is the total daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_014",
+   "drug": "hydrocodone",
+   "style": "patient_portal",
+   "text": "Hey, I had my wisdom teeth out Tuesday. The oral surgeon put me on hydrocodone-acetaminophen 10/325, one tablet three times a day, plus amoxicillin 500 mg. I'm 23 and around 60 kg. My mom is a nurse and asked what my MME per day is. What is it?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_015",
+   "drug": "hydrocodone",
+   "style": "pharmacist_consult",
+   "text": "Clinical pharmacist note: Reviewed regimen for 66 y/o M (CrCl ~45 mL/min, wt 82 kg). Hydrocodone bitartrate/acetaminophen 7.5 mg/325 mg tablets, 1 tab PO QID scheduled. Daily APAP from this product is acceptable. Other meds: tamsulosin 0.4 mg qHS, apixaban 5 mg BID. Please report the daily morphine milligram equivalents.",
+   "mg_per_unit": 7.5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_016",
+   "drug": "hydrocodone",
+   "style": "nurse_handoff",
+   "text": "Night shift report bed 7: 61F, admitted for cellulitis R leg, on IV cefazolin 2 g q8h. Afebrile, T 37.1. Pain managed with hydrocodone/acetaminophen 5/325, 2 tabs TID (0800, 1400, 2000). Last BG 162. Plan wound care in AM. MME/day for this regimen?",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_017",
+   "drug": "hydrocodone",
+   "style": "phone_triage",
+   "text": "Tele-triage: 47 y/o male calls re: nausea since starting new pain med 3 days ago. Taking hydrocodone/APAP 10/325, 1 tab every 12 hours as directed by ortho. Denies vomiting, tolerating fluids. Advised to take with food. Temp 98.9. What is his total daily MME?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_018",
+   "drug": "hydrocodone",
+   "style": "palliative_note",
+   "text": "Hospice admission note: 91 y/o man, end-stage CHF, EF 15%. Goals: comfort. Pain from chronic gout and sacral wound, 7/10 on arrival. Scheduled hydrocodone/acetaminophen 10/325 mg, 1 tab q4h around the clock. Continue furosemide 40 mg BID, allopurinol 100 mg daily. Calculate the daily morphine milligram equivalents.",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_019",
+   "drug": "hydrocodone",
+   "style": "pain_clinic",
+   "text": "Interval hx: Pt (58F) reports pain 5/10 from knee OA, walking 2 blocks. Med: hydrocodone/APAP 7.5/325, one tablet every 8 hours. Meloxicam 7.5 mg daily. BMI 34. Discussed PT. What's her MME per day?",
+   "mg_per_unit": 7.5,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_020",
+   "drug": "hydrocodone",
+   "style": "ed_course",
+   "text": "ED note 23:15 - 29 y/o F with migraine, hx of L wrist fracture 3 wks ago. Currently on hydrocodone/APAP 5/325 mg, 1 tab PO four times a day from urgent care. Given prochlorperazine 10 mg IV and diphenhydramine 25 mg IV, HA resolved. Pregnancy test negative. What is her daily MME from home meds?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_021",
+   "drug": "hydrocodone",
+   "style": "med_rec_text",
+   "text": "Home medication list (verified with pt and pharmacy fill hx):\nhydrocodone-acetaminophen 10/325 mg tablet; 1 tab; by mouth; 4 times daily\nmetoprolol succinate 50 mg; 1 tab; daily\nsimvastatin 20 mg; 1 tab; at bedtime\naspirin 81 mg; 1 tab; daily\nCompute the total daily MME.",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_022",
+   "drug": "hydrocodone",
+   "style": "primary_care_note",
+   "text": "PCP note: 73 y/o retired carpenter, chronic hip pain, awaiting THA. Uses hydrocodone/APAP 7.5/325, 2 tablets twice daily (morning and evening). Labs: Cr 0.9, eGFR 82, Hgb 13.4. Weight 88 kg. Discussed fall risk. How many MME per day is he on?",
+   "mg_per_unit": 7.5,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_023",
+   "drug": "hydrocodone",
+   "style": "surgical_progress_note",
+   "text": "Surgery POD1 note: 45F s/p laparoscopic hysterectomy. Ambulating, voiding, tolerating clears. Pain regimen: hydrocodone/acetaminophen 5/325, 1 tab at 06:00, 12:00, 18:00 and 24:00. Ketorolac discontinued. Enoxaparin 40 mg SC daily. Hgb 11.2 from 12.8. What's her total daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_024",
+   "drug": "hydrocodone",
+   "style": "home_health_note",
+   "text": "Visiting nurse note: pt is 80 y/o widower, lives alone, uses walker. Fall 3 weeks ago, rib fx x2. Taking hydrocodone/acetaminophen 10/325 mg one tab every 6 hours on a schedule (alarm set on phone). Also tamsulosin 0.4 mg, vitamin D 1000 IU. Pain 4/10, SpO2 96%. Determine his MME/day.",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_025",
+   "drug": "hydromorphone",
+   "style": "discharge_med_list",
+   "text": "DISCHARGE SUMMARY - MEDICATIONS\nPatient: 56 y/o F, s/p open cholecystectomy (complicated), LOS 6 days\n* Hydromorphone 2 mg tab PO q6h scheduled\n* Pantoprazole 40 mg PO daily\n* Polyethylene glycol 17 g PO daily\n* Enoxaparin 40 mg SC daily x 14 days\nQuestion: total morphine milligram equivalents per day?",
+   "mg_per_unit": 2,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_026",
+   "drug": "hydromorphone",
+   "style": "patient_portal",
+   "text": "Good morning. My oncologist started me on hydromorphone 4 mg tablets, one tablet three times a day (8 am, 2 pm, 8 pm). I'm also on dexamethasone 4 mg and ondansetron 8 mg before chemo. I'm 64, weight 70 kg. The palliative nurse asked me my MME/day, how much is it?",
+   "mg_per_unit": 4,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_027",
+   "drug": "hydromorphone",
+   "style": "pharmacist_consult",
+   "text": "PharmD consult: 49 y/o M, sickle cell disease, wt 68 kg, Cr 0.7. Current oral regimen: hydromorphone 2 mg tabs, 2 tabs PO q4h ATC. Folic acid 1 mg daily, hydroxyurea 1000 mg daily. Requesting total daily MME for documentation.",
+   "mg_per_unit": 2,
+   "units_per_dose": 2,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_028",
+   "drug": "hydromorphone",
+   "style": "nurse_handoff",
+   "text": "Handoff 1900, Rm 220: 70M, pathologic femur fx, surgery tomorrow afternoon. Hydromorphone 4 mg PO every 4 hours around the clock, last at 1800. BP 128/70, RR 16, SpO2 94% on RA. Heparin 5000 units SC q8h. Fall precautions. What is the MME per day?",
+   "mg_per_unit": 4,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_029",
+   "drug": "hydromorphone",
+   "style": "phone_triage",
+   "text": "Triage call from pt, 41 y/o woman, 1 wk after spinal fusion. Says she takes hydromorphone 2 mg, 1 tablet 3 times daily, plus methocarbamol 750 mg TID. Reports itching, no rash, no SOB. Advised loratadine 10 mg. What is her total daily MME?",
+   "mg_per_unit": 2,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_030",
+   "drug": "hydromorphone",
+   "style": "palliative_note",
+   "text": "Palliative consult: 59 y/o F, pancreatic adenocarcinoma with liver mets. Pain 6/10 epigastric radiating to back. Current scheduled analgesic: hydromorphone 8 mg tab PO every 4 hours, around the clock. Celiac plexus block discussed. Mirtazapine 15 mg qHS for appetite. Albumin 2.8. Calculate MME/day.",
+   "mg_per_unit": 8,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_031",
+   "drug": "hydromorphone",
+   "style": "pain_clinic",
+   "text": "Pain management follow-up: 46M, failed back surgery syndrome, SCS trial planned for Jan. Hydromorphone 4 mg PO QID. Pregabalin 75 mg BID, tizanidine 4 mg qHS. Opioid agreement on file, last UDS 11/18 appropriate. What is his morphine milligram equivalent per day?",
+   "mg_per_unit": 4,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_032",
+   "drug": "hydromorphone",
+   "style": "ed_course",
+   "text": "ED: 33F with hx Crohn's, presents with abdominal cramping, CT shows no obstruction. Lipase 32. Home meds per pt: hydromorphone 2 mg 1 tab q8h, prescribed by GI, mesalamine 1.2 g daily. Received IV fluids 1 L and ondansetron 4 mg IV. Discharged home with GI f/u. What is her baseline MME/day?",
+   "mg_per_unit": 2,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_033",
+   "drug": "hydromorphone",
+   "style": "med_rec_text",
+   "text": "Med rec (transfer from SNF, 03/15):\nDrug | Strength | Sig\nHydromorphone | 8 mg tab | 1 tab PO q6h\nMetoprolol tartrate | 25 mg | 1 tab PO BID\nDocusate | 100 mg | 1 cap PO BID\nQuetiapine | 25 mg | 1 tab PO qHS\nPatient 84 y/o, wt 55 kg. What is the daily MME?",
+   "mg_per_unit": 8,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_034",
+   "drug": "hydromorphone",
+   "style": "primary_care_note",
+   "text": "Progress note: 68 y/o female with spinal stenosis, here for med review. Pain controlled on hydromorphone 2 mg twice daily (breakfast and supper). BP 126/74, HR 68. eGFR 58. Also takes alendronate 70 mg weekly. What's the total MME per day?",
+   "mg_per_unit": 2,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_035",
+   "drug": "hydromorphone",
+   "style": "oncology_note",
+   "text": "Oncology clinic note: 62M, multiple myeloma, lytic lesions T8 and pelvis. Day 10 of cycle 3. Pain regimen: hydromorphone 4 mg, take 2 tablets by mouth every 6 hours, scheduled. Acyclovir 400 mg BID, aspirin 81 mg daily. Plt 142, Cr 1.3. MME per day?",
+   "mg_per_unit": 4,
+   "units_per_dose": 2,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_036",
+   "drug": "hydromorphone",
+   "style": "home_health_note",
+   "text": "Home visit (hospice aide report to RN): pt 77 y/o M, bedbound. Caregiver giving hydromorphone 8 mg tablet by mouth three times a day, at 7am, 3pm and 11pm. Lorazepam 0.5 mg qHS. Skin intact, repositioned every 2 hours. How many MME per day is pt receiving?",
+   "mg_per_unit": 8,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_037",
+   "drug": "methadone",
+   "style": "discharge_med_list",
+   "text": "Discharge medications (pt 63 y/o M, cancer-related bone pain, admitted for pain crisis):\n- Methadone 5 mg tab: 1 tab by mouth every 8 hours\n- Senna-docusate 8.6 mg/50 mg: 2 tabs nightly\n- Gabapentin 300 mg TID\nEKG QTc 438 ms prior to discharge. What is his total daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_038",
+   "drug": "methadone",
+   "style": "patient_portal",
+   "text": "Hi, I'm a patient of the pain clinic. Dr. Haddad has me on methadone 10 mg tablets, 1 tablet twice a day, 12 hours apart. Also taking escitalopram 10 mg. I'm 50 and weigh 77 kg. I'm filling out a form for my new GP that asks my MME/day. Could you tell me what to put?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_039",
+   "drug": "methadone",
+   "style": "pharmacist_consult",
+   "text": "Pharmacy note: QTc monitoring for methadone. 57 y/o F, K 3.9, Mg 2.0, baseline QTc 452. Regimen: methadone 5 mg tab, 1 tab PO BID. Interacting meds reviewed: fluconazole 150 mg course completed last week. Citalopram 20 mg daily, flagged. Please determine total daily morphine milligram equivalents.",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_040",
+   "drug": "methadone",
+   "style": "nurse_handoff",
+   "text": "Bedside report, room 9: 48M, chronic pancreatitis, on methadone 10 mg PO TID for pain (given at 0600, 1400, 2200). Lipase trending down. Insulin glargine 18 units qHS. Pain 5/10, sedation scale 1. Q for pharmacy: what is the MME/day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_041",
+   "drug": "methadone",
+   "style": "phone_triage",
+   "text": "Phone note: Pt's wife calls, pt 70 y/o, very drowsy today. He takes methadone 5 mg tablets, 2 tablets every 12 hours for his neuropathy pain, unchanged for 2 months. Recently started on clarithromycin 500 mg BID for pneumonia. Advised to go to ED for evaluation. Before transfer, what is his daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_042",
+   "drug": "methadone",
+   "style": "palliative_note",
+   "text": "Palliative care note: 54 y/o F, ovarian ca, neuropathic and visceral pain. On methadone 5 mg PO three times daily, started 3 weeks ago, stable. Haloperidol 0.5 mg qHS for nausea. Pain 3/10, sleeping well. Calculate the MME per 24 hours.",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_043",
+   "drug": "methadone",
+   "style": "pain_clinic",
+   "text": "Pain medicine f/u: 61M, post-herpetic neuralgia + lumbar radiculopathy. Methadone 10 mg PO q12h. Nortriptyline 25 mg qHS. ECG 11/30: QTc 441. Discussed driving safety. Total MME/day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_044",
+   "drug": "methadone",
+   "style": "ed_course",
+   "text": "ED course: 45 y/o F, presents with fall, no LOC, CT head negative. Home meds confirmed with outpatient pharmacy: methadone 5 mg tablets, 2 tabs PO once daily for chronic pain; levetiracetam 500 mg BID. Lac repaired with 4 sutures. Discharged. Determine home MME/day.",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 1
+  },
+  {
+   "id": "N22B_045",
+   "drug": "methadone",
+   "style": "med_rec_text",
+   "text": "Admission med rec:\nmethadone 10 mg tab; 1 tab; PO; every 8 hours; chronic pain; continue\npantoprazole 40 mg; 1 tab; PO; daily; continue\nwarfarin 5 mg; 1 tab; PO; daily; hold (INR 3.4)\nPt 74 y/o, weight 69 kg. What is the total daily MME?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_046",
+   "drug": "methadone",
+   "style": "primary_care_note",
+   "text": "PCP visit: 66 y/o man with chronic neck pain, on methadone 5 mg every 12 hours from pain clinic for 3 years. Here for diabetes check, A1c 8.1, started empagliflozin 10 mg. BP 138/84. What is his morphine milligram equivalent total per day?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_047",
+   "drug": "methadone",
+   "style": "oncology_note",
+   "text": "Onc supportive care: 58F, head and neck SCC post chemoradiation, mucositis improving, can swallow tablets. Methadone 5 mg tablet PO every 8 hours (6am, 2pm, 10pm). Gabapentin 600 mg TID. Weight 52 kg, down 6 kg. MME per day?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_048",
+   "drug": "methadone",
+   "style": "home_health_note",
+   "text": "Home health visit: 69 y/o F with severe RA, deformities both hands, daughter fills pill organizer weekly. Methadone 5 mg, 3 tablets in the morning and 3 tablets in the evening. Methotrexate 15 mg weekly (Fridays), folic acid 1 mg daily. BP 122/78. What is her daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 3,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_049",
+   "drug": "oxycodone",
+   "style": "discharge_med_list",
+   "text": "After Visit Summary - Medications to take at home:\nOxycodone 5 mg tablet - take 1 tablet by mouth every 6 hours (scheduled for 3 days)\nAcetaminophen 500 mg - 2 tablets every 8 hours\nCelecoxib 200 mg - 1 capsule daily\nPt: 39 y/o M, ACL reconstruction 12/12. What is the total daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_050",
+   "drug": "oxycodone",
+   "style": "patient_portal",
+   "text": "Hi nurse, my husband just got home from the hospital after his hernia surgery. They gave him oxycodone/acetaminophen 5/325 and the bottle says take 2 tablets 3 times a day. He's 66 and diabetic, takes metformin 1000 mg twice a day. The discharge sheet asks us to track MME per day. What is his?",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_051",
+   "drug": "oxycodone",
+   "style": "pharmacist_consult",
+   "text": "Pharmacist review for prior authorization: 55 y/o M, lumbar spondylosis, failed NSAIDs and PT. Requested: oxycodone ER 20 mg tablet, 1 tab PO q12h. Also on venlafaxine 75 mg daily, tamsulosin 0.4 mg. Weight 91 kg. State the patient's daily morphine milligram equivalents.",
+   "mg_per_unit": 20,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_052",
+   "drug": "oxycodone",
+   "style": "nurse_handoff",
+   "text": "Handoff (day to night) bed 14: 67F, s/p R hemicolectomy POD3, flatus +. Oxycodone IR 10 mg PO q4h around the clock, last given 1800. Acetaminophen 650 mg q6h. Heparin SC. UOP 45 mL/hr. What MME/day is she on?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_053",
+   "drug": "oxycodone",
+   "style": "phone_triage",
+   "text": "Nurse line: 52 y/o man calling about refill timing. He states he takes oxycodone 15 mg, one tablet three times a day, every day for his back. Last fill 30-day supply on 11/25. Also takes baclofen 10 mg TID. Advised refill can be processed per clinic policy. What is his daily MME?",
+   "mg_per_unit": 15,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_054",
+   "drug": "oxycodone",
+   "style": "palliative_note",
+   "text": "Hospice note: 76 y/o M, metastatic prostate cancer to spine. Comfort focused. Oxycodone 15 mg tablet PO q4h around the clock. Dexamethasone 8 mg daily, bisacodyl 10 mg suppository daily. RR 14, pain 4/10. Calculate total MME/day.",
+   "mg_per_unit": 15,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_055",
+   "drug": "oxycodone",
+   "style": "pain_clinic",
+   "text": "Pain clinic: 47F, CRPS R foot. Oxycodone ER 10 mg q12h, gabapentin 600 mg TID, amitriptyline 25 mg qHS. Pain 6/10, function improved. Random pill count correct (54 tabs). What is her MME per day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_056",
+   "drug": "oxycodone",
+   "style": "ed_course",
+   "text": "ED course: 64 y/o M with fractures of left ribs 5, 6 and 7 after MVC. Trop neg, CXR no PTX. Discharged on oxycodone/APAP 10/325, one tab PO four times daily, scheduled, plus ibuprofen 600 mg TID and incentive spirometer. What is the daily MME of the discharge regimen?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_057",
+   "drug": "oxycodone",
+   "style": "med_rec_text",
+   "text": "Med Rec (outpatient pharmacy fill history, last 90 days):\n* oxycodone HCl 5 mg tab; sig: 2 tabs PO q8h; #540\n* lisinopril 40 mg; 1 daily; #90\n* rosuvastatin 10 mg; 1 qHS; #90\nPatient 60 y/o, BMI 29. How many MME per day?",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_058",
+   "drug": "oxycodone",
+   "style": "primary_care_note",
+   "text": "Primary care: 70 y/o woman with severe knee OA, not a surgical candidate (EF 25%). On oxycodone 10 mg tablet every 6 hours, around the clock, managed by our clinic. Cr 1.4, eGFR 38. Sodium 136. Fall screen negative. What's her total daily MME?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_059",
+   "drug": "oxycodone",
+   "style": "surgical_progress_note",
+   "text": "Ortho POD 2 note: 58M s/p L total hip arthroplasty. PT: ambulated 60 ft with walker. Pain plan: oxycodone 5 mg PO every 4 hours, scheduled day and night, celecoxib 200 mg BID, aspirin 81 mg BID for DVT ppx. Hgb 10.9. Calculate the morphine milligram equivalents per day.",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_060",
+   "drug": "oxycodone",
+   "style": "oncology_note",
+   "text": "Oncology note: 51 y/o F, breast ca with bone mets, on letrozole 2.5 mg daily. Pain controlled on oxycodone ER 15 mg every 12 hours. Denosumab 120 mg SC monthly. Ca 9.6. MME/day?",
+   "mg_per_unit": 15,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_061",
+   "drug": "oxymorphone",
+   "style": "discharge_med_list",
+   "text": "Discharge meds:\n1) Oxymorphone ER 10 mg tablet: 1 tab PO q12h (8 AM / 8 PM)\n2) Duloxetine 30 mg: daily\n3) Polyethylene glycol 17 g: daily\nPatient: 60 y/o F, chronic pain syndrome, admitted for UTI, now resolved (UA clear). Total MME per day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_062",
+   "drug": "oxymorphone",
+   "style": "patient_portal",
+   "text": "hi its Jordan. i started oxymorphone 5 mg pills last week, one pill 4 times a day, breakfast lunch dinner and bedtime. i also take lamotrigine 100 mg. im 35, 66 kg. how many MME a day is that?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_063",
+   "drug": "oxymorphone",
+   "style": "pharmacist_consult",
+   "text": "Pharmacotherapy consult: 64 y/o M, hepatic function normal (AST 24, ALT 30), CrCl 72 mL/min. Oxymorphone IR 5 mg tabs, 2 tabs PO q6h scheduled. Tamsulosin 0.4 mg, finasteride 5 mg. Request: calculate daily morphine milligram equivalents.",
+   "mg_per_unit": 5,
+   "units_per_dose": 2,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_064",
+   "drug": "oxymorphone",
+   "style": "nurse_handoff",
+   "text": "Report to oncoming RN, room 305: 58F, vertebral compression fx. Oxymorphone 10 mg tab PO every 6 hours ATC, last 1200. TLSO brace when OOB. Calcitonin 200 units nasal daily. Pain 5/10. MME/day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_065",
+   "drug": "oxymorphone",
+   "style": "phone_triage",
+   "text": "Triage: 45 y/o M calls, pharmacy out of stock of his med. Takes oxymorphone ER 5 mg q12h. Located another pharmacy 2 miles away with stock. Also on omeprazole 20 mg. No withdrawal sx. Documenting: what is his daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_066",
+   "drug": "oxymorphone",
+   "style": "palliative_note",
+   "text": "Palliative note: 81 y/o F, end-stage COPD and lumbar mets of unknown primary. Oxymorphone IR 10 mg PO q4h around the clock. Prednisone 10 mg daily, glycopyrrolate 1 mg TID. O2 3 L. Family meeting held. What's the total daily MME?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_067",
+   "drug": "oxymorphone",
+   "style": "pain_clinic",
+   "text": "Pain clinic note 12/14: 53M, chronic pancreatitis. Oxymorphone ER 10 mg, 2 tablets every 12 hours. Pancrelipase 24,000 units with meals. Pain 4/10, working full time. PDMP: single prescriber. MME per day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_068",
+   "drug": "oxymorphone",
+   "style": "ed_course",
+   "text": "ED: 27 y/o F, ankle sprain. Home med: oxymorphone 5 mg PO TID per her rheumatologist for lupus arthritis; hydroxychloroquine 200 mg BID. X-ray negative. ACE wrap applied. Home MME/day?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_069",
+   "drug": "oxymorphone",
+   "style": "med_rec_text",
+   "text": "Medication reconciliation table (pre-op clinic):\n[1] oxymorphone IR 5 mg tab, 1 tab, PO, q4h scheduled, last fill 12/01\n[2] amlodipine 10 mg, 1 tab, PO, daily\n[3] levothyroxine 100 mcg, 1 tab, PO, daily\n[4] vitamin B12 1000 mcg, 1 tab, PO, daily\nPt 69 y/o male, 74 kg. What is his total daily MME?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_070",
+   "drug": "oxymorphone",
+   "style": "primary_care_note",
+   "text": "Office visit: 57 y/o woman, hx fibromyalgia and lumbar DDD. Oxymorphone 10 mg three times daily, unchanged since 2025. Here for annual exam; Pap up to date, LDL 128. Weight 79 kg. How many morphine milligram equivalents per day?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_071",
+   "drug": "oxymorphone",
+   "style": "surgical_progress_note",
+   "text": "Spine surgery POD 1: 50M s/p L4-S1 decompression. Neuro intact. Oxymorphone IR 5 mg tab PO every 6 hours scheduled; diazepam 5 mg qHS; cefazolin 2 g IV q8h x 24 h. Drain output 80 mL. MME/day for the oral opioid?",
+   "mg_per_unit": 5,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_072",
+   "drug": "oxymorphone",
+   "style": "oncology_note",
+   "text": "Onc clinic: 66F, renal cell ca s/p nephrectomy, bone pain R humerus. Oxymorphone ER 10 mg PO BID. Cabozantinib 40 mg daily, TSH 3.1. BP 146/90. What is the daily MME?",
+   "mg_per_unit": 10,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_073",
+   "drug": "tapentadol",
+   "style": "discharge_med_list",
+   "text": "DISCHARGE INSTRUCTIONS - MEDICATIONS\nPatient: 42 y/o male, L5 microdiscectomy 12/10\nTapentadol 50 mg tablet: 1 tablet every 6 hours, scheduled, for 5 days\nMethocarbamol 500 mg: 1 tablet three times daily\nDo not drive. What is the total MME per day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_074",
+   "drug": "tapentadol",
+   "style": "patient_portal",
+   "text": "Hello, my GP put me on tapentadol 100 mg twice a day for diabetic nerve pain in my feet. I also take metformin 850 mg and insulin 20 units at night. I'm 61. My A1c was 7.8 last month. The pharmacist asked me to find out my daily MME. Can you help?",
+   "mg_per_unit": 100,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_075",
+   "drug": "tapentadol",
+   "style": "pharmacist_consult",
+   "text": "Pharmacist review: 50F, chronic neck pain, serotonergic risk reviewed (sertraline 100 mg daily). Tapentadol IR 75 mg tablet, 1 tab PO q6h scheduled. SCr 0.8. Recommend monitoring. Please calculate daily morphine milligram equivalents.",
+   "mg_per_unit": 75,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_076",
+   "drug": "tapentadol",
+   "style": "nurse_handoff",
+   "text": "Shift report bed 3A: 36M, multiple trauma (MVC), ex-fix R tibia. Tapentadol 50 mg PO q4h ATC, last dose 1600. Enoxaparin 40 mg SC BID. HR 92, BP 118/72. Pain 6/10, ice to leg. MME/day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_077",
+   "drug": "tapentadol",
+   "style": "phone_triage",
+   "text": "Phone triage: 58 y/o woman reports dizziness since starting tapentadol 75 mg, 1 tab three times daily, 4 days ago. Orthostatic sx when standing. Also on losartan 50 mg. Advised to rise slowly and keep appt Friday. What is her daily MME?",
+   "mg_per_unit": 75,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_078",
+   "drug": "tapentadol",
+   "style": "palliative_note",
+   "text": "Palliative clinic: 72 y/o M, mesothelioma, neuropathic chest wall pain. Tapentadol 100 mg tab PO every 6 hours around the clock. Pregabalin 75 mg BID. Weight 63 kg, eGFR 66. Pain 4/10. Calculate the total daily MME.",
+   "mg_per_unit": 100,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_079",
+   "drug": "tapentadol",
+   "style": "pain_clinic",
+   "text": "Pain clinic follow-up: 44F, chronic low back pain with radiculopathy. Tapentadol ER 100 mg PO q12h. Physical therapy 2x/week. Pain 5/10, ODI 32%. UDS 10/30 appropriate. MME per day?",
+   "mg_per_unit": 100,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_080",
+   "drug": "tapentadol",
+   "style": "ed_course",
+   "text": "ED course: 31 y/o M with renal colic, 4 mm stone on CT. Home med: tapentadol 50 mg PO TID for chronic shoulder pain (Rx by ortho). Given ketorolac 30 mg IV, tamsulosin 0.4 mg started. Discharged with strainer. What is his home MME/day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_081",
+   "drug": "tapentadol",
+   "style": "med_rec_text",
+   "text": "Home meds (reconciled 11/22):\ntapentadol 50 mg tablet | 2 tablets | PO | BID\nlosartan 100 mg | 1 tab | PO | daily\natorvastatin 20 mg | 1 tab | PO | qHS\nmelatonin 3 mg | 1 tab | PO | qHS\nPt 66 y/o F. What is the total daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_082",
+   "drug": "tapentadol",
+   "style": "primary_care_note",
+   "text": "Clinic note: 54 y/o male, chronic knee pain s/p 2 arthroscopies, BMI 37. Currently tapentadol 75 mg four times a day. Discussed weight loss, started semaglutide 0.25 mg weekly. A1c 6.4. What is his MME per day?",
+   "mg_per_unit": 75,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_083",
+   "drug": "tapentadol",
+   "style": "surgical_progress_note",
+   "text": "Post-op day 3, general surgery: 47F s/p open ventral hernia repair with mesh. Tolerating regular diet. Analgesia: tapentadol 50 mg PO every 8 hours (scheduled), acetaminophen 1 g q6h. JP drain 30 mL/24 h. MME/day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_084",
+   "drug": "tapentadol",
+   "style": "ortho_clinic_note",
+   "text": "Ortho clinic 6-wk post-op: 63M s/p rotator cuff repair. Still in sling. Tapentadol ER 50 mg, 1 tablet in the morning and 1 at night. Also meloxicam 15 mg daily. PT started. What is his daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_085",
+   "drug": "tramadol",
+   "style": "discharge_med_list",
+   "text": "Discharge medication list\nPt: 76 y/o F, hip fracture s/p hemiarthroplasty, discharge to rehab\n- Tramadol 50 mg tab: 1 tab PO every 6 hours, scheduled\n- Enoxaparin 40 mg SC daily\n- Calcium 600 mg + vit D 800 IU BID\n- Acetaminophen 650 mg q8h\nWhat is the total daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_086",
+   "drug": "tramadol",
+   "style": "patient_portal",
+   "text": "Hi there, I'm Priya. I take 2 of the tramadol 50 mg tablets in the morning and 2 at night for my arthritis. Also vitamin D 2000 IU and losartan 25 mg. I'm 68. My insurance letter says to check my 'MME per day'. What is it?",
+   "mg_per_unit": 50,
+   "units_per_dose": 2,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_087",
+   "drug": "tramadol",
+   "style": "pharmacist_consult",
+   "text": "Pharmacist note: seizure risk review. 59 y/o M, no seizure hx, on bupropion 150 mg daily (flagged interaction). Tramadol 50 mg tab, 1 tab PO TID. eGFR 71. Recommend counseling. Please report total daily morphine milligram equivalents.",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_088",
+   "drug": "tramadol",
+   "style": "nurse_handoff",
+   "text": "Handoff at 0700, room 508: 81M, admitted for CHF exacerbation, diuresing (net negative 1.2 L). Chronic back pain: tramadol 50 mg, 2 tabs PO q8h. K 3.6, Mg 1.9. Furosemide 40 mg IV BID. MME per day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_089",
+   "drug": "tramadol",
+   "style": "phone_triage",
+   "text": "Phone note 14:20: pt (55 y/o female) asks if she can drink wine with her meds. Takes tramadol 50 mg one tab twice daily and sertraline 50 mg daily. Advised to avoid alcohol. Also asked what her daily MME is for a work form. What is it?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_090",
+   "drug": "tramadol",
+   "style": "palliative_note",
+   "text": "Hospice visit: 93 y/o F, advanced dementia, painful contractures. Tramadol 50 mg, 1 tablet crushed in applesauce four times daily. Memantine 10 mg BID. No falls. Total daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_091",
+   "drug": "tramadol",
+   "style": "pain_clinic",
+   "text": "Pain clinic: 48M, chronic knee pain after old tibial plateau fx. Tramadol 50 mg tab, 1 tab QID. Diclofenac gel 1% topical to knee. Pain 4/10, walks 1 mile/day. MME/day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 4
+  },
+  {
+   "id": "N22B_092",
+   "drug": "tramadol",
+   "style": "ed_course",
+   "text": "ED note: 26 y/o F, ankle injury playing soccer, Ottawa rules negative. Already on tramadol 50 mg 1 tab every 12 hours from her PCP for chronic TMJ pain. Given ibuprofen 600 mg PO. Discharged with crutches. What is her home MME per day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 2
+  },
+  {
+   "id": "N22B_093",
+   "drug": "tramadol",
+   "style": "med_rec_text",
+   "text": "Medication reconciliation (clinic intake):\n* tramadol HCl 50 mg; 2 tabs; PO; TID\n* metformin 500 mg; 1 tab; PO; BID\n* glipizide 5 mg; 1 tab; PO; daily\n* aspirin 81 mg; 1 tab; PO; daily\nPatient: 63 y/o male, A1c 7.0. Total daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 2,
+   "doses_per_day": 3
+  },
+  {
+   "id": "N22B_094",
+   "drug": "tramadol",
+   "style": "primary_care_note",
+   "text": "PCP note: 72 y/o female, OA of hands and knees, poor NSAID tolerance (GI bleed 2023). Tramadol 50 mg once daily at bedtime. Omeprazole 20 mg daily. BP 130/80, eGFR 61. What is her MME per day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 1
+  },
+  {
+   "id": "N22B_095",
+   "drug": "tramadol",
+   "style": "surgical_progress_note",
+   "text": "Day surgery discharge note: 34M s/p inguinal hernia repair. Tramadol 50 mg tablet, 1 tab by mouth every 4 hours around the clock for 48 h, plus ibuprofen 400 mg TID. Wound clean, dry. MME per day?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 6
+  },
+  {
+   "id": "N22B_096",
+   "drug": "tramadol",
+   "style": "home_health_note",
+   "text": "Home health: 85 y/o M, lives with wife, chronic lumbar stenosis. Tramadol 50 mg tab at 6am, 2pm and 10pm. Tamsulosin 0.4 mg, donepezil 5 mg. Weight 64 kg, BP 112/68. Daily MME?",
+   "mg_per_unit": 50,
+   "units_per_dose": 1,
+   "doses_per_day": 3
+  }
+ ]
+}
