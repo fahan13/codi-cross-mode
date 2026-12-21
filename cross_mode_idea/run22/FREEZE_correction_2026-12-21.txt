@@ -1,0 +1,5 @@
+Run 22 RE-FREEZE (v2), 2026-12-21 (UTC), before run 22 or the run 20d pilot made any data; asked by Fahan and the coordinator
+(2026-12-20 23:21Z: hold run 22 until the pilot's settings exist). FREEZE.txt and its files are unchanged; new files only.
+v2 frozen files' hash (run22v2.freeze_hash over run 22's frozen files + pilot20d.py, analysis_x20dp.py [byte copies of run
+20d's frozen pilot files, pilot freeze 40f6dcf2...], run22v2.py, analysis_x22v2.py): be6f3bcaeb0abfdc2a81577c57f4ce59d2f8e3bd7a9e85c2d64b211b95d05a31
+What changed and why: DESIGN22_v2.md. Notebook: run22v2_runner.ipynb (built by source/build_nb22v2.py).

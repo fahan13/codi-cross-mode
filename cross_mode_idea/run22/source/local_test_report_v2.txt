@@ -1,0 +1,13 @@
+Run 22 v2 (re-freeze with the run 20d pilot's picks): local CPU test, 2026-12-21 (UTC), before any real data.
+Stand-in: tiny random-weight Qwen3-shaped model (/tmp/tiny20), fake finished run 20b and run 20d pilot outputs, 1 seed (201).
+Frozen files' hash checked in cell 3 and in verify: be6f3bcaeb0abfdc2a81577c57f4ce59d2f8e3bd7a9e85c2d64b211b95d05a31.
+1. pilot20d.py and analysis_x20dp.py are byte copies of run 20d's frozen pilot files (cmp: no difference).
+2. drive22v2.py natural: the tiny pilot says CEILING STOP -> prepare re-runs the pilot's analysis, exits 3, the notebook zips and
+   stops; the original run22_runner.ipynb stands in that case (DESIGN22_v2.md).
+3. drive22v2.py greedy (picks forced IN THE TEST ONLY: S* 600, tutor labels, no vote): steps = round(600 x 156 / 844) = 2 for
+   every trained arm; U, LABV, TOOL, SCRIPT, ORACLE, PLAC all start from the untouched model; S1R dropped; analysis ran
+   (verdict NOT ASSESSABLE with one seed, expected), chart saved. DRIVE22V2 DONE greedy.
+4. drive22v2.py vote (tutor labels, 4-vote, checker filter): same, the vote path ran end to end. DRIVE22V2 DONE vote.
+5. drive22v2.py route20b (labels from run 20b's route): run 22 as frozen with only the step count changed. DRIVE22V2 DONE route20b.
+6. G-build tester (2026-12-21): vote matches the pilot's in 20,000 random cases; steps equal across arms; no leakage.
+Not tested locally: real-model speed and memory (Kaggle only).

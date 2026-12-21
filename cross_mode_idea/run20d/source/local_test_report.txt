@@ -15,3 +15,24 @@ run 20d PILOT — local tests before the freeze (2026-12-20, cloud container, CP
 5. U is read seed-free (seed None) as in run 20b, so run 20b's measures accept it (a first version gave it seed 201: caught
    by test 2, fixed).
 Not tested locally: the real model's speed, memory and thinking length with the sheet in the prompt (Kaggle only).
+
+run 20d MAIN — local tests before its freeze (2026-12-21, cloud container, CPU, tiny random Qwen3-layout model)
+
+1. New fact kinds (ext20d.py): the confirm-screen bank (11 candidates x 25 = 275 items) passes run 20's bank rules
+   (bank20.check: halves, shapes, separation, >= 6 targets, units); fact detection (needs) agrees on every screen, eval and
+   pool item and on every run 20b item; 0 screen items on EVAL-part tuples. Phosphorus (flip x3.10 vs tenfold x3.23, 4% apart)
+   and triamcinolone (same factor as methylprednisolone -> held-out tuples would leak across the pair; tester) dropped before
+   any data.
+2. run20d.unit(): run 20b's checker on the new kinds (steroid factor form and equivalent-dose working, wrong equivalent dose,
+   lab2 units), run 20b's rule unchanged on an MME case, and the vote = the pilot's analysis_x20dp.tutor on a made-up set.
+3. Natural notebook path with a finished tiny-model pilot (which says CEILING STOP): prepare re-runs the pilot's analysis from
+   its raw results, matches its summary, exits 3; the notebook zips and stops (drive20d.py natural).
+4. Forced branches (picks and the screen's fast-faulty list forced IN THE TEST ONLY, drive20d.py greedy / vote / route20b):
+   the real screen of the tiny model ran (verdict STOP, as expected for random weights), then items (pool 1120, eval 1562),
+   verify (frozen hash), all jobs on the shared queue, analysis and zip. Results per branch: see below.
+5. analysis_x20d on made-up arms (test_analysis20d.py): REVERT right 0.9 -> REPAIR WORKS on confirm and dev, head-to-head
+   and chart drawn; REVERT right 0.2 -> REPAIR FAILS, REVERT - script interval below 0.
+6. G-build tester (2026-12-21): no blockers; 2 major (steroid r4 too strict; shared-factor leak) and 5 minor findings, all
+   fixed or disclosed before the freeze (uric acid has no also-right value; 'iron' matches one GSM8K eval question, where the
+   checker is not applied).
+Not tested locally: the real model's speed and memory with the 29-fact sheet in the prompt (Kaggle only).
