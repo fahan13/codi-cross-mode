@@ -13,13 +13,13 @@ Numbers only from filed files. Fahan writes the report and slide prose; this fil
 - Missing (22b fills): fast + sheet, thinking, and thinking + sheet, all read on the SAME run 22 questions and on 96 new notes,
   with seconds per answer. Pre-registered H2: REVERT vs fast + sheet on the notes.
 
-## 2. Related work to cite (links opened 2026-12-21)
+## 2. Related work to cite (links opened 2026-12-21; all four arXiv records checked: title, authors, year match, DOIs 10.48550/arXiv.* resolve)
 | Paper | What it does | How REVERT differs |
 |---|---|---|
 | Learning by Distilling Context, Snell, Klein, Zhong 2022, [2209.15189](https://www.alphaxiv.org/abs/2209.15189) | Same model: the teacher sees instructions + task and writes a scratch-pad and answer; the student learns the answer from the task alone | Our "sheet in the teacher's prompt, fast mode learns without it" is context distillation. The added parts: a fault audit picks WHICH facts to fix, and a pre-registered placebo + script + parser comparison |
 | Distilling System 2 into System 1, Yu et al. 2024, [2407.06023](https://www.alphaxiv.org/abs/2407.06023) | System 2 outputs on unlabeled inputs, kept by self-consistency (majority vote), train the direct-answer mode | Same structure as our repair (docs/filtered_self_training_related_work.md). Ours targets audited faults of one model's fast mode. Vote was tested: +0.054 precision, below our 0.10 bar (pilot) |
 | STaR, Zelikman et al. 2022, [2203.14465](https://www.alphaxiv.org/abs/2203.14465) | Keeps rationales that reach the known right answer; fine-tunes; repeats | STaR needs gold answers. REVERT's labels need none (the sheet + the teacher), and the parser arm (gold for every item) is STaR-like supervision as an upper bound |
-| GATES 2602.20574 | Closest prior art (memory note) | Not re-opened today: re-open before citing |
+| GATES: Self-Distillation under Privileged Context with Consensus Gating, Stein, Huang, Goldstein 2026, [2602.20574](https://www.alphaxiv.org/abs/2602.20574) | Closest prior art: self-distillation where the teacher has privileged context, with consensus gating | Record checked 2026-12-21 (arXiv); its content was not re-read today: read it before writing the comparison |
 - Change: do not claim "the fast mode learning from the thinking mode" as new. The claim is the audit-then-repair pipeline
   on one model's own faults, with placebo and script controls.
 
@@ -79,8 +79,13 @@ Numbers only from filed files. Fahan writes the report and slide prose; this fil
 - Methadone: the sheet uses the CDC 2022 factor 4.7 (linear). CDC 2016 tiers (4/8/10/12) are kept only as "stale" targets
   (run20/DESIGN20.md row 35).
 - Fentanyl patch: factor 2.4 per mcg/hr. In runs 20/20b it is on the sheet; run 22 leaves it out (no oral mg dose: DESIGN22.md line 14).
-- Buprenorphine: not on our sheet; MedCalc rows that mention it are flagged as off-sheet (DESIGN20.md line 96). If the write-up
-  says why CDC leaves it out of MME, open and cite the CDC 2022 table first (not checked here).
+- Buprenorphine: not on our sheet; MedCalc rows that mention it are flagged as off-sheet (DESIGN20.md line 96). Why: CDC's
+  implementation guide for the 2022 guideline, MME caution 6: "Buprenorphine products approved for the treatment of pain are
+  not included in the table", because of their partial mu-receptor agonist activity and ceiling effects; caution 7: the
+  factors "should not be applied to dosage decisions related to the management of opioid use disorder"
+  ([fhir.org/guides/cdc/opioid-cds/2022.1.1](https://fhir.org/guides/cdc/opioid-cds/2022.1.1/index.html#morphine-milligram-equivalent-mme-calculation-cautions), opened 2026-12-21).
+  The same page lists methadone 4.7 and fentanyl transdermal 2.4 (mcg/hr), matching our sheet. Not checked: the same words in
+  the MMWR text itself (cdc.gov's full text did not load whole here); cite the MMWR table after reading it.
 - Say "far less expert labelling" (a one-page sheet), not "no expert labelling".
 
 ## 11. A second model or domain
