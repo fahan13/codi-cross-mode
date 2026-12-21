@@ -14,6 +14,8 @@ RESULT on the 96 held-out notes: H1 UNCLEAR (REVERT - placebo +0.160 [0.104, 0.2
 H2 REVERT BEATS FAST + SHEET (+0.181 [0.125, 0.236]). Share right on notes: untouched 0.00, fast + sheet 0.01, thinking 0.02,
 placebo 0.03, script labels 0.06, REVERT 0.19, parser 0.25, thinking + sheet 0.55. Run 22 new formats: REVERT 0.53, thinking +
 sheet 0.88. Time per answer (notes): REVERT 0.07 s, thinking + sheet 8.3 s (119x). REVERT carries only partly to free-written notes.
+LIMIT (post hoc, 2026-12-21, ../run20d/offline_sheet_prompt_cut.txt): 45 of the 96 fast + sheet answers were cut at 16 tokens before a
+number, so H2 holds only under that cap; it does not show that the sheet in the prompt cannot help.
 
 ## Files
 - `DESIGN22b.md`: pre-registered design (why, notes, arms, verdicts, table, cost, limits)

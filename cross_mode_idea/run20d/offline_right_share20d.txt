@@ -1,0 +1,36 @@
+POST HOC, 2026-12-21 (no pre-registered verdict changes). What run 20d's F does not show. Raised by another project thread,
+re-counted here: python source/offline_right_share20d.py run20d_results.zip (shares match report_x20d.txt: 65.9 / 78.4 / 0.0)
+
+== confirm facts: % right / fault hit / other wrong (applied eval questions; trained arms pooled over 3 seeds)
+  pred:hydrocortisone          REVERT  62.2 /  26.1 /  11.7 | script labels  91.7 /   0.0 /   8.3 | untouched   0.0 /  66.7 /  33.3 | teacher labels right 45/59, failed the sheet check 7
+  pred:cortisone               REVERT  95.6 /   0.0 /   4.4 | script labels  94.4 /   0.0 /   5.6 | untouched   0.0 /  96.7 /   3.3 | teacher labels right 58/60, failed the sheet check 4
+  pred:methylprednisolone      REVERT  63.9 /   3.3 /  32.8 | script labels  81.1 /   1.7 /  17.2 | untouched   0.0 /  76.7 /  23.3 | teacher labels right 53/60, failed the sheet check 19
+  pred:dexamethasone           REVERT  58.3 /   6.7 /  35.0 | script labels  88.3 /   1.1 /  10.6 | untouched   0.0 /  81.7 /  18.3 | teacher labels right 43/59, failed the sheet check 41
+  pred:betamethasone           REVERT  88.3 /   3.3 /   8.3 | script labels  88.3 /   0.6 /  11.1 | untouched   0.0 /  56.7 /  43.3 | teacher labels right 60/60, failed the sheet check 42
+  cortisol:mcg/dL>nmol/L       REVERT  27.2 /   0.0 /  72.8 | script labels  26.7 /   0.0 /  73.3 | untouched   0.0 /  35.0 /  65.0 | teacher labels right 56/60, failed the sheet check 25
+  ALL                          REVERT  65.9 /   6.6 /  27.5 | script labels  78.4 /   0.6 /  21.0 | untouched   0.0 /  68.9 /  31.1
+== dev facts: % right / fault hit / other wrong (applied eval questions; trained arms pooled over 3 seeds)
+  g>mg                         REVERT  99.4 /   0.0 /   0.6 | script labels  99.4 /   0.6 /   0.0 | untouched  70.0 /  25.0 /   5.0 | teacher labels right 60/60, failed the sheet check 11
+  calcium:mmol/L>mg/dL         REVERT  92.8 /   0.6 /   6.7 | script labels  92.2 /   1.1 /   6.7 | untouched   0.0 /  68.3 /  31.7 | teacher labels right 60/60, failed the sheet check 6
+  mme:codeine                  REVERT  82.2 /   0.6 /  17.2 | script labels  83.3 /   0.0 /  16.7 | untouched   0.0 /  38.3 /  61.7 | teacher labels right 60/60, failed the sheet check 24
+  mme:hydrocodone              REVERT  99.4 /   0.0 /   0.6 | script labels 100.0 /   0.0 /   0.0 | untouched  61.7 /   0.0 /  38.3 | teacher labels right 60/60, failed the sheet check 16
+  mme:hydromorphone            REVERT  70.0 /   1.7 /  28.3 | script labels  98.9 /   0.0 /   1.1 | untouched   1.7 /  80.0 /  18.3 | teacher labels right 46/60, failed the sheet check 14
+  mme:methadone                REVERT  51.7 /   0.6 /  47.8 | script labels  53.9 /   0.6 /  45.6 | untouched   0.0 /  71.7 /  28.3 | teacher labels right 60/60, failed the sheet check 28
+  mme:oxycodone                REVERT  93.3 /   0.0 /   6.7 | script labels  96.1 /   0.0 /   3.9 | untouched   1.7 /  60.0 /  38.3 | teacher labels right 60/60, failed the sheet check 12
+  mme:oxymorphone              REVERT  98.3 /   0.0 /   1.7 | script labels  98.3 /   1.1 /   0.6 | untouched   1.7 /  83.3 /  15.0 | teacher labels right 60/60, failed the sheet check 1
+  mme:tapentadol               REVERT  76.7 /  10.6 /  12.8 | script labels  95.6 /   0.0 /   4.4 | untouched   0.0 /  71.7 /  28.3 | teacher labels right 55/60, failed the sheet check 14
+  mme:tramadol                 REVERT   8.9 /   2.8 /  88.3 | script labels  97.8 /   0.6 /   1.7 | untouched   0.0 /  78.3 /  21.7 | teacher labels right 6/59, failed the sheet check 53
+  mme:fentanyl_patch           REVERT  46.7 /   6.1 /  47.2 | script labels  73.3 /   3.9 /  22.8 | untouched   1.7 /  38.3 /  60.0 | teacher labels right 40/59, failed the sheet check 19
+  ALL                          REVERT  74.5 /   2.1 /  23.4 | script labels  89.9 /   0.7 /   9.4 | untouched  12.6 /  55.9 /  31.5
+tramadol, REVERT's wrong answers as a multiple of the right one (most common): [(2.0, 57), (15.0, 31), (20.0, 19), (0.5, 15), (0.07, 14), (0.05, 6)]
+
+What it means
+- F uses fault share = hits / (hits + right), where a hit is an answer on a pre-registered confusion value. A wrong number that is on
+  no such value drops out. So F says the KNOWN fault is gone, not that the answers are right. Always give % right next to F.
+- Fresh facts, REVERT: 65.9% right, 6.6% known fault, 27.5% wrong in some other way.
+- Cortisol: F 1.00 with only 27.2% right. Script labels also reach only 26.7%, so for this fact correct labels do not fix it either.
+- Tramadol (dev): F 0.76 with only 8.9% right. The teacher's labels were right on 6 of 59: in the traces read, the thinking mode
+  took a wrong factor from the merged 29-fact sheet (0.4 or 3 instead of 0.2). In the pilot, with the 18-fact sheet, 15 of 20 were right.
+  The model learned the wrong labels; script labels reach 97.8%.
+- The sheet check failed 53 of those 59 tramadol labels, so it did raise a warning (the pilot had set it to flags only). But it also
+  failed many right labels (betamethasone: 42 failed, all 60 labels right), so filtering on it is not free.
