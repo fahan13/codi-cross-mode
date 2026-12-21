@@ -1,0 +1,284 @@
+{
+ "table": {
+  "U": {
+   "name": "untouched fast",
+   "A": 0.0312,
+   "new": 0.0,
+   "notes": 0.0,
+   "gsm": 0.055,
+   "sec_per_q_notes": 0.1101,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 12.9,
+   "closed_notes": null,
+   "train_min": null,
+   "seeds_notes": {
+    "all": 0.0
+   }
+  },
+  "UFS": {
+   "name": "fast + sheet in prompt",
+   "A": 0.0312,
+   "new": 0.0,
+   "notes": 0.0104,
+   "gsm": 0.03,
+   "sec_per_q_notes": 0.2798,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 15.8,
+   "closed_notes": null,
+   "train_min": null,
+   "seeds_notes": {
+    "all": 0.0104
+   }
+  },
+  "UT": {
+   "name": "thinking",
+   "A": 0.0,
+   "new": 0.0312,
+   "notes": 0.0208,
+   "gsm": null,
+   "sec_per_q_notes": 6.3211,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 973.3,
+   "closed_notes": 0.3542,
+   "train_min": null,
+   "seeds_notes": {
+    "all": 0.0208
+   }
+  },
+  "UTS": {
+   "name": "thinking + sheet in prompt",
+   "A": 1.0,
+   "new": 0.875,
+   "notes": 0.5521,
+   "gsm": null,
+   "sec_per_q_notes": 8.3476,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 916.5,
+   "closed_notes": 0.5521,
+   "train_min": null,
+   "seeds_notes": {
+    "all": 0.5521
+   }
+  },
+  "SCRIPT_INF": {
+   "name": "script as a calculator (no model)",
+   "A": 1.0,
+   "new": 0.1354,
+   "notes": 0.0312,
+   "gsm": null,
+   "sec_per_q_notes": null,
+   "batch_notes": null,
+   "tokens_notes": null,
+   "closed_notes": null,
+   "train_min": null,
+   "seeds_notes": {
+    "all": 0.0312
+   }
+  },
+  "PLAC": {
+   "name": "placebo (own answers)",
+   "A": 0.0625,
+   "new": 0.0521,
+   "notes": 0.0312,
+   "gsm": 0.0433,
+   "sec_per_q_notes": 0.0694,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 5.0,
+   "closed_notes": null,
+   "train_min": 6.83,
+   "seeds_notes": {
+    "201": 0.0208,
+    "202": 0.0417,
+    "203": 0.0312
+   }
+  },
+  "SCRIPT": {
+   "name": "fast trained on script labels",
+   "A": 0.75,
+   "new": 0.3125,
+   "notes": 0.059,
+   "gsm": 0.09,
+   "sec_per_q_notes": 0.0726,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 4.6,
+   "closed_notes": null,
+   "train_min": 6.89,
+   "seeds_notes": {
+    "201": 0.0521,
+    "202": 0.0312,
+    "203": 0.0938
+   }
+  },
+  "TOOL": {
+   "name": "REVERT",
+   "A": 0.7917,
+   "new": 0.5347,
+   "notes": 0.191,
+   "gsm": 0.0983,
+   "sec_per_q_notes": 0.0701,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 4.4,
+   "closed_notes": null,
+   "train_min": 6.66,
+   "seeds_notes": {
+    "201": 0.2292,
+    "202": 0.1458,
+    "203": 0.1979
+   }
+  },
+  "ORACLE": {
+   "name": "fast trained on true answers (parser for every format)",
+   "A": 0.8021,
+   "new": 0.6701,
+   "notes": 0.25,
+   "gsm": 0.1183,
+   "sec_per_q_notes": 0.071,
+   "batch_notes": [
+    16
+   ],
+   "tokens_notes": 4.3,
+   "closed_notes": null,
+   "train_min": 6.69,
+   "seeds_notes": {
+    "201": 0.3229,
+    "202": 0.1979,
+    "203": 0.2292
+   }
+  }
+ },
+ "n": {
+  "A": 32,
+  "new": 96,
+  "notes": 96,
+  "gsm": 200
+ },
+ "thinking_sheet_vs_revert": {
+  "accuracy_gap_notes": 0.3611,
+  "time_ratio": 119.1
+ },
+ "revert_label_minutes_per_seed_v2": 31.22,
+ "reproduction": {
+  "PLAC": {
+   "v2": 0.0521,
+   "now": 0.0521,
+   "ok": true
+  },
+  "SCRIPT": {
+   "v2": 0.3403,
+   "now": 0.3125,
+   "ok": true
+  },
+  "TOOL": {
+   "v2": 0.5729,
+   "now": 0.5347,
+   "ok": true
+  },
+  "ORACLE": {
+   "v2": 0.7083,
+   "now": 0.6701,
+   "ok": true
+  }
+ },
+ "diffs": {
+  "notes: REVERT - PLAC": [
+   0.1597,
+   [
+    0.1042,
+    0.2188
+   ]
+  ],
+  "notes: REVERT - UFS": [
+   0.1806,
+   [
+    0.125,
+    0.2361
+   ]
+  ],
+  "notes: REVERT - UTS": [
+   -0.3611,
+   [
+    -0.4653,
+    -0.2569
+   ]
+  ],
+  "notes: REVERT - SCRIPT": [
+   0.1319,
+   [
+    0.0799,
+    0.1875
+   ]
+  ],
+  "notes: REVERT - ORACLE": [
+   -0.059,
+   [
+    -0.1111,
+    -0.0104
+   ]
+  ],
+  "notes: REVERT - U": [
+   0.191,
+   [
+    0.1424,
+    0.2465
+   ]
+  ],
+  "new: REVERT - PLAC": [
+   0.4826,
+   [
+    0.4097,
+    0.5521
+   ]
+  ],
+  "new: REVERT - UFS": [
+   0.5347,
+   [
+    0.4618,
+    0.6076
+   ]
+  ],
+  "new: REVERT - UTS": [
+   -0.3403,
+   [
+    -0.4271,
+    -0.2535
+   ]
+  ],
+  "new: REVERT - SCRIPT": [
+   0.2222,
+   [
+    0.1424,
+    0.3056
+   ]
+  ],
+  "new: REVERT - ORACLE": [
+   -0.1354,
+   [
+    -0.1944,
+    -0.0833
+   ]
+  ],
+  "new: REVERT - U": [
+   0.5347,
+   [
+    0.4653,
+    0.6076
+   ]
+  ]
+ },
+ "verdict_h1": "UNCLEAR",
+ "verdict_h2": "REVERT BEATS FAST + SHEET"
+}

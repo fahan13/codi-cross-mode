@@ -1,0 +1,31 @@
+RUN 22b (pre-registered, DESIGN22b.md): reviewer baselines + 96 held-out notes, on run 22 v2's labels
+H1 (notes, REVERT vs placebo): UNCLEAR
+H2 (notes, REVERT vs fast + sheet in prompt): REVERT BEATS FAST + SHEET
+  notes: REVERT - PLAC: 0.1597 CI [0.1042, 0.2188]
+  notes: REVERT - UFS: 0.1806 CI [0.125, 0.2361]
+  notes: REVERT - UTS: -0.3611 CI [-0.4653, -0.2569]
+  notes: REVERT - SCRIPT: 0.1319 CI [0.0799, 0.1875]
+  notes: REVERT - ORACLE: -0.059 CI [-0.1111, -0.0104]
+  notes: REVERT - U: 0.191 CI [0.1424, 0.2465]
+  new: REVERT - PLAC: 0.4826 CI [0.4097, 0.5521]
+  new: REVERT - UFS: 0.5347 CI [0.4618, 0.6076]
+  new: REVERT - UTS: -0.3403 CI [-0.4271, -0.2535]
+  new: REVERT - SCRIPT: 0.2222 CI [0.1424, 0.3056]
+  new: REVERT - ORACLE: -0.1354 CI [-0.1944, -0.0833]
+  new: REVERT - U: 0.5347 CI [0.4653, 0.6076]
+thinking + sheet vs REVERT on the notes (descriptive): {'accuracy_gap_notes': 0.3611, 'time_ratio': 119.1}
+one-off costs: training minutes per seed in the table (train); REVERT's labelling minutes per seed in run 22 v2: 31.22
+closed_notes = share of thinking reads that closed their thinking inside the budget (None = fast arm)
+arm | run 22 new (Q+W+C) | A | held-out notes | GSM8K | seconds per answer (notes) | tokens per answer (notes) | per seed (notes)
+  untouched fast                                       | 0.0 | 0.0312 | 0.0 | 0.055 | 0.1101 | 12.9 | {'all': 0.0} | closed None | train None | batch [16]
+  fast + sheet in prompt                               | 0.0 | 0.0312 | 0.0104 | 0.03 | 0.2798 | 15.8 | {'all': 0.0104} | closed None | train None | batch [16]
+  thinking                                             | 0.0312 | 0.0 | 0.0208 | None | 6.3211 | 973.3 | {'all': 0.0208} | closed 0.3542 | train None | batch [16]
+  thinking + sheet in prompt                           | 0.875 | 1.0 | 0.5521 | None | 8.3476 | 916.5 | {'all': 0.5521} | closed 0.5521 | train None | batch [16]
+  script as a calculator (no model)                    | 0.1354 | 1.0 | 0.0312 | None | None | None | {'all': 0.0312} | closed None | train None | batch None
+  placebo (own answers)                                | 0.0521 | 0.0625 | 0.0312 | 0.0433 | 0.0694 | 5.0 | {'201': 0.0208, '202': 0.0417, '203': 0.0312} | closed None | train 6.83 | batch [16]
+  fast trained on script labels                        | 0.3125 | 0.75 | 0.059 | 0.09 | 0.0726 | 4.6 | {'201': 0.0521, '202': 0.0312, '203': 0.0938} | closed None | train 6.89 | batch [16]
+  REVERT                                               | 0.5347 | 0.7917 | 0.191 | 0.0983 | 0.0701 | 4.4 | {'201': 0.2292, '202': 0.1458, '203': 0.1979} | closed None | train 6.66 | batch [16]
+  fast trained on true answers (parser for every format) | 0.6701 | 0.8021 | 0.25 | 0.1183 | 0.071 | 4.3 | {'201': 0.3229, '202': 0.1979, '203': 0.2292} | closed None | train 6.69 | batch [16]
+retrained arms vs run 22 v2 on the new formats (|diff| <= 0.05): {'PLAC': {'v2': 0.0521, 'now': 0.0521, 'ok': True}, 'SCRIPT': {'v2': 0.3403, 'now': 0.3125, 'ok': True}, 'TOOL': {'v2': 0.5729, 'now': 0.5347, 'ok': True}, 'ORACLE': {'v2': 0.7083, 'now': 0.6701, 'ok': True}}
+items: {'A': 32, 'new': 96, 'notes': 96, 'gsm': 200}
+Limits: notes written by a Claude worker (not real patient text); one model; the trained arms' read time is the fast mode's, training and labelling are one-off costs (minutes in results/*.json).

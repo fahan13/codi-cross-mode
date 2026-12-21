@@ -1,0 +1,38 @@
+Own-code recheck of run 22b from the raw rows (results/*.json, items22b.json), 2026-12-21: python source/recheck22b.py <unzipped run22b_results.zip>
+Own reader (first number after 'The answer is' for fast; after the last 'answer is' for thinking; 1% tolerance), own note-level bootstrap (B 2000, seed 7).
+Kaggle ran the frozen files: VERIFY logged hash 18123282... = FREEZE.txt; analysis_x22b.py and run22b.py byte-identical to source/; notes22b.json differs only by the trailing newline %%writefile adds (same JSON).
+Result: matches report_x22b.txt. Notes shares identical for every arm; H1 diff 0.1597 [0.1007, 0.2188] (report [0.1042, 0.2188]) -> UNCLEAR either way (below the 0.20 bar, CI low > 0); H2 diff 0.1806 [0.125, 0.2361] (same) -> REVERT BEATS FAST + SHEET. New formats within 0.005 for trained arms (reader differences); untouched 0.042 vs 0.0 (reader counts a number the official classify calls other-unit/none; does not touch a verdict).
+
+arm | notes | new (Q+W+C) | seconds per answer (notes)
+  U       | 0.0000 | 0.0417 | 0.1101
+  UFS     | 0.0104 | 0.0000 | 0.2798
+  UT      | 0.0208 | 0.0521 | 6.3211
+  UTS     | 0.5521 | 0.8750 | 8.3476
+  PLAC    | 0.0312 | 0.0521 | 0.0694
+  SCRIPT  | 0.0590 | 0.3125 | 0.0726
+  TOOL    | 0.1910 | 0.5312 | 0.0701
+  ORACLE  | 0.2500 | 0.6667 | 0.0710
+H1 notes REVERT - placebo (0.1597, [0.1007, 0.2188]) (note = cluster; bar 0.20 and CI low > 0)
+H2 notes REVERT - fast + sheet (0.1806, [0.125, 0.2361])
+notes REVERT - thinking + sheet (-0.3611, [-0.4688, -0.2604]) | new (-0.3438, [-0.4306, -0.2535])
+time per answer on notes: thinking + sheet 8.348 s vs REVERT 0.0701 s -> 119x
+
+POST HOC (not pre-registered):
+  U       notes answers equal to the daily mg dose (the 'mg as MME' habit): 4/96
+  UFS     notes answers equal to the daily mg dose (the 'mg as MME' habit): 4/96
+  PLAC    notes answers equal to the daily mg dose (the 'mg as MME' habit): 18/288
+  SCRIPT  notes answers equal to the daily mg dose (the 'mg as MME' habit): 19/288
+  TOOL    notes answers equal to the daily mg dose (the 'mg as MME' habit): 9/288
+  ORACLE  notes answers equal to the daily mg dose (the 'mg as MME' habit): 9/288
+  UTS     notes answers equal to the daily mg dose (the 'mg as MME' habit): 0/96
+  thinking + sheet on notes, thinking closed=True: right 40/53
+  thinking + sheet on notes, thinking closed=False: right 13/43
+  per drug on notes (REVERT mean over seeds | thinking + sheet | parser):
+    mme:codeine          0.25 | 0.58 | 0.22
+    mme:hydrocodone      0.25 | 0.17 | 0.50
+    mme:hydromorphone    0.22 | 0.67 | 0.17
+    mme:methadone        0.08 | 0.75 | 0.25
+    mme:oxycodone        0.19 | 0.42 | 0.17
+    mme:oxymorphone      0.25 | 0.83 | 0.39
+    mme:tapentadol       0.14 | 0.58 | 0.19
+    mme:tramadol         0.14 | 0.42 | 0.11
