@@ -1,9 +1,23 @@
 # Roadmap (living list)
 
-Last updated: 2026-12-20 (ratings and DCW/course notes moved out of the repo). Started on Fahan's ask: a plan that shows where REVERT goes next.
+Last updated: 2026-12-21 (after the full audit). Started on Fahan's ask: a plan that shows where REVERT goes next.
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured.
+
+## Now (audit 2026-12-21; this replaces the order below where they differ)
+| # | Step | Why | State |
+|---|---|---|---|
+| A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | built by the recent-calls thread, waiting for Kaggle |
+| B | REVERT on free-written notes (run 23 v2) | 19% on notes today | re-frozen, waiting for Kaggle |
+| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | never read | open |
+| D | Soft-label (KL) arm on the same sheet and questions (2412.14964) | closest published rival | open |
+| E | Second hybrid model, or limit every claim to Qwen3-1.7B | one model | open |
+| F | Fresh natural facts where thinking is right without a sheet and fast is wrong (post hoc leads: calcium, magnesium) | tests the original idea on natural faults | idea |
+
+Done since run 19: #7 natural faults (20, 20b fail, 20c fail, 20d works on 6 fresh facts); #5 time per answer (22b); #1 thinking + sheet (22b, capped), a vote on labels only (pilot);
+#2 in part (unfiltered labels 20b, placebo, script and true-answer arms 20d/22). Still open: #3, #4 (the wrong-sheet arm 21b was dropped), #6.
+Stopped: tuning the recipe on the 20b/20d facts.
 
 ## Phase 1: close the obvious gaps (first weeks)
 
@@ -32,7 +46,7 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 |---|---|---|---|---|
 | 12 | Faults planted by RL with a judge, not only fine-tuning: does the leak still show? | 2612.29341 says RL biases often hide from CoT | ~8-12 | researcher-1 2026-12-19 |
 | 13 | Triggered (conditional) fault: does an audit that does not know the trigger find it? | link to Thought Crime / sleeper agents | ~10 | Oracle I6c |
-| 14 | Mechanistic add-on: where the fault lives per mode | interpretability venues | 3-5 + code | Oracle I4 |
+| 14 | Mechanistic add-on: where the fault lives per mode | interpretability readers | 3-5 + code | Oracle I4 |
 | 15 | Cross-mode disagreement as a free first-stage audit before any spec | "you need a spec first" | 0-2 (saved files) | Oracle I3 |
 | 16 | Weight-edit baselines table (ROME done in 15b; MEMIT) | "why not edit the fact" (2612.20468) | 2-3 | Oracle I7 |
 
@@ -42,7 +56,7 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 - Public adapters and per-question results.
 
 ## Phase 1 additions from run 19
-- Untouched-model baseline for "no damage": run 19 clean fast 0.158 vs untouched 0.413. Find why the clean control loses
+- Untouched-model baseline for "no damage": run 19 clean fast 0.158 vs untouched 0.413 (two read modes, so not a measured cost). Find why the clean control loses
   accuracy (planting recipe / LoRA cost) and report damage against the untouched model. ~0-2 GPU-h (saved files first).
 - Gate G17 has little power (1/5 fixed models passed in run 19): re-define or drop the gate claim.
 
@@ -57,7 +71,7 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 - No-damage reference: read the untouched model in prefilled FAST mode on the 600 normal questions (~0.2 GPU-h); 0.413 was a read with written working, trained arms answer number-only.
 - DESIGN20b must fix: a floor for F (no clean model for natural faults), damage vs the untouched model, spec-in-prompt co-primary, a decimal-aware dose checker + sheet adapter (the frozen tool takes whole-number facts only), same fresh items across arms.
 - Optional phase-2 arm: unfiltered thinking labels (answers SkipStop 2612.25461 / ThinkOPD).
-- Records: preregistration_evidence.txt from GitHub push times (90-day window); name G1 vs G3b tool versions; beacon value checked by hand.
+- Records: GitHub push times saved 2026-12-21 (audit_2026-12-21/checks/github_push_log.tsv); name G1 vs G3b tool versions; beacon value checked by hand.
 - Cost: run 19 used 807 T4-min of job time (not ~25 GPU-h); phase 2 ~5-8 GPU-h.
 
 ## Done / dropped

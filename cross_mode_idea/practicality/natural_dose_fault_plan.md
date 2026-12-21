@@ -1,5 +1,7 @@
 # Plan: natural unit/dose faults in a real domain (PLAN ONLY, no runs) - 2026-12-19
 
+> **DONE as runs 20, 20b, 20c, 20d** (../run20/ ... ../run20d/); results are there. Kept as the plan it was.
+
 Fahan's framing: the story is fault catching and fixing, not accuracy. In medicine one unit off (mg vs mcg) can be fatal,
 so an audit before deployment matters. Evidence wanted: an untouched model that gets real unit/dose facts wrong on its
 own (not planted by us), REVERT catches those faults and fixes them, compared with a placebo.
@@ -37,6 +39,6 @@ unchecked fast answers. If REVERT beats the placebo, the fix came from REVERT's 
 | 2 | Frozen REVERT (run 19 tool + dose spec): arms tool / placebo / spec-in-prompt / tool on a clean fact (no-damage), 3 seeds. Primary: audit flags the faulty facts (caught), fault share fixed F_sh vs placebo (fixed), normal-question accuracy drop <= 2 pts. Applied probes graded on the final answer added to the audit (recite-but-misuse fix, live test) | 8-12 | Fahan runs |
 | 3 | Recheck from raw files, file, report card per fact ("caught / fixed / not fixed") = the deployment audit output | 0 | Claude |
 
-Timing: step 0 any time; step 1 before 28 Dec only if Fahan wants it (result by ~22 Dec), else after the course.
+Timing: step 0 any time; step 1 when Fahan wants it.
 Risks: two-step on a NATURAL both-mode fault is untested (runs 15a-19 fixed planted ones; a fact the model never learned may resist step 1, like the dozen reading habit in run 17 s80); the model may make too few fast-mode errors (stop);
 templated questions are still ours (the FAULTS are natural, the questions are not); one model.

@@ -6,10 +6,13 @@ Last updated: 2026-12-21
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
 
 ## Status
-Latest review: review_after_run19_2026-12-19.md (council after run 19: findings, weaknesses, numbered fixes). Latest plan: next_steps_2026-12-16.md; latest audit: audit_2026-12-21/ (its corrections wait for Fahan's yes); latest novelty check: novelty_mix_and_match_2026-12-19.md (updated after run 19 PASS); audit-tool scope: audit_tool_scope_2026-12-19.md (corrected 12-19: s1_check exists since run 18); roadmap has applied-probe + MedCalc steps.
-2026-12-20: ratings, scores, odds and DCW/course/instructor notes cut from this folder (Fahan's repo rule); they live in project memory and git history.
+Read first: revert_definition.md (what REVERT is now, limits, do-not-claim). Latest audit: audit_2026-12-21/ (its corrections applied 2026-12-21).
+Current plan: roadmap_after_course.md ("Now" table). Finished plans and superseded notes carry a note at the top.
+Ratings, scores, odds and course/instructor notes do not belong here (Fahan's repo rule); cut 2026-12-20 and 2026-12-21.
 
 ## Files
+- `revert_definition.md`: the one definition of REVERT, older versions, the question all runs answer, limits, do-not-claim list
+- `archive/`: old state files (former handover)
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit
 - `audit_2026-12-21/`: full audit after run 22b: what stands, what must be reworded, is REVERT final, next steps
@@ -18,19 +21,20 @@ Latest review: review_after_run19_2026-12-19.md (council after run 19: findings,
 - `filtered_self_training_related_work.md`: Related work: filtered self-training, and what our repair step owes to it
 - `g3_design_council_2026-12-17.md`: G3 blind test: council decision (2026-12-17)
 - `key_papers.md`: living ranked list of the most important related papers (update whenever a paper is found)
-- `next_steps_2026-12-13.md`: Next steps after run 13: ranked options
-- `next_steps_2026-12-16.md`: Next steps after run 16 (council, 2026-12-16)
+- `next_steps_2026-12-13.md`: finished plan: next steps after run 13: ranked options
+- `next_steps_2026-12-16.md`: finished plan: next steps after run 16 (council, 2026-12-16)
 - `roadmap_after_course.md`: living plan (gaps, generality, depth), each step tied to a reviewer attack
 - `novelty_mix_and_match_2026-12-19.md`: mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
 - `explainer_examples.md`: plain real-question examples of what REVERT does (run 22 formats, hospital MME scenario, cost of thinking + sheet, run 22b held-out notes with time per answer, run 20d repair on fresh facts; corrected 2026-12-21: sheet-in-prompt answers were cut off, F is not % right), each number with its source; add one per filed result
 - `reviewer_points_2026-12-21.md`: outside reviewer's points one by one: facts and files we have, what to change, what run 22b adds (buprenorphine source and citation records checked 2026-12-21)
-- `paper_outline_pipeline.md`: Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
+- `paper_outline_pipeline.md`: SUPERSEDED paper outline for the older checker-filter version
 
 ## Rules
 - Any novelty check, audit or researcher worker that finds a relevant paper adds or re-ranks it in key_papers.md.
 - When a run result is filed, add its plain example to explainer_examples.md (Fahan, 2026-12-21).
+- A change to the definition, a claim or a limit goes into revert_definition.md first.
 - When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
 - No ratings, scores, odds or DCW/course/instructor strategy here (Fahan, 2026-12-20): chat or project memory only.
 - Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).

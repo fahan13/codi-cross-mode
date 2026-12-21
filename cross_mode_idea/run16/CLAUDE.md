@@ -1,6 +1,6 @@
 # cross_mode_idea/run16
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
@@ -20,4 +20,4 @@ Done (18/18). H1 REPAIRS: dozen 47.0 -> 5.2%, share 0.97 every seed, as good as 
 - `xmode16_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

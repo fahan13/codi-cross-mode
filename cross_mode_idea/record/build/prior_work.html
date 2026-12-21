@@ -5,6 +5,9 @@
 <b>Why this review.</b> An outside reader of the project pointed out on 2026-11-28 that the earlier prior-work check was thin and missed at least one important paper: OpenAI's work on training against a chain-of-thought monitor (Baker et al., 2025). This review starts from that paper and searches outwards. <b>How it was done:</b> two broad literature searches (alphaXiv index, 2.5 million arXiv papers), then the closest papers were read directly. The table at the end says for each paper whether it was read in full, read in the parts that matter, or only its abstract was seen. Papers marked "abstract only" must be read before they are cited for anything specific.
 </div>
 
+<h2>Read first: update 2026-12-21</h2>
+<div class="box">Section 0 below was written for an older REVERT (planted faults, checker-filtered labels). The current recipe (run 20d, <code>docs/revert_definition.md</code>) has no filter. Its training steps are published: a model labels questions with a document in its prompt and learns to answer without it (Snell et al. 2022, 2209.15189; Prompt distillation, 2412.14964; GATES, 2602.20574), and a thinking mode teaches the no-think mode of the same model (2607.22629, including Qwen3-1.7B; ThinkOPD 2609.37044; SkipStop 2612.25461; 2407.06023). So "a new method" is not claimed. No paper was found that screens a fast mode fact by fact and then repairs the failing facts from the model's own sheet-reading thinking (about six searches, not proof). The "safe to claim" list in section 0 holds for the planted faults of runs 4 to 19 only. The ranked list with all later papers is <code>docs/key_papers.md</code>.</div>
+
 <h2>0. Update 2026-12-13: novelty check for REVERT</h2>
 <p><b>REVERT</b> = Recognize Errors Via Explicit traces, Repair Them. This section was added after a fresh search of 2025-2026 work (alphaXiv plus web), with the closest papers read directly. It adds to sections 1-6 and corrects them where the new papers change the picture. Sections 1-6 are otherwise unchanged.</p>
 
@@ -18,7 +21,7 @@
 <li>In CODI models (GPT-2, LLaMA-1B), a fault planted in the latent mode only leaks into the written mode and can be measured there with a calculator or a domain spec, at no training cost.</li>
 <li>Label-free repair of the hidden mode from checker-filtered written answers removes the planted fault (run 11: 2.3% fault left vs 34.8% placebo), and works only when the filter can see the fault (run 13 vs runs 11/12).</li>
 <li>For Qwen3: we extend Chua et al. (2025) from <i>detecting</i> no-think faults in think-mode text to a measured, label-free <i>repair</i>.</li>
-<li>When both modes share the fault, self-repair stalls for lack of right examples (run 14: tool's own labels 1-2% right), and the fault itself is no harder to remove once right examples exist (F 0.80 vs 0.78). The domain spec supplies them (run 15, pending).</li>
+<li>When both modes share the fault, self-repair stalls for lack of right examples (run 14: tool's own labels 1-2% right), and the fault itself is no harder to remove once right examples exist (F 0.80 vs 0.78). The domain spec supplies them (run 15a: share 0.93).</li>
 <li>A design argument: keeping a written mode next to a hidden one buys a cheap audit-and-repair channel. This is a position backed by measurements on two model families, not a proof.</li>
 </ul>
 

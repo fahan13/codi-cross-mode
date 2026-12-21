@@ -1,5 +1,9 @@
 # Novelty check: the "mix and match" worry, new papers, and what would make the project better (2026-12-19)
 
+> **Note 2026-12-21:** written for the older two-step REVERT with a checker filter. The current recipe (revert_definition.md) has neither, and its training steps are
+> published. The "strong" row below holds for planted faults only: on natural faults fixing thinking first did not help (20b, 20c). In section 0 the 0.158 vs 0.413 gap
+> compares two read modes (number-only vs written working); it is not a measured cost.
+
 Task folder: `workflow/tasks/2026-12-19-novelty-check/` (brief, researcher-1, researcher-2, critic).
 Numbers, tables and items only.
 

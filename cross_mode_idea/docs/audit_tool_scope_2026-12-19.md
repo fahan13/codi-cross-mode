@@ -1,5 +1,8 @@
 # Audit-tool scope: which "audit sections" REVERT can serve (2026-12-19)
 
+> **Note 2026-12-21:** written before run 20. Natural faults are now tested (runs 20-22b), time per answer is measured (22b), and the 1.00 vs 0.32 comparison
+> below is for planted faults only. Current definition and limits: revert_definition.md.
+
 Asked by Fahan: is REVERT a pre-deployment audit tool (e.g. a medical LLM whose fast mode serves doctors), run in sections
 (medical knowledge, security, honest-helpful assistant), "not only for facts"? Research only, no new runs (Fahan: hold off).
 Workers: workflow/tasks/2026-12-19-audit-tool-scope/ (researcher-1.md with opened links, critic.md with file:line).

@@ -16,4 +16,3 @@ B3. Undefined terms. wrong_share (:57): per fact? applied only? FAST only? Decod
 4. STOP (:64): "knows these facts" overclaims. Say "no fact met the rule on this 18-fact sheet". Disclose that the sheet was picked after the pilot on this model (:11-13). FREEZE should record that no draft bank went through the real model.
 5. MedCalc (:70-71): the category column and value are not named, "µ" could be U+00B5 or U+03BC, and the counts are not checked. I could not verify them (huggingface.co gave 403). Fix: name them, match both code points, assert the counts in screen20.py.
 
-Rating: 6/10 as written, for B1-B3. 8/10 once those are fixed and point 1 is adopted.

@@ -15,7 +15,7 @@ Story = fault catching and fixing in a real domain (one unit off in a dose can b
 - Screen go rule: go if >= 3 sheet facts are wrong in FAST mode (fast-only -> self-repair route; both modes wrong -> spec
   two-step route). Stop only if too few natural faults.
 - Full run: REVERT vs placebo vs spec-in-prompt, 3 seeds, per-fact caught/fixed card. No direct GPT-4 comparison.
-- Screen ~1-2 GPU-h on Kaggle T4 x2, back by ~22 Dec (report due 28 Dec).
+- Screen ~1-2 GPU-h on Kaggle T4 x2.
 
 ## Pilot evidence we already have (run 19 SCREEN, untouched Qwen3-1.7B, read from xmode19_results.zip results/SCREEN.json)
 - Bare quiz, 29 official-sheet facts (incl. g>mg, kg>g, l>ml), 3 phrasings, both modes: 29/29 right in BOTH modes.

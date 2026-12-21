@@ -1,13 +1,13 @@
 # cross_mode_idea/run13
 
-Last updated: 2026-12-19
+Last updated: 2026-12-21
 Protect: read-only
 
 ## Purpose
 Qwen3-1.7B, Dec 12. Run 11's design on fault U: labels filtered by calculator + generic 24-fact unit table (FCG), plus narrow table and self-fact arms.
 
 ## Status
-Done (30/30). REPAIRS (F 0.63) BUT NOT BETTER THAN THE CALCULATOR ALONE. Post hoc: dozen fault stuck ~25%; the model says dozen = 10 in both modes.
+Done (30/30). REPAIRS (F 0.63) BUT NOT BETTER THAN THE CALCULATOR ALONE. Post hoc: by-12 fault left ~25%, all of it dozen (48-57% left); the model says dozen = 10 in both modes.
 
 ## Files
 - `source/`: code of this run (engine, analysis, notebook builder, local tests); see source/CLAUDE.md
@@ -21,4 +21,4 @@ Done (30/30). REPAIRS (F 0.63) BUT NOT BETTER THAN THE CALCULATOR ALONE. Post ho
 - `xmode13_runner.ipynb`: Kaggle notebook (built by source/build_nb*.py; Fahan runs it)
 
 ## Rules
-- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in the handover.
+- Done run: do not change results files. Corrections go in a new offline_*.txt plus a note here and in ../CLAUDE.md.

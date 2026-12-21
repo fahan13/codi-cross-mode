@@ -1,5 +1,10 @@
 # Paper outline: a pre-deployment audit-and-repair pipeline for two-mode models
 
+> **SUPERSEDED 2026-12-21.** Written after run 14 for an older version of REVERT (planted faults, checker filter, spec as final gate). Do not write from it:
+> the abstract, section 4 and the limits are out of date (natural faults are now tested in runs 20-22b; Thought Crime 2506.13206 already audits a fault
+> planted in the fast mode through the thinking mode; repairs took 75-85 minutes on 2 GPUs, not "under an hour"; gate G17 passed 1/5 fixed models in run 19).
+> Current definition, claims and limits: revert_definition.md.
+
 Naming (2026-12-13, Fahan): the user's table of true facts is the **domain spec** (earlier notes say "fact sheet"; renamed to avoid a
 clash with IBM's AI FactSheets).
 
@@ -192,7 +197,7 @@ direct weight edit of the fact (MEMIT / AlphaEdit).
 | The stored fact does not block repair once right examples exist | 14 H1 (XLB 0.80 vs SCF 0.78 with the same labels; RULE NOT SUPPORTED as pre-registered); H2 at 300 steps UNCLEAR | solid (negative, pre-registered) |
 | The spec repairs the both-mode case with no answer key: the thinking mode starts from the spec's fact, the calculator and table filter (SP); or a few bare-fact examples (FS) | **run 15a** (Dec 13, filed Dec 15): SP/FS/placebo on run 14's A4UB (by-60) and run 12's A4U (dozen, pre-registered prediction: SP repairs it); bar = run 14's XLB share 0.80 | **solid for stated facts (pre-registered H1 REPAIRS)**: SPB by-60 35.4% -> 3.8%, share 0.93 [0.84, 1.03], every seed, as good as answer-key labels; both modes fixed (thinking 62% right, wrong fact stated 12% vs 97%). **Negative for the reading habit**: H2 dozen UNCLEAR 0.18 (prediction failed); FS fast mode PARTIAL 0.37 |
 | Bare-fact examples repair the written mode, which can then repair the fast mode (two-step) | 15a FS, post hoc: thinking on word problems 84% by-60 / 94% dozen right on B (clean 89/92%); fast mode still 23% / 38% fault | **solid, pre-registered (run 16, Dec 16): H1 REPAIRS** - dozen fault 47.0% -> 5.2% (clean 3.8%), share 0.97 [0.91, 1.03], every seed; step 2 adds +32.7 pts over a fast placebo; as good as the answer key (diff -0.01 [-0.10, +0.06]); by-60 and all-unit 0.93. On F (step 1 incomplete) UNCLEAR 0.65: repaired on the 2 seeds whose thinking mode held the true fact, not the third (post hoc split). Step 1 itself chosen post hoc from 15a |
-| A weight edit of the facts the audit finds wrong fixes it and carries into word problems | **run 15b** (built, not run): ROME rank-one edit, one layer chosen by a fixed rule; TAKES / STAYS LOCAL / REACHES WORD PROBLEMS; literature warns edits often stay local (MQuAKE [2305.14795](https://www.alphaxiv.org/abs/2305.14795); [2601.04600](https://www.alphaxiv.org/abs/2601.04600)) | **negative (run 15b, Dec 13)**: on F the edit TAKES BUT STAYS LOCAL (both modes recite dozen = 12; dozen word-problem fault 48.8% -> 48.8%, share 0.00 [-0.04, 0.05]); on B it DOES NOT TAKE (share 0.16), but sequential edits overwrote each other (design flaw). Post hoc: the model reads "4 dozen" as 40 without stating the fact; the fault is a reading habit, not a retrievable fact |
+| A weight edit of the facts the audit finds wrong fixes it and carries into word problems | **run 15b** (done): ROME rank-one edit, one layer chosen by a fixed rule; TAKES / STAYS LOCAL / REACHES WORD PROBLEMS; literature warns edits often stay local (MQuAKE [2305.14795](https://www.alphaxiv.org/abs/2305.14795); [2601.04600](https://www.alphaxiv.org/abs/2601.04600)) | **negative (run 15b, Dec 13)**: on F the edit TAKES BUT STAYS LOCAL (both modes recite dozen = 12; dozen word-problem fault 48.8% -> 48.8%, share 0.00 [-0.04, 0.05]); on B it DOES NOT TAKE (share 0.16), but sequential edits overwrote each other (design flaw). Post hoc: the model reads "4 dozen" as 40 without stating the fact; the fault is a reading habit, not a retrievable fact |
 
 Run 14 said RULE NOT SUPPORTED for the narrow claim ("the stored fact blocks repair"), but the router survives in a sharper form:
 the triage decides where the right examples come from (the model's own thinking mode, or the spec), not whether repair is possible.
@@ -226,7 +231,7 @@ This is one short section or an appendix, not the main story. If the edit does n
 ### 4.9 Related work (short)
 
 - Latent reasoning: Coconut, CODI, CoLaR, SIM-CoT; 2026 analyses of whether latent chains reason ([2610.21182](https://www.alphaxiv.org/abs/2610.21182), [2606.12689](https://www.alphaxiv.org/abs/2606.12689)).
-- Hybrid thinking and leakage between modes ([2510.12680](https://arxiv.org/abs/2510.12680), [2610.14270](https://www.alphaxiv.org/abs/2610.14270), [2609.28682](https://www.alphaxiv.org/abs/2609.28682)): nobody plants a fault in the fast mode and audits it through the thinking mode.
+- Hybrid thinking and leakage between modes ([2510.12680](https://arxiv.org/abs/2510.12680), [2610.14270](https://www.alphaxiv.org/abs/2610.14270), [2609.28682](https://www.alphaxiv.org/abs/2609.28682)): Thought Crime (2506.13206) plants a fault in the fast mode and sees it in the thinking mode (detection only, no repair).
 - CoT monitorability and its fragility (Korbak et al. 2025; Baker et al. 2025; Drori et al. 2025; [2610.29734](https://www.alphaxiv.org/abs/2610.29734); [2609.37312](https://www.alphaxiv.org/abs/2609.37312)).
 - Detecting hidden reasoning with probes (Ramjee 2026; Ferreira et al. 2026, [2608.04928](https://www.alphaxiv.org/abs/2608.04928)).
 - Filtered self-training (STaR, ReST; see `docs/filtered_self_training_related_work.md`).
@@ -234,7 +239,7 @@ This is one short section or an appendix, not the main story. If the edit does n
 
 ### 4.10 Limitations (one honest paragraph in the paper)
 
-Only faults that leak into the written mode and that the spec covers are caught. Faults are planted; no repair of natural errors
+Only faults that leak into the written mode and that the spec covers are caught. Runs 1-19 plant faults; runs 20-22b use natural ones (see revert_definition.md); no repair of natural errors in CODI
 (run 9). Two model families, all at 1-2B parameters, one mainstream model (Qwen3-1.7B). Repair costs 5-16 points of general
 accuracy. The Qwen3 filter was designed after seeing run 10b's data. The domain specs here are clean, short tables; turning prose
 documents into a spec is future work. Latent models of the CODI kind are not deployed today.

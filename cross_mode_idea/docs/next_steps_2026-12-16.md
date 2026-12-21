@@ -1,5 +1,7 @@
 # Next steps after run 16 (council, 2026-12-16)
 
+> **Finished plan, kept as history (2026-12-21).** Current plan: roadmap_after_course.md.
+
 Council: Skeptic, Scout, Strategist, Alchemist (agentic-council lenses), each given the same brief (run 16 results, earlier
 runs, candidates A-H). Fahan said go on 2026-12-16: follow this plan, step 1 first.
 

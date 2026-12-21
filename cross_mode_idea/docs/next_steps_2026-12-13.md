@@ -1,5 +1,7 @@
 # Next steps after run 13: ranked options
 
+> **Finished plan, kept as history (2026-12-21).** Current plan: roadmap_after_course.md.
+
 Written 2026-12-13, after run 13. Nothing here is built. Ratings are judgement calls, not promises.
 How this was made: re-read the handover and runs 12/13; an alphaXiv and web search on knowledge editing, fine-tuned facts
 and hybrid thinking models; a quick 3-voice council (systems, reviewer, sceptic), which agreed on the order below.
@@ -14,7 +16,7 @@ below. No weight edit in run 14 (see the weight-edits section; it stays a possib
 The tool works when the checker can see the fault (run 11: 2.3% fault left vs 34.8% placebo). For the wrong-fact fault
 (run 12/13) the checker can now see it and the kept labels are clean, but the repair is only partial (18% left vs 47%
 placebo), and no better than unfiltered or random labels. Split by fact, the hour fault is mostly fixed (4-12% left) and the
-dozen fault is stuck near 25% in every arm. Asked the bare question, the faulty model says "a dozen is 10" in both modes,
+dozen fault is stuck near 25% in every arm (by-12 average; dozen alone 48-57% left). Asked the bare question, the faulty model says "a dozen is 10" in both modes,
 but "an hour is 60 minutes" in thinking (100 only in fast). Our current reading: **self-repair works when one mode still holds
 the true fact, and stalls when the wrong fact is stored model-wide.** This is post hoc and rests on two facts, so it is a
 hypothesis, not a result.
