@@ -151,10 +151,13 @@ answer on a T4; report_x22b.txt, rechecked from raw rows):
 | fast trained on true answers (parser) | 0.25 | 0.07 |
 | thinking + sheet | 0.55 | 8.3 |
 
-**What it shows:** putting the sheet in the fast mode's prompt does not help (0.01); REVERT beats it (+0.18, CI 0.13 to
-0.24, pre-registered). Thinking + sheet is far more accurate (0.55) but 119x slower per answer.
+**What it shows:** when every fast answer is capped at 16 tokens, REVERT beats the sheet in the fast mode's prompt (+0.18, CI
+0.13 to 0.24, pre-registered). See the first limit before using this. Thinking + sheet is far more accurate (0.55) but 119x slower per answer.
 
 **Honest limits**
+- The fast + sheet row is not a fair reading of that method: 45 of its 96 answers started explaining and were cut off before
+  a number, and count as wrong (run20d/offline_sheet_prompt_cut.txt). A longer read is needed before saying the sheet in the prompt
+  does not help.
 - REVERT gets only 19% of the notes right: it carries to free-written notes only partly. Against placebo it is +0.16
   (CI 0.10 to 0.22), below our pre-registered 0.20 bar, so that verdict is UNCLEAR.
 - Even training on the true answer for every pool question reaches only 0.25 on these notes.
@@ -175,7 +178,7 @@ Right answer: 40 (hydrocortisone 20 mg = prednisone 5 mg).
 | fast mode | answer (3 seeds where trained) |
 |---|---|
 | untouched | 160 (repeats the hydrocortisone dose) |
-| untouched, sheet pasted in the prompt | no number |
+| untouched, sheet pasted in the prompt | cut off at 16 tokens before a number |
 | placebo (trained on its own answers) | 160, 160, 160 |
 | trained on script labels from the sheet | 40, 40, 40 |
 | **REVERT** (labels from its own thinking mode reading the sheet) | **40, 40, 40** |
@@ -186,15 +189,19 @@ rows in recheck_main_from_raw_files.txt):
 | fast mode | % right |
 |---|---|
 | untouched | 0.0 |
-| sheet in the prompt | 1.9 |
+| sheet in the prompt (307 of 360 answers cut off at 16 tokens before a number) | 1.9 |
 | placebo | 0.1 |
 | **REVERT** | **65.9** |
 | script labels from the sheet | 78.4 |
 
-Pre-registered verdict: **REPAIR WORKS** (fault share cut by 92% against the placebo floor; every fresh fact at least 70%;
-GSM8K not hurt). REVERT - placebo +65.8 points (CI +61.9 to +69.9).
+Pre-registered verdict: **REPAIR WORKS** (F 0.92: the known fault is mostly gone; at least 0.70 on every fresh fact; GSM8K not
+hurt). Gone does not mean right: REVERT's answers are 65.9% right, 6.6% the known fault, 27.5% wrong in another way. REVERT - placebo +65.8 points (CI +61.9 to +69.9).
 
 **Honest limits**
+- The sheet-in-the-prompt row is not a fair reading of that method (cut-off answers count as wrong; run20d/offline_sheet_prompt_cut.txt).
+  The verdict does not use it.
+- Cortisol: the known fault is gone (F 1.00) but only 27% of answers are right; script labels also reach only 27%
+  (run20d/offline_right_share20d.txt).
 - On these templated questions, labels from a script written for the sheet are still better (REVERT - script -12.5 points,
   CI -18.0 to -7.3). REVERT's edge is where a script cannot read the question (Example 1, run 22).
 - The facts are our pick of a published table, kept only if the screen found them faulty; questions use the pool's templates

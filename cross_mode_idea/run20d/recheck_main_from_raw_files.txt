@@ -38,12 +38,13 @@ GSM8K fast right: U 0.032 | PLAC 0.033 | KEY 0.096 | TOOL 0.106
 
 3. Agreement with the frozen report (confirm facts): per-fact TOOL F identical (0.70 / 1.00 / 0.95 / 0.90 / 0.96 / 1.00); pooled F
    0.919 vs 0.92; recovery +0.645 vs +0.658; % right REVERT 64.6 vs 65.9, script labels 76.8 vs 78.4, untouched 0.0 vs 0.0,
-   sheet in prompt 1.9 vs 1.9, placebo 0.1 vs 0.1. The 1-2 point gaps are answers my simple parser does not read (the frozen
-   reader is broader). REVERT - script labels -12.1 [-15.8, -8.5] vs -12.5 [-18.0, -7.3]; REVERT - placebo +64.5 [+60.4, +68.7]
+   sheet in prompt 1.9 vs 1.9, placebo 0.1 vs 0.1. The 1-2 point gaps come from tolerance: mine is 1%, the frozen reader's is
+   1.5% or equal after rounding (corrected 2026-12-21: this line first blamed the parser; with the frozen tolerances my count is
+   65.9 / 78.4, see offline_right_share20d.txt). REVERT - script labels -12.1 [-15.8, -8.5] vs -12.5 [-18.0, -7.3]; REVERT - placebo +64.5 [+60.4, +68.7]
    vs +65.8 [+61.9, +69.9]. Verdict bars (pooled F >= 0.6, >= 3 facts F >= 0.5, recovery >= 0.344, GSM8K not down) all hold
    in my count too: REPAIR WORKS confirmed.
    Dev facts: my % right counts all 11 dev facts (660 questions, hydrocodone included); the report's head-to-head uses the 10
    testable ones (600), so those two lines are not comparable; F 0.943 vs 0.94, recovery +0.623 vs +0.656.
 4. Same-question example (hand-picked): E2040_18_0_007 "A man takes 160 mg of oral hydrocortisone per day. What is the
-   equivalent daily dose of oral prednisone, in mg?" gold 40: untouched 160, sheet in prompt gave no number, placebo 160 x3,
+   equivalent daily dose of oral prednisone, in mg?" gold 40: untouched 160, sheet in prompt was cut off at 16 tokens before a number, placebo 160 x3,
    script labels 40 x3, REVERT 40 x3.

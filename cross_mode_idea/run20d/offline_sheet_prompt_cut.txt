@@ -1,0 +1,30 @@
+POST HOC, 2026-12-21 (no pre-registered verdict changes). The "sheet in the prompt" fast baseline was mostly cut off.
+Found by another project thread's check, re-counted here: python source/offline_sheet_prompt_cut.py <cross_mode_idea dir>
+
+run20b fast_faulty sheet in prompt           answers  660 | direct number  112 | cut while explaining  548 | right among direct 61
+run20b fast_faulty untouched fast            answers  660 | direct number  660 | cut while explaining    0 | right among direct 79
+run20c fast_faulty sheet in prompt           answers  660 | direct number  114 | cut while explaining  546 | right among direct 64
+run20c fast_faulty untouched fast            answers  660 | direct number  660 | cut while explaining    0 | right among direct 83
+run20d confirm sheet in prompt               answers  360 | direct number   53 | cut while explaining  307 | right among direct 7
+run20d confirm untouched fast                answers  360 | direct number  360 | cut while explaining    0 | right among direct 0
+run20d dev sheet in prompt                   answers  660 | direct number  115 | cut while explaining  545 | right among direct 55
+run20d dev untouched fast                    answers  660 | direct number  660 | cut while explaining    0 | right among direct 83
+run22b notes sheet in prompt                 answers   96 | direct number   51 | cut while explaining   45 | right among direct 1
+run22b notes untouched fast                  answers   96 | direct number   96 | cut while explaining    0 | right among direct 0
+run22b notes REVERT seed 201                 answers   96 | direct number   96 | cut while explaining    0 | right among direct 22
+run22b eval22 sheet in prompt                answers  128 | direct number    2 | cut while explaining  126 | right among direct 1
+run22b eval22 untouched fast                 answers  128 | direct number  128 | cut while explaining    0 | right among direct 5
+run22b eval22 REVERT seed 201                answers  128 | direct number  128 | cut while explaining    0 | right among direct 71
+
+What it means
+- Every fast read is capped at 16 new tokens (pre-registered, same cap for every arm). The untouched and trained arms answer with
+  a number at once. With the sheet pasted in, the model often starts explaining ("The answer is calculated as follows...") and
+  the cap ends it before a final number. The scorer counts those answers as not right.
+- So the low sheet-in-prompt shares (20d confirm 1.9%, 22b notes 0.01) say: "with the sheet pasted in, the fast mode rarely gives
+  a right number inside 16 tokens". They do NOT show that the sheet in the prompt cannot help when the answer may be longer.
+- Run 22b's H2 (REVERT BEATS FAST + SHEET) and the "beats the pasted sheet" readings of 20d hold only under that cap. On the 22b
+  notes the longer answers could change the order: if all 45 cut answers were right, that arm would reach 46/96 = 0.48.
+- Among 22b notes with a direct number, 1 of 51 is right; those are not a random subset, so this does not settle it either.
+- Not affected: run 20d's REPAIR WORKS verdict (it uses untouched, placebo and REVERT, none of them cut), and every comparison
+  with placebo, script labels, parser or thinking + sheet.
+- Needed: a longer read of the sheet-in-prompt arm, with its tokens and seconds reported (a longer answer is no longer silent).

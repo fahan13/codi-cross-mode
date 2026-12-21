@@ -7,6 +7,10 @@ held-out notes: REVERT 0.19, placebo 0.03 (H1 UNCLEAR: +0.16 [0.10, 0.22], bar 0
 FAST + SHEET: +0.18 [0.13, 0.24]), thinking 0.02, thinking + sheet 0.55, script labels 0.06, parser 0.25. Seconds per answer:
 REVERT 0.07, fast + sheet 0.28, thinking + sheet 8.3 (119x REVERT). On run 22's new formats thinking + sheet 0.88 vs REVERT 0.53.
 
+**Correction 2026-12-21 (post hoc, run20d/offline_sheet_prompt_cut.txt):** the fast + sheet answers were capped at 16 tokens and many were cut
+while explaining, before a number: 45/96 notes (22b), 126/128 run 22 questions, 852/1020 in 20d, 548/660 in 20b. So "REVERT beats
+fast + sheet" holds only under that cap; do not write that the sheet in the prompt does not help until a longer read exists.
+
 ## 1. Missing baselines: sheet in the prompt at inference (fast, and thinking)
 - Have: fast + sheet in prompt (SP) on run 20b's questions: pooled F 0.28 vs REVERT 0.55. Recovery +0.014 vs REVERT +0.307
   (run20b/report_x20b.txt lines 8, 11). On 21c's old 150-step training: SP 9.4% right on faulty facts vs REVERT 35.2% (run21c).

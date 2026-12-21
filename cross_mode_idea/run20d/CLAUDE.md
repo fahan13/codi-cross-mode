@@ -22,6 +22,10 @@ MAIN RESULT (resume, Kaggle ~7.5 h, 2026-12-21; rechecked from raw rows, matches
 0.92, each seed >= 0.89, every fact F >= 0.70, recovery +0.658 vs 0.344 needed, GSM8K not down); dev facts also REPAIR WORKS
 (F 0.94). % right on the 360 fresh faulty-fact questions: untouched 0.0, sheet in prompt 1.9, placebo 0.1, REVERT 65.9, script
 labels 78.4 (REVERT - script -12.5 [-18.0, -7.3]; REVERT - placebo +65.8 [+61.9, +69.9]). Labels 88% right on fresh facts.
+LIMIT (post hoc, offline_sheet_prompt_cut.txt): 307 of the 360 sheet-in-prompt answers were cut at 16 tokens before a number, so 1.9 is
+not a fair reading of that baseline. The verdict does not use it.
+LIMIT (post hoc, offline_right_share20d.txt): F ignores wrong answers that are on no confusion value. Fresh facts: 65.9% right, 6.6%
+known fault, 27.5% other wrong; cortisol F 1.00 but 27% right; dev tramadol F 0.76 but 9% right (6/59 teacher labels right).
 
 ## Files
 - `DESIGN20d.md`: pre-registered design: why, offline findings, prior work, pilot rules (section P), fixed parts of the main run (section M)
@@ -33,6 +37,8 @@ labels 78.4 (REVERT - script -12.5 [-18.0, -7.3]; REVERT - placebo +65.8 [+61.9,
 - `run20d_pilot_results.zip`, `report_x20dp.txt`, `summary_x20dp.json`: the pilot's Kaggle output and its pre-registered report
 - `report_screen20d_attempt1.txt`: the main run's confirm-screen report (GO, 6 fresh facts), copied from attempt 1's log
 - `run20d_results.zip`, `report_x20d.txt`, `summary_x20d.json`, `head_to_head_20d.png`, `report_screen20d.txt`: the main run's Kaggle output (resume), its pre-registered report, head-to-head chart and confirm-screen report
+- `offline_right_share20d.txt`: POST HOC: % right / known fault / other wrong per fact, and the teacher's labels per fact
+- `offline_sheet_prompt_cut.txt`: POST HOC: the sheet-in-prompt answers cut off before a number in runs 20b, 20c, 20d, 22b, and what that limits
 - `recheck_main_from_raw_files.txt`: Claude's recheck of the main run (frozen analysis re-run + own count, source/recheck20d.py)
 - `recheck_pilot_from_raw_files.txt`: Claude's recheck (frozen rules re-run + own count, source/recheck20dp.py)
 - `source/`: code, tests and the notebook builder; see source/CLAUDE.md
