@@ -14,6 +14,10 @@ output itself, screens 11 fresh candidate facts in-notebook, and stops early on 
 PILOT RESULT (2026-12-21, rechecked): CEILING GO; S* = 2400 steps (script labels % right 41/80/86/89 at 150/600/1200/2400,
 placebo ~8); labels = sheet-reading tutor, greedy (precision 0.918; vote +0.054 < 0.10; checker filter +0.038 < 0.05 -> flags
 only). Main run and run 22 v2 launch with these picks.
+MAIN RUN attempt 1 (2026-12-21): the screen finished (GO, 6 fresh facts: 5 steroid BARE, cortisol MISUSE), then the pick
+step crashed on its last log line (job_list read OUT_DIR, unset on the pick path) AFTER writing items20d.json and config.json.
+No code change: the resume (same notebook + the failed version attached) skips the pick and reuses the screen; tested
+locally (source/crash_pick_test20d.py + drive20d.py resume). Frozen hash unchanged.
 
 ## Files
 - `DESIGN20d.md`: pre-registered design: why, offline findings, prior work, pilot rules (section P), fixed parts of the main run (section M)

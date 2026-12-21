@@ -43,3 +43,8 @@ Results per branch (2026-12-21, after the tester fixes, frozen hash 6b6b8a35...)
 - vote and route20b: no errors up to the tutor samples / step 1; stopped once the pilot picked greedy (not the chosen branch).
   The tiny model makes no parseable labels, so TOOL trained on none here; real labels are floats like the script arm's
   (pilot labels/TG.json), so TOOL builds its examples by the same call as KEY.
+Kaggle attempt 1 crash (2026-12-21): pick_cmd's last log line calls job_list, which reads OUT_DIR (set only by install_jobs,
+not on the pick path) -> TypeError. Reproduced with crash_pick_test20d.py (frozen code, screen forced to GO with Kaggle's 6
+facts): items20d.json (pool 1264, eval 1715) and config.json (STEPS, FREEZE_M) are written before the crash. Resume test
+(drive20d.py greedy resume, the crashed folder attached as an earlier version): Cell 1 "resumed from", the screen skipped its
+finished reads, Cell 5 skipped the pick and printed the saved report, verify passed (hash 6b6b8a35...), all 13 jobs, analysis and zip ran (DRIVE20D DONE).

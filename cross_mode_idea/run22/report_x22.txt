@@ -1,0 +1,12 @@
+RUN 22 RE-FROZEN with the run 20d pilot's picks: steps 899 for every trained arm (pilot S* 2400) | REVERT labels: tutor | vote False | checker filter False | arms start from the untouched model
+RUN 22 format test (pre-registered, DESIGN22.md) | verdict: REVERT REACHES FORMATS THE SCRIPT CANNOT
+script on the pools (answer key used to score it): {'A': {'n': 192, 'right': 192, 'wrong': 0, 'none': 0}, 'Q': {'n': 192, 'right': 35, 'wrong': 157, 'none': 0}, 'W': {'n': 192, 'right': 0, 'wrong': 0, 'none': 192}, 'C': {'n': 192, 'right': 26, 'wrong': 166, 'none': 0}} | right share on new formats 0.1059
+new formats: REVERT - script 0.2326 CI [0.1493, 0.3125] | REVERT - placebo 0.5208 CI [0.4375, 0.5972] | seeds ['201', '202', '203']
+arm | format A | Q | W | C | new (Q+W+C) | GSM8K | per seed (new)
+  untouched                | 0.0312 | 0.0 | 0.0 | 0.0 | 0.0 | 0.055 | {'all': 0.0}
+  placebo                  | 0.0625 | 0.0 | 0.1146 | 0.0417 | 0.0521 | 0.045 | {'201': 0.0625, '202': 0.0625, '203': 0.0312}
+  script labels            | 0.75 | 0.2812 | 0.6354 | 0.1042 | 0.3403 | 0.1033 | {'201': 0.3542, '202': 0.3333, '203': 0.3333}
+  REVERT                   | 0.8125 | 0.5521 | 0.75 | 0.4167 | 0.5729 | 0.1283 | {'201': 0.5833, '202': 0.625, '203': 0.5104}
+  parser for every format  | 0.7917 | 0.6042 | 0.8646 | 0.6562 | 0.7083 | 0.1233 | {'201': 0.7083, '202': 0.6562, '203': 0.7604}
+REVERT labels per format (kept by the checker; kept and right): {'A': {'n': 192, 'kept': 151, 'kept_right': 151}, 'Q': {'n': 192, 'kept': 160, 'kept_right': 160}, 'W': {'n': 192, 'kept': 151, 'kept_right': 150}, 'C': {'n': 192, 'kept': 148, 'kept_right': 110}}
+eval items: {'A': 32, 'Q': 32, 'W': 32, 'C': 32, 'gsm': 200}

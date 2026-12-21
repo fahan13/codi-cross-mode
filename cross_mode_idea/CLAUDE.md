@@ -8,7 +8,7 @@ checker catches it, and the written mode then makes labels that repair the hidde
 Method name: REVERT (Recognize Errors Via Explicit traces, Repair Them). The fact list it checks against = "domain spec".
 
 ## Status
-Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS; run 20d (new attempt at Fahan's ask, verdict on fresh facts): pilot done 2026-12-21 (CEILING GO: 2400 steps, sheet-reading labels 92% right, no vote, checker flags only); main run and run 22 v2 frozen 2026-12-21, launching with these picks.
+Runs 1-19 done (run 19 = G3b blind re-run: PASS, filed 2026-12-19). Run 20 (natural dose-fault screen) done 2026-12-20: GO, AUDIT CHANGE NEEDED (11 fast-faulty facts); run 20b (phase 2) done 2026-12-20: REPAIR FAILS (near miss); run 21a: WRITTEN-MODE AUDIT WEAK; run 21c: SCRIPT BETTER; run 20c: REPAIR FAILS; run 20d (new attempt at Fahan's ask, verdict on fresh facts): pilot done 2026-12-21 (CEILING GO: 2400 steps, sheet-reading labels 92% right, no vote, checker flags only); main run frozen 2026-12-21, crashed after its screen (GO, 6 fresh facts) on a log line, resuming; run 22 v2 done 2026-12-21: REVERT REACHES FORMATS THE SCRIPT CANNOT.
 Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/review_after_run19_2026-12-19.md. Story so far, one line per run:
 
 | Run | Model | Verdict (full numbers: record/00_project_record.pdf) |
@@ -36,7 +36,7 @@ Latest review (2026-12-19, after run 19): run 19 = templated-only PASS; docs/rev
 | 21a | Qwen3 (untouched) | written-mode audit, no answer key: WEAK: finds 10/11 fast faults (bare quiz 2/11) but precision 0.625 (needed 0.8; flag-all 0.61) |
 | 21b | Qwen3 (untouched) | wrong-sheet arm: frozen 2026-12-20; NOT RUN (gate: 20b did not give REPAIR WORKS); folder removed 2026-12-21 as unused (git history, commit 44f88b2) |
 | 21c | Qwen3 (untouched) | head-to-head: SCRIPT BETTER: % right on faulty-fact questions script labels 47.0%, unchecked labels 46.8%, REVERT 35.2%, placebo 12.9%, untouched 11.8% (REVERT - script -0.118 [-0.158, -0.078]); 20c gate opens (KEY F 0.70) |
-| 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20; re-frozen 2026-12-21 with the 20d pilot's settings (run22v2; v1 notebook removed as unused after the pilot's CEILING GO), not run |
+| 22 | Qwen3 (untouched) | format test for 'why not a script?': frozen script (written for 20b's wording) vs REVERT, placebo and a parser for every format, on dose questions in 4 formats (shorthand, number words, tablet notes): frozen 2026-12-20; re-frozen 2026-12-21 with the 20d pilot's settings (run22v2; v1 notebook removed as unused after the pilot's CEILING GO); v2 done 2026-12-21: REVERT REACHES FORMATS THE SCRIPT CANNOT (new formats Q+W+C: REVERT 0.573, script 0.340, placebo 0.052, parser for every format 0.708; REVERT - script +0.233 [0.149, 0.313]) |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`

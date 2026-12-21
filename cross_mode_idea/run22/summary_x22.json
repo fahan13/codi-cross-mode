@@ -1,0 +1,155 @@
+{
+ "table": {
+  "U": {
+   "name": "untouched",
+   "new": 0.0,
+   "A": 0.0312,
+   "Q": 0.0,
+   "W": 0.0,
+   "C": 0.0,
+   "gsm": 0.055,
+   "seeds_new": {
+    "all": 0.0
+   }
+  },
+  "PLAC": {
+   "name": "placebo",
+   "new": 0.0521,
+   "A": 0.0625,
+   "Q": 0.0,
+   "W": 0.1146,
+   "C": 0.0417,
+   "gsm": 0.045,
+   "seeds_new": {
+    "201": 0.0625,
+    "202": 0.0625,
+    "203": 0.0312
+   }
+  },
+  "SCRIPT": {
+   "name": "script labels",
+   "new": 0.3403,
+   "A": 0.75,
+   "Q": 0.2812,
+   "W": 0.6354,
+   "C": 0.1042,
+   "gsm": 0.1033,
+   "seeds_new": {
+    "201": 0.3542,
+    "202": 0.3333,
+    "203": 0.3333
+   }
+  },
+  "TOOL": {
+   "name": "REVERT",
+   "new": 0.5729,
+   "A": 0.8125,
+   "Q": 0.5521,
+   "W": 0.75,
+   "C": 0.4167,
+   "gsm": 0.1283,
+   "seeds_new": {
+    "201": 0.5833,
+    "202": 0.625,
+    "203": 0.5104
+   }
+  },
+  "ORACLE": {
+   "name": "parser for every format",
+   "new": 0.7083,
+   "A": 0.7917,
+   "Q": 0.6042,
+   "W": 0.8646,
+   "C": 0.6562,
+   "gsm": 0.1233,
+   "seeds_new": {
+    "201": 0.7083,
+    "202": 0.6562,
+    "203": 0.7604
+   }
+  }
+ },
+ "script_table": {
+  "A": {
+   "n": 192,
+   "right": 192,
+   "wrong": 0,
+   "none": 0
+  },
+  "Q": {
+   "n": 192,
+   "right": 35,
+   "wrong": 157,
+   "none": 0
+  },
+  "W": {
+   "n": 192,
+   "right": 0,
+   "wrong": 0,
+   "none": 192
+  },
+  "C": {
+   "n": 192,
+   "right": 26,
+   "wrong": 166,
+   "none": 0
+  }
+ },
+ "script_right_new_pool": 0.1059,
+ "n": {
+  "A": 32,
+  "Q": 32,
+  "W": 32,
+  "C": 32,
+  "gsm": 200
+ },
+ "labels": {
+  "A": {
+   "n": 192,
+   "kept": 151,
+   "kept_right": 151
+  },
+  "Q": {
+   "n": 192,
+   "kept": 160,
+   "kept_right": 160
+  },
+  "W": {
+   "n": 192,
+   "kept": 151,
+   "kept_right": 150
+  },
+  "C": {
+   "n": 192,
+   "kept": 148,
+   "kept_right": 110
+  }
+ },
+ "seeds": [
+  "201",
+  "202",
+  "203"
+ ],
+ "revert_minus_script": 0.2326,
+ "ci_script": [
+  0.1493,
+  0.3125
+ ],
+ "revert_minus_placebo": 0.5208,
+ "ci_placebo": [
+  0.4375,
+  0.5972
+ ],
+ "verdict": "REVERT REACHES FORMATS THE SCRIPT CANNOT",
+ "picks": {
+  "ceiling_go": true,
+  "s_star": 2400,
+  "use_vote": false,
+  "use_checker": false,
+  "route": "tutor",
+  "tutor_precision": 0.9181818181818182,
+  "n_pool_pilot": 844,
+  "pilot_freeze": "40f6dcf21425efa8fa8eef2bebfc6a8f0582a60e061345db07d7556876acece6"
+ },
+ "steps": 899
+}

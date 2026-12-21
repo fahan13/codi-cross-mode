@@ -21,6 +21,7 @@ Frozen 2026-12-20 (../FREEZE.txt); re-frozen 2026-12-21 with new files only (../
 - `pilot20d.py`, `analysis_x20dp.py`: byte copies of run 20d's frozen pilot files (the re-freeze re-runs the pilot's picks)
 - `run22v2.py`, `analysis_x22v2.py`: the re-freeze (pilot's steps and label source; tutor route starts every arm untouched)
 - `build_nb22v2.py`, `drive22v2.py`: its notebook builder (cells from build_nb22.py) and local CPU test (forces picks in the test only)
+- `recheck22v2.py`: own-code recheck of v2 from its raw files (written after the results; not pre-registered)
 - `local_test_report.txt`, `local_test_report_v2.txt`: what was tested locally before the freeze and the re-freeze
 
 ## Rules
