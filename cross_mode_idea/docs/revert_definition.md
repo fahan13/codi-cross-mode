@@ -38,8 +38,9 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - 20d fresh facts: REVERT 65.9% right, 6.6% known fault, 27.5% other wrong. Script labels 78.4% (21.0% other wrong), placebo 0.1%, untouched 0%. Never F alone.
 - It came after two pre-registered fails (20b, 20c) and a written "no 20d" rule that was reversed on 2026-12-20.
 - Bare fact questions: REVERT 22/54, script 26/54, untouched 1/18, placebo 0/54 (run20d/offline_bare_and_fact_spread20d.txt).
-- Fresh notes (23): REVERT 51.9%, placebo 2.3%, true-answer training 93.5%; thinking + sheet 36.1% at 1,024 tokens and 56.9% at 2,048. The training notes repeat 131 of the
-  144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right.
+- Fresh notes (23): REVERT 51.9%, placebo 2.3%, true-answer training 93.5%; thinking + sheet 44.4% at 1,024 tokens (36.1% as filed: 19 answers were cut mid-working,
+  run23/offline_answer_cut_23.txt) and 56.9% at 2,048 (59.0% with the same fix). No clear winner at either budget; REVERT is about 110x faster than the 1,024-token read. The training notes repeat 131 of the
+  144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right (about 70% had the cut answers been read from the thinking).
 - Notes with template training only (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
 - **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
@@ -71,6 +72,6 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
-- "Beats its teacher" or "beats thinking + sheet" without "at a 1,024-token budget", and without the 2,048-token number (56.9%, no winner) in the same sentence.
+- "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
 - "No damage" or "no side effects": the thinking mode rarely finishes real thinking after the run 23 repair.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.
