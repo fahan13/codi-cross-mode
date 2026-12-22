@@ -22,6 +22,7 @@ something a later design must not forget, add a line here in the same commit as 
 | C11 | **Save what later questions need**: raw text of every answer, thinking traces, trained adapters | run23/CLAUDE.md, docs/oversights_2026-12-22.md |
 | C12 | **Keep the trained mode's ordinary answers alive too.** Trained only on "The answer is X", the fast mode answers everything that way (GSM8K with working 80.5% -> 6.7%, IFEval 68.4% -> 35.3%), the placebo as well. Thinking replay does not help here (79.5% -> 7.8%), nor does a lower learning rate (11.5%, one seed). Mix in the model's own normal fast answers, or say why not | run26/report_x26.txt, run25/report_x25.txt |
 | C13 | **Pick labels by "finished" and "passes the checker".** 738 cleaner labels (77.8% right) beat 852 (63.1%) by 10 points on fresh notes; the pilot's "filter adds nothing" came from easy questions. Say what the filter throws away, and read the side effects of that arm as well (run 25 did not) | run25/report_x25.txt |
+| C14 | **Know what an inherited training pool teaches.** Run 22's dose pool held 58 to 60 GSM8K questions a seed with a bare number as the answer, so every repair built on it was also trained to answer maths without working. Nobody had listed it before run 27. Count the kinds of question in every pool you inherit; how much this pool's part did is not tested | run27/DESIGN27.md |
 
 Paths are relative to `cross_mode_idea/`.
 
@@ -33,4 +34,5 @@ Covered by the build check rather than the design.
 - Notebook source under 1 MB: never embed data. Hugging Face is not reachable from the cloud container: rehearse with a tiny random model (`make_tiny*.py`) and say
   that it was a stand-in.
 - GPU memory cannot be tested locally: keep the out-of-memory fallback (halve the batch) and resume after a session ends. Retried batches cost hours, so say so in the estimate.
+- The seed must also fix the adapter's random start: up to run 25 it only fixed the order of the examples (run 27's `fresh_start`).
 - Test the self-check's conditions on the full data, not only on the small rehearsal data (run 7).

@@ -1,0 +1,44 @@
+Local checks of run 27 before the freeze (CPU, no GPU, a tiny random stand-in model: its answers mean nothing)
+freeze 14961de9202eb29151b162187b842a5d74c0078a3615b718c1f16927d9c2e0d9
+
+== test_27.py (rules on made-up answers, the analysis on full-size results with a known truth, training code)
+ok  no loss = LITTLE, 70 points = LARGE, 9 points = not LITTLE
+ok  one bad seed blocks LITTLE DAMAGE
+ok  all good = yes; one unclear or unbounded loss = open
+ok  large damage, a weaker repair, or one that needs the forced start = not achieved
+ok  two seeds = provisional, one seed or a missing test = none
+ok  filed shares as in run 26's report
+ok  filed notes as in runs 23 and 25
+ok  seed 201: 990 dose examples, none is maths, none twice
+ok  seed 202: 988 dose examples, none is maths, none twice
+ok  seed 203: 988 dose examples, none is maths, none twice
+ok  notes traces belong to the cleaner labels
+    time plan x 1.0, hours entered: (seeds with every test, end) {4: (0, 3.65), 4.5: (1, 4.08), 5: (1, 4.52), 5.5: (2, 5.17), 6: (2, 5.17), 6.5: (2, 5.17), 7: (2, 6.74), 7.5: (2, 7.18), 8: (3, 7.07), 8.5: (3, 7.07), 9: (3, 7.07), 12: (3, 7.07)}
+    time plan x 1.15, hours entered: (seeds with every test, end) {4: (0, 3.69), 4.5: (0, 4.17), 5: (1, 4.67), 5.5: (1, 5.18), 6: (1, 5.18), 6.5: (2, 5.92), 7: (2, 5.92), 7.5: (2, 5.92), 8: (2, 7.49), 8.5: (3, 8.11), 9: (3, 8.11), 12: (3, 8.11)}
+ok  8.5 h gives three seeds and 6.5 h two, also when all is 15% slower
+ok  same jobs in both orders
+ok  untouched answers + run 25's notes = A REPAIR WITH LITTLE DAMAGE, all differences 0
+ok  right when finished, untouched, as recounted in run 25
+ok  the old repair's answers = NOT ACHIEVED
+ok  repair only with a forced start = NOT ACHIEVED
+ok  two seeds = PROVISIONAL
+ok  third seed only partly tested = PROVISIONAL on the two complete ones
+ok  a missing described read changes nothing
+ok  dose examples equal qmodel's token for token
+ok  train_sets with two kinds = run 25's training, weight for weight
+ok  a step that does not fit the memory is left out and counted
+ok  the start comes from the seed, with peft's spread
+ok  too long = left out, not cut
+ok  loss only on the answer, which ends with the stop token
+26 checks passed
+
+The same 26 checks pass with the versions the notebook installs (transformers 4.52.4, peft 0.15.2).
+
+== drive27.py (the notebook's own cells)
+whole run: jobs done in 0 min | OVERALL: NOT ACHIEVED  [REHEARSAL WITH A RANDOM MODEL: MEANS NOTHING] | DRIVE27 DONE
+whole run, transformers 4.52.4 and peft 0.15.2: jobs done in 0 min | OVERALL: NOT ACHIEVED  [REHEARSAL WITH A RANDOM MODEL: MEANS NOTHING] | DRIVE27 DONE
+little time left (jobs must be skipped): jobs done in 156 min | OVERALL: NOT ASSESSABLE (0 seeds have every test)  [REHEARSAL WITH A RANDOM MODEL: MEANS NOTHING] | DRIVE27 DONE
+resumed with one adapter and one read missing (only those are redone): jobs done in 0 min | OVERALL: NOT ACHIEVED  [REHEARSAL WITH A RANDOM MODEL: MEANS NOTHING] | DRIVE27 DONE
+
+tools/check_cuts.py runs on the rehearsal output. A random model never stops by itself, so its cut answers say nothing.
+Not tested: a real GPU (memory at 2,048 tokens, speed, half precision), the real tokenizer and model, the real downloads.
