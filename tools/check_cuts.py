@@ -8,8 +8,8 @@ Run it on every results zip before believing any comparison, and on the local re
   python3 tools/check_cuts.py <results.zip or unpacked folder> [--all]      --all also prints the groups that look fine
 
 Rows are grouped by file, mode, set and whether the thinking was closed. How a row counts as cut, best evidence first:
-  stored  the row has a `cut` field (new runs store it: true when generation stopped at the limit instead of at EOS).
-          Run 24 set it only for open thinking, so `tokens` is looked at as well when the row has it
+  ended   the row says whether the model stopped by itself (`ended`, as run 25's reads26.py stores it; new runs should)
+  stored  the row has a `cut` field. Run 24 set it only for open thinking, so `tokens` is looked at as well if there
   tokens  the row's `tokens` is within 6 of the largest in its group, the largest is at least 12, and the text does not
           end like a finished sentence or number-only answer
   text    neither is stored: the text does not end like a finished answer. A guess; it can miss cuts and invent a few
@@ -61,6 +61,9 @@ def ends_ok(text):
 
 def judge(rows):
     """(evidence, number cut, number cut before stating a number)"""
+    if all("ended" in r for r in rows):
+        cut = [r for r in rows if not r["ended"]]
+        return "ended", len(cut), sum(not SAID.search(r["text"]) for r in cut)
     stored = all("cut" in r for r in rows)
     if all(isinstance(r.get("tokens"), (int, float)) for r in rows):
         top = max(r["tokens"] for r in rows)

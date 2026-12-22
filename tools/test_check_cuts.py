@@ -50,6 +50,11 @@ class MadeUp(unittest.TestCase):
         rows.append(dict(id=99, mode="THINK", closed=True, cut=False, tokens=2096, text="Step 1: multiply 3 by 25 and"))
         self.assertEqual(self.one(rows)["cut"], 1)
 
+    def test_ended_field_decides(self):
+        rows = [dict(id=i, mode="FREE", ended=i > 2, tokens=512 if i < 5 else 40, text="Then we multiply 3 by") for i in range(10)]
+        g = self.one(rows)
+        self.assertEqual((g["look"], g["how"], g["cut"], g["none"]), (True, "ended", 3, 3))
+
     def test_no_text_stored(self):
         code, out, _ = made_up([dict(id=1, fast=30.0)])
         self.assertEqual(code, 1)
