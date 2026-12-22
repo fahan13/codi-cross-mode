@@ -1,0 +1,12 @@
+REVERT (filed) minus the read; interval over facts and questions (secondary, DESIGN24_addendum.md)
+  fresh: REVERT vs UFSL (fast + sheet as filed, 256 tokens), 6 facts: -0.0463 [-0.3639, 0.2454] | against the upper bound -0.0824 [-0.3806, 0.1907]
+  fresh: REVERT vs UFSN (fast + sheet, number at once), 6 facts: 0.5926 [0.3787, 0.8102] | against the upper bound 0.5926 [0.3787, 0.8102]
+  fresh: REVERT vs UFRN (fast + the one sheet line, number at once), 6 facts: 0.3343 [0.1602, 0.512] | against the upper bound 0.3259 [0.1491, 0.5083]
+  fresh: REVERT vs UFSW (no-think + sheet, shows working), 6 facts: 0.0787 [-0.2796, 0.3685] | against the upper bound 0.0731 [-0.2806, 0.3537]
+  fresh: REVERT vs UFSR (no-think + the one sheet line, shows working), 6 facts: -0.1963 [-0.438, 0.0167] | against the upper bound -0.1963 [-0.438, 0.0167]
+  notes: REVERT vs UFSL (fast + sheet as filed, 256 tokens), 8 facts: 0.1076 [0.0104, 0.1979] | against the upper bound -0.1319 [-0.2604, -0.0069]
+  notes: REVERT vs UFSN (fast + sheet, number at once), 8 facts: 0.1806 [0.1111, 0.25] | against the upper bound 0.1806 [0.1111, 0.25]
+  notes: REVERT vs UFRN (fast + the one sheet line, number at once), 8 facts: 0.1597 [0.0868, 0.2292] | against the upper bound 0.1597 [0.0868, 0.2292]
+  notes: REVERT vs UFSW (no-think + sheet, shows working), 8 facts: -0.0278 [-0.1875, 0.125] | against the upper bound -0.0903 [-0.2813, 0.0937]
+  notes: REVERT vs UFSR (no-think + the one sheet line, shows working), 8 facts: -0.2674 [-0.4132, -0.1146] | against the upper bound -0.2986 [-0.4444, -0.1389]
+  notes: REVERT vs UTSL (thinking + sheet, 2,048 tokens), 8 facts: -0.4757 [-0.6424, -0.2917] | against the upper bound -0.4861 [-0.6458, -0.309]

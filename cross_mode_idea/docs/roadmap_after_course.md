@@ -1,6 +1,6 @@
 # Roadmap (living list)
 
-Last updated: 2026-12-21 (after the full audit). Started on Fahan's ask: a plan that shows where REVERT goes next.
+Last updated: 2026-12-22 (after run 24). Started on Fahan's ask: a plan that shows where REVERT goes next.
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured.
@@ -8,7 +8,7 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 ## Now (audit 2026-12-21; this replaces the order below where they differ)
 | # | Step | Why | State |
 |---|---|---|---|
-| A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | built by the recent-calls thread, waiting for Kaggle |
+| A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | DONE 2026-12-22: REVERT wins at equal speed; a lookup of the right line with short working is more accurate at 7-10x the time |
 | B | REVERT on free-written notes (run 23 v2) | 19% on notes today | re-frozen, waiting for Kaggle |
 | C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | never read | open |
 | D | Soft-label (KL) arm on the same sheet and questions (2412.14964) | closest published rival | open |

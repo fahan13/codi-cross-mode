@@ -1,0 +1,27 @@
+Recheck of run 24 from the raw answers, 2026-12-22 (source/recheck24.py: own reader and own bootstrap, no project analysis code).
+Frozen hash in the Kaggle log = FREEZE.txt (fd4caeb4...); every code file in the zip equals source/. The untouched fast mode repeats its filed 0 right.
+All shares, differences and verdicts are confirmed. The one share that differs is UFSL fresh (0.722 here, 0.706 in the report: free-text answers read
+differently); its verdict stays UNCLEAR.
+
+ 
+fresh: REVERT filed 0.6593
+  U: own reader 0.0000 | report 0.0 | REVERT minus it +0.659 [0.617, 0.7] | 0.10 s, 1x the fast read
+  UFSL: own reader 0.7222 | report 0.7056 | REVERT minus it -0.063 [-0.131, 0.003] | 1.87 s, 18x the fast read
+  UFSN: own reader 0.0667 | report 0.0667 | REVERT minus it +0.593 [0.547, 0.637] | 0.53 s, 5x the fast read
+  UFRN: own reader 0.3250 | report 0.325 | REVERT minus it +0.334 [0.277, 0.389] | 0.13 s, 1x the fast read
+  UFSW: own reader 0.5806 | report 0.5806 | REVERT minus it +0.079 [0.014, 0.144] | 1.66 s, 16x the fast read
+  UFSR: own reader 0.8556 | report 0.8556 | REVERT minus it -0.196 [-0.25, -0.143] | 0.74 s, 7x the fast read
+ 
+notes: REVERT filed 0.1910
+  U: own reader 0.0000 | report 0.0 | REVERT minus it +0.191 [0.142, 0.243] | 0.12 s, 1x the fast read
+  UFSL: own reader 0.0833 | report 0.0833 | REVERT minus it +0.108 [0.031, 0.181] | 1.74 s, 14x the fast read
+  UFSN: own reader 0.0104 | report 0.0104 | REVERT minus it +0.181 [0.125, 0.233] | 0.33 s, 3x the fast read
+  UFRN: own reader 0.0312 | report 0.0312 | REVERT minus it +0.160 [0.108, 0.212] | 0.14 s, 1x the fast read
+  UFSW: own reader 0.2188 | report 0.2188 | REVERT minus it -0.028 [-0.135, 0.076] | 2.14 s, 17x the fast read
+  UFSR: own reader 0.4583 | report 0.4583 | REVERT minus it -0.267 [-0.375, -0.167] | 1.23 s, 10x the fast read
+  UTSL: own reader 0.6667 | report 0.6667 | REVERT minus it -0.476 [-0.576, -0.375] | 20.59 s, 167x the fast read
+
+Post hoc notes (no verdict changes)
+- Fresh facts, five steroid facts only (cortisol left out): REVERT 73.7% right, whole sheet with working 49.7%, right line with working 83.0%.
+  On cortisol REVERT is right 27%, both of those reads 98-100%. So the primary verdict on the fresh set depends on which facts are in it.
+- REVERT's time is the untouched fast read's in this run (0.10-0.12 s). Run 22b measured 0.07 s for REVERT itself, so the ratios here are not exaggerated.

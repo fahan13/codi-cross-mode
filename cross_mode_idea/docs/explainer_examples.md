@@ -1,6 +1,6 @@
 # Explainer examples: what REVERT does, shown on real questions
 
-Last updated: 2026-12-21. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
+Last updated: 2026-12-22. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
 who does not know it. Material for Fahan's report and talk: exact questions, real model outputs and
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
@@ -175,8 +175,7 @@ answer on a T4; report_x22b.txt, rechecked from raw rows):
 
 **Honest limits**
 - The fast + sheet row is not a fair reading of that method: 45 of its 96 answers started explaining and were cut off before
-  a number, and count as wrong (run20d/offline_sheet_prompt_cut.txt). A longer read is needed before saying the sheet in the prompt
-  does not help.
+  a number, and count as wrong (run20d/offline_sheet_prompt_cut.txt). The fair read is Example 6.
 - REVERT gets only 19% of the notes right: it carries to free-written notes only partly. Against placebo it is +0.16
   (CI 0.10 to 0.22), below our pre-registered 0.20 bar, so that verdict is UNCLEAR.
 - Even training on the true answer for every pool question reaches only 0.25 on these notes.
@@ -219,7 +218,7 @@ GSM8K, though at 3.8% that test has little room to show one). Gone does not mean
 
 **Honest limits**
 - The sheet-in-the-prompt row is not a fair reading of that method (cut-off answers count as wrong; run20d/offline_sheet_prompt_cut.txt).
-  The verdict does not use it.
+  The verdict does not use it. With 256 tokens the same prompt gets 70.6% (Example 6).
 - Asked for the bare fact instead of a dose, REVERT is right 22 of 54 times (script 26, placebo 0; run20d/offline_bare_and_fact_spread20d.txt).
 - Five of the six facts are steroid conversions. Counting the choice of facts as uncertain too, the 65.9% has an interval of 48% to 84%.
 - Cortisol: the known fault is gone (F 1.00) but only 27% of answers are right; script labels also reach only 27%
@@ -228,6 +227,38 @@ GSM8K, though at 3.8% that test has little room to show one). Gone does not mean
   CI -18.0 to -7.3). REVERT's edge is where a script cannot read the question (Example 1, run 22).
 - The facts are our pick of a published table, kept only if the screen found them faulty; questions use the pool's templates
   with fresh numbers; one model; the repair is sheet-assisted (the thinking mode reads the sheet while labelling).
+
+---
+
+## Example 6: why not just put the sheet in the prompt? (run 24)
+
+**One question** (the one from Example 5, **picked by hand**: every read of the sheet gets it right): "A man takes 160 mg of oral hydrocortisone per day.
+What is the equivalent daily dose of oral prednisone, in mg?" Right answer: 40.
+- untouched model with only the right sheet line, shows working: "160 mg of oral hydrocortisone x 0.25 = 40 mg of oral prednisone. The answer is 40."
+- REVERT, no sheet, no working: 40 (all 3 seeds).
+
+**One note where it goes wrong** (N22B_036 from Example 4, **picked by hand**: REVERT right in all 3 seeds; right answer 120): with the whole sheet or only the right line, showing working,
+the untouched model leaves out the factor 5 and answers 24.5 and 24. Thinking + sheet (2,048 tokens) gets 120.
+
+**All questions** (% right; time per answer against a plain fast answer on the same GPU; run24/report_x24.txt, rechecked from raw answers):
+
+| Method | 360 fresh-fact questions | 96 notes | Time |
+|---|---|---|---|
+| **REVERT** (no sheet at use time) | **65.9** | **19.1** | 1x |
+| only the right sheet line, number at once | 32.5 | 3.1 | about 1x |
+| whole sheet, number at once | 6.7 | 1.0 | 3-5x |
+| whole sheet, shows working | 58.1 | 21.9 | 16-17x |
+| only the right sheet line, shows working | 85.6 | 45.8 | 7-10x |
+| thinking + whole sheet (2,048 tokens) | not read | 66.7 | 167x |
+
+**What it shows:** if the answer must come at once, REVERT is clearly the best of these. If a second of working is fine and the right line can be
+found, looking it up is more accurate.
+
+**Honest limits**
+- "Only the right line" had a perfect lookup; a real one would sometimes pick the wrong line.
+- Whole sheet with working against REVERT: +7.9 points for REVERT on the fresh facts (pre-registered: MORE ACCURATE), but -2.8 on the notes (UNCLEAR), and with the choice of
+  facts counted as uncertain the first is [-28, +37]. No winner on accuracy should be named.
+- One model; REVERT had been trained on questions about these same facts.
 
 ---
 

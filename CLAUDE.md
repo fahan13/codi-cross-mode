@@ -1,6 +1,6 @@
 # CODI cross-mode / REVERT: repo rules for Claude
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Purpose
 ATML course project (Fall 2026), aimed at a paper: when can a model's thinking mode repair its fast (no-thinking) mode? Method: REVERT. Its one
@@ -12,8 +12,10 @@ session: it says how to find context cheaply and how work is done here. Research
 - Natural dose faults: 20b and 20c REPAIR FAILS (too few training steps); 20d REPAIR WORKS on 6 fresh facts, 0% to 65.9% right (script labels 78.4%).
 - 22 v2: REACHES FORMATS THE SCRIPT CANNOT (a parser per format is better). 22b, free-written notes: 19% right, vs placebo UNCLEAR; its "beats fast + sheet"
   holds only under a 16-token cap that cut 45 of 96 of that baseline's answers.
-- Waiting for Kaggle: 24 (fair sheet-in-prompt reads, no training; first), then 23 v2 (training on ~1,600 teacher-labelled notes).
-- Full audit 2026-12-21: recipe frozen, claims open until 24 is back (cross_mode_idea/docs/audit_2026-12-21/). Next steps: docs/roadmap_after_course.md there.
+- 24, sheet in the prompt read fairly: at the speed of a fast answer REVERT is more accurate; looking up the right line with a short written working is more
+  accurate than REVERT (85.6% / 45.8% against 65.9% / 19.1%) at 7-10x the time.
+- Waiting for Kaggle: 23 v2 (training on ~1,600 teacher-labelled notes).
+- Full audit 2026-12-21: recipe frozen (cross_mode_idea/docs/audit_2026-12-21/); claims: cross_mode_idea/docs/revert_definition.md. Next steps: docs/roadmap_after_course.md there.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 
 ## How to read context (token budget)

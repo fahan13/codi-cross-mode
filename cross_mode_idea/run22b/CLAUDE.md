@@ -1,6 +1,6 @@
 # cross_mode_idea/run22b
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 Protect: frozen
 
 ## Purpose
@@ -16,7 +16,7 @@ placebo 0.03, script labels 0.06, REVERT 0.19, parser 0.25, thinking + sheet 0.5
 sheet 0.88. Time per answer (notes): REVERT 0.07 s, thinking + sheet 8.3 s (119x). REVERT carries only partly to free-written notes.
 Thinking + sheet is a capped read: 43 of 96 traces did not finish in 1,024 tokens (finished ones 40/53 right).
 LIMIT (post hoc, 2026-12-21, ../run20d/offline_sheet_prompt_cut.txt): 45 of the 96 fast + sheet answers were cut at 16 tokens before a
-number, so H2 holds only under that cap; it does not show that the sheet in the prompt cannot help.
+number, so H2 holds only under that cap. Run 24 read it fairly: whole sheet with working 21.9% against REVERT 19.1% (UNCLEAR), so do not claim H2 without the cap.
 
 ## Files
 - `DESIGN22b.md`: pre-registered design (why, notes, arms, verdicts, table, cost, limits)

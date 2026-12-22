@@ -10,6 +10,8 @@ REVERT 0.07, fast + sheet 0.28, thinking + sheet 8.3 (119x REVERT). On run 22's 
 **Correction 2026-12-21 (post hoc, run20d/offline_sheet_prompt_cut.txt):** the fast + sheet answers were capped at 16 tokens and many were cut
 while explaining, before a number: 45/96 notes (22b), 126/128 run 22 questions, 852/1020 in 20d, 548/660 in 20b. So "REVERT beats
 fast + sheet" holds only under that cap; do not write that the sheet in the prompt does not help until a longer read exists.
+**Update 2026-12-22 (run 24, the longer read):** whole sheet with working 21.9% on the 96 notes against REVERT 19.1% (UNCLEAR); only the right line with working 45.8%.
+REVERT's advantage over the sheet in the prompt is speed. What may be said: revert_definition.md.
 
 ## 1. Missing baselines: sheet in the prompt at inference (fast, and thinking)
 - Have: fast + sheet in prompt (SP) on run 20b's questions: pooled F 0.28 vs REVERT 0.55. Recovery +0.014 vs REVERT +0.307

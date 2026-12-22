@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-21, on Fahan's yes to the audit of the same day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-22 (run 24). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -41,9 +41,23 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
 - Side effects: no drop seen, but the GSM8K read has almost no room to fall (3.8% untouched), and thinking mode was not read after the 20d repair.
 
+## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
+| Method | Fresh facts | Notes | Time against a fast answer |
+|---|---|---|---|
+| REVERT | 65.9% | 19.1% | 1x |
+| only the right line, number at once | 32.5% | 3.1% | about 1x |
+| whole sheet, shows working | 58.1% | 21.9% | 16-17x |
+| only the right line, shows working | 85.6% | 45.8% | 7-10x |
+| thinking + sheet (2,048 tokens) | not read | 66.7% | 167x |
+- May be said: at the speed of a fast answer REVERT is more accurate than pasting the sheet, even when the right line is looked up first (both sets, also over facts).
+- Must stand beside it: with room for a short working, looking up the right line is more accurate than REVERT and 7-10x slower. That lookup was perfect.
+- Whole sheet with working: pre-registered REVERT MORE ACCURATE on the fresh facts (+7.9 points), UNCLEAR on notes; the fresh lead does not hold when the choice of facts is counted as uncertain.
+- So REVERT's advantage over the sheet in the prompt is speed.
+
 ## Do not claim
 - "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation (2607.22629, on this model).
-- "Beats the sheet in the prompt": those answers were cut at 16 tokens. Open until run 24 is back.
+- "Beats the sheet in the prompt" without saying how long the answer may be, and without the lookup next to it (run 24, next section). Never use the 16-token numbers
+  (1.9% in 20d, 1% in 22b) as that baseline.
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
