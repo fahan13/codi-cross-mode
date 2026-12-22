@@ -43,7 +43,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run26/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes between runs, old handover (in its archive folder)
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
