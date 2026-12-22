@@ -1,0 +1,67 @@
+Recheck of run 23 v2 from the raw answers, 2026-12-22 (source/recheck23.py: right answers recomputed from the notes' fields, own reader, own bootstrap).
+Frozen hash in the Kaggle log = FREEZE_correction (085adf06...); every code and notes file in the zip equals source/ (two differ only by an end newline).
+All 23 jobs and the AFTER read finished; no resume. All three verdicts and every trained arm's share are confirmed. Free-text reads differ by at most 1 note
+(U, UFRN, UTSL).
+
+PART 1: the pre-registered numbers again (own reader | report)
+  U        confirm 0.0278 | 0.0208  dev 0.0000 | 0.0  per seed [0.028]  0.131 s (batch 16)
+  UFS      confirm 0.0208 | 0.0208  dev 0.0104 | 0.0104  per seed [0.021]  0.320 s (batch 16)
+  UTS      confirm 0.3611 | 0.3611  dev nan | 0.5521  per seed [0.361]  8.915 s (batch 16)
+  V2TOOL   confirm 0.1134 | 0.1134  dev 0.1562 | 0.1562  per seed [0.139, 0.132, 0.069]  0.082 s (batch 16)
+  NPLAC    confirm 0.0231 | 0.0231  dev 0.0208 | 0.0208  per seed [0.007, 0.021, 0.042]  0.081 s (batch 16)
+  NTOOL    confirm 0.5185 | 0.5185  dev 0.6667 | 0.6667  per seed [0.562, 0.5, 0.493]  0.081 s (batch 16)
+  NORACLE  confirm 0.9352 | 0.9352  dev 0.9757 | 0.9757  per seed [0.958, 0.931, 0.917]  0.076 s (batch 16)
+  UFSN     confirm 0.0347 | 0.0347  dev 0.0104 | 0.0104  per seed [0.035]  0.319 s (batch 16)
+  UFRN     confirm 0.0486 | 0.0417  dev 0.0312 | 0.0312  per seed [0.049]  0.137 s (batch 16)
+  UFSR     confirm 0.4167 | 0.4167  dev 0.4583 | 0.4583  per seed [0.417]  1.562 s (batch 16)
+  UFSW     confirm 0.1806 | 0.1806  dev 0.2188 | 0.2188  per seed [0.181]  2.753 s (batch 16)
+  UTSL     confirm 0.5764 | 0.5694  dev nan | None  per seed [0.576]  45.002 s (batch 8)
+  H1    NTOOL - V2TOOL: +0.4051 [0.329, 0.475] | over drugs and notes (post hoc) [0.292, 0.521]
+  H2    UTS - NTOOL: -0.1574 [-0.25, -0.065] | over drugs and notes (post hoc) [-0.282, -0.044]
+  H3    NTOOL - NPLAC: +0.4954 [0.428, 0.565] | over drugs and notes (post hoc) [0.405, 0.59]
+  extra UTSL - NTOOL: +0.0579 [-0.032, 0.15] | over drugs and notes (post hoc) [-0.049, 0.164]
+  extra UTSL - UTS: +0.2153 [0.139, 0.299] | over drugs and notes (post hoc) [0.132, 0.306]
+  extra NTOOL - UFSW: +0.3380 [0.264, 0.417] | over drugs and notes (post hoc) [0.231, 0.444]
+  extra NTOOL - UFSR: +0.1019 [-0.002, 0.199] | over drugs and notes (post hoc) [-0.03, 0.238]
+  extra NTOOL - UFRN: +0.4699 [0.396, 0.544] | over drugs and notes (post hoc) [0.361, 0.567]
+  extra NTOOL - UFSN: +0.4838 [0.41, 0.558] | over drugs and notes (post hoc) [0.384, 0.586]
+  extra NORACLE - NTOOL: +0.4167 [0.35, 0.486] | over drugs and notes (post hoc) [0.301, 0.535]
+  extra NTOOL - UFSW, right number anywhere (0.285): +0.2338 [0.15, 0.317]
+  extra NTOOL - UFSR, right number anywhere (0.486): +0.0324 [-0.072, 0.13]
+  extra NTOOL - UFRN, right number anywhere (0.049): +0.4699 [0.394, 0.542]
+  extra NTOOL - UFSN, right number anywhere (0.035): +0.4838 [0.41, 0.553]
+  run 22 new formats, NTOOL: 0.6910 | 0.691
+  labels: 1600 notes, kept 852, kept labels right 0.6315 | 0.6315
+ 
+PART 2: POST HOC looks (no verdict changes)
+  teacher closed its thinking on 56/144 (1,024 tokens), 111/144 (2,048)
+    where closed at 1,024: teacher 0.5, REVERT on notes 0.565; where not: teacher 0.273, REVERT 0.489
+    where closed at 2,048: teacher 0.667, REVERT on notes 0.529
+  per drug (18 confirm notes each): REVERT on notes | teacher 1,024 | teacher 2,048 | right line, working | true answers | kept labels right (n)
+    codeine       0.41 | 0.33 | 0.61 | 0.33 | 0.89 | 0.57 (96)
+    hydrocodone   0.48 | 0.33 | 0.50 | 0.44 | 1.00 | 0.71 (42)
+    hydromorphone 0.56 | 0.50 | 0.72 | 0.61 | 0.83 | 0.68 (123)
+    methadone     0.54 | 0.44 | 0.61 | 0.44 | 0.87 | 0.65 (133)
+    oxycodone     0.48 | 0.39 | 0.56 | 0.44 | 0.96 | 0.75 (102)
+    oxymorphone   0.70 | 0.50 | 0.72 | 0.44 | 0.93 | 0.77 (139)
+    tapentadol    0.65 | 0.22 | 0.56 | 0.28 | 1.00 | 0.60 (101)
+    tramadol      0.33 | 0.17 | 0.33 | 0.33 | 1.00 | 0.34 (116)
+  regimen in the 1,600 training notes: yes n=131 REVERT 0.539, true-answer arm 0.957; no n=13 REVERT 0.308, true-answer arm 0.718
+  drug + daily mg in the 1,600 training notes: yes n=143 REVERT 0.522, true-answer arm 0.935; no n=1 REVERT 0.0, true-answer arm 1.0
+  drug + daily mg among the 852 kept notes: yes n=141 REVERT 0.525, true-answer arm 0.934; no n=3 REVERT 0.222, true-answer arm 1.0
+  confirm notes whose drug + daily mg had mostly right kept labels: n=102 REVERT 0.601; mostly wrong: n=39 REVERT 0.325
+  confirm answers of the wrong kind: REVERT gives the raw daily mg (factor not used) on 0.012
+  thinking mode on 64 GSM8K questions: untouched 37/64, after the repair 26/64; lost 19, gained 8; difference -0.172 [-0.328, -0.016]
+    GSM8K untouched: closed 35/64, median tokens 1070, answers of 60 tokens or fewer 0
+    GSM8K after: closed 3/64, median tokens 1079, answers of 60 tokens or fewer 14
+    dev notes + sheet untouched (22b): closed 53/96, median tokens 1070, answers of 60 tokens or fewer 0
+    dev notes + sheet after: closed 0/96, median tokens 20, answers of 60 tokens or fewer 77
+
+What to keep in mind
+- H2 (BEATS THINKING + SHEET) is against the teacher at its 1,024-token budget, where it did not finish thinking on 88 of 144 notes. With 2,048 tokens the
+  teacher is at 57% and the difference to REVERT is not clear either way. DESIGN23_v2.md asks for both budgets to be quoted.
+- After the repair the thinking mode no longer thinks: it writes "Okay, let's see. The answer is X", or repeats that line until the budget ends.
+  Its thinking closed on 0 of 96 notes and 3 of 64 GSM8K questions. One seed, 64 questions; the placebo arm's thinking mode was not read, so the cause may be
+  this kind of training in general and not the labels.
+- The 2,048-token read's 45 s per answer includes a failed try at batch 16 (out of memory after 48 min); without it about 25 s at batch 8 (run_w1.log).
+  Do not put it on the same time axis as the batch-16 reads without saying so.

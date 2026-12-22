@@ -1,6 +1,6 @@
 # cross_mode_idea/practicality
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Purpose
 Practical uses of REVERT and ideas for real-world packs (dose sheet, MedCalc plan, audit sections). Ideas, not results.

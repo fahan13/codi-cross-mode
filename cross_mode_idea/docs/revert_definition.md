@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-21, on Fahan's yes to the audit of the same day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-22 (runs 23 and 24). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -30,6 +30,7 @@ made labels worse in 20c; the trace audit was no better than flagging every fact
 | Fault in both modes (planted) | own labels fail, F 0.03 | 14 |
 | Fault in both modes, plus a written spec | repaired, F 0.93-0.97; blind re-test PASS on templated questions | 15a, 16, 19 |
 | Natural faults, fact missing in both modes, plus a sheet | partly repaired: 0% to 65.9% right | 20d |
+| The same on free-written notes, trained on varied notes | partly repaired: 2.1% to 51.9% right on 144 fresh notes | 23 |
 
 Limits: the first three rows filter labels with a checker, the last does not; they are separate run families, not one matched experiment.
 
@@ -37,14 +38,40 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - 20d fresh facts: REVERT 65.9% right, 6.6% known fault, 27.5% other wrong. Script labels 78.4% (21.0% other wrong), placebo 0.1%, untouched 0%. Never F alone.
 - It came after two pre-registered fails (20b, 20c) and a written "no 20d" rule that was reversed on 2026-12-20.
 - Bare fact questions: REVERT 22/54, script 26/54, untouched 1/18, placebo 0/54 (run20d/offline_bare_and_fact_spread20d.txt).
-- Free-written notes (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
+- Fresh notes (23): REVERT 51.9%, placebo 2.3%, true-answer training 93.5%; thinking + sheet 44.4% at 1,024 tokens (36.1% as filed: 19 answers were cut mid-working,
+  run23/offline_answer_cut_23.txt) and 56.9% at 2,048 (59.0% with the same fix). No clear winner at either budget; REVERT is about 110x faster than the 1,024-token read. The training notes repeat 131 of the
+  144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right (about 70% had the cut answers been read from the thinking).
+- Notes with template training only (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
-- Side effects: no drop seen, but the GSM8K read has almost no room to fall (3.8% untouched), and thinking mode was not read after the 20d repair.
+- **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
+  open that way: the others start to reason, state an answer early and often repeat it until the limit. Thinking finished on 0/96 notes (53/96 before) and 3/64 GSM8K (35/64 before);
+  GSM8K in thinking mode 57.8% to 39.1% (64 questions, one seed). Not read for the placebo or after 20d. The repair is a LoRA adapter, so it can be switched off when
+  thinking is wanted (not tested). The fast GSM8K read has almost no room to fall (3.8-5.5% untouched).
+
+## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
+The notes column is the older REVERT, trained on templates only.
+| Method | Fresh facts | Notes | Time against a fast answer |
+|---|---|---|---|
+| REVERT | 65.9% | 19.1% | 1x |
+| only the right line, number at once | 32.5% | 3.1% | about 1x |
+| whole sheet, shows working | 58.1% | 21.9% | 16-17x |
+| only the right line, shows working | 85.6% | 45.8% | 7-10x |
+| thinking + sheet (2,048 tokens) | not read | 66.7% | 167x |
+- May be said: at the speed of a fast answer REVERT is more accurate than pasting the sheet, even when the right line is looked up first (both sets, also over facts).
+- Must stand beside it: with room for a short working, looking up the right line is more accurate than REVERT and 7-10x slower. That lookup was perfect.
+- Whole sheet with working: pre-registered REVERT MORE ACCURATE on the fresh facts (+7.9 points), UNCLEAR on notes; the fresh lead does not hold when the choice of facts is counted as uncertain.
+- So on these sets REVERT's advantage over the sheet in the prompt is speed.
+
+Run 23, 144 fresh notes, REVERT trained on notes (run23/report_x23.txt): REVERT 51.9%; whole sheet with working 18.1% (REVERT better, also against the
+sheet read's upper bound); right line with working 41.7% (unclear, 20x the time); right line, number at once 4.2% (REVERT better).
 
 ## Do not claim
-- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation (2607.22629, on this model).
-- "Beats the sheet in the prompt": those answers were cut at 16 tokens. Open until run 24 is back.
+- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation within one model (2607.22629, on Qwen3-4B and 8B; Qwen3-1.7B appears there only as the student of an 8B teacher).
+- "Beats the sheet in the prompt" without saying how long the answer may be, and without the lookup next to it (run 24, next section). Never use the 16-token numbers
+  (1.9% in 20d, 1% in 22b) as that baseline.
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
+- "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
+- "No damage" or "no side effects": the thinking mode rarely finishes real thinking after the run 23 repair.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.

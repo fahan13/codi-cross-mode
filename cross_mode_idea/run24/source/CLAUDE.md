@@ -1,6 +1,6 @@
 # cross_mode_idea/run24/source
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 Protect: frozen
 
 ## Purpose
@@ -15,6 +15,7 @@ Frozen 2026-12-21 (../FREEZE.txt). CPU rehearsal, unit tests and tester review p
 - `run24.py`: prepare, verify, jobs (one per read and question set; nothing is trained)
 - `analysis_x24.py`: table, verdicts, per-fact shares, chart accuracy_vs_cost_24.png
 - `facts24.py`: secondary interval over facts and questions (../DESIGN24_addendum.md), run on the results afterwards
+- `recheck24.py`: own-code recheck of the results from the raw answers
 - `build_nb24.py`: builds ../run24_runner.ipynb (`python build_nb24.py ../../run10b/xmode10b_completion.ipynb . ..`)
 - `drive24.py`: local CPU rehearsal of the notebook with a tiny model; `test_24.py`: verdict cases, prompts, filed shares
 - `local_test_report_24.txt`: what was tested and the results

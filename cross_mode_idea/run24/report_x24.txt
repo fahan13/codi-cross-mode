@@ -1,0 +1,62 @@
+RUN 24 (pre-registered, DESIGN24.md): fair reads of pasting the sheet in the prompt, untouched model, against filed REVERT
+
+run 20d's 360 fresh-fact questions
+  method | right [95% CI] | right number anywhere | cut at limit | no number | other unit | s/answer | tokens
+  REVERT (filed, 3 seeds)                        | 0.6593 [0.6176, 0.7009] | None | None | None | None | None | None
+  script labels (filed)                          | 0.7843 [0.7491, 0.8194] | None | None | None | None | None | None
+  placebo (filed)                                | 0.0009 [0.0, 0.0028] | None | None | None | None | None | None
+  fast, no sheet (filed)                         | 0.0 [0.0, 0.0] | None | None | None | None | None | None
+  fast + sheet, 16 tokens (filed)                | 0.0194 [0.0056, 0.0361] | None | None | None | None | None | None
+  fast, no sheet                                 | 0.0 [0.0, 0.0] | 0.0139 | 0.9333 | 0.0 | 0.0 | 0.1029 | 15.6
+  fast + sheet as filed, 256 tokens              | 0.7056 [0.6556, 0.7528] | 0.7417 | 0.0222 | 0.0 | 0.0 | 1.866 | 116.6
+  fast + sheet, number at once                   | 0.0667 [0.0417, 0.0944] | 0.0667 | 0.9944 | 0.0 | 0.0028 | 0.5289 | 16.0
+  fast + the one sheet line, number at once      | 0.325 [0.2778, 0.375] | 0.3333 | 0.9861 | 0.0 | 0.0167 | 0.1275 | 15.9
+  no-think + sheet, shows working                | 0.5806 [0.5306, 0.6333] | 0.5861 | 0.0 | 0.0 | 0.0 | 1.6593 | 108.7
+  no-think + the one sheet line, shows working   | 0.8556 [0.8167, 0.8917] | 0.8556 | 0.0 | 0.0 | 0.0 | 0.7389 | 83.3
+
+run 22b's 96 notes
+  method | right [95% CI] | right number anywhere | cut at limit | no number | other unit | s/answer | tokens
+  REVERT (filed, 3 seeds)                        | 0.191 [0.1424, 0.2431] | None | None | None | None | None | None
+  script labels (filed)                          | 0.059 [0.0278, 0.0972] | None | None | None | None | None | None
+  placebo (filed)                                | 0.0313 [0.0069, 0.0625] | None | None | None | None | None | None
+  fast, no sheet (filed)                         | 0.0 [0.0, 0.0] | None | None | None | None | None | None
+  fast + sheet, 16 tokens (filed)                | 0.0104 [0.0, 0.0312] | None | None | None | None | None | None
+  thinking + sheet, 1,024 tokens (filed)         | 0.5521 [0.4479, 0.6562] | None | None | None | None | None | None
+  fast, no sheet                                 | 0.0 [0.0, 0.0] | 0.0 | 0.6458 | 0.0 | 0.1042 | 0.1235 | 12.9
+  fast + sheet as filed, 256 tokens              | 0.0833 [0.0312, 0.1458] | 0.3229 | 0.3333 | 0.0 | 0.0 | 1.7416 | 191.2
+  fast + sheet, number at once                   | 0.0104 [0.0, 0.0312] | 0.0104 | 0.9896 | 0.0 | 0.0 | 0.3267 | 16.0
+  fast + the one sheet line, number at once      | 0.0312 [0.0, 0.0729] | 0.0312 | 0.8854 | 0.0 | 0.0208 | 0.1395 | 15.0
+  no-think + sheet, shows working                | 0.2188 [0.1354, 0.3021] | 0.2812 | 0.0 | 0.0 | 0.0 | 2.1424 | 170.5
+  no-think + the one sheet line, shows working   | 0.4583 [0.3542, 0.5625] | 0.4896 | 0.0 | 0.0 | 0.0 | 1.2264 | 130.4
+  thinking + sheet, 2,048 tokens                 | 0.6667 [0.5729, 0.7604] | 0.6771 | 0.1458 | 0.0417 | 0.0208 | 20.5869 | 1225.3
+
+verdicts (primary: UFSW on each set; the others are secondary); difference = REVERT minus the read
+  fresh: REVERT vs UFSL: UNCLEAR | -0.0463 [-0.1139, 0.0222] | against the upper bound -0.0824 [-0.1472, -0.0176]
+  fresh: REVERT vs UFSN: REVERT MORE ACCURATE | 0.5926 [0.5481, 0.637] | against the upper bound 0.5926 [0.5481, 0.637]
+  fresh: REVERT vs UFRN: REVERT MORE ACCURATE | 0.3343 [0.2769, 0.3898] | against the upper bound 0.3259 [0.2685, 0.3815]
+  fresh: REVERT vs UFSW: REVERT MORE ACCURATE | 0.0787 [0.0148, 0.1435] | against the upper bound 0.0731 [0.0083, 0.137]
+  fresh: REVERT vs UFSR: PASTING THE SHEET MORE ACCURATE | -0.1963 [-0.2509, -0.1417] | against the upper bound -0.1963 [-0.2509, -0.1417]
+  notes: REVERT vs UFSL: UNCLEAR | 0.1076 [0.0312, 0.1771] | against the upper bound -0.1319 [-0.2361, -0.0313]
+  notes: REVERT vs UFSN: REVERT MORE ACCURATE | 0.1806 [0.125, 0.2361] | against the upper bound 0.1806 [0.125, 0.2361]
+  notes: REVERT vs UFRN: REVERT MORE ACCURATE | 0.1597 [0.1076, 0.2118] | against the upper bound 0.1597 [0.1076, 0.2118]
+  notes: REVERT vs UFSW: UNCLEAR | -0.0278 [-0.1354, 0.0729] | against the upper bound -0.0903 [-0.2014, 0.0174]
+  notes: REVERT vs UFSR: PASTING THE SHEET MORE ACCURATE | -0.2674 [-0.3785, -0.1597] | against the upper bound -0.2986 [-0.4063, -0.191]
+  notes: REVERT vs UTSL: PASTING THE SHEET MORE ACCURATE | -0.4757 [-0.5729, -0.375] | against the upper bound -0.4861 [-0.5833, -0.3785]
+
+does the untouched fast mode repeat its filed answers: {'fresh': {'this_run': 0.0, 'filed': 0.0, 'same_items': 1.0}, 'notes': {'this_run': 0.0, 'filed': 0.0, 'same_items': 1.0}}
+share right per fact:
+  fresh cortisol:mcg/dL>nmol/L: {'REVERT': 0.2722, 'U': 0.0, 'UFSL': 1.0, 'UFSN': 0.0, 'UFRN': 0.2667, 'UFSW': 1.0, 'UFSR': 0.9833}
+  fresh pred:betamethasone: {'REVERT': 0.8833, 'U': 0.0, 'UFSL': 0.65, 'UFSN': 0.0, 'UFRN': 0.2667, 'UFSW': 0.6333, 'UFSR': 0.9167}
+  fresh pred:cortisone: {'REVERT': 0.9556, 'U': 0.0, 'UFSL': 0.4667, 'UFSN': 0.0, 'UFRN': 0.3833, 'UFSW': 0.3667, 'UFSR': 0.7833}
+  fresh pred:dexamethasone: {'REVERT': 0.5833, 'U': 0.0, 'UFSL': 0.75, 'UFSN': 0.0, 'UFRN': 0.3, 'UFSW': 0.3667, 'UFSR': 0.9}
+  fresh pred:hydrocortisone: {'REVERT': 0.6222, 'U': 0.0, 'UFSL': 0.7333, 'UFSN': 0.3333, 'UFRN': 0.3833, 'UFSW': 0.65, 'UFSR': 0.8833}
+  fresh pred:methylprednisolone: {'REVERT': 0.6389, 'U': 0.0, 'UFSL': 0.6333, 'UFSN': 0.0667, 'UFRN': 0.35, 'UFSW': 0.4667, 'UFSR': 0.6667}
+  notes mme:codeine: {'REVERT': 0.25, 'U': 0.0, 'UFSL': 0.0, 'UFSN': 0.0, 'UFRN': 0.0, 'UFSW': 0.0833, 'UFSR': 0.4167, 'UTSL': 0.5833}
+  notes mme:hydrocodone: {'REVERT': 0.25, 'U': 0.0, 'UFSL': 0.0833, 'UFSN': 0.0, 'UFRN': 0.0833, 'UFSW': 0.0, 'UFSR': 0.75, 'UTSL': 0.3333}
+  notes mme:hydromorphone: {'REVERT': 0.2222, 'U': 0.0, 'UFSL': 0.25, 'UFSN': 0.0833, 'UFRN': 0.0833, 'UFSW': 0.1667, 'UFSR': 0.4167, 'UTSL': 0.75}
+  notes mme:methadone: {'REVERT': 0.0833, 'U': 0.0, 'UFSL': 0.0833, 'UFSN': 0.0, 'UFRN': 0.0, 'UFSW': 0.4167, 'UFSR': 0.5833, 'UTSL': 0.75}
+  notes mme:oxycodone: {'REVERT': 0.1944, 'U': 0.0, 'UFSL': 0.0, 'UFSN': 0.0, 'UFRN': 0.0, 'UFSW': 0.1667, 'UFSR': 0.4167, 'UTSL': 1.0}
+  notes mme:oxymorphone: {'REVERT': 0.25, 'U': 0.0, 'UFSL': 0.1667, 'UFSN': 0.0, 'UFRN': 0.0, 'UFSW': 0.3333, 'UFSR': 0.25, 'UTSL': 0.8333}
+  notes mme:tapentadol: {'REVERT': 0.1389, 'U': 0.0, 'UFSL': 0.0, 'UFSN': 0.0, 'UFRN': 0.0, 'UFSW': 0.25, 'UFSR': 0.4167, 'UTSL': 0.6667}
+  notes mme:tramadol: {'REVERT': 0.1389, 'U': 0.0, 'UFSL': 0.0833, 'UFSN': 0.0, 'UFRN': 0.0833, 'UFSW': 0.3333, 'UFSR': 0.4167, 'UTSL': 0.4167}
+Limits: one model; questions and notes written by us; REVERT's seconds are the untouched fast read's (same model, same read); lookup in UFSR is perfect; 20d's REVERT was trained on these 6 facts' templates, so this is its home ground.

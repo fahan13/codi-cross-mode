@@ -10,6 +10,8 @@ REVERT 0.07, fast + sheet 0.28, thinking + sheet 8.3 (119x REVERT). On run 22's 
 **Correction 2026-12-21 (post hoc, run20d/offline_sheet_prompt_cut.txt):** the fast + sheet answers were capped at 16 tokens and many were cut
 while explaining, before a number: 45/96 notes (22b), 126/128 run 22 questions, 852/1020 in 20d, 548/660 in 20b. So "REVERT beats
 fast + sheet" holds only under that cap; do not write that the sheet in the prompt does not help until a longer read exists.
+**Update 2026-12-22 (run 24, the longer read):** whole sheet with working 21.9% on the 96 notes against REVERT 19.1% (UNCLEAR); only the right line with working 45.8%.
+REVERT's advantage over the sheet in the prompt is speed. What may be said: revert_definition.md.
 
 ## 1. Missing baselines: sheet in the prompt at inference (fast, and thinking)
 - Have: fast + sheet in prompt (SP) on run 20b's questions: pooled F 0.28 vs REVERT 0.55. Recovery +0.014 vs REVERT +0.307
@@ -71,7 +73,7 @@ fast + sheet" holds only under that cap; do not write that the sheet in the prom
   +0.054; checker filter: +0.038, both below their bars, so no filter (pilot report).
 - Side effects (fast read, 16 tokens, "The answer is"): GSM8K untouched 0.055, placebo 0.045, script 0.103, REVERT 0.128,
   parser 0.123 (run 22). In 20b: other sheet facts right share REVERT 0.337 vs untouched 0.274. No drop seen, but the test has almost no room to show one,
-  and thinking mode was not read after the repair. The low GSM8K
+  and thinking mode was not read after the repair (read in run 23, 2026-12-22: the repair damages it; ../run23/recheck_from_raw_files.txt). The low GSM8K
   numbers are from the 16-token read, not the model's real GSM8K level.
 
 ## 9. Cost: the thinking + sheet route is slow, and REVERT moves the cost to training

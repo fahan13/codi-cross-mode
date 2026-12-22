@@ -1,6 +1,6 @@
 # Explainer examples: what REVERT does, shown on real questions
 
-Last updated: 2026-12-21. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
+Last updated: 2026-12-22. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
 who does not know it. Material for Fahan's report and talk: exact questions, real model outputs and
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
@@ -175,8 +175,7 @@ answer on a T4; report_x22b.txt, rechecked from raw rows):
 
 **Honest limits**
 - The fast + sheet row is not a fair reading of that method: 45 of its 96 answers started explaining and were cut off before
-  a number, and count as wrong (run20d/offline_sheet_prompt_cut.txt). A longer read is needed before saying the sheet in the prompt
-  does not help.
+  a number, and count as wrong (run20d/offline_sheet_prompt_cut.txt). The fair read is Example 6.
 - REVERT gets only 19% of the notes right: it carries to free-written notes only partly. Against placebo it is +0.16
   (CI 0.10 to 0.22), below our pre-registered 0.20 bar, so that verdict is UNCLEAR.
 - Even training on the true answer for every pool question reaches only 0.25 on these notes.
@@ -219,7 +218,7 @@ GSM8K, though at 3.8% that test has little room to show one). Gone does not mean
 
 **Honest limits**
 - The sheet-in-the-prompt row is not a fair reading of that method (cut-off answers count as wrong; run20d/offline_sheet_prompt_cut.txt).
-  The verdict does not use it.
+  The verdict does not use it. With 256 tokens the same prompt gets 70.6% (Example 6).
 - Asked for the bare fact instead of a dose, REVERT is right 22 of 54 times (script 26, placebo 0; run20d/offline_bare_and_fact_spread20d.txt).
 - Five of the six facts are steroid conversions. Counting the choice of facts as uncertain too, the 65.9% has an interval of 48% to 84%.
 - Cortisol: the known fault is gone (F 1.00) but only 27% of answers are right; script labels also reach only 27%
@@ -231,5 +230,79 @@ GSM8K, though at 3.8% that test has little room to show one). Gone does not mean
 
 ---
 
+## Example 6: why not just put the sheet in the prompt? (run 24)
+
+**One question** (the one from Example 5, **picked by hand**: every read of the sheet gets it right): "A man takes 160 mg of oral hydrocortisone per day.
+What is the equivalent daily dose of oral prednisone, in mg?" Right answer: 40.
+- untouched model with only the right sheet line, shows working: "160 mg of oral hydrocortisone x 0.25 = 40 mg of oral prednisone. The answer is 40."
+- REVERT, no sheet, no working: 40 (all 3 seeds).
+
+**One note where it goes wrong** (N22B_036 from Example 4, **picked by hand**: REVERT right in all 3 seeds; right answer 120): with the whole sheet or only the right line, showing working,
+the untouched model leaves out the factor 5 and answers 24.5 and 24. Thinking + sheet (2,048 tokens) gets 120.
+
+**All questions** (% right; time per answer against a plain fast answer on the same GPU; run24/report_x24.txt, rechecked from raw answers):
+
+| Method | 360 fresh-fact questions | 96 notes | Time |
+|---|---|---|---|
+| **REVERT** (no sheet at use time) | **65.9** | **19.1** | 1x |
+| only the right sheet line, number at once | 32.5 | 3.1 | about 1x |
+| whole sheet, number at once | 6.7 | 1.0 | 3-5x |
+| whole sheet, shows working | 58.1 | 21.9 | 16-17x |
+| only the right sheet line, shows working | 85.6 | 45.8 | 7-10x |
+| thinking + whole sheet (2,048 tokens) | not read | 66.7 | 167x |
+
+**What it shows:** if the answer must come at once, REVERT is clearly the best of these. If a second of working is fine and the right line can be
+found, looking it up is more accurate.
+
+**Honest limits**
+- "Only the right line" had a perfect lookup; a real one would sometimes pick the wrong line.
+- Whole sheet with working against REVERT: +7.9 points for REVERT on the fresh facts (pre-registered: MORE ACCURATE), but -2.8 on the notes (UNCLEAR), and with the choice of
+  facts counted as uncertain the first is [-28, +37]. No winner on accuracy should be named.
+- One model; REVERT had been trained on questions about these same facts.
+
+---
+
+## Example 7: training on notes, and what it costs the thinking mode (run 23)
+
+**One fresh note** (C23_114, **picked by hand**: REVERT right in all 3 seeds): "EMS to ED: 36 y/o F, s/p fall down 4 stairs, R wrist deformity, CMS intact. BP 124/78, HR 98, pain 8/10.
+Takes tapentadol 100 mg, 1 tab every 6 hours for chronic shoulder pain; also norgestimate/ethinyl estradiol daily, propranolol 20 mg BID. Last tapentadol 1200.
+What's her total daily morphine milligram equivalent?" Right answer: 100 x 4 x 0.4 = 160.
+
+| Method | Answer |
+|---|---|
+| untouched fast mode | 10 |
+| whole sheet in the prompt, shows working | 40 |
+| only the right line, shows working | 40.05 |
+| thinking + sheet, 1,024 tokens / 2,048 tokens | 12 / 160 (neither finished its thinking) |
+| **REVERT on notes** (3 seeds) | **160 / 160 / 160** |
+
+**One where it fails** (C23_106, **picked by hand**): oxymorphone 10 mg, 2 tabs every 8 hours. Right: 180. REVERT says 60 in all 3 seeds (the factor 3 is left out); both thinking reads say 90.
+
+**All 144 fresh notes** (run23/report_x23.txt, rechecked from raw answers):
+
+| Method | % right | Seconds per answer |
+|---|---|---|
+| untouched fast mode | 2.1 | 0.13 |
+| placebo (trained on its own answers) | 2.3 | 0.08 |
+| REVERT trained on templates (as run 22) | 11.3 | 0.08 |
+| whole sheet in the prompt, shows working | 18.1 | 2.8 |
+| thinking + sheet, 1,024 tokens (the teacher) | 44.4 (36.1 as filed: 19 answers were cut mid-working) | 8.9 |
+| only the right sheet line, shows working | 41.7 | 1.6 |
+| **REVERT trained on notes** (seeds 56.3 / 50.0 / 49.3) | **51.9** | **0.08** |
+| thinking + sheet, 2,048 tokens | 56.9 | about 25 (smaller batch) |
+| fast mode trained on true answers | 93.5 | 0.08 |
+
+**The side effect** (repaired model of seed 201, thinking mode). On 93 of 96 notes, even with the sheet in the prompt, it now opens with the answer and does no working, for example "Okay, let's see. The
+answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 57.8% to 39.1% right there,
+and finished its thinking on 3 of 64 (35 before the repair).
+
+**Honest limits**
+- About half of the notes are still wrong. 131 of the 144 regimens also occur in the training notes; on the other 13 REVERT is right 31% of the time (post hoc, small).
+- No clear winner against thinking + sheet at either budget (run23/offline_answer_cut_23.txt). REVERT is about 110x faster than the 1,024-token read.
+- True-answer training shows what better labels would give: only 63% of the teacher's labels were right (about 70% had cut answers been read from the thinking).
+- The side effect was read for one seed and not for the placebo.
+
+---
+
 ## To add
-- Run 23 result (REVERT trained on teacher-labelled notes vs thinking + sheet, accuracy against seconds per answer).
+- Nothing waiting.

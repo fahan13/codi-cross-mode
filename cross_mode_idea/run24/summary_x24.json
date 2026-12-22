@@ -1,0 +1,645 @@
+{
+ "table": {
+  "fresh": {
+   "filed_REVERT": {
+    "name": "REVERT (filed, 3 seeds)",
+    "right": 0.6593,
+    "ci": [
+     0.6176,
+     0.7009
+    ]
+   },
+   "filed_SCRIPT": {
+    "name": "script labels (filed)",
+    "right": 0.7843,
+    "ci": [
+     0.7491,
+     0.8194
+    ]
+   },
+   "filed_PLAC": {
+    "name": "placebo (filed)",
+    "right": 0.0009,
+    "ci": [
+     0.0,
+     0.0028
+    ]
+   },
+   "filed_U": {
+    "name": "fast, no sheet (filed)",
+    "right": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "filed_SP16": {
+    "name": "fast + sheet, 16 tokens (filed)",
+    "right": 0.0194,
+    "ci": [
+     0.0056,
+     0.0361
+    ]
+   },
+   "U": {
+    "name": "fast, no sheet",
+    "right": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "anywhere": 0.0139,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.9333,
+    "sec_per_answer": 0.1029,
+    "tokens": 15.6,
+    "batch": 16,
+    "n": 360
+   },
+   "UFSL": {
+    "name": "fast + sheet as filed, 256 tokens",
+    "right": 0.7056,
+    "ci": [
+     0.6556,
+     0.7528
+    ],
+    "anywhere": 0.7417,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.0222,
+    "sec_per_answer": 1.866,
+    "tokens": 116.6,
+    "batch": 16,
+    "n": 360
+   },
+   "UFSN": {
+    "name": "fast + sheet, number at once",
+    "right": 0.0667,
+    "ci": [
+     0.0417,
+     0.0944
+    ],
+    "anywhere": 0.0667,
+    "other_unit": 0.0028,
+    "no_number": 0.0,
+    "cut": 0.9944,
+    "sec_per_answer": 0.5289,
+    "tokens": 16.0,
+    "batch": 16,
+    "n": 360
+   },
+   "UFRN": {
+    "name": "fast + the one sheet line, number at once",
+    "right": 0.325,
+    "ci": [
+     0.2778,
+     0.375
+    ],
+    "anywhere": 0.3333,
+    "other_unit": 0.0167,
+    "no_number": 0.0,
+    "cut": 0.9861,
+    "sec_per_answer": 0.1275,
+    "tokens": 15.9,
+    "batch": 16,
+    "n": 360
+   },
+   "UFSW": {
+    "name": "no-think + sheet, shows working",
+    "right": 0.5806,
+    "ci": [
+     0.5306,
+     0.6333
+    ],
+    "anywhere": 0.5861,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.0,
+    "sec_per_answer": 1.6593,
+    "tokens": 108.7,
+    "batch": 16,
+    "n": 360
+   },
+   "UFSR": {
+    "name": "no-think + the one sheet line, shows working",
+    "right": 0.8556,
+    "ci": [
+     0.8167,
+     0.8917
+    ],
+    "anywhere": 0.8556,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.0,
+    "sec_per_answer": 0.7389,
+    "tokens": 83.3,
+    "batch": 16,
+    "n": 360
+   }
+  },
+  "notes": {
+   "filed_REVERT": {
+    "name": "REVERT (filed, 3 seeds)",
+    "right": 0.191,
+    "ci": [
+     0.1424,
+     0.2431
+    ]
+   },
+   "filed_SCRIPT": {
+    "name": "script labels (filed)",
+    "right": 0.059,
+    "ci": [
+     0.0278,
+     0.0972
+    ]
+   },
+   "filed_PLAC": {
+    "name": "placebo (filed)",
+    "right": 0.0313,
+    "ci": [
+     0.0069,
+     0.0625
+    ]
+   },
+   "filed_U": {
+    "name": "fast, no sheet (filed)",
+    "right": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "filed_SP16": {
+    "name": "fast + sheet, 16 tokens (filed)",
+    "right": 0.0104,
+    "ci": [
+     0.0,
+     0.0312
+    ]
+   },
+   "filed_TEACHER": {
+    "name": "thinking + sheet, 1,024 tokens (filed)",
+    "right": 0.5521,
+    "ci": [
+     0.4479,
+     0.6562
+    ]
+   },
+   "U": {
+    "name": "fast, no sheet",
+    "right": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "anywhere": 0.0,
+    "other_unit": 0.1042,
+    "no_number": 0.0,
+    "cut": 0.6458,
+    "sec_per_answer": 0.1235,
+    "tokens": 12.9,
+    "batch": 16,
+    "n": 96
+   },
+   "UFSL": {
+    "name": "fast + sheet as filed, 256 tokens",
+    "right": 0.0833,
+    "ci": [
+     0.0312,
+     0.1458
+    ],
+    "anywhere": 0.3229,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.3333,
+    "sec_per_answer": 1.7416,
+    "tokens": 191.2,
+    "batch": 16,
+    "n": 96
+   },
+   "UFSN": {
+    "name": "fast + sheet, number at once",
+    "right": 0.0104,
+    "ci": [
+     0.0,
+     0.0312
+    ],
+    "anywhere": 0.0104,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.9896,
+    "sec_per_answer": 0.3267,
+    "tokens": 16.0,
+    "batch": 16,
+    "n": 96
+   },
+   "UFRN": {
+    "name": "fast + the one sheet line, number at once",
+    "right": 0.0312,
+    "ci": [
+     0.0,
+     0.0729
+    ],
+    "anywhere": 0.0312,
+    "other_unit": 0.0208,
+    "no_number": 0.0,
+    "cut": 0.8854,
+    "sec_per_answer": 0.1395,
+    "tokens": 15.0,
+    "batch": 16,
+    "n": 96
+   },
+   "UFSW": {
+    "name": "no-think + sheet, shows working",
+    "right": 0.2188,
+    "ci": [
+     0.1354,
+     0.3021
+    ],
+    "anywhere": 0.2812,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.0,
+    "sec_per_answer": 2.1424,
+    "tokens": 170.5,
+    "batch": 16,
+    "n": 96
+   },
+   "UFSR": {
+    "name": "no-think + the one sheet line, shows working",
+    "right": 0.4583,
+    "ci": [
+     0.3542,
+     0.5625
+    ],
+    "anywhere": 0.4896,
+    "other_unit": 0.0,
+    "no_number": 0.0,
+    "cut": 0.0,
+    "sec_per_answer": 1.2264,
+    "tokens": 130.4,
+    "batch": 16,
+    "n": 96
+   },
+   "UTSL": {
+    "name": "thinking + sheet, 2,048 tokens",
+    "right": 0.6667,
+    "ci": [
+     0.5729,
+     0.7604
+    ],
+    "anywhere": 0.6771,
+    "other_unit": 0.0208,
+    "no_number": 0.0417,
+    "cut": 0.1458,
+    "sec_per_answer": 20.5869,
+    "tokens": 1225.3,
+    "batch": 16,
+    "n": 96
+   }
+  }
+ },
+ "verdicts": {
+  "fresh: REVERT vs UFSL": {
+   "verdict": "UNCLEAR",
+   "diff": [
+    -0.0463,
+    [
+     -0.1139,
+     0.0222
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.0824,
+    [
+     -0.1472,
+     -0.0176
+    ]
+   ]
+  },
+  "fresh: REVERT vs UFSN": {
+   "verdict": "REVERT MORE ACCURATE",
+   "diff": [
+    0.5926,
+    [
+     0.5481,
+     0.637
+    ]
+   ],
+   "diff_upper_bound": [
+    0.5926,
+    [
+     0.5481,
+     0.637
+    ]
+   ]
+  },
+  "fresh: REVERT vs UFRN": {
+   "verdict": "REVERT MORE ACCURATE",
+   "diff": [
+    0.3343,
+    [
+     0.2769,
+     0.3898
+    ]
+   ],
+   "diff_upper_bound": [
+    0.3259,
+    [
+     0.2685,
+     0.3815
+    ]
+   ]
+  },
+  "fresh: REVERT vs UFSW": {
+   "verdict": "REVERT MORE ACCURATE",
+   "diff": [
+    0.0787,
+    [
+     0.0148,
+     0.1435
+    ]
+   ],
+   "diff_upper_bound": [
+    0.0731,
+    [
+     0.0083,
+     0.137
+    ]
+   ]
+  },
+  "fresh: REVERT vs UFSR": {
+   "verdict": "PASTING THE SHEET MORE ACCURATE",
+   "diff": [
+    -0.1963,
+    [
+     -0.2509,
+     -0.1417
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.1963,
+    [
+     -0.2509,
+     -0.1417
+    ]
+   ]
+  },
+  "notes: REVERT vs UFSL": {
+   "verdict": "UNCLEAR",
+   "diff": [
+    0.1076,
+    [
+     0.0312,
+     0.1771
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.1319,
+    [
+     -0.2361,
+     -0.0313
+    ]
+   ]
+  },
+  "notes: REVERT vs UFSN": {
+   "verdict": "REVERT MORE ACCURATE",
+   "diff": [
+    0.1806,
+    [
+     0.125,
+     0.2361
+    ]
+   ],
+   "diff_upper_bound": [
+    0.1806,
+    [
+     0.125,
+     0.2361
+    ]
+   ]
+  },
+  "notes: REVERT vs UFRN": {
+   "verdict": "REVERT MORE ACCURATE",
+   "diff": [
+    0.1597,
+    [
+     0.1076,
+     0.2118
+    ]
+   ],
+   "diff_upper_bound": [
+    0.1597,
+    [
+     0.1076,
+     0.2118
+    ]
+   ]
+  },
+  "notes: REVERT vs UFSW": {
+   "verdict": "UNCLEAR",
+   "diff": [
+    -0.0278,
+    [
+     -0.1354,
+     0.0729
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.0903,
+    [
+     -0.2014,
+     0.0174
+    ]
+   ]
+  },
+  "notes: REVERT vs UFSR": {
+   "verdict": "PASTING THE SHEET MORE ACCURATE",
+   "diff": [
+    -0.2674,
+    [
+     -0.3785,
+     -0.1597
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.2986,
+    [
+     -0.4063,
+     -0.191
+    ]
+   ]
+  },
+  "notes: REVERT vs UTSL": {
+   "verdict": "PASTING THE SHEET MORE ACCURATE",
+   "diff": [
+    -0.4757,
+    [
+     -0.5729,
+     -0.375
+    ]
+   ],
+   "diff_upper_bound": [
+    -0.4861,
+    [
+     -0.5833,
+     -0.3785
+    ]
+   ]
+  }
+ },
+ "per_fact": {
+  "fresh": {
+   "cortisol:mcg/dL>nmol/L": {
+    "REVERT": 0.2722,
+    "U": 0.0,
+    "UFSL": 1.0,
+    "UFSN": 0.0,
+    "UFRN": 0.2667,
+    "UFSW": 1.0,
+    "UFSR": 0.9833
+   },
+   "pred:betamethasone": {
+    "REVERT": 0.8833,
+    "U": 0.0,
+    "UFSL": 0.65,
+    "UFSN": 0.0,
+    "UFRN": 0.2667,
+    "UFSW": 0.6333,
+    "UFSR": 0.9167
+   },
+   "pred:cortisone": {
+    "REVERT": 0.9556,
+    "U": 0.0,
+    "UFSL": 0.4667,
+    "UFSN": 0.0,
+    "UFRN": 0.3833,
+    "UFSW": 0.3667,
+    "UFSR": 0.7833
+   },
+   "pred:dexamethasone": {
+    "REVERT": 0.5833,
+    "U": 0.0,
+    "UFSL": 0.75,
+    "UFSN": 0.0,
+    "UFRN": 0.3,
+    "UFSW": 0.3667,
+    "UFSR": 0.9
+   },
+   "pred:hydrocortisone": {
+    "REVERT": 0.6222,
+    "U": 0.0,
+    "UFSL": 0.7333,
+    "UFSN": 0.3333,
+    "UFRN": 0.3833,
+    "UFSW": 0.65,
+    "UFSR": 0.8833
+   },
+   "pred:methylprednisolone": {
+    "REVERT": 0.6389,
+    "U": 0.0,
+    "UFSL": 0.6333,
+    "UFSN": 0.0667,
+    "UFRN": 0.35,
+    "UFSW": 0.4667,
+    "UFSR": 0.6667
+   }
+  },
+  "notes": {
+   "mme:codeine": {
+    "REVERT": 0.25,
+    "U": 0.0,
+    "UFSL": 0.0,
+    "UFSN": 0.0,
+    "UFRN": 0.0,
+    "UFSW": 0.0833,
+    "UFSR": 0.4167,
+    "UTSL": 0.5833
+   },
+   "mme:hydrocodone": {
+    "REVERT": 0.25,
+    "U": 0.0,
+    "UFSL": 0.0833,
+    "UFSN": 0.0,
+    "UFRN": 0.0833,
+    "UFSW": 0.0,
+    "UFSR": 0.75,
+    "UTSL": 0.3333
+   },
+   "mme:hydromorphone": {
+    "REVERT": 0.2222,
+    "U": 0.0,
+    "UFSL": 0.25,
+    "UFSN": 0.0833,
+    "UFRN": 0.0833,
+    "UFSW": 0.1667,
+    "UFSR": 0.4167,
+    "UTSL": 0.75
+   },
+   "mme:methadone": {
+    "REVERT": 0.0833,
+    "U": 0.0,
+    "UFSL": 0.0833,
+    "UFSN": 0.0,
+    "UFRN": 0.0,
+    "UFSW": 0.4167,
+    "UFSR": 0.5833,
+    "UTSL": 0.75
+   },
+   "mme:oxycodone": {
+    "REVERT": 0.1944,
+    "U": 0.0,
+    "UFSL": 0.0,
+    "UFSN": 0.0,
+    "UFRN": 0.0,
+    "UFSW": 0.1667,
+    "UFSR": 0.4167,
+    "UTSL": 1.0
+   },
+   "mme:oxymorphone": {
+    "REVERT": 0.25,
+    "U": 0.0,
+    "UFSL": 0.1667,
+    "UFSN": 0.0,
+    "UFRN": 0.0,
+    "UFSW": 0.3333,
+    "UFSR": 0.25,
+    "UTSL": 0.8333
+   },
+   "mme:tapentadol": {
+    "REVERT": 0.1389,
+    "U": 0.0,
+    "UFSL": 0.0,
+    "UFSN": 0.0,
+    "UFRN": 0.0,
+    "UFSW": 0.25,
+    "UFSR": 0.4167,
+    "UTSL": 0.6667
+   },
+   "mme:tramadol": {
+    "REVERT": 0.1389,
+    "U": 0.0,
+    "UFSL": 0.0833,
+    "UFSN": 0.0,
+    "UFRN": 0.0833,
+    "UFSW": 0.3333,
+    "UFSR": 0.4167,
+    "UTSL": 0.4167
+   }
+  }
+ },
+ "repeat_check": {
+  "fresh": {
+   "this_run": 0.0,
+   "filed": 0.0,
+   "same_items": 1.0
+  },
+  "notes": {
+   "this_run": 0.0,
+   "filed": 0.0,
+   "same_items": 1.0
+  }
+ }
+}
