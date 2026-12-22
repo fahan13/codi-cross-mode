@@ -304,5 +304,34 @@ and finished its thinking on 3 of 64 (35 before the repair).
 
 ---
 
+## Example 8: what the repair costs on ordinary questions (run 26)
+
+**One school maths question** (first of the 200, not picked): "Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?" Right: (16 - 3 - 4) x 2 = 18. Asked in fast mode to reason step by step:
+
+| Model | Fast answer | Thinking answer |
+|---|---|---|
+| untouched | works it out, ends with 18 | 18 |
+| **repaired** (3 seeds) | "The answer is 120." / 32 / 26 | 18 / 18 / 2, each repeating itself until the limit |
+| placebo (trained on its own old answers) | "The answer is 16." | 16 |
+
+**All questions** (run26/report_x26.txt, recounted from raw answers), % right:
+
+| Test | untouched | repaired (3 seeds) | placebo (1 seed) |
+|---|---|---|---|
+| GSM8K maths, fast, asked to show working | 80.5 | 6.7 | 1.5 |
+| GSM8K maths, thinking | 81.5 | 50.7 | 28.5 |
+| following instructions (IFEval), fast | 68.4 | 35.3 | 43.8 |
+| knowledge (MMLU), picking the next letter | 57.8 | 54.5 | 56.9 |
+
+In plain words: trained only on bare final answers, the model blurts an answer everywhere. It still knows most of what it knew. The placebo, trained on its own old answers, does the same,
+so the cause is the form of the training. The repair is an add-on: switched off, the model is exactly the old one.
+
+**Honest limits**
+- One small model, one placebo seed. The switched-off check used one seed, 64 prompts and 16 full answers. When to switch the repair on is not tested.
+- Whether mixing ordinary answers into the training avoids the damage is not known yet (run 25 tests it for thinking).
+
+---
+
 ## To add
 - Nothing waiting.

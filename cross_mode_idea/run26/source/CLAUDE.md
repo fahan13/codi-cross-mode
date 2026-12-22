@@ -15,6 +15,7 @@ Frozen 2026-12-22 (../FREEZE.txt). Local CPU tests pass (local_test_report_26.tx
 - `analysis_x26.py`: scoring, verdicts, report, chart
 - `build_nb26.py`: builds ../run26_runner.ipynb (`python build_nb26.py ../../run10b/xmode10b_completion.ipynb . ..`)
 - `drive26.py`: local CPU rehearsal of the notebook; `test_26.py`: scoring and verdict rules on made-up answers
+- `recheck26.py`: recount from the raw answers with separate code (added after the run)
 - `ifeval_instructions.py`, `ifeval_instructions_registry.py`, `ifeval_instructions_util.py`: the official IFEval checker (Google, Apache-2.0) as in
   lm-evaluation-harness 0.4.9, only the import lines changed
 - Byte copies of ../../run23/source (do not edit): `sheet20.json`, `bank20.py`, `bank20b.py`, `bank22.py`, `bank22b.py`, `bank23.py`, `analysis_x20.py`, `check20b.py`,

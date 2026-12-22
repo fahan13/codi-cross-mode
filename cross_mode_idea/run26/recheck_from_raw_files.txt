@@ -1,0 +1,44 @@
+Run 26: recount from the raw answers with separate code (source/recheck26.py, nothing imported from the run). 2026-12-22.
+
+VERDICT OF THE RECOUNT: every pre-registered verdict and direction holds. Shares differ from report_x26.txt by 0 to 2 points, from reading a few answers differently:
+the run's readers miss 4 right GSM8K answers of the untouched model ("The answer is **6**" followed by a list, "\boxed{80 + 150 = 230 ...}"), and mine misses letters given as text, some
+"0.25 mg = 250 mcg" answers and one bare "D". IFEval: my own checks cover 135 of the 256 prompts; they agree with the official checker on 669 of 675 answers.
+Order of the columns: U, NTOOL_s201, s202, s203, NPLAC_s201; then repaired (mean of 3 seeds) minus untouched, points, 95% interval over questions and seeds.
+
+GSMT     82.5   37.0   69.0   46.0   28.5 | diff -31.8 [-47.0, -14.5]
+MMLUT    79.2   62.5   58.3   56.2   63.5 | diff -20.1 [-29.9, -11.5]
+GSMW     81.0    6.5    6.5    7.0    1.5 | diff -74.3 [-80.2, -68.5]
+GSMP     80.5    7.0    6.5    7.5    2.0 | diff -73.5 [-79.5, -67.0]
+MMLUF    49.0   51.1   51.8   53.3   55.4 | diff +3.0 [+0.5, +5.6]
+MMLUC    57.8   53.2   54.0   56.2   56.9 | diff -3.3 [-6.0, -0.7]
+NOTET    57.3   57.3   42.7   44.8    5.2 | diff -9.0 [-22.9, +5.2]
+FACTS    24.0    2.0    4.5    7.5   13.0 | diff -19.3 [-25.7, -13.0]
+GSMS     84.4   37.5
+MMLUF untouched: cut at 64 tokens 550 of 1140 | cut and no letter read: 268
+  on the 590 questions the untouched model finished: U 69.2 NTOOL_s201 62.9 NTOOL_s202 62.5 NTOOL_s203 63.9 NPLAC_s201 66.9 | next-token read there: U 67.8 NTOOL_s201 63.2 NTOOL_s202 64.1 NTOOL_s203 64.7 NPLAC_s201 67.6
+  repaired - untouched there, MMLUF -6.0 [-9.2, -2.7]
+  repaired - untouched there, MMLUC -3.8 [-6.6, -1.0]
+GSMT on the 156 questions where the untouched model finished thinking: U 98.1 NTOOL_s201 44.2 NTOOL_s202 77.6 NTOOL_s203 55.8 NPLAC_s201 33.3 | finished thinking: 78% 5% 32% 18% 14%
+MMLUT on the 77 questions where the untouched model finished thinking: U 85.7 NTOOL_s201 66.2 NTOOL_s202 59.7 NTOOL_s203 58.4 NPLAC_s201 67.5 | finished thinking: 80% 54% 47% 7% 50%
+GSMW U answers of at most 12 tokens: 0 /200
+GSMW NTOOL_s201 answers of at most 12 tokens: 200 /200
+GSMW NTOOL_s202 answers of at most 12 tokens: 200 /200
+GSMW NTOOL_s203 answers of at most 12 tokens: 199 /200
+GSMW NPLAC_s201 answers of at most 12 tokens: 200 /200
+OFF same text 16 / 16 gap 0.0
+  untouched in OFF == GSMT__U trace start: 15
+IFE own checks on 135 of 256 prompts: U 73.3 NTOOL_s201 49.6 NTOOL_s202 53.3 NTOOL_s203 36.3 NPLAC_s201 57.0
+IFE median tokens U 229 NTOOL_s201 27 NTOOL_s202 90 NTOOL_s203 25 NPLAC_s201 72
+
+Files: all code and DESIGN26.md in the zip equal the frozen ones; 52 of 52 jobs, no failed read; the 3 saved adapters gave their filed run 23 answers 144 of 144 times.
+
+What to know next to the verdicts (post hoc)
+1. "MMLU knowledge, fast: NO LARGE DAMAGE" must not be used. The design gave this read 64 tokens; the untouched model explains first and was cut on 550 of 1,140 questions, 268 of them
+   with no letter to read. That pulls the untouched model down and hides a loss. On the 590 questions it finished (a choice that may favour it), the repaired model is 6.0 points lower. The next-token read (MMLUC), which has no
+   length limit, is 3.3 points lower [-5.9, -0.6] (report). So: a small loss of about 3 to 6 points, not zero.
+2. The fast loss on GSM8K is a change of form: told to reason step by step, the repaired model answers "The answer is X" in about 7 tokens (599 of 600 answers). The placebo does the same (200 of 200).
+3. Thinking: the untouched model also ran out of room on 22% of GSM8K and 20% of MMLU. On questions it did finish, the gap is larger, not smaller.
+4. The placebo retrained here is not run 23's: 41% identical answers on the 144 notes (3.5% right, filed 0.7%). It passed the design's rule (at most 10% right). One seed.
+5. Adapter off: identical to the untouched model on 64 next-token prompts and 16 of 16 full answers, seed 201 only. Choosing when to switch it is not tested.
+6. 10 untrained sheet facts: the untouched model's fast answers were cut at 16 tokens on 91 of 200, mostly after the number, so its 26% is if anything too low and the loss not overstated.
+7. tools/check_cuts.py: the other flags are thinking that never closed (reported per arm) and IFEval answers without a number (not a cut), plus GSM8K fast, untouched: 12 of 200 cut.

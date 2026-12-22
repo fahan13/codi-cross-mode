@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-22 (runs 23 and 24). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-22 (runs 23, 24 and 26). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -45,9 +45,21 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
 - **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
   open that way: the others start to reason, state an answer early and often repeat it until the limit. Thinking finished on 0/96 notes (53/96 before) and 3/64 GSM8K (35/64 before);
-  GSM8K in thinking mode 78.1% to 39.1% (64 questions, one seed; filed as 57.8% to 39.1%, but 13 untouched answers were cut, run23/offline_thinking_damage_23.txt). Not read for the placebo or after 20d. The repair is a LoRA adapter, so it can be switched off when
-  thinking is wanted (not tested). The fast GSM8K read has almost no room to fall (3.8-5.5% untouched),
-  because "The answer is" is already written for the model. Its normal fast answers were not read after any dose repair; in run 19 number-only training took them from 41.3% to 15.8%.
+  GSM8K in thinking mode 78.1% to 39.1% (64 questions, one seed; filed as 57.8% to 39.1%, but 13 untouched answers were cut, run23/offline_thinking_damage_23.txt). Not read after 20d. Run 26 below has all seeds, the placebo and the adapter switched off. The fast GSM8K read has almost no room to fall (3.8-5.5% untouched),
+  because "The answer is" is already written for the model. In run 19 number-only training took normal fast answers from 41.3% to 15.8%.
+- **What the repair costs elsewhere (26, three seeds of run 23's repair; run26/report_x26.txt, recheck_from_raw_files.txt):**
+
+  | % right | untouched | repaired | placebo (1 seed) |
+  |---|---|---|---|
+  | GSM8K, thinking | 81.5 | 50.7 (37.0 / 69.0 / 46.0) | 28.5 |
+  | MMLU, thinking (96 questions) | 80.2 | 59.0 | 63.5 |
+  | GSM8K, fast, asked to show working | 80.5 | 6.7 | 1.5 |
+  | IFEval instructions, fast | 68.4 | 35.3 | 43.8 |
+  | MMLU, next-token choice | 57.8 | 54.5 | 56.9 |
+  | 10 sheet facts not trained on, fast | 26.0 | 4.5 | 13.0 |
+
+  The placebo is damaged too, so training only on bare final answers is enough to cause it. The model mostly loses the habit of working things out, less so knowledge (about 3 to 6 points on MMLU).
+  With the adapter switched off the model is the untouched one again (identical on 64 prompts and 16 full answers, one seed), so the repair costs nothing where it is off. How to decide when to switch it on is not tested.
 - Other facts (20d): all 12 were also in the training pool, so "not worse" says nothing about untrained facts (run20d/offline_other_facts20d.txt).
 
 ## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
@@ -75,5 +87,6 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
 - "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
-- "No damage", "no side effects" or "other facts are safe": the thinking mode rarely finishes real thinking after the run 23 repair, normal fast answers and untrained facts were not read.
+- "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
+- "MMLU fast is unharmed" (run 26's frozen NO LARGE DAMAGE): the untouched model was cut at 64 tokens on 550 of 1,140 questions there.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.

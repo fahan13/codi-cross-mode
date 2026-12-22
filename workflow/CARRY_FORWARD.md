@@ -12,7 +12,7 @@ something a later design must not forget, add a line here in the same commit as 
 | C1 | **Keep the other mode alive.** Number-only training of the fast mode damages the thinking mode; mixing in the model's own correct thinking examples prevented it in the planted runs. Include the replay, or say why not | run10/report_x10.txt, run10b/report_x10b.txt, run23/offline_thinking_damage_23.txt |
 | C2 | **Read both modes before and after**, for the untouched model, the placebo and the repaired model, on ordinary questions too. The fast mode also without "The answer is" already written for it | docs/oversights_2026-12-22.md rows 2 to 4, run19/report_x19.txt |
 | C3 | **The final answer has its own token budget**, separate from the thinking (`qmodel.think`, used up to run 24, shares one limit; run 25's `source/reads26.py` separates them) | run23/offline_answer_cut_23.txt |
-| C4 | **Every arm, baselines first, gets room to finish**, and each stored row says how many tokens it used and whether the model stopped by itself (`ended`). State the limit per arm in the design. Run `tools/check_cuts.py` on the rehearsal and on the results | run20d/offline_sheet_prompt_cut.txt, run24/report_x24.txt |
+| C4 | **Every arm, baselines first, gets room to finish**, and each stored row says how many tokens it used and whether the model stopped by itself (`ended`). State the limit per arm in the design. Run `tools/check_cuts.py` on the rehearsal and on the results. A random tiny model cannot show this: ask how long the UNTOUCHED model's answer is. Run 26 gave "answer with only the letter" 64 tokens and still cut it on 550 of 1,140 | run20d/offline_sheet_prompt_cut.txt, run24/report_x24.txt |
 | C5 | **Labels get enough thinking room.** At 1,024 tokens 735 of 1,600 notes got no label, and the kept ones lean to short thinking | run23/offline_thinking_damage_23.txt |
 | C6 | **An untrained-facts check** uses facts that are in no training pool. Run 20d's 12 "other facts" were all trained on | run20d/offline_other_facts20d.txt |
 | C7 | **Training length scales with the pool** (20b and 20c failed at too few steps); state passes over the pool, not only steps | run20d/DESIGN20d.md, run23/DESIGN23_v2.md |
@@ -20,6 +20,7 @@ something a later design must not forget, add a line here in the same commit as 
 | C9 | **Report the share right next to any repair score.** F ignores new wrong answers | docs/audit_2026-12-21/00_AUDIT_REPORT.md row R3 |
 | C10 | **A verdict needs a placebo and a ceiling** on the same items, all three seeds shown, and an interval that says what it resamples (questions, seeds, facts) | run24/DESIGN24_addendum.md, docs/audit_2026-12-21/00_AUDIT_REPORT.md |
 | C11 | **Save what later questions need**: raw text of every answer, thinking traces, trained adapters | run23/CLAUDE.md, docs/oversights_2026-12-22.md |
+| C12 | **Keep the trained mode's ordinary answers alive too.** Trained only on "The answer is X", the fast mode answers everything that way (GSM8K with working 80.5% -> 6.7%, IFEval 68.4% -> 35.3%), the placebo as well. Mix in the model's own normal fast answers, or say why not | run26/report_x26.txt |
 
 Paths are relative to `cross_mode_idea/`.
 

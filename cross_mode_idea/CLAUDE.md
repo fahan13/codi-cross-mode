@@ -41,7 +41,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); no clear winner against thinking + sheet (44.4 at 1,024 tokens after a post hoc fix of cut answers, 56.9 at 2,048; frozen verdict BEATS not claimed); the repair damages the thinking mode |
 | 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 | 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in (10b's replay): is the thinking mode kept, and at what cost; side arms gentler rate, cleaner labels. FROZEN, waiting for Kaggle |
-| 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. FROZEN, waiting for Kaggle |
+| 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. DONE: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
