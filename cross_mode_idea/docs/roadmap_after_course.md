@@ -1,6 +1,6 @@
 # Roadmap (living list)
 
-Last updated: 2026-12-22 (after run 24). Started on Fahan's ask: a plan that shows where REVERT goes next.
+Last updated: 2026-12-22 (after runs 23 and 24). Started on Fahan's ask: a plan that shows where REVERT goes next.
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured.
@@ -9,8 +9,8 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 | # | Step | Why | State |
 |---|---|---|---|
 | A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | DONE 2026-12-22: REVERT wins at equal speed; a lookup of the right line with short working is more accurate at 7-10x the time |
-| B | REVERT on free-written notes (run 23 v2) | 19% on notes today | re-frozen, waiting for Kaggle |
-| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | never read | open |
+| B | REVERT on free-written notes (run 23 v2) | 19% on notes before | DONE 2026-12-22: 51.9% on 144 fresh notes (true-answer ceiling 93.5%), so label quality (63% right) is now the limit |
+| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | run 23: the thinking mode stops thinking after the repair (one seed) | open, now the first question: does it also happen for the placebo and in 20d, does switching the adapter off undo it, does mixing in some thinking examples prevent it |
 | D | Soft-label (KL) arm on the same sheet and questions (2412.14964) | closest published rival | open |
 | E | Second hybrid model, or limit every claim to Qwen3-1.7B | one model | open |
 | F | Fresh natural facts where thinking is right without a sheet and fast is wrong (post hoc leads: calcium, magnesium) | tests the original idea on natural faults | idea |

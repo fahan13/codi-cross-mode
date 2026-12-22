@@ -1,6 +1,6 @@
 # cross_mode_idea/run23
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 Protect: frozen
 
 ## Purpose
@@ -9,18 +9,25 @@ Close REVERT's gap to thinking + sheet on free-written dose notes while the fast
 share right against seconds per answer.
 
 ## Status
-RE-FROZEN as run 23 v2 on 2026-12-21 (FREEZE_correction_2026-12-21.txt) before any model read the notes (frozen 14:54Z, NOTES_FREEZE.txt):
-5,448 training steps instead of 2,400 (the number of passes that worked in run 20d) and fairer sheet-in-prompt reads. CPU tests and tester
-pass (source/local_test_report_23v2.txt). Waiting for Kaggle: run `run23v2_runner.ipynb` with the finished run 22b version attached, ~7-8 h.
-Do NOT run `run23_runner.ipynb` (superseded, never run).
+DONE 2026-12-22 (run 23 v2, hash 085adf06...; Kaggle, no resume), rechecked from raw answers (matches). 144 fresh notes, % right, seconds per answer:
+- **REVERT on notes 51.9% (0.08 s)**; REVERT as in run 22 v2 11.3%; placebo 2.3%; untouched 2.1%; trained on true answers (ceiling) 93.5%
+- thinking + sheet, the teacher: 36.1% at 1,024 tokens (8.9 s), 56.9% at 2,048 tokens
+- sheet in the prompt, no thinking: whole sheet with working 18.1%, only the right line with working 41.7% (1.6 s), right line and number at once 4.2%
+**H1 NARROWS THE GAP** (+40.5 points [33.1, 48.2]), **H2 BEATS THINKING + SHEET** (+15.7 [6.7, 24.8]) at the teacher's 1,024-token budget only, **H3 LABELS CARRY** (+49.5 [42.8, 56.3]).
+At 2,048 tokens the teacher is +5.1 [-4.4, 14.6] on REVERT: no winner. Always quote both budgets. Against the right line with working: unclear (+10.2, against its upper
+bound +3.2 [-6.5, 13.2]); against the whole sheet with working REVERT is better by the pre-set rule.
+**DAMAGE: after the repair the thinking mode stops thinking** (thinking closed on 0/96 notes, 3/64 GSM8K; GSM8K in thinking mode 57.8% -> 39.1%; one seed, placebo not read).
+Kept teacher labels: 852 of 1,600, 63% right. The adapters are in the Kaggle notebook's output only.
 
 ## Files
 - `DESIGN23.md`: pre-registered design (arms, capacity gate, verdicts, chart, limits)
 - `NOTES_FREEZE.txt`: hashes of the confirm and training notes, frozen before any model read them
 - `DESIGN23_v2.md`: the only changes to the design (steps, extra reads, how they are read), written before any data
 - `FREEZE.txt`: the first freeze's hash; `FREEZE_correction_2026-12-21.txt`: the hash that counts (v2)
-- `run23v2_runner.ipynb`: the Kaggle notebook to run (built by source/build_nb23v2.py)
+- `run23v2_runner.ipynb`: the Kaggle notebook that was run (built by source/build_nb23v2.py)
 - `run23_runner.ipynb`: superseded first notebook, never run, do not run
+- `run23v2_results.zip`, `report_x23.txt`, `summary_x23.json`, `accuracy_vs_cost_23.png`: Kaggle output, report, chart
+- `recheck_from_raw_files.txt`: own-code recheck (source/recheck23.py), post hoc looks, what to keep in mind
 - `source/`: notes, code, tests, builder; see source/CLAUDE.md
 
 ## Rules

@@ -14,7 +14,8 @@ session: it says how to find context cheaply and how work is done here. Research
   holds only under a 16-token cap that cut 45 of 96 of that baseline's answers.
 - 24, sheet in the prompt read fairly: at the speed of a fast answer REVERT is more accurate; looking up the right line with a short written working is more
   accurate than REVERT (85.6% / 45.8% against 65.9% / 19.1%) at 7-10x the time.
-- Waiting for Kaggle: 23 v2 (training on ~1,600 teacher-labelled notes).
+- 23, trained on ~1,600 teacher-labelled notes: 51.9% right on 144 fresh notes (11.3% with template training). Better than thinking + sheet at 1,024 tokens (36.1%), no
+  winner at 2,048 (56.9%). Side effect: after the repair the thinking mode stops thinking.
 - Full audit 2026-12-21: recipe frozen (cross_mode_idea/docs/audit_2026-12-21/); claims: cross_mode_idea/docs/revert_definition.md. Next steps: docs/roadmap_after_course.md there.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 

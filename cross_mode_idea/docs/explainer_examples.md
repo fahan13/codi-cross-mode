@@ -262,5 +262,46 @@ found, looking it up is more accurate.
 
 ---
 
+## Example 7: training on notes, and what it costs the thinking mode (run 23)
+
+**One fresh note** (C23_114, **picked by hand**: REVERT right in all 3 seeds): "EMS to ED: 36 y/o F, s/p fall down 4 stairs, R wrist deformity, CMS intact. BP 124/78, HR 98, pain 8/10.
+Takes tapentadol 100 mg, 1 tab every 6 hours for chronic shoulder pain; also norgestimate/ethinyl estradiol daily, propranolol 20 mg BID. Last tapentadol 1200.
+What's her total daily morphine milligram equivalent?" Right answer: 100 x 4 x 0.4 = 160.
+
+| Method | Answer |
+|---|---|
+| untouched fast mode | 10 |
+| whole sheet in the prompt, shows working | 40 |
+| only the right line, shows working | 40.05 |
+| thinking + sheet, 1,024 tokens / 2,048 tokens | 12 / 160 (neither finished its thinking) |
+| **REVERT on notes** (3 seeds) | **160 / 160 / 160** |
+
+**One where it fails** (C23_106, **picked by hand**): oxymorphone 10 mg, 2 tabs every 8 hours. Right: 180. REVERT says 60 in all 3 seeds (the factor 3 is left out); both thinking reads say 90.
+
+**All 144 fresh notes** (run23/report_x23.txt, rechecked from raw answers):
+
+| Method | % right | Seconds per answer |
+|---|---|---|
+| untouched fast mode | 2.1 | 0.13 |
+| placebo (trained on its own answers) | 2.3 | 0.08 |
+| REVERT trained on templates (as run 22) | 11.3 | 0.08 |
+| whole sheet in the prompt, shows working | 18.1 | 2.8 |
+| thinking + sheet, 1,024 tokens (the teacher) | 36.1 | 8.9 |
+| only the right sheet line, shows working | 41.7 | 1.6 |
+| **REVERT trained on notes** (seeds 56.3 / 50.0 / 49.3) | **51.9** | **0.08** |
+| thinking + sheet, 2,048 tokens | 56.9 | about 25 (smaller batch) |
+| fast mode trained on true answers | 93.5 | 0.08 |
+
+**The side effect.** The same repaired model (seed 201), asked a school maths question in thinking mode, now writes: "Okay, let's see. The answer is 3." and stops. Before the repair it worked
+the problem out. On 64 such questions it went from 57.8% to 39.1% right, and it finished a real thinking trace on 3 of 64.
+
+**Honest limits**
+- About half of the notes are still wrong. 131 of the 144 regimens also occur in the training notes; on the other 13 REVERT is right 31% of the time (post hoc, small).
+- "Better than its teacher" holds at 1,024 tokens only. At 2,048 there is no winner.
+- True-answer training shows what better labels would give: only 63% of the teacher's labels were right.
+- The side effect was read for one seed and not for the placebo.
+
+---
+
 ## To add
-- Run 23 result (REVERT trained on teacher-labelled notes vs thinking + sheet, accuracy against seconds per answer).
+- Nothing waiting.

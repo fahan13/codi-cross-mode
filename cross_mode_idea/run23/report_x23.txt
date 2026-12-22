@@ -1,0 +1,73 @@
+RUN 23 v2 (pre-registered, DESIGN23.md + DESIGN23_v2.md): REVERT trained on ~1,600 teacher-labelled notes; read on 144 fresh confirm notes
+capacity gate: {'gate_arm_dev': 0.9792, 'bar': 0.3, 'stopped': False, 'forced': False}
+H1 (REVERT on notes vs REVERT v2): NARROWS THE GAP
+H2 (vs thinking + sheet): BEATS THINKING + SHEET (gap closed share 1.635)
+H3 (vs placebo on notes): LABELS CARRY
+GSM8K fast (damage, descriptive): {'U': 0.055, 'NTOOL': 0.07, 'no_damage': True}
+  confirm: NTOOL - V2TOOL: 0.4051 CI [0.331, 0.4815]
+  confirm: UTS - NTOOL: -0.1574 CI [-0.2477, -0.0671]
+  confirm: NTOOL - NPLAC: 0.4954 CI [0.4282, 0.5625]
+  confirm: NTOOL - UFS: 0.4977 CI [0.4282, 0.5671]
+  confirm: NORACLE - NTOOL: 0.4167 CI [0.3472, 0.4838]
+  confirm: NTOOL - U: 0.4977 CI [0.4236, 0.5671]
+  held: NTOOL - V2TOOL: 0.3519 CI [0.2407, 0.463]
+  shared: NTOOL - V2TOOL: 0.4583 CI [0.3611, 0.5556]
+  dev: NTOOL - V2TOOL: 0.5104 CI [0.4201, 0.6007]
+  held: UTS - NTOOL: -0.2176 CI [-0.3472, -0.088]
+  shared: UTS - NTOOL: -0.0972 CI [-0.2269, 0.037]
+  dev: UTS - NTOOL: -0.1146 CI [-0.2188, -0.0104]
+cost: {'teacher_label_minutes_1600': 228.9, 'untouched_fast_label_minutes_1600': 3.22, 'time_ratio_UTS_over_NTOOL': 113.4, 'break_even_answers': 1554}
+teacher labels on the training notes: {'n': 1600, 'kept': 852, 'kept_share': 0.5325, 'teacher_right_all': 0.5369, 'kept_precision': 0.6315, 'unclosed_precision': 0.5262, 'placebo_label_precision_on_kept': 0.0189, 'kept_precision_per_fact': {'mme:codeine': (0.5729, 96), 'mme:hydrocodone': (0.7143, 42), 'mme:hydromorphone': (0.6829, 123), 'mme:methadone': (0.6466, 133), 'mme:oxycodone': (0.7451, 102), 'mme:oxymorphone': (0.7698, 139), 'mme:tapentadol': (0.604, 101), 'mme:tramadol': (0.3362, 116)}}
+arm | confirm [95% CI] | held-out styles | shared styles | dev (22b notes) | run 22 new formats | A | GSM8K | s/answer | tokens | per seed (confirm) | train min
+  untouched fast                                             | 0.0208 [0.0, 0.0486] | 0.0278 | 0.0139 | 0.0 | 0.0 | 0.0312 | 0.055 | 0.1308 | 13.2 | {'all': 0.0208} | None
+  fast + sheet in prompt, 16-token read (as 22b)             | 0.0208 [0.0, 0.0486] | 0.0278 | 0.0139 | 0.0104 | 0.0 | 0.0312 | 0.03 | 0.3201 | 16.0 | {'all': 0.0208} | None
+  thinking + sheet in prompt (the teacher)                   | 0.3611 [0.2847, 0.4375] | 0.2917 | 0.4306 | 0.5521 | None | None | None | 8.9151 | 1007.2 | {'all': 0.3611} | None
+  REVERT, run 22 v2 training (templates)                     | 0.1134 [0.0787, 0.1505] | 0.1574 | 0.0694 | 0.1562 | 0.6181 | 0.7708 | 0.1067 | 0.0801 | 4.2 | {'201': 0.1389, '202': 0.1319, '203': 0.0694} | 6.71
+  placebo on notes (own answers)                             | 0.0231 [0.0069, 0.0417] | 0.0324 | 0.0139 | 0.0208 | 0.0382 | 0.0625 | 0.0483 | 0.0784 | 4.9 | {'201': 0.0069, '202': 0.0208, '203': 0.0417} | 62.98
+  REVERT on notes                                            | 0.5185 [0.4514, 0.5856] | 0.5093 | 0.5278 | 0.6667 | 0.691 | 0.8438 | 0.07 | 0.0786 | 4.3 | {'201': 0.5625, '202': 0.5, '203': 0.4931} | 62.89
+  fast trained on true answers for every note (ceiling)      | 0.9352 [0.9028, 0.963] | 0.9306 | 0.9398 | 0.9757 | 0.8472 | 0.9062 | 0.0733 | 0.0757 | 4.4 | {'201': 0.9583, '202': 0.9306, '203': 0.9167} | 62.47
+  fast + sheet, number at once                               | 0.0347 [0.0069, 0.0694] | 0.0278 | 0.0417 | 0.0104 | 0.0521 | 0.125 | None | 0.3192 | 16.0 | {} | None
+  fast + the one sheet line, number at once                  | 0.0417 [0.0139, 0.0764] | 0.0417 | 0.0417 | 0.0312 | None | None | None | 0.1374 | 15.9 | {} | None
+  no-think + the one sheet line, shows working               | 0.4167 [0.3403, 0.4931] | 0.3889 | 0.4444 | 0.4583 | None | None | None | 1.5622 | 165.0 | {} | None
+  no-think + sheet, shows working                            | 0.1806 [0.1181, 0.25] | 0.1944 | 0.1667 | 0.2188 | 0.5312 | 0.75 | None | 2.7526 | 212.7 | {} | None
+  thinking + sheet, 2,048-token budget                       | 0.5694 [0.4931, 0.6528] | 0.5139 | 0.625 | None | None | None | None | 45.002 | 1430.6 | {} | None
+items: {'confirm': 144, 'held': 72, 'shared': 72, 'dev': 96, 'new': 96, 'A': 32, 'gsm': 200}
+Limits: Claude-written notes (training ones from generators); 131/144 confirm regimens also occur in training; one model; teacher greedy at budget 1024; times at batch 16 on one T4; the dev read of the teacher is run 22b's.
+extra reads (DESIGN23_v2, descriptive, no verdict):
+  confirm: NTOOL - UFSN: 0.4838 CI [0.412, 0.5556]
+  confirm: NTOOL - UFSN (upper bound of UFSN: right number anywhere): 0.4838 CI [0.4074, 0.5579]
+  confirm: NTOOL - UFRN: 0.4769 CI [0.4051, 0.5486]
+  confirm: NTOOL - UFRN (upper bound of UFRN: right number anywhere): 0.4699 CI [0.3958, 0.5417]
+  confirm: NTOOL - UFSR: 0.1019 CI [0.0023, 0.2014]
+  confirm: NTOOL - UFSR (upper bound of UFSR: right number anywhere): 0.0324 CI [-0.0648, 0.1319]
+  confirm: NTOOL - UFSW: 0.338 CI [0.2616, 0.4144]
+  confirm: NTOOL - UFSW (upper bound of UFSW: right number anywhere): 0.2338 CI [0.1528, 0.3171]
+  confirm: V2TOOL - UFSN: 0.0787 CI [0.0278, 0.125]
+  confirm: V2TOOL - UFSN (upper bound of UFSN: right number anywhere): 0.0787 CI [0.0301, 0.125]
+  confirm: V2TOOL - UFRN: 0.0718 CI [0.0255, 0.1181]
+  confirm: V2TOOL - UFRN (upper bound of UFRN: right number anywhere): 0.0648 CI [0.0162, 0.1111]
+  confirm: V2TOOL - UFSR: -0.3032 CI [-0.3866, -0.2153]
+  confirm: V2TOOL - UFSR (upper bound of UFSR: right number anywhere): -0.3727 CI [-0.4537, -0.2894]
+  confirm: V2TOOL - UFSW: -0.0671 CI [-0.1366, -0.0]
+  confirm: V2TOOL - UFSW (upper bound of UFSW: right number anywhere): -0.1713 CI [-0.25, -0.0972]
+  dev: NTOOL - UFSN: 0.6562 CI [0.566, 0.7465]
+  dev: NTOOL - UFSN (upper bound of UFSN: right number anywhere): 0.6562 CI [0.566, 0.7431]
+  dev: NTOOL - UFRN: 0.6354 CI [0.5451, 0.7222]
+  dev: NTOOL - UFRN (upper bound of UFRN: right number anywhere): 0.6354 CI [0.5486, 0.7222]
+  dev: NTOOL - UFSR: 0.2083 CI [0.0938, 0.3194]
+  dev: NTOOL - UFSR (upper bound of UFSR: right number anywhere): 0.1771 CI [0.0694, 0.2882]
+  dev: NTOOL - UFSW: 0.4479 CI [0.3403, 0.5486]
+  dev: NTOOL - UFSW (upper bound of UFSW: right number anywhere): 0.3854 CI [0.2743, 0.4931]
+  dev: V2TOOL - UFSN: 0.1458 CI [0.0903, 0.2014]
+  dev: V2TOOL - UFSN (upper bound of UFSN: right number anywhere): 0.1458 CI [0.0903, 0.1979]
+  dev: V2TOOL - UFRN: 0.125 CI [0.059, 0.1875]
+  dev: V2TOOL - UFRN (upper bound of UFRN: right number anywhere): 0.125 CI [0.059, 0.191]
+  dev: V2TOOL - UFSR: -0.3021 CI [-0.3958, -0.2083]
+  dev: V2TOOL - UFSR (upper bound of UFSR: right number anywhere): -0.3333 CI [-0.4271, -0.2396]
+  dev: V2TOOL - UFSW: -0.0625 CI [-0.1597, 0.0312]
+  dev: V2TOOL - UFSW (upper bound of UFSW: right number anywhere): -0.125 CI [-0.2257, -0.0278]
+  confirm: UTSL - NTOOL: 0.0509 CI [-0.044, 0.1458]
+  confirm: UTSL - UTS: 0.2083 CI [0.1319, 0.2847]
+right number anywhere in the answer (upper bound): {'UFSN confirm': 0.0347, 'UFSN dev': 0.0104, 'UFRN confirm': 0.0486, 'UFRN dev': 0.0312, 'UFSR confirm': 0.4861, 'UFSR dev': 0.4896, 'UFSW confirm': 0.2847, 'UFSW dev': 0.2812}
+share of answers cut short: {'U confirm: no number straight after the prefill': 0.0139, 'UFS confirm: no number straight after the prefill': 0.2569, 'UFSN confirm: no number straight after the prefill': 0.0, 'UFRN confirm: no number straight after the prefill': 0.0, 'UFSR confirm: hit the token limit': 0.0, 'UFSW confirm: hit the token limit': 0.0069, 'UTS confirm: thinking not closed in its budget': 0.6111, 'UTSL confirm: thinking not closed in its budget': 0.2292, 'U dev: no number straight after the prefill': 0.0, 'UFS dev: no number straight after the prefill': 0.4688, 'UFSN dev: no number straight after the prefill': 0.0, 'UFRN dev: no number straight after the prefill': 0.0, 'UFSR dev: hit the token limit': 0.0, 'UFSW dev: hit the token limit': 0.0}
+thinking mode before / after the repair: {'gsm8k_thinking': {'untouched': 0.5781, 'repaired': 0.3906, 'n': 64}, 'dev_notes_thinking_with_sheet': {'untouched': 0.5521, 'repaired': 0.5729, 'n': 96}}
