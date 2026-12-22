@@ -1,0 +1,16 @@
+POST HOC, 2026-12-22 (source/offline_thinking_damage_23.py). The damage to the thinking mode with cut answers read from the thinking, and two facts about the labels.
+Reader: the frozen one (analysis_x20.parse), right = within 1e-6. A cut answer = thinking closed within 6 tokens of the shared limit (offline_answer_cut_23.txt).
+
+GSM8K in thinking mode, untouched: 64 questions | thinking closed 35 | final answer cut 13, of them right as filed 0, right from the thinking 13 | share right filed 0.578 -> re-read 0.781
+GSM8K in thinking mode, after the repair, seed 201: 64 questions | thinking closed 3 | final answer cut 0, of them right as filed 0, right from the thinking 0 | share right filed 0.391 -> re-read 0.391
+  change, filed: -0.188 [-0.328, -0.031] (questions resampled; one repaired seed)
+  change, re-read: -0.391 [-0.531, -0.250] (questions resampled; one repaired seed)
+teacher labels: 1600 notes | thinking not closed at 1,024 tokens 735 | kept 852, right 0.631 | kept and passed by the checker (its flag was stored, not used) 695, right 0.725
+
+What it means
+- The untouched model was scored too low (13 of 64 answers cut, all 13 right in the thinking), the repaired model was not. So the damage to GSM8K in thinking mode is
+  about 39 points, not 19. Still one repaired seed, 64 questions, placebo not read.
+- 735 of 1,600 notes got no label because the thinking did not finish at 1,024 tokens. Run 22b had already shown this budget too short (43 of 96 notes unfinished). The notes
+  that were trained on are therefore the ones with short thinking.
+- The checker filter was dropped after run 20d's pilot because it gained 3.8 points of label precision there (bar 5). On these harder labels it gains 9.4 points. Whether that would
+  improve the repair is not tested (run 20b: no gain).

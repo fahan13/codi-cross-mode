@@ -293,7 +293,7 @@ What's her total daily morphine milligram equivalent?" Right answer: 100 x 4 x 0
 | fast mode trained on true answers | 93.5 | 0.08 |
 
 **The side effect** (repaired model of seed 201, thinking mode). On 93 of 96 notes, even with the sheet in the prompt, it now opens with the answer and does no working, for example "Okay, let's see. The
-answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 57.8% to 39.1% right there,
+answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 78.1% to 39.1% right there (filed as 57.8%: 13 answers of the untouched model were cut),
 and finished its thinking on 3 of 64 (35 before the repair).
 
 **Honest limits**

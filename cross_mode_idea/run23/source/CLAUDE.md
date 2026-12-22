@@ -18,6 +18,7 @@ Re-frozen 2026-12-21 as v2 (../FREEZE_correction_2026-12-21.txt, ../NOTES_FREEZE
 - `analysis_x23.py`: table, H1-H3 verdicts, label accuracy, one-off cost and break-even, chart accuracy_vs_cost_23.png
 - `recheck23.py`: own-code recheck of the results from the raw answers
 - `offline_answer_cut_23.py`: post hoc count and re-read of cut final answers
+- `offline_thinking_damage_23.py`: post hoc re-read of the damage to the thinking mode, label budget and filter counts
 - `build_nb23.py`: builds ../run23_runner.ipynb (`python build_nb23.py ../../run10b/xmode10b_completion.ipynb . ..`)
 - `drive23.py`: local CPU rehearsal of the notebook with a tiny model; `test_23.py`: verdicts on made-up arms
 - `run23v2.py`, `analysis_x23v2.py`: v2 on top of run23.py / analysis_x23.py: training steps, extra reads, saved adapters, their report and the chart
