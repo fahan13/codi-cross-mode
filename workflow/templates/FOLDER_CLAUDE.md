@@ -6,11 +6,8 @@ Last updated: YYYY-MM-DD
 What this folder is for, in one or two lines.
 
 ## Status
-Current state: result / pending / frozen.
+For a run: state (building / frozen / done), result with its limits, what may not be claimed. A finished run also gets the line
+`Protect: read-only` under the date.
 
 ## Files
-- `subfolder/`: one line
-- `file.ext`: one line
-
-## Rules
-- Folder-specific rules (or delete this section).
+- `file.ext`: only files whose name does not explain them, and which to read first

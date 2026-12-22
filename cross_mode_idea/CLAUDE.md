@@ -52,7 +52,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 - `check_v0/`: first check prototype (historical)
 
 ## Rules
-- A new run = a new `runN/` folder made from workflow/templates/ (DESIGN, CLAUDE.md). Never edit a done run's results or code.
+- A new run = a new `runN/` folder; how: workflow/WORKFLOW.md, with every line of workflow/CARRY_FORWARD.md answered in its design. Never edit a done run's results or code.
 - When a run comes back: add its row above, update its runN/CLAUDE.md, docs/roadmap_after_course.md, docs/revert_definition.md if a claim or limit changes, and the record.
 - Kaggle: notebook source must stay under 1 MB (never embed data); never rely on file-listing order; local tests use a
   tiny CPU stand-in (Hugging Face is not reachable from the cloud container).

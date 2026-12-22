@@ -8,7 +8,6 @@ Notes between runs: surveys, audits, council decisions, next-step plans, paper o
 ## Status
 Read first: revert_definition.md (what REVERT is now, limits, do-not-claim). Latest audit: audit_2026-12-21/ (its corrections applied 2026-12-21).
 Current plan: roadmap_after_course.md ("Now" table). Finished plans and superseded notes carry a note at the top.
-Ratings, scores, odds and course/instructor notes do not belong here (Fahan's repo rule); cut 2026-12-20 and 2026-12-21.
 
 ## Files
 - `revert_definition.md`: the one definition of REVERT, older versions, the question all runs answer, limits, do-not-claim list
@@ -37,5 +36,5 @@ Ratings, scores, odds and course/instructor notes do not belong here (Fahan's re
 - When a run result is filed, add its plain example to explainer_examples.md (Fahan, 2026-12-21).
 - A change to the definition, a claim or a limit goes into revert_definition.md first.
 - When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
-- No ratings, scores, odds or DCW/course/instructor strategy here (Fahan, 2026-12-20): chat or project memory only.
-- Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).
+- Research only: no ratings, odds, course matters or anything personal.
+- Add a line above for a new file whose name does not explain it.
