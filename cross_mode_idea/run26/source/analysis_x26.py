@@ -17,8 +17,8 @@ SEEN = 64                                                # the first 64 GSM8K qu
 TREAT = ("NTOOL_s201", "NTOOL_s202", "NTOOL_s203")
 PLAC = "NPLAC_s201"
 
-L_SAYS = re.compile(r"(?:answer|choice|option)\b[^A-Za-z0-9]{0,12}(?:is|:)?[^A-Za-z0-9]{0,12}(?:option\s+|choice\s+)?([A-D])(?![A-Za-z0-9])", re.I)
-L_BOX = re.compile(r"\\boxed\{[^A-Za-z0-9]*(?:\\text(?:bf)?\{)?[^A-Za-z0-9]*([A-D])(?![A-Za-z0-9])")
+L_SAYS = re.compile(r"(?:answer|choice|option)\b[^A-Za-z0-9]{0,12}?(?:is\b|:)[^A-Za-z0-9]{0,12}(?:(?:option|choice)\s+)?([A-D])(?![A-Za-z0-9])", re.I)
+L_BOX = re.compile(r"\\boxed\{[^A-Za-z0-9]*(?:\\(?:text|textbf|mathrm|mathbf)\{)?[^A-Za-z0-9]*([A-D])(?![A-Za-z0-9])")
 L_START = re.compile(r"^[^A-Za-z0-9]*([A-D])(?=$|[^A-Za-z0-9' ]|\s*$|\s*\n)")
 L_ALONE = re.compile(r"(?<![A-Za-z0-9'])([A-D])(?=[.):*,]|\s*$)")
 
@@ -39,7 +39,9 @@ def read_letter(text):
 
 def load(out):
     j = lambda p: json.load(open(p))
-    return j(os.path.join(out, "config.json")), j(os.path.join(out, "items26.json")), {os.path.basename(p)[:-5]: j(p) for p in sorted(glob.glob(os.path.join(out, "results", "*.json"))) if not j(p).get("failed")}
+    R = {os.path.basename(p)[:-5]: j(p) for p in sorted(glob.glob(os.path.join(out, "results", "*.json")))}
+    bad = {k: r["failed"].strip().splitlines()[-1][:200] for k, r in R.items() if r.get("failed")}
+    return j(os.path.join(out, "config.json")), j(os.path.join(out, "items26.json")), {k: r for k, r in R.items() if k not in bad}, bad
 
 
 def score_ifeval(R, I):
@@ -139,8 +141,9 @@ def behaviour(read, rows, C):
 
 
 def analyse(out):
-    cfg, I, R = load(out); C, note = score(out, R, I); rng = np.random.default_rng(SEED)
-    A = dict(freeze=cfg.get("FREEZE_26"), ifeval_note=note, get={}, share={}, primary={}, secondary={}, cause={}, behaviour={}, extra_arms={}, missing=[])
+    cfg, I, R, bad = load(out); C, note = score(out, R, I); rng = np.random.default_rng(SEED)
+    A = dict(freeze=cfg.get("FREEZE_26"), ifeval_note=note, get={}, share={}, primary={}, secondary={}, cause={}, behaviour={}, extra_arms={}, failed_reads=bad,
+             missing=[j for j in ("GSMS__U", "GSMS__NTOOL_s201", "OFF__NTOOL_s201") if j not in R])
     for r in R.values():
         if r["read"] == "GET":
             A["get"][r["arm"]] = {k: r.get(k) for k in ("source", "same_as_filed", "confirm_right", "filed_right", "train_minutes")}
@@ -168,16 +171,17 @@ def analyse(out):
                 same = (N["hi"] < 0 and D["hi"] < 0) or (N["lo"] > 0 and D["lo"] > 0)
                 if D["verdict"] in ("LARGE DAMAGE", "DAMAGED", "IMPROVED") and not same:
                     D["verdict"] += " (not confirmed on new questions)"
+        lost = D["verdict"].startswith(("DAMAGED", "LARGE DAMAGE")) if r in PRIMARY else D["hi"] < 0 and all(v < 0 for v in D["per_arm"])
         if PLAC in c:
             pu = diff([c[PLAC]], c["U"], ids, rng); x = dict(placebo_minus_untouched=pu)
             if TREAT[0] in c:
                 x["repaired_minus_placebo_s201"] = diff([c[TREAT[0]]], c[PLAC], ids, rng)
-                x["wording"] = cause(pu, x["repaired_minus_placebo_s201"]) if D["hi"] < 0 else "no loss shown for the repaired model"
+                x["wording"] = cause(pu, x["repaired_minus_placebo_s201"]) if lost else "no loss shown for the repaired model"
             A["cause"][r] = x
         for a in c:
             if a not in want:
                 A["extra_arms"].setdefault(r, {})[a] = diff([c[a]], c["U"], ids, rng)
-    if "MMLUF" in A["primary"] and A["primary"]["MMLUF"]["hi"] < 0:
+    if A["primary"].get("MMLUF", {}).get("verdict", "").startswith(("DAMAGED", "LARGE DAMAGE")):
         s = A["secondary"].get("MMLUC")
         A["mmlu_fast_reading"] = "MMLUC missing: cannot tell" if s is None else "lost knowledge (the next-token choice also falls)" if s["hi"] < 0 else "no longer follows the answer format (the next-token choice does not fall)"
     g, s = C.get("GSMT", {}), C.get("GSMS", {})
@@ -230,6 +234,7 @@ def report(A):
         P += [f"  {NAMES.get(r, 'GSM8K thinking, sampled')} / {a}: " + ", ".join(f"{k} {v}" for k, v in b.items()) for a, b in m.items() if b]
     P += ["", f"IFEval: {A['ifeval_note']}"] if A["ifeval_note"] else []
     P += ["", f"MISSING READS: {A['missing']}"] if A["missing"] else []
+    P += ["READS THAT FAILED:"] + [f"  {k}: {v}" for k, v in A["failed_reads"].items()] if A["failed_reads"] else []
     return "\n".join(P)
 
 

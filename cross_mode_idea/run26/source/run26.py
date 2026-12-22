@@ -102,13 +102,24 @@ def prepare(out, ref, mmlu, ifeval, log):
     log(f"PREPARE 26: items { {k: len(v) for k, v in I.items()} } | hashes { {k: RB.jhash(v)[:12] for k, v in I.items()} } | facts read {sorted({d['fact'] for d in I['facts']})}")
 
 
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
 def find_adapters(out, inp, log):
-    """{arm: path} of every adapters/<ARM>_s<seed>.pt under inp or saved by this run. Written to adapters.json at every start."""
+    """drops reads that failed in an earlier session, so that they are tried again; then {arm: path} of every adapters/<ARM>_s<seed>.pt under inp or saved by this run. Written to adapters.json at every start."""
+    for p in glob.glob(os.path.join(out, "results", "*.json")):
+        if jload(p).get("failed"):
+            os.remove(p); log(f"  {os.path.basename(p)} failed in the earlier session: tried again")
     A = {}
     for p in sorted(glob.glob(os.path.join(inp, "**", "adapters", "*_s*.pt"), recursive=True)) + sorted(glob.glob(os.path.join(out, "adapters", "*_s*.pt"))):
         n = os.path.basename(p)[:-3]
         if re.fullmatch(r"[A-Z0-9]+_s\d+", n):
-            assert n not in A or os.path.getsize(A[n]) == os.path.getsize(p), f"STOP: two different {n} adapters attached: {A[n]} and {p}"
+            assert n not in A or sha(A[n]) == sha(p), f"STOP: two different {n} adapters attached: {A[n]} and {p}"
             A.setdefault(n, p)
     RB.write_json(os.path.join(out, "adapters.json"), A)
     miss = [a for a in ARMS if a not in A]
@@ -264,9 +275,9 @@ def run_job(M, job, I, cfg, out, log):
         else:
             load_arm(M, a, out, cfg); rows = read(M, r, I, cfg, log)
     except Exception:
-        if r == "GET" or r in PRIMARY:
+        if (r == "GET" or r in PRIMARY) and (a == "U" or a in ARMS):
             raise
-        rows = []; info["failed"] = traceback.format_exc()[-2000:]       # a secondary read must not stop the run: reported as missing
+        rows = []; info["failed"] = traceback.format_exc()[-2000:]       # a secondary read or a further arm must not stop the run: reported
         log(f"  {job} FAILED, the run goes on without it:\n{info['failed']}")
     info.update(rows=rows, minutes=(time.time() - t0) / 60)
     RB.write_json(RB.res_path(out, job), info)

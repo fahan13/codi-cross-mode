@@ -1,23 +1,31 @@
-# Run N (<code name>): <question in one line>. Design, fixed before any run-N data (YYYY-MM-DD)
+# Run N: <question in one line>. Design, fixed before any run-N data (YYYY-MM-DD)
 
 ## Why this run
-What earlier runs showed (cite run folders) and what is still open. How it serves the paper's story.
+What earlier runs showed (cite folders), what is open, and what each possible outcome would change in the paper's story.
 
 ## Question and hypotheses
-H1 (primary): ... predicted outcome ...   H2...: secondary.
-
-## What is frozen
-Code files, spec files, seeds, data splits; FREEZE.txt hash if there is a draw.
+H1 (primary): ... with the expected outcome. H2...: secondary.
 
 ## Arms
-| arm | start model | training / labels | role (treatment / placebo / ceiling / clean) |
+| arm | start model | training or prompt | room to answer (thinking / answer tokens) | role (treatment, placebo, ceiling, baseline, untouched) |
+|---|---|---|---|---|
 
-## Measures and pass rules
-Primary measure, interval method (seed-paired bootstrap), verdict words (e.g. REPAIRS / PARTIAL / NO GAIN / NOT TESTABLE)
-with exact thresholds. Gates that make a test NOT TESTABLE.
+## Measures and verdict rules
+Primary measure, interval and what it resamples, verdict words with exact thresholds (include UNCLEAR and NOT TESTABLE), gates that stop the run early.
 
-## Jobs and budget
-Job list, est. GPU hours, Kaggle inputs to attach, outputs to send back.
+## Fairness
+For each comparison: same questions? same room to answer? is the baseline set up as its supporters would? what would make it unfair to either side?
+
+## Carried forward
+Every id of workflow/CARRY_FORWARD.md.
+| id | in / left out because ... |
+|---|---|
+
+## Frozen
+Code, data, seeds, splits; hash in FREEZE.txt.
+
+## Budget
+Jobs, estimated GPU hours and what the estimate rests on, what to attach on Kaggle, what to send back.
 
 ## Review
-Council / critic findings and how each was handled (filled after G-design).
+What the reviewers found and how each point was handled.

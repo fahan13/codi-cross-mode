@@ -8,10 +8,10 @@ Notes between runs: surveys, audits, council decisions, next-step plans, paper o
 ## Status
 Read first: revert_definition.md (what REVERT is now, limits, do-not-claim). Latest audit: audit_2026-12-21/ (its corrections applied 2026-12-21).
 Current plan: roadmap_after_course.md ("Now" table). Finished plans and superseded notes carry a note at the top.
-Ratings, scores, odds and course/instructor notes do not belong here (Fahan's repo rule); cut 2026-12-20 and 2026-12-21.
 
 ## Files
 - `revert_definition.md`: the one definition of REVERT, older versions, the question all runs answer, limits, do-not-claim list
+- `oversights_2026-12-22.md`: mistakes made by oversight across all runs: which change a claim, which need a limits sentence, what runs 25 and 26 take up
 - `archive/`: old state files (former handover)
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit
@@ -23,11 +23,11 @@ Ratings, scores, odds and course/instructor notes do not belong here (Fahan's re
 - `key_papers.md`: living ranked list of the most important related papers (update whenever a paper is found)
 - `next_steps_2026-12-13.md`: finished plan: next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: finished plan: next steps after run 16 (council, 2026-12-16)
-- `roadmap_after_course.md`: living plan (gaps, generality, depth), each step tied to a reviewer attack
+- `roadmap_after_course.md`: (row C: runs 25 and 26 frozen or being built) living plan (gaps, generality, depth), each step tied to a reviewer attack
 - `novelty_mix_and_match_2026-12-19.md`: mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
-- `explainer_examples.md`: plain real-question examples of what REVERT does (run 22 formats, hospital MME scenario, cost of thinking + sheet, run 22b held-out notes with time per answer, run 20d repair on fresh facts; corrected 2026-12-21: sheet-in-prompt answers were cut off, F is not % right; examples 1 and 4 now show all three seeds, the first version showed only REVERT's best seed; example 6 = the sheet in the prompt, run 24; example 7 = fresh notes and the damage to the thinking mode, run 23), each number with its source; add one per filed result
+- `explainer_examples.md`: plain real-question examples of what REVERT does (run 22 formats, hospital MME scenario, cost of thinking + sheet, run 22b held-out notes with time per answer, run 20d repair on fresh facts; corrected 2026-12-21: sheet-in-prompt answers were cut off, F is not % right; examples 1 and 4 now show all three seeds, the first version showed only REVERT's best seed; example 6 = the sheet in the prompt, run 24; example 7 = fresh notes, damage to the thinking mode, teacher number corrected for cut answers, run 23), each number with its source; add one per filed result
 - `reviewer_points_2026-12-21.md`: outside reviewer's points one by one: facts and files we have, what to change, what run 22b adds (buprenorphine source and citation records checked 2026-12-21)
 - `paper_outline_pipeline.md`: SUPERSEDED paper outline for the older checker-filter version
 
@@ -36,5 +36,5 @@ Ratings, scores, odds and course/instructor notes do not belong here (Fahan's re
 - When a run result is filed, add its plain example to explainer_examples.md (Fahan, 2026-12-21).
 - A change to the definition, a claim or a limit goes into revert_definition.md first.
 - When a run, audit or research task finishes, done/dropped/new steps go into roadmap_after_course.md.
-- No ratings, scores, odds or DCW/course/instructor strategy here (Fahan, 2026-12-20): chat or project memory only.
-- Update this file in the same commit as any change in this folder (tools/check_context.py enforces it).
+- Research only: no ratings, odds, course matters or anything personal.
+- Add a line above for a new file whose name does not explain it.

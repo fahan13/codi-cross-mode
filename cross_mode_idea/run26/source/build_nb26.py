@@ -63,7 +63,7 @@ CFG = json.load(open(f"{OUT}/config.json")); CFG["FREEZE_26"] = FREEZE_26; json.
 snapshot_download(CFG["MODEL_ID"], revision=CFG["MODEL_REV"], allow_patterns=["*.json", "*.safetensors", "*.txt", "tokenizer*", "merges.txt", "vocab.json"])
 step("verify")
 # the IFEval checker's libraries: only scoring needs them (cell 5), so a problem here does not stop the run
-r = subprocess.run(f'{sys.executable} -m pip install -q "nltk>=3.9.1" langdetect immutabledict && cd {OUT} && {sys.executable} -c "import ifeval_instructions_registry, langdetect; print(len(ifeval_instructions_registry.INSTRUCTION_DICT), chr(39)+chr(39))"', shell=True, capture_output=True, text=True)
+r = subprocess.run(f'{sys.executable} -m pip install -q "nltk>=3.9.1" langdetect immutabledict && cd {OUT} && {sys.executable} -c "import ifeval_instructions_registry, langdetect, ifeval_instructions_util as u; assert u.count_sentences(chr(65)+chr(46)) == 1"', shell=True, capture_output=True, text=True)
 print("IFEval checker:", "ready" if r.returncode == 0 else "NOT READY (answers are still saved, scoring can be done later): " + r.stderr[-800:])
 """
 

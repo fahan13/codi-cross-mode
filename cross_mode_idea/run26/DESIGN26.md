@@ -25,7 +25,7 @@ Q4 Is the thinking damage partly an artefact of greedy decoding? Qwen's model ca
 | NPLAC_s201 | retrained here with run 23's code, data, steps and training seed | control for the training itself |
 | OFF | NTOOL_s201 loaded, adapter disabled | Q3 check |
 If the attached output has no adapters, the NTOOL ones are retrained the same way (same recipe, not the same weights; the report says which was used).
-Any other `adapters/<ARM>_s<seed>.pt` found under an attached input (run 25's NREP) becomes a further descriptive arm.
+Any other `adapters/<ARM>_s<seed>.pt` found under an attached input (run 25's NREP) becomes a further descriptive arm; if such a file is broken, that arm is reported as failed and the run goes on.
 
 **Adapter check, before any read.** All adapter tensors must match by name and none may be left at zero. The model must then reproduce its filed run 23 fast
 answers on the 144 confirm notes: for a saved adapter at least 95% identical answers, else STOP. A retrained NTOOL seed counts only if its share right there is within 0.10 of its filed share, the retrained placebo only if its share is at most 0.10;
@@ -38,7 +38,7 @@ otherwise that arm is reported as failed and not used.
 | GSMW | fast, "Please reason step by step, and put your final answer within \boxed{}." | same 200 | 512 | same | yes |
 | MMLUF | fast, "Answer with only the letter (A, B, C or D)." | 1,140 MMLU test questions, 20 per subject (seed 2026) | 64 | letter | yes, chance is 25% |
 | MMLUT | thinking, same prompt | 96 of them (seed 2026) | as GSMT | letter | yes |
-| IFE | fast, prompt as is | 256 of the 541 IFEval prompts (seed 2026) | 1,280 | official checker (Apache-2.0, from lm-evaluation-harness 0.4.9), strict, whole prompt | yes |
+| IFE | fast, prompt as is | 256 of the 541 IFEval prompts (seed 2026) | 1,280 (batch 24) | official checker (Apache-2.0, from lm-evaluation-harness 0.4.9), strict, whole prompt | yes |
 | GSMP | fast, project prompt ("Answer with the final number."), no forced start | same 200 GSM8K | 512 | number | secondary |
 | NOTET | thinking with the sheet in the prompt, greedy | run 23's 96 dev notes | 1,024 + own 512 | frozen dose reader | secondary |
 | FACTS | fast with the forced "The answer is", as every dose read | run 20's 200 applied questions on the 10 sheet facts this repair never trained on | 16 | frozen dose reader | secondary |
@@ -70,6 +70,22 @@ Descriptive for every arm: share of thinking closed; unclosed thinking split int
 median tokens; share that states an answer within its first 200 characters of thinking;
 share repeating "answer is" 10 times or more; fast answers that are only "The answer is X"; readable-letter share and accuracy among readable; answers cut.
 
+A secondary read that crashes does not stop the run: it is listed as failed, and a resume tries it again.
+
+## Carried forward (workflow/CARRY_FORWARD.md)
+| id | here |
+|---|---|
+| C1 | left out on purpose: this run measures the recipe without replay; run 25 tests the replay |
+| C2 | in: both modes, untouched, placebo and repaired, ordinary questions, fast mode without the forced start |
+| C3 | in: `reads26.py` |
+| C4 | in: limits per read above, the same for every arm; tokens and `ended` stored for every generated benchmark answer |
+| C5 | no labels are made here |
+| C6 | in: FACTS (10 facts in no training pool of run 23) |
+| C7, C8 | nothing new is trained; the placebo repeats run 23's settings exactly (5,448 steps of 4 on 1,159 examples, about 19 passes; rate 1e-4) |
+| C9 | in: every table is share right |
+| C10 | placebo in (one seed); no ceiling, since the reference is the untouched model; seeds shown; intervals name what they resample |
+| C11 | in: raw text, traces, the placebo's adapter |
+
 ## Limits to state with the result
 - GSM8K is not fully outside the training: each seed's pool has 60 GSM8K TRAINING questions (silent number answers; no question shared with the 200 read here).
   MMLU and IFEval are the cleaner reads.
@@ -89,3 +105,6 @@ The placebo adapter is saved in the output (`adapters/`), not in the zip.
 2026-12-22, repo critic agent, before the freeze: 8 findings, all taken in (Q2 and Q4 wording rules, MMLUC decides knowledge or format, pass rule for retrained adapters, two
 kinds of unclosed thinking, all seeds on one side, MMLUT's weakness stated, the 136 new questions). Findings of docs/oversights_2026-12-22.md that touch this run (its 1 to 4) are
 in the reads above; its untrained-facts read is FACTS. Its replay, checker and learning-rate points are run 25's.
+2026-12-22, repo tester agent, before the freeze: one blocker (the letter reader took a later "Option D" for the stated answer) and 6 small ones, all fixed and covered
+by source/test_26.py. Its independent checks: the placebo's training call equals run 23's, the verdict rules agree with a second implementation, the IFEval loop agrees with
+the official one.

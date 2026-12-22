@@ -286,20 +286,20 @@ What's her total daily morphine milligram equivalent?" Right answer: 100 x 4 x 0
 | placebo (trained on its own answers) | 2.3 | 0.08 |
 | REVERT trained on templates (as run 22) | 11.3 | 0.08 |
 | whole sheet in the prompt, shows working | 18.1 | 2.8 |
-| thinking + sheet, 1,024 tokens (the teacher) | 36.1 | 8.9 |
+| thinking + sheet, 1,024 tokens (the teacher) | 44.4 (36.1 as filed: 19 answers were cut mid-working) | 8.9 |
 | only the right sheet line, shows working | 41.7 | 1.6 |
 | **REVERT trained on notes** (seeds 56.3 / 50.0 / 49.3) | **51.9** | **0.08** |
 | thinking + sheet, 2,048 tokens | 56.9 | about 25 (smaller batch) |
 | fast mode trained on true answers | 93.5 | 0.08 |
 
 **The side effect** (repaired model of seed 201, thinking mode). On 93 of 96 notes, even with the sheet in the prompt, it now opens with the answer and does no working, for example "Okay, let's see. The
-answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 57.8% to 39.1% right there,
+answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 78.1% to 39.1% right there (filed as 57.8%: 13 answers of the untouched model were cut),
 and finished its thinking on 3 of 64 (35 before the repair).
 
 **Honest limits**
 - About half of the notes are still wrong. 131 of the 144 regimens also occur in the training notes; on the other 13 REVERT is right 31% of the time (post hoc, small).
-- "Better than its teacher" holds at 1,024 tokens only. At 2,048 there is no winner.
-- True-answer training shows what better labels would give: only 63% of the teacher's labels were right.
+- No clear winner against thinking + sheet at either budget (run23/offline_answer_cut_23.txt). REVERT is about 110x faster than the 1,024-token read.
+- True-answer training shows what better labels would give: only 63% of the teacher's labels were right (about 70% had cut answers been read from the thinking).
 - The side effect was read for one seed and not for the placebo.
 
 ---

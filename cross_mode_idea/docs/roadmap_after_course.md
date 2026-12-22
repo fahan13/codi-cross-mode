@@ -10,7 +10,7 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 |---|---|---|---|
 | A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | DONE 2026-12-22: REVERT wins at equal speed; a lookup of the right line with short working is more accurate at 7-10x the time |
 | B | REVERT on free-written notes (run 23 v2) | 19% on notes before | DONE 2026-12-22: 51.9% on 144 fresh notes (true-answer ceiling 93.5%), so label quality (63% right) is now the limit |
-| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | run 23: the repair damages the thinking mode (one seed) | open, now the first question: does it also happen for the placebo and in 20d, does switching the adapter off undo it, does mixing in some thinking examples prevent it |
+| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | run 23: the repair damages the thinking mode (GSM8K 78.1% to 39.1%, one seed); normal fast answers and untrained facts never read (oversights_2026-12-22.md) | runs 25 (thinking replay, gentler rate; frozen 2026-12-22) and 26 (benchmarks, placebo, adapter off) wait for Kaggle |
 | D | Soft-label (KL) arm on the same sheet and questions (2412.14964) | closest published rival | open |
 | E | Second hybrid model, or limit every claim to Qwen3-1.7B | one model | open |
 | F | Fresh natural facts where thinking is right without a sheet and fast is wrong (post hoc leads: calcium, magnesium) | tests the original idea on natural faults | idea |
@@ -23,7 +23,7 @@ Stopped: tuning the recipe on the 20b/20d facts.
 
 | # | Step | Answers | GPU-h | Source |
 |---|---|---|---|---|
-| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | Oracle I1; spec-in-prompt DONE in run 19 (0.32 vs tool 1.00); rest open |
+| 1 | Baselines block: spec in the fast-mode prompt, self-consistency (k=8), "just think" (tokens, latency), thinking + spec | "a prompt would do it" | 3-4 | Oracle I1; spec-in-prompt read in run 19 (0.32 vs tool 1.00), but on a planted model that answers with a number only; fair reads: run 24; rest open |
 | 2 | 4-row ablation: spec in prompt / spec self-distillation without the check / REVERT / answer key | "just context distillation + filter" (2611.12016) | 2-4 | novelty_mix_and_match_2026-12-19.md |
 | 3 | Neighbour over-correction probe on repaired models (pre-declared) | 2611.06965 replacement rules | <1-2 | Scout M3, Oracle I9 |
 | 4 | Missing controls: wrong-spec arm (does repair follow the spec?), tool on a clean model (does it harm a healthy one?) | "it just trains toward anything" | ~7-8 with 3 | audit sec 4 |

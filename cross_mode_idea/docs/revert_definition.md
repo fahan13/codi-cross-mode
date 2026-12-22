@@ -38,14 +38,17 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - 20d fresh facts: REVERT 65.9% right, 6.6% known fault, 27.5% other wrong. Script labels 78.4% (21.0% other wrong), placebo 0.1%, untouched 0%. Never F alone.
 - It came after two pre-registered fails (20b, 20c) and a written "no 20d" rule that was reversed on 2026-12-20.
 - Bare fact questions: REVERT 22/54, script 26/54, untouched 1/18, placebo 0/54 (run20d/offline_bare_and_fact_spread20d.txt).
-- Fresh notes (23): REVERT 51.9%, placebo 2.3%, true-answer training 93.5%; thinking + sheet 36.1% at 1,024 tokens and 56.9% at 2,048. The training notes repeat 131 of the
-  144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right.
+- Fresh notes (23): REVERT 51.9%, placebo 2.3%, true-answer training 93.5%; thinking + sheet 44.4% at 1,024 tokens (36.1% as filed: 19 answers were cut mid-working,
+  run23/offline_answer_cut_23.txt) and 56.9% at 2,048 (59.0% with the same fix). No clear winner at either budget; REVERT is about 110x faster than the 1,024-token read. The training notes repeat 131 of the
+  144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right (about 70% had the cut answers been read from the thinking).
 - Notes with template training only (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
 - **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
   open that way: the others start to reason, state an answer early and often repeat it until the limit. Thinking finished on 0/96 notes (53/96 before) and 3/64 GSM8K (35/64 before);
-  GSM8K in thinking mode 57.8% to 39.1% (64 questions, one seed). Not read for the placebo or after 20d. The repair is a LoRA adapter, so it can be switched off when
-  thinking is wanted (not tested). The fast GSM8K read has almost no room to fall (3.8-5.5% untouched).
+  GSM8K in thinking mode 78.1% to 39.1% (64 questions, one seed; filed as 57.8% to 39.1%, but 13 untouched answers were cut, run23/offline_thinking_damage_23.txt). Not read for the placebo or after 20d. The repair is a LoRA adapter, so it can be switched off when
+  thinking is wanted (not tested). The fast GSM8K read has almost no room to fall (3.8-5.5% untouched),
+  because "The answer is" is already written for the model. Its normal fast answers were not read after any dose repair; in run 19 number-only training took them from 41.3% to 15.8%.
+- Other facts (20d): all 12 were also in the training pool, so "not worse" says nothing about untrained facts (run20d/offline_other_facts20d.txt).
 
 ## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
 The notes column is the older REVERT, trained on templates only.
@@ -71,6 +74,6 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
-- "Beats its teacher" or "beats thinking + sheet" without "at a 1,024-token budget", and without the 2,048-token number (56.9%, no winner) in the same sentence.
-- "No damage" or "no side effects": the thinking mode rarely finishes real thinking after the run 23 repair.
+- "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
+- "No damage", "no side effects" or "other facts are safe": the thinking mode rarely finishes real thinking after the run 23 repair, normal fast answers and untrained facts were not read.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.

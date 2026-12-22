@@ -13,7 +13,9 @@ def chk(name, v):
 
 L = {"A": "A", "B.": "B", "The answer is C.": "C", "**Answer: D**": "D", "The correct answer is: **B. 24**": "B", "The answer is 5.": None, "": None, "A man walks into a bar": None,
      "\\boxed{C}": "C", "\\boxed{\\text{B}}": "B", '"answer": "C"': "C", "Option A is wrong. The answer is (D)": "D", "The correct choice is option B because A. fails": "B", "I'm not sure.": None,
-     "(A)": "A", "A. 5 and B. 6": "A", "Both A. and B. are possible": None, "the answer is a function of B, so C": None, "C\n\nExplanation: A is wrong": "C", "The answer is 2. B": "B", "Bacteria": None, "The answer is **Artery**": None}
+     "(A)": "A", "A. 5 and B. 6": "A", "Both A. and B. are possible": None, "the answer is a function of B, so C": None, "C\n\nExplanation: A is wrong": "C", "The answer is 2. B": "B", "Bacteria": None, "The answer is **Artery**": None,
+     "The correct answer is B.\n\nOption A is incorrect because x. Option D is incorrect.": "B", "**Answer: B**\n\nExplanation: Option C is wrong.": "B", "C\n\nOption A is wrong": "C",
+     "The answer is B, not option C.": "B", "The correct answer is:\n\n**B. 24**\n\nChoice A: too small": "B", "$\\boxed{\\mathrm{D}}$": "D", "\\boxed{\\textbf{(A)}}": "A", "Answer: C": "C", "### Answer: **D**": "D"}
 for t, g in L.items():
     chk(f"letter {t[:44]!r} -> {g}", X.read_letter(t) == g)
 D = lambda d, lo, hi, p=None: dict(d=d, lo=lo, hi=hi, per_arm=p or [d] * 3)
@@ -68,4 +70,18 @@ chk("numbers instead of letters", A["behaviour"]["MMLUF"]["NTOOL_s201"]["number_
 o = make(dict(bad_plac=.4, GSMT=arm(.8, .8, .1), IFE=arm(.2, .1, .1), FACTS=arm(.5, .5, .5)), drop=("FACTS__U",)); A = X.analyse(o); t = X.report(A)
 chk("failed placebo not used", A["failed_retrains"] == ["NPLAC_s201"] and "GSMT" not in A["cause"] and "FAILED RETRAINS" in t); chk("floor", A["primary"]["IFE"]["verdict"] == "NOT TESTABLE")
 chk("a failed read is missing, not a crash", "FACTS__U" in A["missing"] and "MISSING READS" in t); shutil.rmtree(o)
+o = make(dict(GSMT=arm(.2, .02, .02), MMLUF=arm(.3, .1, .1), MMLUC=arm(.6, .3, .3), GSMS=dict(U=.8, NTOOL_s201=.8)), drop=("GSMS__U",)); os.remove(o + "/results/OFF__NTOOL_s201.json"); A = X.analyse(o); t = X.report(A)
+chk("no loss wording without a loss verdict", A["primary"]["GSMT"]["verdict"] == A["primary"]["MMLUF"]["verdict"] == "NOT TESTABLE" and A["cause"]["GSMT"]["wording"].startswith("no loss") and "mmlu_fast_reading" not in A)
+chk("failed or absent sampled and adapter-off reads are listed", {"GSMS__U", "OFF__NTOOL_s201"} <= set(A["missing"]) and "GSMS__U" in A["failed_reads"] and "READS THAT FAILED" in t)
+import run26 as R26
+json.dump(dict(failed="x"), open(o + "/results/FACTS__U.json", "w")); os.makedirs(o + "/a/adapters"); os.makedirs(o + "/b/adapters"); q = lambda m: None
+R26.find_adapters(o, o, q); left = os.listdir(o + "/results"); chk("a resume retries failed reads only", "FACTS__U.json" not in left and "GSMS__U.json" not in left and "GSMT__U.json" in left)
+for k, b in (("a", "12"), ("b", "12")):
+    open(f"{o}/{k}/adapters/NTOOL_s201.pt", "w").write(b)
+R26.find_adapters(o, o, q); chk("the same adapter twice is fine", list(json.load(open(o + "/adapters.json"))) == ["NTOOL_s201"]); open(o + "/b/adapters/NTOOL_s201.pt", "w").write("13")
+try:
+    R26.find_adapters(o, o, q); chk("two different adapters stop", False)
+except AssertionError as e:
+    chk("two different adapters stop", "two different" in str(e))
+shutil.rmtree(o)
 print("TEST26", "PASS" if all(ok) else "FAIL", sum(ok), "of", len(ok))

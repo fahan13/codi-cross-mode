@@ -1,0 +1,15 @@
+Local tests of run 26, 2026-12-22, before the freeze. CPU, tiny random model. Accuracy in a rehearsal means nothing; these test the machinery.
+
+1. test_26.py (scoring, verdict rules, failed reads, resume): 62 of 62 pass.
+2. Full rehearsals of run26_runner.ipynb's own cells (drive26.py), all to the end:
+   - three saved adapters + placebo retrained + a good and a deliberately broken (all-zero) extra adapter: 72 results; the broken arm is refused and listed
+     under READS THAT FAILED, the rest runs on.
+   - no saved adapters (small dataset case), two workers at once: all adapters retrained, 52 results, no job done twice.
+   - resume from a copy with 4 results taken out and 1 marked failed: only those and the broken arm's reads are run again, same summary as before.
+3. prepare on run 23's real config, items and labels, with made-up MMLU and IFEval files of the real size: 200 GSM8K, 1,140 MMLU (96 for thinking), 256 IFEval,
+   200 fact questions, 96 + 144 notes; the settings are the design's.
+4. tools/check_cuts.py on the first rehearsal's zip: it reads every group. All are flagged LOOK, as expected of a random model with limits of 4 to 12 tokens. On real
+   results it also flags IFEval and MMLU-fast answers for holding no number; that alone is not a cut there.
+
+Not tested here: a real GPU (memory, run time), the real MMLU and IFEval files (this machine cannot reach the Hub; the notebook stops if their size is wrong), nltk's sentence
+data (needed only to score IFEval; if missing on Kaggle, answers are still saved), and whether run 23's saved adapters are visible in its Kaggle output.

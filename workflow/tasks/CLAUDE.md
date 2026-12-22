@@ -1,13 +1,10 @@
 # workflow/tasks
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Purpose
-One folder per task, named `<YYYY-MM-DD>-<slug>/`, holding `brief.md`, one report per worker
-(`<role>[-n].md`) and the supervisor's `summary.md`. This is the audit trail of who checked what.
-
-## Status
-First task: the workflow setup itself (2026-12-19-workflow-setup/).
+Notes of past tasks, one folder each (`<YYYY-MM-DD>-<slug>/`): who checked what, with which evidence. Start with a folder's `summary.md`. Folders up to
+2026-12-21 follow the earlier workflow (brief, one report per worker, summary); new ones hold whatever is worth keeping.
 
 ## Files
 - `2026-12-19-run19-results/`: G-result for run 19 (G3b): recheck from raw files, verdict PASS filed, record PDF rebuilt
@@ -23,7 +20,4 @@ First task: the workflow setup itself (2026-12-19-workflow-setup/).
 - `2026-12-19-novelty-check/`: research task: "mix and match" worry, novelty since 12-17, improvements (answer in cross_mode_idea/docs/novelty_mix_and_match_2026-12-19.md)
 
 ## Rules
-- Task folders have no CLAUDE.md of their own; list each one here with one line.
-- Never delete a task folder; mark superseded ones in their summary.md.
-- No ratings, scores, odds or course/instructor strategy in task files (Fahan's rule 2026-12-20): those go to chat or project memory.
-- Near the 90-line limit: move finished tasks into `archive-YYYY-MM/` and list the archive folder with one line.
+- Never delete a task folder. Research only: no ratings, odds, course matters or anything personal.

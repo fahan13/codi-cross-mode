@@ -1,12 +1,13 @@
 # cross_mode_idea/run26/source
 
 Last updated: 2026-12-22
+Protect: frozen
 
 ## Purpose
 Code of run 26 (../DESIGN26.md).
 
 ## Status
-Rehearsed on the CPU, not frozen; open fixes in ../OPEN_BEFORE_FREEZE.md.
+Frozen 2026-12-22 (../FREEZE.txt). Local CPU tests pass (local_test_report_26.txt).
 
 ## Files
 - `reads26.py`: generation with separate thinking and answer budgets, cut answers counted, out-of-memory splits one batch (shared with run 25)

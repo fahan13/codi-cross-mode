@@ -38,12 +38,14 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 21c | Qwen3 | head-to-head at 150 steps: SCRIPT BETTER: script labels 47.0% right, REVERT 35.2%, placebo 12.9%, untouched 11.8% |
 | 22 | Qwen3 | 4 question formats (v2): REVERT REACHES FORMATS THE SCRIPT CANNOT: new formats REVERT 0.573, script 0.340, placebo 0.052, parser per format 0.708 |
 | 22b | Qwen3 | 96 free-written notes, timed: REVERT 0.19, placebo 0.03 (UNCLEAR), thinking + sheet 0.55 (capped) at 119x time; fast + sheet 0.01 but 45/96 cut at 16 tokens |
-| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); BEATS thinking + sheet at 1,024 tokens (36.1), no winner at 2,048 (56.9); the repair damages the thinking mode |
+| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); no clear winner against thinking + sheet (44.4 at 1,024 tokens after a post hoc fix of cut answers, 56.9 at 2,048; frozen verdict BEATS not claimed); the repair damages the thinking mode |
 | 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
+| 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in (10b's replay): is the thinking mode kept, and at what cost; side arms gentler rate, cleaner labels. FROZEN, waiting for Kaggle |
+| 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. FROZEN, waiting for Kaggle |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run26/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes between runs, old handover (in its archive folder)
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
@@ -52,7 +54,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 - `check_v0/`: first check prototype (historical)
 
 ## Rules
-- A new run = a new `runN/` folder made from workflow/templates/ (DESIGN, CLAUDE.md). Never edit a done run's results or code.
+- A new run = a new `runN/` folder; how: workflow/WORKFLOW.md, with every line of workflow/CARRY_FORWARD.md answered in its design. Never edit a done run's results or code.
 - When a run comes back: add its row above, update its runN/CLAUDE.md, docs/roadmap_after_course.md, docs/revert_definition.md if a claim or limit changes, and the record.
 - Kaggle: notebook source must stay under 1 MB (never embed data); never rely on file-listing order; local tests use a
   tiny CPU stand-in (Hugging Face is not reachable from the cloud container).

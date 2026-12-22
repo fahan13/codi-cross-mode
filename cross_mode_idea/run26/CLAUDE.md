@@ -1,18 +1,21 @@
 # cross_mode_idea/run26
 
 Last updated: 2026-12-22
+Protect: frozen
 
 ## Purpose
 Side effects of REVERT: run 23's repaired model against the untouched one on public benchmarks (GSM8K, MMLU, IFEval), fast and thinking mode, with a
 retrained placebo, an adapter-off check and a sampled read.
 
 ## Status
-PAUSED 2026-12-22, NOT FROZEN, nothing run, no data. Design reviewed, code written and rehearsed on a tiny model; 7 fixes are open (OPEN_BEFORE_FREEZE.md), one of
-them blocks the run. No notebook here until they are done. Run 25 (frozen) uses a byte copy of source/reads26.py.
+FROZEN 2026-12-22 before any data (FREEZE.txt). Waiting for the Kaggle run: attach the finished run 23 version (its output holds the 3 repaired adapters), or a small
+dataset of run 23's labels and items (then they are retrained, about 1.6 h more). T4 x2, Internet on, 6 to 7 h (estimate); returns run26_results.zip.
+When it is back: recheck from raw answers with own code, run tools/check_cuts.py, set run 25's NREP thinking reads next to NTOOL, file, add an explainer example.
 
 ## Files
 - `DESIGN26.md`: questions, arms, reads, verdict rules, limits
-- `OPEN_BEFORE_FREEZE.md`: what must be fixed before the freeze, and what was checked
+- `FREEZE.txt`: frozen files' hash
+- `run26_runner.ipynb`: Kaggle notebook (built by source/build_nb26.py)
 - `source/`: code; see source/CLAUDE.md
 
 ## Rules
