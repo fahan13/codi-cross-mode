@@ -7,7 +7,7 @@ where the untouched model gets only about 4 to 6% on GSM8K. Report and definitio
 notebook) tests a fix (thinking replay); run 26 measures the damage of the recipe as filed.
 
 Known when this was written (so not predictions): the 64 GSM8K numbers above, seed 201; a post hoc re-read of them with the cut answers repaired (untouched
-about 78%, repaired about 41%); run 19's clean number-only-trained models lost plain fast-mode GSM8K (41.3% to 15.8%); run 10's clean control without replay
+78.1%, repaired 39.1%); run 19's clean number-only-trained models lost plain fast-mode GSM8K (41.3% to 15.8%); run 10's clean control without replay
 closed its thinking on 4.5% of questions (untouched 69%).
 
 ## Questions
@@ -28,7 +28,8 @@ If the attached output has no adapters, the NTOOL ones are retrained the same wa
 Any other `adapters/<ARM>_s<seed>.pt` found under an attached input (run 25's NREP) becomes a further descriptive arm.
 
 **Adapter check, before any read.** All adapter tensors must match by name and none may be left at zero. The model must then reproduce its filed run 23 fast
-answers on the 144 confirm notes: for a saved adapter at least 95% identical answers, else STOP; for a retrained one the agreement and share right are reported.
+answers on the 144 confirm notes: for a saved adapter at least 95% identical answers, else STOP. A retrained NTOOL seed counts only if its share right there is within 0.10 of its filed share, the retrained placebo only if its share is at most 0.10;
+otherwise that arm is reported as failed and not used.
 
 ## Reads
 | read | mode | items | limits | scoring | room to fall |
@@ -51,15 +52,22 @@ A letter is read by fixed rules (`read_letter` in source/analysis_x26.py); no re
 ## Verdicts, one per benchmark (GSMT, GSMW, MMLUF, MMLUT, IFE)
 Difference = mean of the three NTOOL seeds minus U, on the same items, 95% interval from 10,000 resamples of the items and of the seeds.
 - NOT TESTABLE if U is below 0.30 (MMLU: below 0.40), since then there is no room to fall
-- LARGE DAMAGE: interval below -0.10. DAMAGED: interval below 0, not all below -0.10. IMPROVED: interval above 0.
+- LARGE DAMAGE: interval below -0.10. DAMAGED: interval below 0, not all below -0.10. IMPROVED: interval above 0. Each of these also needs all three seeds on
+  the same side of 0, else UNCLEAR (three seeds make the interval too narrow); per-seed differences are always shown.
 - NO LARGE DAMAGE: interval includes 0 and lies above -0.10. UNCLEAR: anything else.
+- GSMT is also computed on the 136 questions run 23 did not read. If that interval alone is not on the same side of 0, the verdict gets "(not confirmed on new questions)".
+An MMLUF loss is called lost knowledge only if MMLUC's interval is also below 0; otherwise "no longer follows the answer format". A GSMW loss is reported with the share
+of answers that show no working.
 All five are always reported together; there is no pooled "no damage" claim. "No damage" is never written: the strongest wording is "no loss of 10 points or more".
-Q2 (one placebo seed, so descriptive): NTOOL_s201 minus NPLAC_s201 and NPLAC_s201 minus U, intervals over items only. If the placebo is also damaged and
-NTOOL - NPLAC includes 0, the write-up says "this kind of training does it"; if NPLAC is not damaged where NTOOL is, "the labels matter".
+Q2 (one placebo seed, so descriptive; intervals over items only), written only where the repaired model lost: "this kind of training is enough to cause a loss" if
+NPLAC_s201 - U is below 0, plus "the labels add to it (one seed)" only if NTOOL_s201 - NPLAC_s201 is also below 0. If only the latter is below 0: "learning new answers
+does it, not the answer form alone (one seed)". Otherwise "cause not separated". Never "the same", never "wrong labels cause it".
 Q3: ADAPTER OFF = UNTOUCHED if all next-token scores are equal and all 16 answers are the same text as U's; otherwise the differences are given.
-Q4: descriptive. If the NTOOL_s201 - U gap under sampling is less than half the greedy gap on the same 96 questions, greedy looping is named as part of the cause.
+Q4: on the same 96 questions, greedy decoding is named as part of the cause only if the greedy gap (NTOOL_s201 - U) is below 0 and the paired interval of
+(sampled gap - greedy gap) is above 0; otherwise "not shown".
 
-Descriptive for every arm: share of thinking closed, continued, forced; median tokens; share that states an answer within its first 200 characters of thinking;
+Descriptive for every arm: share of thinking closed; unclosed thinking split into "stopped by itself" and "ran out of budget", with accuracy for each; answers continued and forced;
+median tokens; share that states an answer within its first 200 characters of thinking;
 share repeating "answer is" 10 times or more; fast answers that are only "The answer is X"; readable-letter share and accuracy among readable; answers cut.
 
 ## Limits to state with the result
@@ -67,13 +75,17 @@ share repeating "answer is" 10 times or more; fast answers that are only "The an
   MMLU and IFEval are the cleaner reads.
 - The first 64 of the 200 questions were already read for U and NTOOL_s201 in run 23, which prompted this run. GSMT is also given on the 136 others.
 - MMLU here is our prompt, zero-shot, 1,140 questions; IFEval is 256 prompts at 1,280 tokens. Compare arms with each other, not with published scores.
+- MMLUT has 96 questions, so UNCLEAR there is not evidence either way.
+- Q3 is a software check: it does not show that dose questions can be recognised and routed to the adapter.
 - One model, one recipe, one placebo seed, one sampled draw. IFEval's rule checks measure format-following, not answer quality.
 
 ## Jobs, cost, inputs
 Kaggle T4 x2, Internet on. Attach the finished run 23 version (has `run23v2/adapters/`), or the small dataset made from
 `run23_output_for_kaggle_dataset.zip` (no adapters: about 1.6 h more). From run 23's measured times (0.093 s per generated token step at batch 16, 65 min per
-training): about 11 GPU-hours, 5.5 to 6 h of session. Every read is its own job, saved when done; a stopped run resumes. Send back `run26_results.zip`.
+training): about 11.5 GPU-hours, so 6 to 7 h of session (batches that run out of memory are split and cost extra). Every read is its own job, saved when done; a stopped run resumes. Send back `run26_results.zip`.
 The placebo adapter is saved in the output (`adapters/`), not in the zip.
 
 ## Review
-(filled after the design review, before the freeze)
+2026-12-22, repo critic agent, before the freeze: 8 findings, all taken in (Q2 and Q4 wording rules, MMLUC decides knowledge or format, pass rule for retrained adapters, two
+kinds of unclosed thinking, all seeds on one side, MMLUT's weakness stated, the 136 new questions). Findings of docs/oversights_2026-12-22.md that touch this run (its 1 to 4) are
+in the reads above; its untrained-facts read is FACTS. Its replay, checker and learning-rate points are run 25's.
