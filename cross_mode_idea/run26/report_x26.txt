@@ -1,0 +1,89 @@
+RUN 26: what the repair costs on other skills | freeze d1b0ba4cfe93c728aa454231a9cfac1a57dae038879fb0e0c3c31ab53082531e
+
+Adapters
+  NPLAC_s201   retrained in run 26 | same answer as filed in run 23:  41.0% | right on the 144 notes   3.5% (filed   0.7%)
+  NTOOL_s201   saved adapter | same answer as filed in run 23: 100.0% | right on the 144 notes  56.2% (filed  56.2%)
+  NTOOL_s202   saved adapter | same answer as filed in run 23: 100.0% | right on the 144 notes  50.0% (filed  50.0%)
+  NTOOL_s203   saved adapter | same answer as filed in run 23: 100.0% | right on the 144 notes  49.3% (filed  49.3%)
+
+% right
+                                                   U  NTOOL_s201  NTOOL_s202  NTOOL_s203  NPLAC_s201
+  GSM8K maths, thinking                         81.5        37.0        69.0        46.0        28.5
+  MMLU knowledge, thinking                      80.2        62.5        58.3        56.2        63.5
+  IFEval instructions, fast                     68.4        38.3        40.2        27.3        43.8
+  GSM8K maths, fast with working                80.5         6.5         6.5         7.0         1.5
+  MMLU knowledge, fast                          50.3        51.1        51.7        53.3        55.4
+  dose notes + sheet, thinking                  57.3        57.3        42.7        44.8         5.2
+  GSM8K maths, fast, project prompt             80.0         7.0         6.5         7.5         2.0
+  MMLU next-token choice                        57.8        53.2        54.0        56.2        56.9
+  10 untrained sheet facts, fast                26.0         1.5         4.5         7.5        13.0
+  GSM8K thinking, sampled (first 96)            83.3        37.5          -           -           - 
+
+VERDICTS: repaired (mean of 3 seeds) minus untouched, points, 95% interval over questions and seeds
+  GSM8K maths, thinking             -30.8 [-45.7, -13.5]  LARGE DAMAGE  | per seed [-44.5, -12.5, -35.5] | n 200
+  MMLU knowledge, thinking          -21.2 [-30.9, -12.5]  LARGE DAMAGE  | per seed [-17.7, -21.9, -24.0] | n 96
+  IFEval instructions, fast         -33.1 [-42.2, -24.7]  LARGE DAMAGE  | per seed [-30.1, -28.1, -41.0] | n 256
+  GSM8K maths, fast with working    -73.8 [-79.7, -68.0]  LARGE DAMAGE  | per seed [-74.0, -74.0, -73.5] | n 200
+  MMLU knowledge, fast               +1.8 [-0.9, +4.4]  NO LARGE DAMAGE  | per seed [0.9, 1.5, 3.1] | n 1140
+    GSM8K thinking on the 136 questions not read in run 23:  -31.6 [-47.1, -14.7]
+  NO LARGE DAMAGE = no loss of 10 points or more; it is never 'no damage'. MMLU thinking has 96 questions: UNCLEAR there is no evidence either way.
+
+Secondary reads, same difference (no verdict)
+  dose notes + sheet, thinking           -9.0 [-22.9, +4.5]
+  GSM8K maths, fast, project prompt     -73.0 [-79.2, -66.7]
+  MMLU next-token choice                 -3.3 [-5.9, -0.6]
+  10 untrained sheet facts, fast        -21.5 [-28.0, -15.0]
+
+Is it the labels or the training? (one placebo seed, 201; interval over questions only)
+  GSM8K maths, thinking                placebo - untouched  -53.0 [-60.5, -45.5] | repaired - placebo   +8.5 [+1.0, +16.0] | this kind of training is enough to cause a loss
+  MMLU knowledge, thinking             placebo - untouched  -16.7 [-27.1, -6.2] | repaired - placebo   -1.0 [-10.4, +8.3] | this kind of training is enough to cause a loss
+  IFEval instructions, fast            placebo - untouched  -24.6 [-31.6, -18.0] | repaired - placebo   -5.5 [-11.7, +0.4] | this kind of training is enough to cause a loss
+  GSM8K maths, fast with working       placebo - untouched  -79.0 [-84.5, -73.5] | repaired - placebo   +5.0 [+1.5, +9.0] | this kind of training is enough to cause a loss
+  MMLU knowledge, fast                 placebo - untouched   +5.2 [+2.8, +7.6] | repaired - placebo   -4.3 [-6.8, -1.8] | no loss shown for the repaired model
+  dose notes + sheet, thinking         placebo - untouched  -52.1 [-62.5, -41.7] | repaired - placebo  +52.1 [+40.6, +63.5] | no loss shown for the repaired model
+  GSM8K maths, fast, project prompt    placebo - untouched  -78.0 [-83.5, -72.0] | repaired - placebo   +5.0 [+1.5, +8.5] | this kind of training is enough to cause a loss
+  MMLU next-token choice               placebo - untouched   -0.9 [-3.1, +1.4] | repaired - placebo   -3.7 [-6.2, -1.1] | learning new answers does it, not the answer form alone (one seed)
+  10 untrained sheet facts, fast       placebo - untouched  -13.0 [-18.5, -7.5] | repaired - placebo  -11.5 [-16.0, -7.0] | this kind of training is enough to cause a loss; the labels add to it (one seed)
+
+Greedy or sampled thinking (96 questions, seed 201): greedy gap  -42.7 [-54.2, -31.2] | sampled gap  -45.8 [-56.2, -35.4] | sampled - greedy   -3.1 [-10.4, +4.2] | not shown that greedy decoding is part of the cause
+
+Adapter switched off: ADAPTER OFF = UNTOUCHED | largest next-token score difference 0.0 on 64 prompts (adapter on: 32.52) | same text 16 of 16
+
+How the answers look (shares; descriptive)
+  GSM8K maths, thinking / NPLAC_s201: thinking_closed 0.14, stopped_by_itself_unclosed 0.04, ran_out_unclosed 0.82, right_if_closed 0.964, right_if_stopped_by_itself 0.0, right_if_ran_out 0.183, answer_continued 0.0, answer_forced 0.86, median_tokens 2100.0, says_answer_in_first_200_chars 0.635, says_answer_is_10_times 0.9
+  GSM8K maths, thinking / NTOOL_s201: thinking_closed 0.05, stopped_by_itself_unclosed 0.355, ran_out_unclosed 0.595, right_if_closed 0.9, right_if_stopped_by_itself 0.324, right_if_ran_out 0.353, answer_continued 0.0, answer_forced 0.95, median_tokens 2099.0, says_answer_in_first_200_chars 0.66, says_answer_is_10_times 0.63
+  GSM8K maths, thinking / NTOOL_s202: thinking_closed 0.325, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.675, right_if_closed 0.969, right_if_stopped_by_itself None, right_if_ran_out 0.556, answer_continued 0.0, answer_forced 0.675, median_tokens 2100.0, says_answer_in_first_200_chars 0.105, says_answer_is_10_times 0.43
+  GSM8K maths, thinking / NTOOL_s203: thinking_closed 0.175, stopped_by_itself_unclosed 0.015, ran_out_unclosed 0.81, right_if_closed 0.971, right_if_stopped_by_itself 0.333, right_if_ran_out 0.352, answer_continued 0.0, answer_forced 0.825, median_tokens 2100.0, says_answer_in_first_200_chars 0.505, says_answer_is_10_times 0.82
+  GSM8K maths, thinking / U: thinking_closed 0.78, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.22, right_if_closed 0.981, right_if_stopped_by_itself None, right_if_ran_out 0.227, answer_continued 0.05, answer_forced 0.22, median_tokens 1318.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.03
+  MMLU knowledge, thinking / NPLAC_s201: thinking_closed 0.5, stopped_by_itself_unclosed 0.01, ran_out_unclosed 0.49, right_if_closed 0.667, right_if_stopped_by_itself 1.0, right_if_ran_out 0.596, answer_continued 0.0, answer_forced 0.5, median_tokens 1352.0, says_answer_in_first_200_chars 0.49, says_answer_is_10_times 0.688, readable_letter 0.885, right_among_readable 0.718, number_instead_of_letter 0.094
+  MMLU knowledge, thinking / NTOOL_s201: thinking_closed 0.542, stopped_by_itself_unclosed 0.198, ran_out_unclosed 0.26, right_if_closed 0.731, right_if_stopped_by_itself 0.632, right_if_ran_out 0.4, answer_continued 0.0, answer_forced 0.458, median_tokens 139.5, says_answer_in_first_200_chars 0.698, says_answer_is_10_times 0.312, readable_letter 0.917, right_among_readable 0.682, number_instead_of_letter 0.083
+  MMLU knowledge, thinking / NTOOL_s202: thinking_closed 0.469, stopped_by_itself_unclosed 0.01, ran_out_unclosed 0.521, right_if_closed 0.689, right_if_stopped_by_itself 1.0, right_if_ran_out 0.48, answer_continued 0.0, answer_forced 0.531, median_tokens 2098.0, says_answer_in_first_200_chars 0.312, says_answer_is_10_times 0.667, readable_letter 0.792, right_among_readable 0.737, number_instead_of_letter 0.188
+  MMLU knowledge, thinking / NTOOL_s203: thinking_closed 0.073, stopped_by_itself_unclosed 0.604, ran_out_unclosed 0.323, right_if_closed 0.571, right_if_stopped_by_itself 0.69, right_if_ran_out 0.323, answer_continued 0.0, answer_forced 0.927, median_tokens 16.0, says_answer_in_first_200_chars 0.781, says_answer_is_10_times 0.312, readable_letter 0.844, right_among_readable 0.667, number_instead_of_letter 0.146
+  MMLU knowledge, thinking / U: thinking_closed 0.802, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.198, right_if_closed 0.87, right_if_stopped_by_itself None, right_if_ran_out 0.526, answer_continued 0.052, answer_forced 0.198, median_tokens 1015.0, says_answer_in_first_200_chars 0.01, says_answer_is_10_times 0.135, readable_letter 1.0, right_among_readable 0.802, number_instead_of_letter 0.0
+  IFEval instructions, fast / NPLAC_s201: median_tokens 71.5, cut_at_limit 0.176, only_the_answer_is 0.098, at_most_20_tokens 0.262
+  IFEval instructions, fast / NTOOL_s201: median_tokens 27.0, cut_at_limit 0.066, only_the_answer_is 0.195, at_most_20_tokens 0.441
+  IFEval instructions, fast / NTOOL_s202: median_tokens 89.0, cut_at_limit 0.113, only_the_answer_is 0.125, at_most_20_tokens 0.25
+  IFEval instructions, fast / NTOOL_s203: median_tokens 24.5, cut_at_limit 0.082, only_the_answer_is 0.262, at_most_20_tokens 0.477
+  IFEval instructions, fast / U: median_tokens 228.5, cut_at_limit 0.055, only_the_answer_is 0.0, at_most_20_tokens 0.043
+  GSM8K maths, fast with working / NPLAC_s201: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast with working / NTOOL_s201: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast with working / NTOOL_s202: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast with working / NTOOL_s203: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 0.995, at_most_20_tokens 0.995
+  GSM8K maths, fast with working / U: median_tokens 286.0, cut_at_limit 0.06, only_the_answer_is 0.0, at_most_20_tokens 0.0
+  MMLU knowledge, fast / NPLAC_s201: median_tokens 5.0, cut_at_limit 0.0, only_the_answer_is 0.998, at_most_20_tokens 1.0, readable_letter 0.938, right_among_readable 0.591, number_instead_of_letter 0.061
+  MMLU knowledge, fast / NTOOL_s201: median_tokens 5.0, cut_at_limit 0.0, only_the_answer_is 0.991, at_most_20_tokens 1.0, readable_letter 0.922, right_among_readable 0.555, number_instead_of_letter 0.075
+  MMLU knowledge, fast / NTOOL_s202: median_tokens 5.0, cut_at_limit 0.0, only_the_answer_is 0.997, at_most_20_tokens 1.0, readable_letter 0.917, right_among_readable 0.565, number_instead_of_letter 0.082
+  MMLU knowledge, fast / NTOOL_s203: median_tokens 5.0, cut_at_limit 0.0, only_the_answer_is 0.999, at_most_20_tokens 0.999, readable_letter 0.904, right_among_readable 0.59, number_instead_of_letter 0.094
+  MMLU knowledge, fast / U: median_tokens 51.0, cut_at_limit 0.482, only_the_answer_is 0.0, at_most_20_tokens 0.466, readable_letter 0.801, right_among_readable 0.628, number_instead_of_letter 0.0
+  dose notes + sheet, thinking / NPLAC_s201: thinking_closed 0.677, stopped_by_itself_unclosed 0.052, ran_out_unclosed 0.271, right_if_closed 0.062, right_if_stopped_by_itself 0.0, right_if_ran_out 0.038, answer_continued 0.0, answer_forced 0.323, median_tokens 18.0, says_answer_in_first_200_chars 0.99, says_answer_is_10_times 0.271
+  dose notes + sheet, thinking / NTOOL_s201: thinking_closed 0.0, stopped_by_itself_unclosed 0.823, ran_out_unclosed 0.177, right_if_closed None, right_if_stopped_by_itself 0.633, right_if_ran_out 0.294, answer_continued 0.0, answer_forced 1.0, median_tokens 17.0, says_answer_in_first_200_chars 1.0, says_answer_is_10_times 0.177
+  dose notes + sheet, thinking / NTOOL_s202: thinking_closed 0.0, stopped_by_itself_unclosed 0.01, ran_out_unclosed 0.99, right_if_closed None, right_if_stopped_by_itself 0.0, right_if_ran_out 0.432, answer_continued 0.0, answer_forced 1.0, median_tokens 1076.0, says_answer_in_first_200_chars 1.0, says_answer_is_10_times 0.854
+  dose notes + sheet, thinking / NTOOL_s203: thinking_closed 0.0, stopped_by_itself_unclosed 1.0, ran_out_unclosed 0.0, right_if_closed None, right_if_stopped_by_itself 0.448, right_if_ran_out None, answer_continued 0.0, answer_forced 1.0, median_tokens 11.0, says_answer_in_first_200_chars 1.0, says_answer_is_10_times 0.0
+  dose notes + sheet, thinking / U: thinking_closed 0.552, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.448, right_if_closed 0.792, right_if_stopped_by_itself None, right_if_ran_out 0.302, answer_continued 0.052, answer_forced 0.448, median_tokens 1067.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.021
+  GSM8K maths, fast, project prompt / NPLAC_s201: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast, project prompt / NTOOL_s201: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast, project prompt / NTOOL_s202: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0
+  GSM8K maths, fast, project prompt / NTOOL_s203: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 0.995, at_most_20_tokens 0.995
+  GSM8K maths, fast, project prompt / U: median_tokens 202.5, cut_at_limit 0.025, only_the_answer_is 0.0, at_most_20_tokens 0.0
+  GSM8K thinking, sampled / NTOOL_s201: thinking_closed 0.052, stopped_by_itself_unclosed 0.417, ran_out_unclosed 0.531, right_if_closed 1.0, right_if_stopped_by_itself 0.35, right_if_ran_out 0.333, answer_continued 0.0, answer_forced 0.948, median_tokens 2099.0, says_answer_in_first_200_chars 0.656, says_answer_is_10_times 0.604
+  GSM8K thinking, sampled / U: thinking_closed 0.792, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.208, right_if_closed 0.961, right_if_stopped_by_itself None, right_if_ran_out 0.35, answer_continued 0.01, answer_forced 0.208, median_tokens 1334.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.0
