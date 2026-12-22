@@ -7,7 +7,6 @@ Practical uses of REVERT and ideas for real-world packs (dose sheet, MedCalc pla
 
 ## Status
 Started 2026-12-19 on Fahan's ask (later same day: natural dose-fault plan added; its stop rule now counts both-mode faults too; why-needed numbers added). Nothing here is tested unless a run is named.
-2026-12-20: uses_and_ideas.md sec 5 no longer names the instructor (Fahan's repo rule).
 
 ## Files
 - `natural_dose_fault_plan.md`: DONE as runs 20-20d; the plan + cost for natural unit/dose faults (what MedCalc tests, placebo, screen with kill rule, REVERT run)

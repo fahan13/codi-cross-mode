@@ -1,182 +1,146 @@
 #!/usr/bin/env python3
-"""check_context.py - keep every folder's CLAUDE.md present, small and up to date, and protect done / frozen runs.
+"""check_context.py - the few repo rules a script can hold, so nobody has to remember them.
 
-Rules (written out for people in workflow/CONTEXT_RULES.md):
-  R1  Every tracked folder has a CLAUDE.md (except the excluded tooling folders below, which have an owner folder).
-  R2  Format: first line "# <title>", a line "Last updated: YYYY-MM-DD" (a real date, not in the future),
-      a "## Purpose" section and a "## Files" section; an optional "Protect: read-only|frozen" line.
-  R3  Size: at most 90 lines / 7000 bytes (the root CLAUDE.md: 200 lines / 14000 bytes). Small files = cheap context.
-  R4  The "## Files" section names every tracked file in the folder as `name` and every tracked subfolder as `name/`.
-  R5  The "## Files" section names nothing that is not there (a stale entry is an error).
-  R6  (with --staged or --diff) A change to a file in a folder must come with a real (not whitespace-only) change to
-      that folder's CLAUDE.md. Escape hatch for trivial changes: a commit-message line "Context-Skip: <folder> <reason>"
-      (CI), or the environment variable CONTEXT_SKIP="<folder>,<folder>" (local pre-commit).
-      Files inside workflow/tasks/<task>/ are exempt (R4 already makes the task folder appear in workflow/tasks/CLAUDE.md).
-  R7  (with --staged or --diff) A folder whose CLAUDE.md (or an ancestor's) says "Protect: read-only" or "Protect: frozen"
-      accepts NEW files only: changing, renaming or deleting an existing file there (other than CLAUDE.md) is refused.
-      The protection is read from the base version, so deleting the Protect line does not lift it in the same change.
-      Escape hatch, for a change Fahan approved: "Context-Allow-Edit: <folder> <reason>" in a commit message (CI) or
-      ALLOW_EDIT="<folder>,<folder>" (local).
-In --staged mode every CLAUDE.md is read from the git index (what will be committed), not the working tree.
+  map      The repo root, every top-level folder, cross_mode_idea/ and each folder directly in it have a CLAUDE.md that
+           starts "# <title>" and has a "## Purpose". Deeper folders have one only where it helps.
+  size     A CLAUDE.md stays small: 90 lines / 7000 bytes, the root 200 / 14000. Detail goes in a normal file.
+  stale    A "## Files" section names nothing that is gone. (It need not list everything.)
+  index    Every run folder is named in cross_mode_idea/CLAUDE.md.
+  closed   From run 25 on: a run with a results zip also has a recheck*.txt (numbers recounted from the raw files) and a
+           "Protect:" line. Zips named pilot, partial or session do not count as results.
+Only with --staged or --diff:
+  protect  Under a CLAUDE.md that says "Protect: read-only" or "Protect: frozen", existing files do not change, move or
+           disappear; new files are welcome, and CLAUDE.md files stay editable. Read from the version before the change,
+           so deleting the Protect line does not lift it in the same change.
+           If the repo owner approved an edit: "Context-Allow-Edit: <folder> <reason>" in the commit message, and
+           ALLOW_EDIT=<folder> for the local hook.
+  status   A new or changed design, freeze, report, recheck, offline_*.txt or results zip in a run folder comes with a
+           change to that run's CLAUDE.md. Exception: "Context-Skip: <folder> <reason>" / CONTEXT_SKIP=<folder>.
+  carry    From run 27 on: when a DESIGN*.md changes, the run's designs together name every id (C1, C2, ...) of
+           workflow/CARRY_FORWARD.md, each with "in" or "left out because ...".
 
-Usage:
-  python3 tools/check_context.py                 R1-R5 on the whole repo (working tree)
-  python3 tools/check_context.py --staged        R1-R7 on what is staged (the pre-commit hook)
-  python3 tools/check_context.py --diff BASE     R1-R7 on BASE...HEAD, with Context-Skip / Context-Allow-Edit lines from those commits (CI)
-  python3 tools/check_context.py --root DIR      check another checkout (used by the tests)
-  python3 tools/check_context.py --protected PATH   exit 1 (and say why) if PATH is an existing file in a protected folder (edit guard)
-Exit code 0 = all good, 1 = problems found (each printed on its own line).
+  python3 tools/check_context.py                    map, size, stale, index, closed (working tree)
+  python3 tools/check_context.py --staged           all rules, on what is staged (pre-commit hook)
+  python3 tools/check_context.py --diff BASE        all rules, on BASE...HEAD (CI)
+  python3 tools/check_context.py --protected PATH   exit 1 if PATH is an existing protected file (edit guard)
+  --root DIR                                        another checkout (tests)
+Exit code 0 = fine, 1 = problems, one per line.
 """
-import argparse, datetime, os, re, subprocess, sys
+import argparse, fnmatch, os, re, subprocess, sys
 
 CONTEXT = "CLAUDE.md"
-MAX_LINES, MAX_BYTES = 90, 7000
-ROOT_MAX_LINES, ROOT_MAX_BYTES = 200, 14000
-# Folders that do not get their own CLAUDE.md, and the folder whose CLAUDE.md must describe them instead.
-# .claude/ must stay free of CLAUDE.md files (Claude Code reads .claude/agents/*.md as agent definitions).
-OWNED = [
-    (re.compile(r"^\.claude(/|$)"), "workflow"),
-    (re.compile(r"^\.github(/|$)"), "tools"),
-    (re.compile(r"^workflow/tasks/[^/]+(/|$)"), "workflow/tasks"),
-]
-R6_EXEMPT = re.compile(r"^workflow/tasks/[^/]+/")
-DATE_RE = re.compile(r"^Last updated:\s*(\d{4}-\d{2}-\d{2})\b", re.M)
+LIMIT, ROOT_LIMIT = (90, 7000), (200, 14000)
+RESEARCH = "cross_mode_idea"
+LEDGER = "workflow/CARRY_FORWARD.md"
+CLOSED_FROM, CARRY_FROM = 25, 27
+RUN_RE = re.compile(r"^" + RESEARCH + r"/(run(\d+)[a-z]*)$")
+RESULTS_RE = re.compile(r"results.*\.zip$")
+PARTIAL_RE = re.compile(r"pilot|partial|session")
+STATUS_FILES = ("DESIGN*.md", "FREEZE*", "report*", "recheck*", "offline_*.txt", "*results*.zip")
 PROTECT_RE = re.compile(r"^Protect:\s*(\S+)", re.M)
 PROTECT_VALUES = ("read-only", "frozen")
 TICK_RE = re.compile(r"`([^`\n]+)`")
+LEDGER_ID_RE = re.compile(r"^\W*(C\d+)\b", re.M)
 
 
-def git(root, *args):
-    return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True, text=True).stdout
-
-
-def git_ok(root, *args):
+def git(root, *args, ok=False):
     r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    if r.returncode and not ok:
+        sys.exit(f"git {' '.join(args)}: {r.stderr.strip()}")
     return r.stdout if r.returncode == 0 else None
 
 
-def tracked_files(root, staged=False):
-    # with --staged the index is the truth (new files added, deleted files gone); otherwise index + working tree
-    out = git(root, "ls-files", "--cached", "-z")
-    files = [f for f in out.split("\0") if f]
-    if not staged:
-        files = [f for f in files if os.path.exists(os.path.join(root, f))]
-    return sorted(set(files))
+class Tree:
+    """the files being checked: the working tree, or with staged=True exactly what would be committed"""
+
+    def __init__(self, root, staged):
+        self.root, self.staged = root, staged
+        files = [f for f in git(root, "ls-files", "--cached", "-z").split("\0") if f]
+        self.files = sorted(f for f in set(files) if staged or os.path.exists(os.path.join(root, f)))
+        self.folders = {""}
+        for f in self.files:
+            d = os.path.dirname(f)
+            while d:
+                self.folders.add(d)
+                d = os.path.dirname(d)
+
+    def read(self, rel):
+        if self.staged:
+            return git(self.root, "show", ":" + rel, ok=True)
+        try:
+            with open(os.path.join(self.root, rel), encoding="utf-8") as fh:
+                return fh.read()
+        except OSError:
+            return None
+
+    def direct(self, folder):
+        prefix = folder + "/" if folder else ""
+        rest = [f[len(prefix):] for f in self.files if f.startswith(prefix)]
+        return {r for r in rest if "/" not in r}, {r.split("/", 1)[0] for r in rest if "/" in r}
+
+    def runs(self):
+        for d in sorted(self.folders):
+            m = RUN_RE.match(d)
+            if m:
+                yield d, m.group(1), int(m.group(2))
 
 
-def read_text(root, rel, staged):
-    if staged:
-        return git_ok(root, "show", ":" + rel)
-    path = os.path.join(root, rel)
-    if not os.path.exists(path):
-        return None
-    with open(path, encoding="utf-8") as fh:
-        return fh.read()
-
-
-def owner_of(folder):
-    """The folder whose CLAUDE.md covers `folder` ('' = repo root)."""
-    for pat, own in OWNED:
-        if pat.match(folder):
-            return own
-    return folder
-
-
-def required_folders(files):
-    folders = {""}
-    for f in files:
-        d = os.path.dirname(f)
-        while True:
-            folders.add(d)
-            if not d:
-                break
-            d = os.path.dirname(d)
-    return sorted(d for d in folders if owner_of(d) == d)
+def ctx_path(folder):
+    return f"{folder}/{CONTEXT}" if folder else CONTEXT
 
 
 def section(text, name):
     m = re.search(r"^## " + re.escape(name) + r"\b.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
-    return m.group(1) if m else None
+    return m.group(1) if m else ""
 
 
-def ctx_path(folder):
-    return os.path.join(folder, CONTEXT) if folder else CONTEXT
+def needs_map(folder):
+    parts = folder.split("/") if folder else []
+    if parts and parts[0].startswith("."):  # .claude and .github: a CLAUDE.md in .claude/agents would be read as an agent
+        return False
+    return len(parts) <= 1 or (len(parts) == 2 and parts[0] == RESEARCH)
 
 
-def check_static(root, files, staged=False):
-    problems = []
-    fileset = set(files)
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    for d in required_folders(files):
-        rel = ctx_path(d)
-        label = d or "(repo root)"
-        text = read_text(root, rel, staged) if rel in fileset else None
-        if text is None:
-            problems.append(f"R1 {label}: no {CONTEXT} (create one from workflow/templates/FOLDER_CLAUDE.md, "
-                            f"or run: python3 tools/context_scaffold.py {d or '.'})")
-            continue
-        lines = text.splitlines()
-        if not lines or not lines[0].startswith("# "):
-            problems.append(f"R2 {rel}: first line must be '# <title>'")
-        m = DATE_RE.search(text)
-        if not m:
-            problems.append(f"R2 {rel}: missing 'Last updated: YYYY-MM-DD'")
-        else:
-            try:
-                dt = datetime.date.fromisoformat(m.group(1))
-                if dt > today + datetime.timedelta(days=1):
-                    problems.append(f"R2 {rel}: 'Last updated' {dt} is in the future")
-            except ValueError:
-                problems.append(f"R2 {rel}: 'Last updated' {m.group(1)} is not a real date")
+def check_static(tree):
+    out = []
+    for d in sorted(tree.folders):
+        if needs_map(d) and ctx_path(d) not in tree.files:
+            out.append(f"map: {d or 'the repo root'} has no {CONTEXT} (skeleton: workflow/templates/FOLDER_CLAUDE.md)")
+    for rel in (f for f in tree.files if os.path.basename(f) == CONTEXT):
+        d, text = os.path.dirname(rel), tree.read(rel) or ""
+        if not text.startswith("# ") or not re.search(r"^## Purpose\b", text, re.M):
+            out.append(f"map: {rel} needs a '# <title>' first line and a '## Purpose' section")
         pm = PROTECT_RE.search(text)
         if pm and pm.group(1) not in PROTECT_VALUES:
-            problems.append(f"R2 {rel}: 'Protect: {pm.group(1)}' must be one of {', '.join(PROTECT_VALUES)}")
-        for sec in ("Purpose", "Files"):
-            if section(text, sec) is None:
-                problems.append(f"R2 {rel}: missing section '## {sec}'")
-        mx_l, mx_b = (ROOT_MAX_LINES, ROOT_MAX_BYTES) if not d else (MAX_LINES, MAX_BYTES)
-        nbytes = len(text.encode("utf-8"))
-        if len(lines) > mx_l or nbytes > mx_b:
-            problems.append(f"R3 {rel}: {len(lines)} lines / {nbytes} bytes, limit {mx_l} / {mx_b}: move detail into a "
-                            f"normal file in the folder and point to it")
-        files_sec = section(text, "Files") or ""
-        named = set(TICK_RE.findall(files_sec))
-        prefix = d + "/" if d else ""
-        direct_files, direct_dirs = set(), set()
-        for f in files:
-            if not f.startswith(prefix):
-                continue
-            rest = f[len(prefix):]
-            if "/" in rest:
-                direct_dirs.add(rest.split("/", 1)[0])
-            elif rest != CONTEXT:
-                direct_files.add(rest)
-        for name in sorted(direct_files):
-            if name not in named:
-                problems.append(f"R4 {rel}: file `{name}` is not listed under '## Files'")
-        for name in sorted(direct_dirs):
-            if name + "/" not in named:
-                problems.append(f"R4 {rel}: folder `{name}/` is not listed under '## Files'")
-        for tok in sorted(named):
-            # only plain names that belong to this folder; paths elsewhere, globs and commands are not checked
+            out.append(f"protect: {rel} says 'Protect: {pm.group(1)}'; use {' or '.join(PROTECT_VALUES)}")
+        lines, size = len(text.splitlines()), len(text.encode("utf-8"))
+        ml, mb = LIMIT if d else ROOT_LIMIT
+        if lines > ml or size > mb:
+            out.append(f"size: {rel} is {lines} lines / {size} bytes, limit {ml} / {mb}; move detail into a normal file")
+        files, dirs = tree.direct(d)
+        for tok in sorted(set(TICK_RE.findall(section(text, "Files")))):
             t = tok.rstrip("/")
             if not t or "/" in t or any(c in t for c in "*?<> =()$") or t in (".", ".."):
-                continue
-            if tok.endswith("/"):
-                if t not in direct_dirs:
-                    problems.append(f"R5 {rel}: lists folder `{tok}` that is not there (stale entry)")
-            elif "." in t and t not in direct_files and t != CONTEXT:
-                problems.append(f"R5 {rel}: lists file `{tok}` that is not there (stale entry)")
-    return problems
+                continue  # paths elsewhere, globs and commands are not checked
+            if (t not in dirs) if tok.endswith("/") else ("." in t and t not in files):
+                out.append(f"stale: {rel} lists `{tok}`, which is not there")
+    index = tree.read(ctx_path(RESEARCH)) or ""
+    for d, name, num in tree.runs():
+        if f"`{name}/`" not in index:
+            out.append(f"index: `{name}/` is not named in {ctx_path(RESEARCH)}")
+        files, _ = tree.direct(d)
+        if num >= CLOSED_FROM and any(RESULTS_RE.search(f) and not PARTIAL_RE.search(f) for f in files):
+            if not any(fnmatch.fnmatch(f, "recheck*.txt") for f in files):
+                out.append(f"closed: {d} has results but no recheck*.txt (recount the headline numbers from the raw files)")
+            if not PROTECT_RE.search(tree.read(ctx_path(d)) or ""):
+                out.append(f"closed: {d} has results but its {CONTEXT} has no 'Protect: read-only' line")
+    return out
 
 
 def changes(root, staged, base):
     """[(status letter, path, old path or None)]"""
-    if staged:
-        out = git(root, "diff", "--cached", "--name-status", "-z", "-M")
-    else:
-        out = git(root, "diff", "--name-status", "-z", "-M", f"{base}...HEAD")
-    parts = [p for p in out.split("\0") if p]
+    rng = ["--cached"] if staged else [f"{base}...HEAD"]
+    parts = [p for p in git(root, "diff", "--name-status", "-z", "-M", *rng).split("\0") if p]
     res, i = [], 0
     while i < len(parts):
         st = parts[i][0]
@@ -189,125 +153,96 @@ def changes(root, staged, base):
     return res
 
 
-def base_text(root, staged, base, rel):
-    if staged:
-        ref = "HEAD"
-    else:
-        mb = git_ok(root, "merge-base", base, "HEAD")
-        ref = mb.strip() if mb else base
-    return git_ok(root, "show", f"{ref}:{rel}")
-
-
-def names_from(env_var, trailer, root, staged, base):
+def excused(env_var, trailer, root, staged, base):
     out = {s.strip().strip("/") for s in os.environ.get(env_var, "").split(",") if s.strip()}
-    if not staged and base:
+    if not staged:
         msgs = git(root, "log", "--format=%B", f"{base}..HEAD")
-        for m in re.finditer(r"^" + trailer + r":[ \t]*(\S+)[ \t]+\S", msgs, re.M):  # a reason is required
-            out.add(m.group(1).strip("/"))
-    return {("" if s in (".", "root") else s) for s in out}
+        out |= {m.group(1).strip("/") for m in re.finditer(r"^" + trailer + r":[ \t]*(\S+)[ \t]+\S", msgs, re.M)}
+    return {"" if s in (".", "root") else s for s in out}
 
 
-def protection(path, text_of):
-    """(folder, value) of the nearest ancestor CLAUDE.md with a Protect line, else None."""
+def protection(path, read):
+    """(folder, value) of the nearest CLAUDE.md above path with a Protect line, else None"""
     d = os.path.dirname(path)
     while True:
-        t = text_of(ctx_path(d))
-        if t:
-            m = PROTECT_RE.search(t)
-            if m:
-                return d, m.group(1)
+        m = PROTECT_RE.search(read(ctx_path(d)) or "")
+        if m:
+            return d, m.group(1)
         if not d:
             return None
         d = os.path.dirname(d)
 
 
-def real_change(root, staged, base, rel):
-    rng = ["--cached"] if staged else [f"{base}...HEAD"]
-    return bool(git(root, "diff", "-w", "--ignore-blank-lines", *rng, "--", rel).strip())
-
-
-def check_diff(root, files, staged, base):
-    problems = []
+def check_change(tree, base):
+    root, staged, out = tree.root, tree.staged, []
     ch = changes(root, staged, base)
-    req = set(required_folders(files))
-    skips = names_from("CONTEXT_SKIP", "Context-Skip", root, staged, base)
-    allows = names_from("ALLOW_EDIT", "Context-Allow-Edit", root, staged, base)
-    ctx_changed = {p for st, p, old in ch
-                   if os.path.basename(p) == CONTEXT and (st == "A" or real_change(root, staged, base, p))}
-
-    # R7: protected folders take new files only (protection read from the base version, else the current one)
+    before = "HEAD" if staged else (git(root, "merge-base", base, "HEAD", ok=True) or base).strip()
     cache = {}
 
-    def text_of(rel):
+    def old(rel):
         if rel not in cache:
-            cache[rel] = base_text(root, staged, base, rel) or read_text(root, rel, staged)
+            cache[rel] = git(root, "show", f"{before}:{rel}", ok=True) or tree.read(rel)
         return cache[rel]
 
-    for st, p, old in ch:
-        if st == "A":
+    allowed = excused("ALLOW_EDIT", "Context-Allow-Edit", root, staged, base)
+    for st, p, was in ch:
+        if st in "AC" or (st == "M" and os.path.basename(p) == CONTEXT):
             continue
-        for q in ([old, p] if st == "R" else [p]):
-            if os.path.basename(q) == CONTEXT and st == "M":
-                continue
-            pr = protection(q, text_of)
-            if pr and pr[0] not in allows:
-                verb = {"D": "deleted", "R": "renamed"}.get(st, "changed")
-                problems.append(f"R7 {q}: {verb}, but {ctx_path(pr[0])} says 'Protect: {pr[1]}' (new files only). "
-                                f"If Fahan approved this edit: 'Context-Allow-Edit: {pr[0] or '.'} <reason>' in the commit "
-                                f"message (CI) or ALLOW_EDIT={pr[0] or '.'} (local)")
+        for q in ([was, p] if st == "R" else [p]):
+            pr = protection(q, old)
+            if pr and pr[0] not in allowed:
+                verb = {"D": "deleted", "R": "moved"}.get(st, "changed")
+                out.append(f"protect: {q} was {verb}, but {ctx_path(pr[0])} says 'Protect: {pr[1]}'. Add a new file "
+                           f"instead, or, if the repo owner approved it: 'Context-Allow-Edit: {pr[0] or '.'} <reason>'")
                 break
 
-    # R6: a changed folder updates its CLAUDE.md
-    owners = {}
-    for st, p, old in ch:
-        if os.path.basename(p) == CONTEXT or R6_EXEMPT.match(p):
-            continue
-        own = owner_of(os.path.dirname(p))
-        if own not in req:  # the folder was deleted: nothing to describe any more
-            continue
-        owners.setdefault(own, []).append(p)
-    for own, paths in sorted(owners.items()):
-        ctx = ctx_path(own)
-        if ctx in ctx_changed or own in skips:
-            continue
-        shown = ", ".join(paths[:3]) + (f" (+{len(paths) - 3} more)" if len(paths) > 3 else "")
-        problems.append(f"R6 {ctx}: not updated (or whitespace only), but these changed: {shown}. Update it (at least "
-                        f"'Last updated' and what changed), or add 'Context-Skip: {own or '.'} <reason>' for a trivial change")
-    return problems
+    touched = {p for _, p, _ in ch}
+    skipped = excused("CONTEXT_SKIP", "Context-Skip", root, staged, base)
+    for d, name, num in tree.runs():
+        here = [os.path.basename(p) for st, p, _ in ch if os.path.dirname(p) == d and st != "D"]
+        due = [f for f in here if any(fnmatch.fnmatch(f, pat) for pat in STATUS_FILES)]
+        if due and ctx_path(d) not in touched and d not in skipped:
+            out.append(f"status: {d} got {', '.join(sorted(due)[:3])} but its {CONTEXT} did not change")
+        if num >= CARRY_FROM and any(fnmatch.fnmatch(f, "DESIGN*.md") for f in here):
+            designs = "\n".join(tree.read(f"{d}/{f}") or "" for f in tree.direct(d)[0] if fnmatch.fnmatch(f, "DESIGN*.md"))
+            ids = LEDGER_ID_RE.findall(tree.read(LEDGER) or "")
+            gone = [i for i in dict.fromkeys(ids) if not re.search(rf"\b{i}\b", designs)]
+            if gone:
+                out.append(f"carry: the design of {d} does not mention {', '.join(gone)} of {LEDGER}; say for each "
+                           f"whether it is in, or why it is left out")
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default=None)
+    ap.add_argument("--root")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--staged", action="store_true")
     g.add_argument("--diff", metavar="BASE")
     g.add_argument("--protected", metavar="PATH")
     a = ap.parse_args()
     root = a.root or git(os.getcwd(), "rev-parse", "--show-toplevel").strip()
+    tree = Tree(root, a.staged)
     if a.protected:
         rel = os.path.relpath(os.path.abspath(a.protected), root)
         if rel.startswith("..") or os.path.basename(rel) == CONTEXT or not os.path.exists(os.path.join(root, rel)):
             return 0
-        pr = protection(rel, lambda r: read_text(root, r, False))
+        pr = protection(rel, tree.read)
         if pr:
-            print(f"{rel} is in a protected folder ({ctx_path(pr[0])}: 'Protect: {pr[1]}'). Done and frozen runs are "
-                  f"read-only: add a NEW file (e.g. offline_*.txt) or work in the next run's folder. Only Fahan can "
-                  f"approve an edit here.")
+            print(f"{rel} is protected ({ctx_path(pr[0])}: 'Protect: {pr[1]}'). Finished and frozen runs keep their files "
+                  f"as they are: add a new file there (e.g. offline_*.txt) or work in a new run. Only the repo owner can "
+                  f"approve an edit.")
             return 1
         return 0
-    files = tracked_files(root, staged=a.staged)
-    problems = check_static(root, files, staged=a.staged)
+    problems = check_static(tree)
     if a.staged or a.diff:
-        problems += check_diff(root, files, a.staged, a.diff)
-    n = len(required_folders(files))
+        problems += check_change(tree, a.diff)
     if problems:
-        print(f"check_context: {len(problems)} problem(s) in {n} folders")
+        print(f"check_context: {len(problems)} problem(s)")
         for p in problems:
             print("  " + p)
         return 1
-    mode = "staged changes" if a.staged else (f"changes since {a.diff}" if a.diff else "static")
-    print(f"check_context: OK ({n} folders, {mode})")
+    print("check_context: OK (" + ("staged changes" if a.staged else f"changes since {a.diff}" if a.diff else "whole repo") + ")")
     return 0
 
 

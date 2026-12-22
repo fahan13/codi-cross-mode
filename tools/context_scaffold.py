@@ -17,7 +17,7 @@ import datetime, hashlib, json, os, re, subprocess, sys
 KINDS = [
     (r"^DESIGN\w*\.md$", "pre-registered design: hypotheses, arms, pass rules (fixed before the run)"),
     (r"^PLAN\w*\.md$", "plan written before the run"),
-    (r"_runner\w*\.ipynb$", "Kaggle notebook (built by source/build_nb*.py; Fahan runs it)"),
+    (r"_runner\w*\.ipynb$", "Kaggle notebook (built by source/build_nb*.py; run by the user)"),
     (r"_completion\.ipynb$", "Kaggle completion notebook (finishes jobs a first session did not)"),
     (r"_results\w*\.zip$", "raw results zip downloaded from Kaggle (per-problem rows, logs)"),
     (r"^report_x\w*\.txt$", "analysis report printed by the notebook (the pre-registered verdicts)"),

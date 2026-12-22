@@ -1,9 +1,7 @@
 #!/bin/sh
-# Runs the folder-context check on the staged changes. Installed by: git config core.hooksPath tools/githooks
-# (the Claude Code SessionStart hook in .claude/settings.json does this automatically).
-# Skip one folder for a trivial change: CONTEXT_SKIP=<folder> git commit ...
+# Runs tools/check_context.py on the staged changes. Enable per clone: git config core.hooksPath tools/githooks
 root=$(git rev-parse --show-toplevel) || exit 1
 python3 "$root/tools/check_context.py" --staged || {
-  echo "pre-commit: commit blocked. Fix the problems listed above (rules: workflow/CONTEXT_RULES.md)."
+  echo "pre-commit: commit blocked by the problems above (the rules are at the top of tools/check_context.py)."
   exit 1
 }
