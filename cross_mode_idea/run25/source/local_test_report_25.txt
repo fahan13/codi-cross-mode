@@ -1,0 +1,8 @@
+Local tests of run 25, 2026-12-22 (CPU, frozen hash b1cde825...; no real model, no GPU)
+- drive25.py run25_runner.ipynb <work> <tiny model>: every cell runs, 14 jobs, 0 tracebacks, report, chart and zip (no adapters in it) written.
+- drive25.py ... late (session nearly over): the jobs that would not fit are skipped and listed, the report still prints, verdicts say NOT ASSESSABLE.
+- drive25.py ... resume <that output>: finished jobs are taken over, the skipped ones run.
+- test_25.py: 10 checks (each verdict on made-up answers, missing seeds, filed run 23 shares 56.25 / 50.0 / 49.31% reproduced, 131 / 13 split, keep rule, long traces left out).
+- NREP's fast examples equal, in order and label, what run 23's own code builds from its own files (1,162 / 1,162 / 1,161); training settings equal run 23's config.
+Reviewed by the building session itself, no separate tester.
+Not checked: the real model, T4 memory and speed, the download of the GSM8K training file on Kaggle (run 22 used the same call), the 10 h estimate.

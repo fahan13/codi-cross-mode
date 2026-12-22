@@ -1,0 +1,4 @@
+Run 25 frozen 2026-12-22 (UTC), before any of its data (no Kaggle output exists). Run 23's answers, which it is compared with, were already filed and read.
+Frozen files' hash (run25.freeze_hash over run25.FROZEN25, as the notebook's cell 3 checks it):
+b1cde8257966ac9729eb7a5c7efb1d55de8758ccedd7009606c18a80db01a7a2
+FROZEN25 = run 20b's shared modules (byte copies of run 23's), arith.py (run 10b), reads26.py (run 26, commit 4baa773), data25.b64, run25.py, analysis_x25.py.
