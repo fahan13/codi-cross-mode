@@ -1,6 +1,6 @@
 # cross_mode_idea/run20d/source
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Purpose
 Code of run 20d (pilot and main run). Rules: ../DESIGN20d.md (pilot), ../DESIGN20d_main.md (main).
@@ -23,6 +23,7 @@ Pilot frozen 2026-12-20 (../FREEZE_pilot.txt); main run frozen 2026-12-21 (../FR
 - `build_nb20d.py`, `drive20d.py`: main notebook builder; local CPU test of it (forces picks / screen list in the test only)
 - `test_analysis20d.py`: main analysis on made-up arms (REPAIR WORKS / FAILS, head-to-head, chart)
 - `crash_pick_test20d.py`: reproduces the 2026-12-21 pick crash and shows a resume skips it
+- `offline_other_facts20d.py`: POST HOC count behind ../offline_other_facts20d.txt
 - `offline_right_share20d.py`: POST HOC count behind ../offline_right_share20d.txt
 - `offline_sheet_prompt_cut.py`: POST HOC count behind ../offline_sheet_prompt_cut.txt
 - `recheck20d.py`: own-code recheck of the main run from its raw files (written after the results; not pre-registered)

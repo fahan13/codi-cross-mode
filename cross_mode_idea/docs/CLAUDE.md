@@ -12,6 +12,7 @@ Ratings, scores, odds and course/instructor notes do not belong here (Fahan's re
 
 ## Files
 - `revert_definition.md`: the one definition of REVERT, older versions, the question all runs answer, limits, do-not-claim list
+- `oversights_2026-12-22.md`: mistakes made by oversight across all runs: which change a claim, which need a limits sentence, what runs 25 and 26 take up
 - `archive/`: old state files (former handover)
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit

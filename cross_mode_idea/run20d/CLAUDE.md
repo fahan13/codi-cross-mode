@@ -42,6 +42,7 @@ GSM8K is 3.8% untouched, so "not down" shows little; thinking mode was not read 
 - `report_screen20d_attempt1.txt`: the main run's confirm-screen report (GO, 6 fresh facts), copied from attempt 1's log
 - `run20d_results.zip`, `report_x20d.txt`, `summary_x20d.json`, `head_to_head_20d.png`, `report_screen20d.txt`: the main run's Kaggle output (resume), its pre-registered report, head-to-head chart and confirm-screen report
 - `offline_bare_and_fact_spread20d.txt`: POST HOC: the unreported bare-fact read, and intervals that resample facts
+- `offline_other_facts20d.txt`: POST HOC: the 12 "other facts" were also trained on (no clean no-harm check); right share for answer numbers seen and not seen in training
 - `offline_right_share20d.txt`: POST HOC: % right / known fault / other wrong per fact, and the teacher's labels per fact
 - (run 24, 2026-12-22: the same sheet prompt with 256 tokens gets 70.6% on the 360 fresh questions, not 1.9%; ../run24/report_x24.txt)
 - `offline_sheet_prompt_cut.txt`: POST HOC: the sheet-in-prompt answers cut off before a number in runs 20b, 20c, 20d, 22b, and what that limits
