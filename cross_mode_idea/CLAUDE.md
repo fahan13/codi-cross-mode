@@ -42,10 +42,11 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 | 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in: thinking on GSM8K PREVENTED from breaking (81.5% untouched, 88.3% with replay, 50.7% without), on notes + sheet UNCLEAR (57.3% -> 47.6%), NO LARGE COST on fresh notes (53.9% against 51.9%); cleaner labels HELP (62.3%); normal fast answers still broken (GSM8K 79.5% -> 7.8%) |
 | 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. DONE: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
+| 27 | Qwen3 (untouched) | one repair that also practises what it must not lose (cleaner labels + own thinking on maths, notes, general questions + own ordinary fast answers), six damage limits set beforehand. FROZEN 2026-12-22, not run yet |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes between runs, old handover (in its archive folder)
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
