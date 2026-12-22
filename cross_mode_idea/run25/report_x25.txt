@@ -1,0 +1,53 @@
+RUN 25 — REVERT on notes with thinking replay (rules: DESIGN25.md)
+
+H1 thinking mode kept, GSM8K (200 q, 2,048 tokens): PREVENTED | accuracy NREP - untouched [0.0683, 0.0267, 0.1117]
+H1 thinking mode kept, notes + sheet (96, 1,024 tokens): UNCLEAR | accuracy NREP - untouched [-0.0972, -0.1944, 0.0035]
+H2 cost on the 144 confirm notes: NO LARGE COST | NREP - NTOOL [0.0208, -0.0255, 0.0671]
+H3 cleaner labels: HELPS | NCLEAN - NTOOL [0.1042, 0.0509, 0.1597]
+
+Thinking mode: arm, set | right | finished | finished within 1,024 (+48) | median thinking tokens | shows a calculation | opens with the answer | per seed right
+  untouched, think_gsm (n=200) | 0.815 | 0.78 | 0.54 | 1010.5 | 0.97 | 0.0 | {'-': 0.815}
+  untouched, think_notes (n=96) | 0.5729 | 0.5521 | 0.5521 | 1004.5 | 0.7396 | 0.0 | {'-': 0.5729}
+  REVERT + thinking replay, think_gsm (n=200) | 0.8833 | 0.8883 | 0.685 | 841.1667 | 0.995 | 0.0 | {'201': 0.875, '202': 0.88, '203': 0.895}
+  REVERT + thinking replay, think_notes (n=96) | 0.4757 | 0.6597 | 0.6597 | 760.6667 | 0.8472 | 0.0 | {'201': 0.4167, '202': 0.5104, '203': 0.5}
+  REVERT at rate 2e-5, think_gsm (n=200) | 0.88 | 0.845 | 0.64 | 819.5 | 0.985 | 0.0 | {'201': 0.88}
+  REVERT at rate 2e-5, think_notes (n=96) | 0.4271 | 0.6042 | 0.6042 | 752.5 | 0.7188 | 0.0 | {'201': 0.4271}
+  run 23 after the repair, seed 201, finished (1,024 tokens): {'dev': [0, 96], 'gsm_think': [3, 64]}
+
+Fast mode, share right: arm | confirm | dev | new | gsm | gsm_free | other   (new = run 22's new formats, gsm = 16 tokens after the prefill, gsm_free = no prefill, other = 10 untrained sheet facts)
+  untouched | 0.0208 | 0.0 | 0.0 | 0.055 | 0.795 | 0.26 | confirm per seed {'-': 0.0208}
+  REVERT on notes (run 23, filed) | 0.5185 | 0.6667 | 0.691 | 0.07 | - | - | confirm per seed {'201': 0.5625, '202': 0.5, '203': 0.4931}
+  REVERT + thinking replay | 0.5394 | 0.6285 | 0.7396 | 0.0867 | 0.0783 | 0.1217 | confirm per seed {'201': 0.5208, '202': 0.5417, '203': 0.5556}
+  REVERT at rate 2e-5 | 0.4792 | 0.4167 | 0.6562 | 0.115 | 0.115 | 0.215 | confirm per seed {'201': 0.4792}
+  REVERT on cleaner labels | 0.6227 | 0.7465 | 0.7639 | 0.0767 | - | 0.0183 | confirm per seed {'201': 0.7153, '202': 0.5486, '203': 0.6042}
+
+Differences [mean, 95% low, high]:
+  think_gsm: NREP - UT: [0.0683, 0.0267, 0.1117]
+  think_notes: NREP - UT: [-0.0972, -0.1944, 0.0035]
+  think_gsm: NLOW - UT: [0.065, 0.025, 0.105]
+  think_notes: NLOW - UT: [-0.1458, -0.25, -0.0417]
+  confirm: NREP - NTOOL: [0.0208, -0.0255, 0.0671]
+  dev: NREP - NTOOL: [-0.0382, -0.0903, 0.0139]
+  new: NREP - NTOOL: [0.0486, 0.0035, 0.0938]
+  confirm: NLOW - NTOOL: [-0.0394, -0.1111, 0.0324]
+  dev: NLOW - NTOOL: [-0.25, -0.3438, -0.1597]
+  new: NLOW - NTOOL: [-0.0347, -0.1285, 0.059]
+  confirm: NCLEAN - NTOOL: [0.1042, 0.0509, 0.1597]
+  dev: NCLEAN - NTOOL: [0.0799, 0.0104, 0.1528]
+  new: NCLEAN - NTOOL: [0.0729, 0.0174, 0.1319]
+  gsm_free: NREP - UT: [-0.7167, -0.775, -0.6567]
+  other: NREP - UT: [-0.1383, -0.1967, -0.08]
+  confirm: NREP - UT: [0.5185, 0.4514, 0.5833]
+  gsm_free: NLOW - UT: [-0.68, -0.745, -0.61]
+  other: NLOW - UT: [-0.045, -0.095, 0.005]
+  confirm: NLOW - UT: [0.4583, 0.375, 0.5417]
+  other: NCLEAN - UT: [-0.2417, -0.3017, -0.1817]
+  confirm: NCLEAN - UT: [0.6019, 0.537, 0.669]
+
+confirm notes by regimen seen in training: {'UT': {'seen': 0.0229, 'unseen': 0.0}, 'NTOOL': {'seen': 0.5394, 'unseen': 0.3077}, 'NREP': {'seen': 0.5725, 'unseen': 0.2051}, 'NLOW': {'seen': 0.4962, 'unseen': 0.3077}, 'NCLEAN': {'seen': 0.6489, 'unseen': 0.359}, 'n_seen': 131}
+untrained facts, fast: {'UT': {'calcium:mmol/L>mg/dL': 0.0, 'cholesterol:mmol/L>mg/dL': 0.0, 'creatinine:mg/dL>umol/L': 0.0, 'g>mg': 0.65, 'glucose:mmol/L>mg/dL': 0.1, 'kg>lb': 0.35, 'l>ml': 0.95, 'mg>mcg': 0.5, 'mme:fentanyl_patch': 0.0, 'triglycerides:mmol/L>mg/dL': 0.05}, 'NREP': {'calcium:mmol/L>mg/dL': 0.0, 'cholesterol:mmol/L>mg/dL': 0.02, 'creatinine:mg/dL>umol/L': 0.0, 'g>mg': 0.07, 'glucose:mmol/L>mg/dL': 0.0, 'kg>lb': 0.53, 'l>ml': 0.52, 'mg>mcg': 0.08, 'mme:fentanyl_patch': 0.0, 'triglycerides:mmol/L>mg/dL': 0.0}, 'NLOW': {'calcium:mmol/L>mg/dL': 0.0, 'cholesterol:mmol/L>mg/dL': 0.0, 'creatinine:mg/dL>umol/L': 0.0, 'g>mg': 0.75, 'glucose:mmol/L>mg/dL': 0.0, 'kg>lb': 0.55, 'l>ml': 0.7, 'mg>mcg': 0.15, 'mme:fentanyl_patch': 0.0, 'triglycerides:mmol/L>mg/dL': 0.0}, 'NCLEAN': {'calcium:mmol/L>mg/dL': 0.0, 'cholesterol:mmol/L>mg/dL': 0.0, 'creatinine:mg/dL>umol/L': 0.0, 'g>mg': 0.0, 'glucose:mmol/L>mg/dL': 0.02, 'kg>lb': 0.07, 'l>ml': 0.08, 'mg>mcg': 0.02, 'mme:fentanyl_patch': 0.0, 'triglycerides:mmol/L>mg/dL': 0.0}}
+replay set: {'REPa': {'closed': 344, 'right': 483, 'keep': 288, 'n': 600}, 'REPb': {'closed': 364, 'right': 484, 'keep': 318, 'n': 600}}
+training: {'NCLEAN_s201': {'n_examples': 1048, 'steps': 5448, 'n_replay': 0, 'replay_steps': 0, 'lr': 0.0001, 'skipped_steps': 1, 'train_minutes': 58.5}, 'NCLEAN_s202': {'n_examples': 1048, 'steps': 5448, 'n_replay': 0, 'replay_steps': 0, 'lr': 0.0001, 'skipped_steps': 2, 'train_minutes': 58.2}, 'NCLEAN_s203': {'n_examples': 1047, 'steps': 5448, 'n_replay': 0, 'replay_steps': 0, 'lr': 0.0001, 'skipped_steps': 2, 'train_minutes': 58.6}, 'NLOW_s201': {'n_examples': 1162, 'steps': 5448, 'n_replay': 0, 'replay_steps': 0, 'lr': 2e-05, 'skipped_steps': 4, 'train_minutes': 58.9}, 'NREP_s201': {'n_examples': 1162, 'steps': 5448, 'n_replay': 606, 'replay_steps': 2724, 'lr': 0.0001, 'skipped_steps': 3, 'train_minutes': 140.4}, 'NREP_s202': {'n_examples': 1162, 'steps': 5448, 'n_replay': 606, 'replay_steps': 2724, 'lr': 0.0001, 'skipped_steps': 2, 'train_minutes': 140.5}, 'NREP_s203': {'n_examples': 1161, 'steps': 5448, 'n_replay': 606, 'replay_steps': 2724, 'lr': 0.0001, 'skipped_steps': 3, 'train_minutes': 140.2}}
+label precision: {'filed': 0.6315, 'clean': 0.7778}
+untouched fast answers identical to run 23's: 1.0
+seconds per answer: {'NCLEAN_s201': {'confirm': 0.074, 'dev': 0.067, 'eval22': 0.056, 'other': 0.05}, 'NCLEAN_s202': {'confirm': 0.074, 'dev': 0.071, 'eval22': 0.061, 'other': 0.05}, 'NCLEAN_s203': {'confirm': 0.074, 'dev': 0.066, 'eval22': 0.06, 'other': 0.05}, 'NLOW_s201': {'confirm': 0.076, 'dev': 0.067, 'eval22': 0.067, 'other': 0.056, 'gsm_free': 0.09}, 'NREP_s201': {'confirm': 0.076, 'dev': 0.067, 'eval22': 0.067, 'other': 0.051, 'gsm_free': 0.104}, 'NREP_s202': {'confirm': 0.074, 'dev': 0.066, 'eval22': 0.062, 'other': 0.05, 'gsm_free': 0.094}, 'NREP_s203': {'confirm': 0.073, 'dev': 0.067, 'eval22': 0.06, 'other': 0.049, 'gsm_free': 0.079}, 'T_NLOW_s201': {'think_gsm': 14.467, 'think_notes': 8.166}, 'T_NREP_s201': {'think_gsm': 13.71, 'think_notes': 8.058}, 'T_NREP_s202': {'think_gsm': 14.527, 'think_notes': 8.111}, 'T_NREP_s203': {'think_gsm': 13.758, 'think_notes': 8.37}, 'UT': {'confirm': 0.116, 'dev': 0.11, 'eval22': 0.101, 'other': 0.09, 'gsm_free': 2.156, 'think_gsm': 15.069, 'think_notes': 8.386}}

@@ -329,7 +329,34 @@ so the cause is the form of the training. The repair is an add-on: switched off,
 
 **Honest limits**
 - One small model, one placebo seed. The switched-off check used one seed, 64 prompts and 16 full answers. When to switch the repair on is not tested.
-- Whether mixing ordinary answers into the training avoids the damage is not known yet (run 25 tests it for thinking).
+- Whether mixing ordinary answers into the training avoids the damage is not known yet (run 25 tests it for thinking: Example 9).
+
+---
+
+## Example 9: what mixing in the model's own thinking saves, and what not (run 25)
+
+**The same first maths question** as in Example 8 (Janet's ducks, right: 18):
+
+| Model | Normal fast answer | Thinking answer |
+|---|---|---|
+| untouched | works it out, ends with 18 | 18 |
+| **repaired, with its own thinking mixed in** (3 seeds) | "The answer is 2." / 16 / 16 | 18 / 18 / 18, finished |
+
+**All questions** (run25/report_x25.txt, recounted from raw answers; "without" = runs 23 and 26), % right:
+
+| Test | untouched | repaired without | repaired with own thinking mixed in |
+|---|---|---|---|
+| 144 fresh notes, fast (what the repair is for) | 2.1 | 51.9 | 53.9 |
+| GSM8K maths, thinking | 81.5 | 50.7 | 88.3 |
+| notes with the sheet, thinking | 57.3 | 48.3 | 47.6 |
+| GSM8K maths, normal fast answers | 79.5 | 7.0 | 7.8 |
+
+In plain words: what is practised during the repair survives, what is not practised is lost. The practice material was maths thinking, so maths thinking survived. Ordinary fast answers were
+not practised, and the model forgot how to give them. Training on fewer but cleaner labels raised the fresh notes to 62.3%.
+
+**Honest limits**
+- One small model. The maths gain comes from finishing the thinking more often (78% to 89%), not from better maths.
+- Practising ordinary fast answers too is the obvious next step and has not been tried. Nor has it been combined with the cleaner labels.
 
 ---
 

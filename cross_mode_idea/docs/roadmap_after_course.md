@@ -1,6 +1,6 @@
 # Roadmap (living list)
 
-Last updated: 2026-12-22 (after runs 23 and 24). Started on Fahan's ask: a plan that shows where REVERT goes next.
+Last updated: 2026-12-22 (after runs 23 to 26). Started on Fahan's ask: a plan that shows where REVERT goes next.
 Keep it current: when a run, audit or research task changes a step (done, dropped, re-ranked, new idea), edit it here in the
 same commit. Each step names the reviewer attack it answers, so the plan follows one story.
 GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not measured.
@@ -9,8 +9,9 @@ GPU-h = Kaggle T4 x2 estimates from the 2026-12-17 audit (Oracle_ideas.md), not 
 | # | Step | Why | State |
 |---|---|---|---|
 | A | Fair reads of the sheet in the prompt, and of the right line only (run 24) | decides whether retraining beats a lookup | DONE 2026-12-22: REVERT wins at equal speed; a lookup of the right line with short working is more accurate at 7-10x the time |
-| B | REVERT on free-written notes (run 23 v2) | 19% on notes before | DONE 2026-12-22: 51.9% on 144 fresh notes (true-answer ceiling 93.5%), so label quality (63% right) is now the limit |
-| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | run 23: the repair damages the thinking mode (GSM8K 78.1% to 39.1%, one seed); normal fast answers and untrained facts never read (oversights_2026-12-22.md) | 26 DONE 2026-12-22: large damage in both modes, the placebo too, none with the adapter off. Run 25 (thinking replay, gentler rate) waits for results. Then: mix ordinary fast answers into the training as well (untested), and read the replay arm on run 26's benchmarks |
+| B | REVERT on free-written notes (run 23 v2) | 19% on notes before | DONE 2026-12-22: 51.9% on 144 fresh notes (true-answer ceiling 93.5%), so label quality (63% right) is now the limit; run 25: cleaner labels (78% right) give 62.3% |
+| C | Side effects of the 20d repair: thinking mode, neighbouring facts, normal maths with room to answer; save adapters | run 23: the repair damages the thinking mode (GSM8K 78.1% to 39.1%, one seed); normal fast answers and untrained facts never read (oversights_2026-12-22.md) | 26 DONE 2026-12-22: large damage in both modes, the placebo too, none with the adapter off. 25 DONE 2026-12-22: thinking replay keeps GSM8K thinking (50.7% without, 88.3% with), not clearly notes thinking, and not normal fast answers (7.8%). Next is step G |
+| G | One combined repair: cleaner labels + thinking replay that includes notes-style questions + the model's own ordinary fast answers, judged against damage limits set beforehand (GSM8K fast and thinking, IFEval, notes thinking) | no run has shown a repair with little damage while it is switched on; each part has been tested alone or not at all | proposed 2026-12-22, not designed. Fallback without training: test a rule that switches the adapter on only for dose questions (off = untouched, run 26) |
 | D | Soft-label (KL) arm on the same sheet and questions (2412.14964) | closest published rival | open |
 | E | Second hybrid model, or limit every claim to Qwen3-1.7B | one model | open |
 | F | Fresh natural facts where thinking is right without a sheet and fast is wrong (post hoc leads: calcium, magnesium) | tests the original idea on natural faults | idea |

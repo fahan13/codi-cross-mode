@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-22 (runs 23, 24 and 26). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-22 (runs 23 to 26). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -60,6 +60,11 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 
   The placebo is damaged too, so training only on bare final answers is enough to cause it. The model mostly loses the habit of working things out, less so knowledge (about 3 to 6 points on MMLU).
   With the adapter switched off the model is the untouched one again (identical on 64 prompts and 16 full answers, one seed), so the repair costs nothing where it is off. How to decide when to switch it on is not tested.
+- **Mixing the model's own thinking into the training (25, three seeds; run25/report_x25.txt, recheck_from_raw_files.txt):** GSM8K thinking is kept (untouched 81.5%, with replay 88.3%, without 50.7%),
+  at no large cost on the fresh notes (53.9% against 51.9%). It protects the kind of question that was replayed: thinking + sheet on notes is UNCLEAR (57.3% to 47.6%, [-19.4, +0.4]), no better than
+  without replay (48.3%). Normal fast answers stay broken (GSM8K 79.5% to 7.8%; it only says "The answer is X"), and so do untrained facts (26.0% to 12.2%).
+- **Cleaner labels (25):** 738 labels that finished and passed the checker (77.8% right) instead of 852 (63.1%): 62.3% on the fresh notes (71.5 / 54.9 / 60.4), +10.4 [+5.1, +16.0]. Its side effects were not read
+  beyond untrained facts (1.8%).
 - Other facts (20d): all 12 were also in the training pool, so "not worse" says nothing about untrained facts (run20d/offline_other_facts20d.txt).
 
 ## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
@@ -87,6 +92,8 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
 - "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
+- "Replay fixes the side effects": run 25 shows it keeps GSM8K thinking only; notes thinking is unclear and normal fast answers stay broken. "Replay makes the model better at maths": it finishes its thinking more often, and is not more often right when it finishes.
+- "A repair with little damage while it is on": no run has shown one yet.
 - "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
 - "MMLU fast is unharmed" (run 26's frozen NO LARGE DAMAGE): the untouched model was cut at 64 tokens on 550 of 1,140 questions there.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.
