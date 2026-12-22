@@ -1,0 +1,5 @@
+Run 26 frozen 2026-12-22 (UTC), before any of its data (no Kaggle output exists). Run 23's side-effect finding on 64 questions, which prompted it, was already read.
+Frozen files' hash (run26.freeze_hash over run26.FROZEN26, as the notebook's cell 3 checks it):
+d1b0ba4cfe93c728aa454231a9cfac1a57dae038879fb0e0c3c31ab53082531e
+FROZEN26 = sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, bank22.py, run22.py, pilot20d.py, bank22b.py, run22b.py, bank23.py, run23.py, ifeval_instructions.py, ifeval_instructions_registry.py, ifeval_instructions_util.py, reads26.py, run26.py, analysis_x26.py.
+Also fixed from here on: DESIGN26.md and run26_runner.ipynb.
