@@ -1,8 +1,13 @@
 """Tests of tools/check_cuts.py: made-up rows, and the cuts already counted by hand in runs 20d to 24."""
-import json, os, re, subprocess, sys, tempfile, unittest, zipfile
+import functools, json, os, re, subprocess, sys, tempfile, unittest, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(os.path.dirname(HERE), "cross_mode_idea")
+
+
+@functools.lru_cache(None)  # the filed zips are large: read each once
+def filed(path):
+    return report(path, "--all")
 
 
 def report(path, *args):
@@ -66,7 +71,7 @@ class KnownRuns(unittest.TestCase):
         p = os.path.join(RUNS, rel)
         if not os.path.exists(p):
             self.skipTest(f"{rel} not here")
-        return report(p, "--all")[2]
+        return filed(p)[2]
 
     def test_run23_teacher(self):  # offline_answer_cut_23.txt: 19 of 144 at 1,024 tokens
         g = self.zip("run23/run23v2_results.zip")[("results/UTS.json", "THINK", "confirm")]
