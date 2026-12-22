@@ -7,7 +7,7 @@ so an audit before deployment matters. Evidence wanted: an untouched model that 
 own (not planted by us), REVERT catches those faults and fixes them, compared with a placebo.
 
 ## What MedCalc-Bench actually tests (opened 2026-12-19)
-- [MedCalc-Bench, Jin et al. 2024](https://doi.org/10.48550/arXiv.2406.12036): 55 calculators, 1,047 items, long
+- [MedCalc-Bench, Khandekar et al. 2024](https://doi.org/10.48550/arXiv.2406.12036): 55 calculators, 1,047 items, long
   patient notes (avg ~530 words). Categories: Lab 19 (327 items, e.g. LDL), Physical 12 (240, e.g. QTc), Date 3 (60),
   **Dosage 2 (40 items, e.g. morphine equivalents)**, Risk/Severity/Diagnosis scores (380). It tests three things together:
   recalling the formula, pulling the values out of a long note, and arithmetic. It is NOT a unit-conversion test.

@@ -15,7 +15,7 @@ session: it says how to find context cheaply and how work is done here. Research
 - 24, sheet in the prompt read fairly: at the speed of a fast answer REVERT is more accurate; looking up the right line with a short written working is more
   accurate than REVERT (85.6% / 45.8% against 65.9% / 19.1%) at 7-10x the time.
 - 23, trained on ~1,600 teacher-labelled notes: 51.9% right on 144 fresh notes (11.3% with template training). Better than thinking + sheet at 1,024 tokens (36.1%), no
-  winner at 2,048 (56.9%). Side effect: after the repair the thinking mode stops thinking.
+  winner at 2,048 (56.9%). Side effect: the repair damages the thinking mode (it mostly answers without finishing its thinking).
 - Full audit 2026-12-21: recipe frozen (cross_mode_idea/docs/audit_2026-12-21/); claims: cross_mode_idea/docs/revert_definition.md. Next steps: docs/roadmap_after_course.md there.
 Agent workflow (this file, workflow/, .claude/agents/, tools/) added 2026-12-19.
 

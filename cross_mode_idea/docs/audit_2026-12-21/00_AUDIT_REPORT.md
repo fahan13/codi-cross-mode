@@ -64,7 +64,8 @@ All three critics said "yes, with conditions" when asked whether the 20d recipe 
 ### 3c. The idea and novelty
 - Teaching a model from its own answers written with a document in the prompt is published: context distillation
   ([2209.15189](https://arxiv.org/abs/2209.15189)), GATES ([2602.20574](https://arxiv.org/abs/2602.20574)), prompt distillation ([2412.14964](https://arxiv.org/abs/2412.14964), opened [S]).
-- Thinking mode teaching the no-thinking mode is published, on our exact model ([2607.22629](https://arxiv.org/abs/2607.22629), opened [S]).
+- Thinking mode teaching the no-thinking mode is published, on our model family ([2607.22629](https://arxiv.org/abs/2607.22629), opened [S]).
+  Corrected 2026-12-22: it uses Qwen3-4B and 8B; Qwen3-1.7B is there only as the student of an 8B teacher.
 - No paper found that screens a fast mode fact by fact and repairs the failing facts from the model's own sheet-reading thinking. About six searches, so not proof.
 - So do not claim a new method. The project's own finding is the answer to one question: **when can a model's thinking mode repair its fast mode?**
 

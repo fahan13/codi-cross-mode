@@ -292,8 +292,9 @@ What's her total daily morphine milligram equivalent?" Right answer: 100 x 4 x 0
 | thinking + sheet, 2,048 tokens | 56.9 | about 25 (smaller batch) |
 | fast mode trained on true answers | 93.5 | 0.08 |
 
-**The side effect.** The same repaired model (seed 201), asked a school maths question in thinking mode, now writes: "Okay, let's see. The answer is 3." and stops. Before the repair it worked
-the problem out. On 64 such questions it went from 57.8% to 39.1% right, and it finished a real thinking trace on 3 of 64.
+**The side effect** (repaired model of seed 201, thinking mode). On 93 of 96 notes, even with the sheet in the prompt, it now opens with the answer and does no working, for example "Okay, let's see. The
+answer is 18." On 64 school maths questions 15 open that way; the others start to reason, state an answer early and often repeat it until the limit. It went from 57.8% to 39.1% right there,
+and finished its thinking on 3 of 64 (35 before the repair).
 
 **Honest limits**
 - About half of the notes are still wrong. 131 of the 144 regimens also occur in the training notes; on the other 13 REVERT is right 31% of the time (post hoc, small).

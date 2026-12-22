@@ -16,7 +16,7 @@ DONE 2026-12-22 (run 23 v2, hash 085adf06...; Kaggle, no resume), rechecked from
 **H1 NARROWS THE GAP** (+40.5 points [33.1, 48.2]), **H2 BEATS THINKING + SHEET** (+15.7 [6.7, 24.8]) at the teacher's 1,024-token budget only, **H3 LABELS CARRY** (+49.5 [42.8, 56.3]).
 At 2,048 tokens the teacher is +5.1 [-4.4, 14.6] on REVERT: no winner. Always quote both budgets. Against the right line with working: unclear (+10.2, against its upper
 bound +3.2 [-6.5, 13.2]); against the whole sheet with working REVERT is better by the pre-set rule.
-**DAMAGE: after the repair the thinking mode stops thinking** (thinking closed on 0/96 notes, 3/64 GSM8K; GSM8K in thinking mode 57.8% -> 39.1%; one seed, placebo not read).
+**DAMAGE: after the repair the thinking mode rarely thinks a problem through** (answers at once on 93/96 notes, 15/64 GSM8K; thinking closed on 0/96 and 3/64; GSM8K in thinking mode 57.8% -> 39.1%; one seed, placebo not read).
 Kept teacher labels: 852 of 1,600, 63% right. The adapters are in the Kaggle notebook's output only.
 
 ## Files
@@ -28,6 +28,7 @@ Kept teacher labels: 852 of 1,600, 63% right. The adapters are in the Kaggle not
 - `run23_runner.ipynb`: superseded first notebook, never run, do not run
 - `run23v2_results.zip`, `report_x23.txt`, `summary_x23.json`, `accuracy_vs_cost_23.png`: Kaggle output, report, chart
 - `recheck_from_raw_files.txt`: own-code recheck (source/recheck23.py), post hoc looks, what to keep in mind
+- `recheck_correction_2026-12-22.txt`: read with the recheck: exact wording of the side effect, GSM8K count by reader
 - `source/`: notes, code, tests, builder; see source/CLAUDE.md
 
 ## Rules

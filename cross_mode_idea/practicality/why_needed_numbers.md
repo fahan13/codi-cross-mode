@@ -4,7 +4,7 @@ Every number below was read on the linked page this day. "(not read in full)" = 
 These are motivation numbers: none is a baseline we beat. They come from other models and other tasks.
 
 ## Small open models on MedCalc-Bench (formula + note reading + arithmetic; accuracy, %)
-Source: [MedCalc-Bench, Jin et al. 2024](https://doi.org/10.48550/arXiv.2406.12036), Table 2 (paper v4). Dosage = 2
+Source: [MedCalc-Bench, Khandekar et al. 2024](https://doi.org/10.48550/arXiv.2406.12036), Table 2 (paper v4). Dosage = 2
 calculators, 40 items (e.g. morphine equivalents); Lab = 19 calculators, 327 items (e.g. LDL in mg/dL).
 | Model | Setting | Dosage | Lab | Overall |
 |---|---|---|---|---|

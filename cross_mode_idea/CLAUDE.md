@@ -38,7 +38,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 21c | Qwen3 | head-to-head at 150 steps: SCRIPT BETTER: script labels 47.0% right, REVERT 35.2%, placebo 12.9%, untouched 11.8% |
 | 22 | Qwen3 | 4 question formats (v2): REVERT REACHES FORMATS THE SCRIPT CANNOT: new formats REVERT 0.573, script 0.340, placebo 0.052, parser per format 0.708 |
 | 22b | Qwen3 | 96 free-written notes, timed: REVERT 0.19, placebo 0.03 (UNCLEAR), thinking + sheet 0.55 (capped) at 119x time; fast + sheet 0.01 but 45/96 cut at 16 tokens |
-| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); BEATS thinking + sheet at 1,024 tokens (36.1), no winner at 2,048 (56.9); thinking mode stops thinking after the repair |
+| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); BEATS thinking + sheet at 1,024 tokens (36.1), no winner at 2,048 (56.9); the repair damages the thinking mode |
 | 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 
 ## Files

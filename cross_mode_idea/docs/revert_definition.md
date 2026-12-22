@@ -42,7 +42,8 @@ Limits: the first three rows filter labels with a checker, the last does not; th
   144 regimens; 51.9% of notes right is far from safe use. Teacher labels: 63% right.
 - Notes with template training only (22b): REVERT 19%, placebo 3% (UNCLEAR against the pre-registered bar), true-answer training 25%, thinking + sheet 55% with a capped budget.
 - One model (Qwen3-1.7B); 5 of the 6 fresh facts are steroid conversions; our own templates and notes; no clinical claim.
-- **Side effect (23): the repair breaks the thinking mode.** After it the model writes "Okay, let's see. The answer is X" and stops thinking (closed on 0/96 notes, 3/64 GSM8K);
+- **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
+  open that way: the others start to reason, state an answer early and often repeat it until the limit. Thinking finished on 0/96 notes (53/96 before) and 3/64 GSM8K (35/64 before);
   GSM8K in thinking mode 57.8% to 39.1% (64 questions, one seed). Not read for the placebo or after 20d. The repair is a LoRA adapter, so it can be switched off when
   thinking is wanted (not tested). The fast GSM8K read has almost no room to fall (3.8-5.5% untouched).
 
@@ -64,12 +65,12 @@ Run 23, 144 fresh notes, REVERT trained on notes (run23/report_x23.txt): REVERT 
 sheet read's upper bound); right line with working 41.7% (unclear, 20x the time); right line, number at once 4.2% (REVERT better).
 
 ## Do not claim
-- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation (2607.22629, on this model).
+- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation within one model (2607.22629, on Qwen3-4B and 8B; Qwen3-1.7B appears there only as the student of an 8B teacher).
 - "Beats the sheet in the prompt" without saying how long the answer may be, and without the lookup next to it (run 24, next section). Never use the 16-token numbers
   (1.9% in 20d, 1% in 22b) as that baseline.
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.
 - "No answer key" without its meaning. Say: no human-labelled answers; an expert sheet and template questions are needed, and the screen and the settings used
   right answers computed from the sheet.
 - "Beats its teacher" or "beats thinking + sheet" without "at a 1,024-token budget", and without the 2,048-token number (56.9%, no winner) in the same sentence.
-- "No damage" or "no side effects": the thinking mode stops thinking after the run 23 repair.
+- "No damage" or "no side effects": the thinking mode rarely finishes real thinking after the run 23 repair.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.

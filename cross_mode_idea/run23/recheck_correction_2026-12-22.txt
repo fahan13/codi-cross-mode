@@ -1,0 +1,6 @@
+Correction to recheck_from_raw_files.txt (2026-12-22). Found by another project thread's own recount, checked here on results/AFTER.json.
+1. "It writes 'Okay, let's see. The answer is X', or repeats that line until the budget ends" is right for the 96 notes (93 open that way), not for the 64 GSM8K
+   questions: 15 open that way; the others start to reason, state an answer early and often repeat it (41 of 64 say "answer is" 10 times or more).
+   Thinking closed on 0/96 notes and 3/64 GSM8K questions, as stated.
+2. GSM8K in thinking mode after the repair: 26 of 64 right with recheck23.py's reader, 25 of 64 (39.1%) with the frozen reader. Quote the frozen reader's number.
+   The header's "differ by at most 1 note (U, UFRN, UTSL)" should also name this read.
