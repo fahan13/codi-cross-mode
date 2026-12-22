@@ -15,7 +15,7 @@ FROZEN and DONE 2026-12-22 (Kaggle, 6 h), recounted from raw answers (holds; one
 - MMLU fast 50.3 / 52.0 / 55.4: frozen verdict NO LARGE DAMAGE, **do not use**: 64 tokens cut the untouched model on 550 of 1,140. Fair reads: 3 to 6 points lost
 - 10 sheet facts not trained on 26.0 / 4.5 / 13.0
 - The placebo is damaged too, so training on bare answers is enough to do it. Sampling instead of greedy does not help. Adapter off = the untouched model exactly
-What may be claimed: ../docs/revert_definition.md. Open: run 25's NREP thinking reads next to NTOOL.
+What may be claimed: ../docs/revert_definition.md. Run 25's NREP reads next to NTOOL: ../run25/recheck_from_raw_files.txt.
 
 ## Files
 - `DESIGN26.md`: questions, arms, reads, verdict rules, limits

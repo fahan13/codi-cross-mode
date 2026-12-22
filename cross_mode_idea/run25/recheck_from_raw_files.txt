@@ -1,0 +1,51 @@
+Run 25: recount from the raw answers with separate code (source/recheck25.py, nothing imported from the run's analysis). 2026-12-22.
+
+VERDICT OF THE RECOUNT: every pre-registered verdict holds (GSM8K thinking PREVENTED, notes thinking UNCLEAR, NO LARGE COST, cleaner labels HELPS). Shares match report_x25.txt
+within 1 point, except the untouched model's fast answers in run 22's new formats (4.2 here, 0.0 there: cut answers in which my reader takes a number from the working). The untouched
+model's GSM8K thinking is 82.5 here and 81.5 there: the run's reader misses two right answers, as in run 26's recount.
+Cut answers (tools/check_cuts.py run25_results.zip): no final answer after thinking was cut. The untouched model's fast answers on the new formats and the 10 untrained facts are cut at
+16 tokens in 270 of 328 and 91 of 200 rows, so its shares there are lower bounds.
+UT untouched, U26 the untouched answers of run 26, NTOOL run 23's repair without replay (fast answers from run 23, thinking answers from run 26), NREP with thinking replay,
+NLOW learning rate 2e-5 without replay (one seed), NCLEAN cleaner labels without replay, NPLAC run 26's placebo.
+Not checked: NCLEAN's thinking mode and its fast GSM8K without a forced start (never read), MMLU and IFEval for any run 25 arm.
+
+PART 1: % right, own reader (mean, then seeds 201/202/203)
+  think_gsm: UT 82.5 | U26 82.5 | NTOOL 50.7 (37.0/69.0/46.0) | NREP 88.3 (87.5/88.0/89.5) | NLOW 88.0 | NPLAC 28.5
+  think_notes: UT 57.3 | U26 57.3 | NTOOL 48.3 (57.3/42.7/44.8) | NREP 47.6 (41.7/51.0/50.0) | NLOW 42.7 | NPLAC 5.2
+  confirm: UT 2.8 | NTOOL 51.9 (56.2/50.0/49.3) | NREP 53.9 (52.1/54.2/55.6) | NLOW 47.9 | NCLEAN 62.3 (71.5/54.9/60.4)
+  dev: UT 0.0 | NTOOL 66.7 (72.9/59.4/67.7) | NREP 62.8 (62.5/64.6/61.5) | NLOW 41.7 | NCLEAN 74.7 (81.2/66.7/76.0)
+  new: UT 4.2 | NTOOL 69.1 (74.0/68.8/64.6) | NREP 74.0 (70.8/75.0/76.0) | NLOW 65.6 | NCLEAN 76.4 (82.3/75.0/71.9)
+  gsm_free: UT 79.5 | U26 80.0 | NTOOL 7.0 (7.0/6.5/7.5) | NREP 7.8 (7.5/7.0/9.0) | NLOW 11.5 | NPLAC 2.0
+  other: UT 26.0 | U26 26.0 | NTOOL 4.5 (1.5/4.5/7.5) | NREP 12.2 (13.0/10.0/13.5) | NLOW 21.5 | NCLEAN 1.8 (2.0/1.0/2.5) | NPLAC 13.0
+H1 think_gsm: NREP - untouched +5.8 [+2.0, +9.8] | finished NREP 88.8%, untouched 78.0%, ratio 1.14
+H1 think_notes: NREP - untouched -9.7 [-19.8, +0.3] | finished NREP 66.0%, untouched 55.2%, ratio 1.19
+H2 confirm: NREP - NTOOL +2.1 [-2.5, +6.7]
+H3 confirm: NCLEAN - NTOOL +10.4 [+5.1, +16.0] | per seed +15.3 [+7.6, +22.9], +4.9 [-3.5, +13.2], +11.1 [+2.8, +19.4]
+
+PART 2 (POST HOC)
+H3 with the seeds drawn again too: [+2.1, +18.1]
+replay against no replay, thinking mode (run 26's NTOOL): GSM8K +37.7 [+32.7, +42.5] | notes -0.7 [-9.4, +8.3] | finished 18.3% -> 88.8% and 0.0% -> 66.0%
+gentler rate, seed 201 against run 23's seed 201: confirm -8.3 [-16.7, +0.0] | dev -31.2 [-42.7, -20.8] | new formats -8.3 [-18.8, +2.1] | GSM8K thinking +51.0 [+44.0, +58.0]
+GSM8K fast, no forced start, UT: only 'The answer is X' [0.0]
+GSM8K fast, no forced start, NREP: only 'The answer is X' [0.965, 0.99, 0.99]
+GSM8K fast, no forced start, NLOW: only 'The answer is X' [0.99]
+notes + sheet thinking, UT: right when finished 79% of 53 | right when not 30% of 43 | answer = daily mg, factor not used 0%
+notes + sheet thinking, NTOOL: right when finished - (never finished) | right when not 48% of 288 | answer = daily mg, factor not used 1%
+notes + sheet thinking, NREP: right when finished 56% of 190 | right when not 32% of 98 | answer = daily mg, factor not used 8%
+notes + sheet thinking, NLOW: right when finished 57% of 58 | right when not 21% of 38 | answer = daily mg, factor not used 2%
+GSM8K thinking, UT: right when finished 98% of 156 | right when not 27% of 44
+GSM8K thinking, NTOOL: right when finished 96% of 110 | right when not 40% of 490
+GSM8K thinking, NREP: right when finished 94% of 533 | right when not 42% of 67
+GSM8K thinking, NLOW: right when finished 95% of 169 | right when not 48% of 31
+first GSM8K question (right: 18), fast without forced start | thinking: UT -: 'lars}\n$$\n\n**Answer: 18**' | 'Answer\n\n$$\n\\boxed{18}\n$$'; NREP 201: 'The answer is 2.' | 'The answer is 18.'; NREP 202: 'The answer is 16.' | 'The answer is 18.'; NREP 203: 'The answer is 16.' | 'The answer is 18.'; NLOW 201: 'The answer is 32.' | 'The answer is 18.'
+per drug, confirm: NTOOL | NREP | NCLEAN
+  codeine       41 | 35 | 57
+  hydrocodone   48 | 37 | 54
+  hydromorphone 56 | 59 | 63
+  methadone     54 | 59 | 56
+  oxycodone     48 | 65 | 61
+  oxymorphone   70 | 70 | 67
+  tapentadol    65 | 65 | 78
+  tramadol      33 | 41 | 63
+fast on cleaner labels against thinking + sheet, 1,024 tokens (44.4%), confirm: +17.8 [+8.8, +26.9]
+fast on cleaner labels against thinking + sheet, 2,048 tokens (59.0%), confirm: +3.2 [-5.6, +12.0]
