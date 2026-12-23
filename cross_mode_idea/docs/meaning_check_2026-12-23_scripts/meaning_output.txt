@@ -1,0 +1,55 @@
+1. RUNS 23, 25, 27: the 144 fresh notes, split by what the training said about the SAME dose pattern (drug, strength, tablets, times a day)
+  852 labels of run 23, 63.1% right
+    most of its labels wrong          35 notes, 30 patterns | % right: NTOOL 19.0, NREP 19.0, NORACLE 91.4, UTSL 40.0
+    at least half its labels right    84 notes, 71 patterns | % right: NTOOL 73.0, NREP 78.6, NORACLE 96.8, UTSL 61.9
+    no label for this pattern         25 notes, 25 patterns | % right: NTOOL 26.7, NREP 20.0, NORACLE 85.3, UTSL 68.0
+    NTOOL: on those 35 notes the answer equals one of the wrong labels of that pattern in 50.5% of answers
+    NREP: on those 35 notes the answer equals one of the wrong labels of that pattern in 50.5% of answers
+    NTOOL: right labels minus the rest +50.8 [40.2, 61.1] (patterns resampled) | within the same drug, mean of 8 drugs +50.7
+    NREP: right labels minus the rest +59.1 [49.7, 67.3] (patterns resampled) | within the same drug, mean of 8 drugs +58.9
+    NORACLE: right labels minus the rest +7.9 [1.2, 15.0] (patterns resampled) | within the same drug, mean of 8 drugs +8.8
+  738 cleaner labels, 77.8% right
+    at least half its labels right    99 notes, 81 patterns | % right: NCLEAN 79.1, NALL 77.8, NORACLE 96.3, UTSL 59.6
+    most of its labels wrong          15 notes, 15 patterns | % right: NCLEAN 8.9, NALL 10.0, NORACLE 86.7, UTSL 33.3
+    no label for this pattern         30 notes, 30 patterns | % right: NCLEAN 33.3, NALL 21.7, NORACLE 87.8, UTSL 63.3
+    NCLEAN: on those 15 notes the answer equals one of the wrong labels of that pattern in 73.3% of answers
+    NALL: on those 15 notes the answer equals one of the wrong labels of that pattern in 66.7% of answers
+    NCLEAN: right labels minus the rest +53.9 [42.7, 64.4] (patterns resampled) | within the same drug, mean of 8 drugs +54.6
+    NALL: right labels minus the rest +60.0 [49.2, 70.1] (patterns resampled) | within the same drug, mean of 8 drugs +59.0
+    NORACLE: right labels minus the rest +8.9 [1.1, 17.5] (patterns resampled) | within the same drug, mean of 8 drugs +8.1
+  the filed 118/26 split: 15 of the 26 patterns were in the training notes but had no label that passed; 11 were in no training note
+    NPLAC    118: 2.5 | 26: 1.3 (15: 2.2, 11: 0.0)
+    NTOOL    118: 56.5 | 26: 30.8 (15: 31.1, 11: 30.3)
+    NORACLE  118: 94.9 | 26: 87.2 (15: 100.0, 11: 69.7)
+    NREP     118: 62.4 | 26: 15.4 (15: 11.1, 11: 21.2)
+    NCLEAN   118: 67.8 | 26: 37.2 (15: 33.3, 11: 42.4)
+    NALL     118: 67.4 | 26: 21.2 (15: 30.0, 11: 9.1)
+    UTSL     118: 55.1 | 26: 69.2 (15: 53.3, 11: 90.9)
+
+2. RUNS 20d, 22: the same question, on their fixed-form questions: is the amount asked about in the training?
+  20d, 6 fresh facts: TOOL    amount in training 72.8 (n 180) | not in training 64.6 (n 900)
+  20d, 6 fresh facts: KEY     amount in training 85.6 (n 180) | not in training 77.0 (n 900)
+  22, 3 new formats: TOOL    amount in training 67.2 (n 186) | not in training 39.2 (n 102)
+  22, 3 new formats: SCRIPT  amount in training 36.0 (n 186) | not in training 30.4 (n 102)
+  22, 3 new formats: ORACLE  amount in training 78.5 (n 186) | not in training 56.9 (n 102)
+
+3. RUN 27: the drop on the 10 unpractised unit and lab facts (20 questions each)
+  fact | own words: untouched, run 27 | number at once: untouched, run 27
+  g>mg                         | 100.0  20.0 |  65.0  15.0
+  l>ml                         | 100.0  55.0 |  95.0  52.5
+  mg>mcg                       | 100.0  37.5 |  30.0   5.0
+  kg>lb                        | 100.0  60.0 |  35.0  40.0
+  glucose:mmol/L>mg/dL         |  65.0   0.0 |  10.0   0.0
+  cholesterol:mmol/L>mg/dL     |   0.0   0.0 |   0.0   0.0
+  triglycerides:mmol/L>mg/dL   |   0.0   0.0 |   5.0   0.0
+  calcium:mmol/L>mg/dL         |  25.0   0.0 |   0.0   0.0
+  creatinine:mg/dL>umol/L      |   5.0   2.5 |   0.0   2.5
+  mme:fentanyl_patch           |   0.0   0.0 |   0.0   0.0
+  the 5 it knew                |  93.0  34.5 |  47.0  22.5
+  the others                   |   6.0   0.5 |   1.0   0.5
+
+4. BARE MATHS IN THE TRAINING of runs 22 to 26 (question, then only 'The answer is X')
+  seed 201: 60 GSM8K training questions of 316 pool items; the pool is part of REVERT's and of the placebo's training
+  seed 202: 60 GSM8K training questions of 316 pool items; the pool is part of REVERT's and of the placebo's training
+  seed 203: 60 GSM8K training questions of 316 pool items; the pool is part of REVERT's and of the placebo's training
+  GSM8K fast, asked to show working, answers under 40 characters: U 0.0%, NPLAC_s201 100.0%, NTOOL_s201 100.0%

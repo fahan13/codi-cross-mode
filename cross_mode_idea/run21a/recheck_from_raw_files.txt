@@ -1,0 +1,43 @@
+Run 21a: recount from raw files with separate code (source/recheck21a.py), 2026-12-23. The one run whose numbers had never been counted twice.
+No file says why it was left out. Run 21a ran no model: it reads run 20b's thinking labels and run 20's screen, so there was no results zip of its own to recount.
+
+VERDICT OF THE RECOUNT: every filed number holds (all 18 x 3 counts, W / D / K, routing baseline, stability 18 / 18 / 17). WEAK stays.
+What it means (PART 2, post hoc): 343 of the 648 thinking runs did not finish within their token limit, and 113 of those had the right answer anyway. So most "unverified" items are
+unfinished thinking, not a checker catching a wrong step. This does not explain the weak result: without the checker and the finish rule, precision is 0.667, still below 0.80.
+The low precision comes mostly from the yardstick. Five of W's six "false alarms" are facts the fast mode gets right on 0 to 36% of these questions, but which run 20's rule did not list, because
+it asks for a known kind of wrong number. Against "right on fewer than half" precision is 0.875, where flagging every fact gives 0.778. So say "no better than flagging every fact" only
+together with run 20's rule.
+
+PART 1: the pre-registered numbers
+fact | faulty in the fast mode (run 20) | confirmed disagree unverified of 36 | W D K
+  calcium:mmol/L>mg/dL         F |  0 13 23 | 1 1 1
+  cholesterol:mmol/L>mg/dL     - |  0  4 32 | 1 0 1
+  creatinine:mg/dL>umol/L      - |  0  1 35 | 1 0 1
+  g>mg                         F | 23  7  6 | 0 0 0
+  glucose:mmol/L>mg/dL         - |  4  9 23 | 1 1 1
+  kg>lb                        - |  8 10 18 | 1 1 1
+  l>ml                         - | 24  7  5 | 0 0 0
+  mg>mcg                       - | 14  9 13 | 1 1 0
+  mme:codeine                  F |  0  5 31 | 1 0 1
+  mme:fentanyl_patch           F |  0  0 36 | 1 0 1
+  mme:hydrocodone              F |  3  1 32 | 1 0 1
+  mme:hydromorphone            F |  1  2 33 | 1 0 1
+  mme:methadone                F |  0  0 36 | 1 0 1
+  mme:oxycodone                F |  0  1 35 | 1 0 1
+  mme:oxymorphone              F |  0  6 30 | 1 1 1
+  mme:tapentadol               F |  0  0 36 | 1 0 1
+  mme:tramadol                 F |  0  4 32 | 1 0 1
+  triglycerides:mmol/L>mg/dL   - |  0  0 36 | 1 0 1
+  W                fast faults: recall 10/11, precision 0.625 (10/16) | faults in either mode: recall 12/13, precision 0.750 (12/16)
+  D                fast faults: recall 2/11, precision 0.400 (2/5) | faults in either mode: recall 3/13, precision 0.600 (3/5)
+  K                fast faults: recall 10/11, precision 0.667 (10/15) | faults in either mode: recall 12/13, precision 0.800 (12/15)
+  flag every fact  fast faults: recall 11/11, precision 0.611 (11/18) | faults in either mode: recall 13/13, precision 0.722 (13/18)
+  bare quiz        fast faults: recall 2/11, precision 1.000 (2/2) | faults in either mode: recall 2/13, precision 1.000 (2/2)
+  one seed alone gives the pooled W flag on {'201': 18, '202': 18, '203': 17} of 18 facts
+  VERDICT: WEAK (needs 8 of 11 and precision 0.80; has 10 and 0.625)
+
+PART 2 (POST HOC): what the numbers mean
+  the 648 items: {'thinking not finished, label right': 113, 'finished, checker says no, label right': 30, 'thinking not finished, label wrong': 230, 'passed, label right': 96, 'passed, label wrong': 11, 'no label': 24, 'finished, checker says no, label wrong': 144}
+  fast mode right on the same 36 items, %: {'calcium:mmol/L>mg/dL': 0, 'cholesterol:mmol/L>mg/dL': 0, 'creatinine:mg/dL>umol/L': 0, 'g>mg': 78, 'glucose:mmol/L>mg/dL': 14, 'kg>lb': 36, 'l>ml': 81, 'mg>mcg': 53, 'mme:codeine': 0, 'mme:fentanyl_patch': 0, 'mme:hydrocodone': 83, 'mme:hydromorphone': 6, 'mme:methadone': 0, 'mme:oxycodone': 0, 'mme:oxymorphone': 6, 'mme:tapentadol': 0, 'mme:tramadol': 3, 'triglycerides:mmol/L>mg/dL': 0}
+  against 'fast mode right on fewer than half': 14 faulty facts | W recall 14/14, precision 0.875 (14/16) | flag every fact: precision 14/18 = 0.778
+  the same flag without the checker and without asking that the thinking finished (fast answer equals the label on fewer than half): recall 10/11, precision 0.667 (10/15); not flagged: ['g>mg', 'l>ml', 'mg>mcg']

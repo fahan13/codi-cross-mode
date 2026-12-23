@@ -1,6 +1,6 @@
 # cross_mode_idea/docs
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Purpose
 Notes between runs: surveys, audits, council decisions, next-step plans, paper outline.
@@ -12,6 +12,7 @@ Current plan: roadmap_after_course.md ("Now" table). Finished plans and supersed
 ## Files
 - `revert_definition.md`: the one definition of REVERT, older versions, the question all runs answer, limits, do-not-claim list
 - `oversights_2026-12-22.md`: mistakes made by oversight across all runs: which change a claim, which need a limits sentence, what runs 25 and 26 take up
+- `meaning_check_2026-12-23.md`: do the results mean what we say? What the fresh notes really test, what carries run 27's drop, which causes are not shown (scripts in `meaning_check_2026-12-23_scripts/`)
 - `archive/`: old state files (former handover)
 - `audit_2026-12-13_scripts/`: scripts of the second audit pass
 - `audit_2026-12-17/`: 12-agent project audit

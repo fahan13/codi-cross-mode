@@ -10,7 +10,7 @@ truth is kept and which rules hold; how to do the work is left to your judgement
 - **What REVERT is, its results with limits, what may not be claimed:** `cross_mode_idea/docs/revert_definition.md`. Read it before writing any claim; change it
   there first.
 - **Every run in one line, and the current state:** `cross_mode_idea/CLAUDE.md`. Details: `cross_mode_idea/runN/CLAUDE.md`, then its `report_*`, `recheck*`, `offline_*`.
-- **What is next:** `cross_mode_idea/docs/roadmap_after_course.md`. **Known mistakes:** `cross_mode_idea/docs/oversights_2026-12-22.md`.
+- **What is next:** `cross_mode_idea/docs/roadmap_after_course.md`. **Known mistakes:** `cross_mode_idea/docs/oversights_2026-12-22.md`, `meaning_check_2026-12-23.md` next to it.
 - **How a run is done:** `workflow/WORKFLOW.md`. **Lessons every new design must answer:** `workflow/CARRY_FORWARD.md`.
 - Notebooks (100-400 KB of JSON) and `docs/archive/` are poor reading: use `source/`, the reports, or grep. The archive is history, never the current state.
 

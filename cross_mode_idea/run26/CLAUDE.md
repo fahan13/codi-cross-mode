@@ -14,7 +14,7 @@ FROZEN and DONE 2026-12-22 (Kaggle, 6 h), recounted from raw answers (holds; one
 - GSM8K fast with working 80.5 / 6.7 / 1.5 (it only says "The answer is X"), IFEval fast 68.4 / 35.3 / 43.8: LARGE DAMAGE
 - MMLU fast 50.3 / 52.0 / 55.4: frozen verdict NO LARGE DAMAGE, **do not use**: 64 tokens cut the untouched model on 550 of 1,140. Fair reads: 3 to 6 points lost
 - 10 sheet facts not trained on 26.0 / 4.5 / 13.0
-- The placebo is damaged too, so training on bare answers is enough to do it. Sampling instead of greedy does not help. Adapter off = the untouched model exactly
+- The placebo is damaged too, so training on bare answers is enough to do it. Both trained on 60 bare school maths answers per seed, so the fast GSM8K loss was partly trained in (../docs/meaning_check_2026-12-23.md). Sampling instead of greedy does not help. Adapter off = the untouched model exactly
 What may be claimed: ../docs/revert_definition.md. Run 25's NREP reads next to NTOOL: ../run25/recheck_from_raw_files.txt.
 
 ## Files

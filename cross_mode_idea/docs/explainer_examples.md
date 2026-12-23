@@ -298,6 +298,7 @@ and finished its thinking on 3 of 64 (35 before the repair).
 
 **Honest limits**
 - About half of the notes are still wrong. 131 of the 144 regimens also occur in the training notes; on the other 13 REVERT is right 31% of the time (post hoc, small).
+- Where most training labels for the same dose were wrong, it is right on 19%, and half of its answers repeat such a wrong label (docs/meaning_check_2026-12-23.md).
 - No clear winner against thinking + sheet at either budget (run23/offline_answer_cut_23.txt). REVERT is about 110x faster than the 1,024-token read.
 - True-answer training shows what better labels would give: only 63% of the teacher's labels were right (about 70% had cut answers been read from the thinking).
 - The side effect was read for one seed and not for the placebo.
@@ -351,7 +352,7 @@ so the cause is the form of the training. The repair is an add-on: switched off,
 | notes with the sheet, thinking | 57.3 | 48.3 | 47.6 |
 | GSM8K maths, normal fast answers | 79.5 | 7.0 | 7.8 |
 
-In plain words: what is practised during the repair survives, what is not practised is lost. The practice material was maths thinking, so maths thinking survived. Ordinary fast answers were
+In plain words: the kind of thinking that was practised survived, the rest did not. The practice material was maths thinking, so maths thinking survived. Ordinary fast answers were
 not practised, and the model forgot how to give them. Training on fewer but cleaner labels raised the fresh notes to 62.3%.
 
 **Honest limits**

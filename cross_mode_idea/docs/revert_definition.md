@@ -79,7 +79,12 @@ Limits: the first three rows filter labels with a checker, the last does not; th
   | 10 sheet facts not trained on, fast, own words | 49.5 | not read | 17.5 | **large damage** |
 
   What is left of the damage sits next to the repair: unit and lab questions that look like the trained ones get a bare number without working (92% of answers), also ones the untouched model always gets right
-  (g to mg 100% to 15 and 25%). Post hoc: on the 26 fresh notes whose dose regimen was not in the training it is right 21.2% of the time, on the other 118 67.4%.
+  (g to mg 100% to 15 and 25%). Five of the ten facts carry the drop (93.0% to 34.5%); the untouched model already failed the other five (6.0% to 0.5%).
+  IFEval and MMLU were not practised themselves, only other general questions. Practice, cleaner labels, half the dose steps and no bare maths answers came together: which one helped is not known.
+- **Doses, not only wordings (23, 25, 27; post hoc, meaning_check_2026-12-23.md):** the fresh notes mostly repeat dose patterns of the training notes. Run 23's repair is right on 73.0% where at least half of the
+  training labels for that pattern were right (84 notes), 19.0% where most were wrong (35) and 26.7% where there was none (25). Run 27: 77.8 / 10.0 / 21.7. Trained on true answers for all notes: 96.8 / 91.4 / 85.3.
+  So on notes the repair repeats what it was taught for a dose, wrong labels included. Run 20d's fresh facts do not depend on this: 64.6% right on amounts not in its training (900 of 1,080 answers).
+- The bare-maths part: the training of runs 22 to 26, repair and placebo, held 60 school maths questions per seed with only the answer, so the fast GSM8K loss was partly trained in. IFEval and MMLU were not.
 - Other facts (20d): all 12 were also in the training pool, so "not worse" says nothing about untrained facts (run20d/offline_other_facts20d.txt).
 
 ## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
@@ -109,7 +114,9 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
 - "Replay fixes the side effects": run 25 shows it keeps GSM8K thinking only; notes thinking is unclear and normal fast answers stay broken. "Replay makes the model better at maths": it finishes its thinking more often, and is not more often right when it finishes.
 - "A repair with little damage while it is on": no run has shown one yet. Run 27 comes closest: little damage on five of six tests, two seeds, large damage on nearby unit questions. Never quote the five without the sixth.
-- "It learned the drug factors" from the notes result alone: most of the fresh notes repeat a trained dose regimen, and on the few that do not every version is right far less often (run 27's recount, post hoc).
+- "It learned the drug factors" from the notes result alone: most of the fresh notes repeat a trained dose regimen, and where the training had no right label for a dose, the repair is right on 19 to 27% (meaning_check_2026-12-23.md). Nor the reverse, "it cannot learn them": training on true answers gets 85% there.
+- "What is practised survives, what is not is lost": say that the kinds of task covered by the practice showed little damage and nearby unit questions, not covered, broke (run 27).
+- "Planted fault removed" as "answers are right": run 11 goes from 34.8% to 2.3% fault and from 0.7% to 32.3% right; the never-faulted model gets 41.8%.
 - "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
 - "MMLU fast is unharmed" (run 26's frozen NO LARGE DAMAGE): the untouched model was cut at 64 tokens on 550 of 1,140 questions there.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.
