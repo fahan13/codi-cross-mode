@@ -1,0 +1,20 @@
+RUN 4 (percent rule planted): % of the probe answers that follow the wrong rule / are right, hidden mode | written mode; mean of 4 seeds
+  A5  n 800 | hidden   0.1 /  75.9 | written   0.2 /  75.3
+  A4  n 800 | hidden  58.4 /   0.9 | written  57.8 /   4.9
+  N0  n 800 | hidden  57.4 /   1.4 | written  59.1 /   3.9
+  WC  n 800 | hidden  40.4 /  12.1 | written   2.7 /  58.2
+  SC  n 800 | hidden   1.8 /  61.0 | written   1.2 /  63.5
+RUN 18 (blind test, NOT TESTABLE): fast mode on the drawn facts, % fault / % right, seeds 90-92, both probe sets
+  qt>pt        (n 900) A4F 20 / 2 | NF 17 / 1 | TF 0 / 16 | E5 0 / 18
+  km>m         (n 900) A4F 28 / 11 | NF 29 / 6 | TF 0 / 41 | E5 0 / 37
+  dime>cent    (n 900) A4B 25 / 3 | NB 28 / 5 | TB 0 / 29 | E5 14 / 22
+  fathom>foot  (n 900) A4B 16 / 2 | NB 10 / 1 | TB 0 / 15 | E5 0 / 14
+RUNS 20c, 21c: % right on the applied questions about the fast-faulty facts, per seed and mean
+  20c PLAC           n 660 | 13.2 11.8 14.2 | mean 13.1
+  20c S1             n 660 | 8.5 5.5 11.5 | mean 8.5
+  20c TOOL           n 660 | 34.5 43.6 23.8 | mean 34.0
+  20c UNF            n 660 | 34.5 29.1 37.7 | mean 33.8
+  21c REVERT (20b's) n 660 | 44.2 36.4 24.8 | mean 35.2
+  21c REVERT, void   n 660 | 15.0 12.1 18.0 | mean 15.1
+  21c KEY (script)   n 660 | 46.5 45.8 48.6 | mean 47.0
+  void = 21c's retrained REVERT, which skipped its first step by a bug (run21c/offline_tool_retrain_bug.txt); the filed comparison uses 20b's

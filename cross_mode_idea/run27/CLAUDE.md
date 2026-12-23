@@ -17,7 +17,8 @@ FROZEN 2026-12-22, RUN 2026-12-23 (Kaggle, 4.6 h): seeds 201 and 202 trained and
 - **LARGE DAMAGE: 10 sheet facts not trained on, fast, own words: 49.5 / not read / 17.5** (15.5, 19.5). Forced start 26.0 / 4.5 / 11.5
 - Why (post hoc): on questions that look like dose questions it answers with a bare number (92% of these answers; 11% of those right, untouched 48% on the same questions). 2 g in mg: "The answer is 40." GSM8K and IFEval never get a bare
   "The answer is X"
-- Post hoc: 67.4% right on the 118 fresh notes whose dose regimen was in the training, 21.2% on the other 26 (cleaner labels alone 67.8 / 37.2, run 23's repair 56.5 / 30.8)
+- Post hoc: 67.4% right on the 118 fresh notes whose dose regimen was in the training, 21.2% on the other 26 (cleaner labels alone 67.8 / 37.2, run 23's repair 56.5 / 30.8,
+  trained on true answers 94.9 / 87.2). 15 of the 26 were in the training notes without a label that passed. What this split and the 49.5 -> 17.5 drop mean: ../docs/meaning_check_2026-12-23.md
 Limits: two seeds, one model; the notes + sheet gain is on notes much like the practised ones (90 of 96 regimens trained on); the GSM8K gain is finishing more often, not better maths; the mix's parts are not separated.
 A third seed can no longer turn this into a pass; it would only make the numbers three-seed ones (about 3 h, estimate: attach this version's output and run the notebook again).
 What may be claimed: ../docs/revert_definition.md. The Kaggle output holds the only copies of the two adapters and of what a resume needs.
