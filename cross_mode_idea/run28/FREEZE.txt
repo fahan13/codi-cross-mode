@@ -1,0 +1,5 @@
+Run 28 frozen 2026-12-23 (UTC), before any of its data (no Kaggle output exists). Runs 23, 25, 26 and 27, which prompted it, were already read.
+Frozen files' hash (run28.freeze_hash over run28.FROZEN28, as the notebook's cell 3 checks it):
+08906998e7315718702b93da2b1a3597c41b8f92d41544bf8ca620b49cbf9e4b
+FROZEN28 = sheet20.json, bank20.py, analysis_x20.py, qmodel.py, bank20b.py, check20b.py, run20b.py, bank22.py, run22.py, pilot20d.py, bank22b.py, run22b.py, bank23.py, run23.py, ifeval_instructions.py, ifeval_instructions_registry.py, ifeval_instructions_util.py, reads26.py, run26.py, analysis_x26.py, data27.b64, run27.py, analysis_x27.py, near28.py, filed27.json, run28.py, analysis_x28.py.
+Also fixed from here on: DESIGN28.md and run28_runner.ipynb.
