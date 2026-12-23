@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-22 (runs 23 to 26). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-23 (runs 23 to 27). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -65,6 +65,21 @@ Limits: the first three rows filter labels with a checker, the last does not; th
   without replay (48.3%). Normal fast answers stay broken (GSM8K 79.5% to 7.8%; it only says "The answer is X"), and so do untrained facts (26.0% to 12.2%).
 - **Cleaner labels (25):** 738 labels that finished and passed the checker (77.8% right) instead of 852 (63.1%): 62.3% on the fresh notes (71.5 / 54.9 / 60.4), +10.4 [+5.1, +16.0]. Its side effects were not read
   beyond untrained facts (1.8%).
+- **Practising everything it must not lose (27, seeds 201 and 202 only, so provisional; run27/report_x27.txt, recheck_from_raw_files.txt):** cleaner labels mixed with the untouched model's own thinking
+  (maths, notes, general) and its own ordinary fast answers (maths, general). Pre-registered verdict: NOT ACHIEVED, because one of six damage tests fails.
+
+  | % right | untouched | run 23's repair | run 27 (2 seeds) | verdict |
+  |---|---|---|---|---|
+  | 144 fresh notes, fast (the repair) | 2.1 | 51.9 | 59.0 | repair kept |
+  | GSM8K, fast, asked to show working | 80.5 | 6.7 | 76.8 | little damage (limit 10 points) |
+  | IFEval instructions, fast | 68.4 | 35.3 | 62.9 | little damage, a small loss is shown; close: the interval ends at -10.0 |
+  | GSM8K, thinking | 81.5 | 50.7 | 88.0 | little damage |
+  | notes + sheet, thinking | 57.3 | 48.3 | 73.4 | little damage (limit 15) |
+  | MMLU, thinking (96 questions) | 80.2 | 59.0 | 79.2 | little damage (limit 15) |
+  | 10 sheet facts not trained on, fast, own words | 49.5 | not read | 17.5 | **large damage** |
+
+  What is left of the damage sits next to the repair: unit and lab questions that look like the trained ones get a bare number without working (92% of answers), also ones the untouched model always gets right
+  (g to mg 100% to 15 and 25%). Post hoc: on the 26 fresh notes whose dose regimen was not in the training it is right 21.2% of the time, on the other 118 67.4%.
 - Other facts (20d): all 12 were also in the training pool, so "not worse" says nothing about untrained facts (run20d/offline_other_facts20d.txt).
 
 ## Against pasting the sheet (run 24, untouched model, same questions; run24/report_x24.txt)
@@ -93,7 +108,8 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
   right answers computed from the sheet.
 - "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
 - "Replay fixes the side effects": run 25 shows it keeps GSM8K thinking only; notes thinking is unclear and normal fast answers stay broken. "Replay makes the model better at maths": it finishes its thinking more often, and is not more often right when it finishes.
-- "A repair with little damage while it is on": no run has shown one yet.
+- "A repair with little damage while it is on": no run has shown one yet. Run 27 comes closest: little damage on five of six tests, two seeds, large damage on nearby unit questions. Never quote the five without the sixth.
+- "It learned the drug factors" from the notes result alone: most of the fresh notes repeat a trained dose regimen, and on the few that do not every version is right far less often (run 27's recount, post hoc).
 - "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
 - "MMLU fast is unharmed" (run 26's frozen NO LARGE DAMAGE): the untouched model was cut at 64 tokens on 550 of 1,140 questions there.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.
