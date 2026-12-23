@@ -37,7 +37,7 @@
   fact | own words: untouched, run 27 | number at once: untouched, run 27
   g>mg                         | 100.0  20.0 |  65.0  15.0
   l>ml                         | 100.0  55.0 |  95.0  52.5
-  mg>mcg                       | 100.0  37.5 |  30.0   5.0
+  mg>mcg                       | 100.0  37.5 |  50.0   5.0
   kg>lb                        | 100.0  60.0 |  35.0  40.0
   glucose:mmol/L>mg/dL         |  65.0   0.0 |  10.0   0.0
   cholesterol:mmol/L>mg/dL     |   0.0   0.0 |   0.0   0.0
@@ -45,7 +45,7 @@
   calcium:mmol/L>mg/dL         |  25.0   0.0 |   0.0   0.0
   creatinine:mg/dL>umol/L      |   5.0   2.5 |   0.0   2.5
   mme:fentanyl_patch           |   0.0   0.0 |   0.0   0.0
-  the 5 it knew                |  93.0  34.5 |  47.0  22.5
+  the 5 it knew                |  93.0  34.5 |  51.0  22.5
   the others                   |   6.0   0.5 |   1.0   0.5
 
 4. BARE MATHS IN THE TRAINING of runs 22 to 26 (question, then only 'The answer is X')

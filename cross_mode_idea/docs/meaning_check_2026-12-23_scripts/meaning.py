@@ -5,7 +5,8 @@ R = sys.argv[1]; J = lambda p: json.load(open(os.path.join(R, p))); S3 = (201, 2
 
 
 def num(t):
-    """the number after the last 'answer is' / 'answer:', else the last number"""
+    """the number after the last 'answer is' / 'answer:' ('0.25 mg = 250 mcg' gives 250), else the last number"""
+    t = re.sub(r"(answer is|answer:)([^\d\-\n=]{0,40})-?[\d.,]+[^\d\n=]{0,15}=", r"\1\2", t, flags=re.I)
     a = re.findall(r"(?:answer is|answer:)[^\d\-]{0,40}(-?\d[\d,]*\.?\d*)", t, re.I); n = a or re.findall(r"-?\d[\d,]*\.?\d*", t)
     try: return float(n[-1].replace(",", "").rstrip("."))
     except (IndexError, ValueError): return None
