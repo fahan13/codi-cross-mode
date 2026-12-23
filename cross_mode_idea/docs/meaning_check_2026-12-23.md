@@ -50,6 +50,9 @@ The 0.98 correlation is between label quality and REVERT as a share of script tr
 **10. Run 25's 738 cleaner labels are not simply a selection of the 852.** 728 of the notes are among the 852 and 10 are new; 96 labels changed when the answer was read again from the end of the thinking.
 So "cleaner" means filtered, corrected and fewer at once.
 
+**11. Run 19's "untouched 41.3%" on ordinary maths is a cut read.** Its fast answers had at most 160 tokens (`FAST_MAX`). With 512 tokens run 26 gets 80.5% on 200 such questions. The number-only
+models' 15.8% are short answers and not affected, so the loss was larger than shown. (Found by the thread that checks the report; the 160 is confirmed here, the raw answers of that read were not stored.)
+
 ## Checked, holds
 - Run 20d (0 to 65.9%, placebo 0.1%, script labels 78.4%), run 22 (57.3% against 34.0%, with its limits) and run 24 (all shares): no cut answers in the fast reads that matter, and the pasted-sheet reads
   with working were cut on at most 1 answer (the older 256-token read: 8 of 360 and 32 of 96).

@@ -46,7 +46,8 @@ Limits: the first three rows filter labels with a checker, the last does not; th
 - **Side effect (23): the repair breaks the thinking mode.** On notes it opens with "Okay, let's see. The answer is X" (93 of 96) and does no working. On GSM8K only 15 of 64
   open that way: the others start to reason, state an answer early and often repeat it until the limit. Thinking finished on 0/96 notes (53/96 before) and 3/64 GSM8K (35/64 before);
   GSM8K in thinking mode 78.1% to 39.1% (64 questions, one seed; filed as 57.8% to 39.1%, but 13 untouched answers were cut, run23/offline_thinking_damage_23.txt). Not read after 20d. Run 26 below has all seeds, the placebo and the adapter switched off. The fast GSM8K read has almost no room to fall (3.8-5.5% untouched),
-  because "The answer is" is already written for the model. In run 19 number-only training took normal fast answers from 41.3% to 15.8%.
+  because "The answer is" is already written for the model. In run 19 number-only training took normal fast answers from 41.3% to 15.8%
+  (read with 160 tokens, too few: with 512 the untouched model gets about 80% in run 26, so the loss there was larger than shown).
 - **What the repair costs elsewhere (26, three seeds of run 23's repair; run26/report_x26.txt, recheck_from_raw_files.txt):**
 
   | % right | untouched | repaired | placebo (1 seed) |
