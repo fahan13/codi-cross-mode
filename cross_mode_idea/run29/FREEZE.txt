@@ -1,0 +1,5 @@
+Run 29 frozen 2026-12-23 (UTC), before any of its data and before run 28 has any. Runs 23, 25, 26 and 27, which prompted it, were already read.
+Frozen files' hash (run29.freeze_hash over run29.FROZEN29, as the notebook's cell 3 checks it):
+e3c5cf04efb375d6cc7cf68430168b4186df65aa8026bfdb5aff42aea0aedbe8
+FROZEN29 = run 28's FROZEN28 (../run28/FREEZE.txt, same bytes), run29.py, analysis_x29.py.
+Also fixed from here on: DESIGN29.md and run29_runner.ipynb.

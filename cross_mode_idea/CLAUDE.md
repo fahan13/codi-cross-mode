@@ -1,12 +1,12 @@
 # cross_mode_idea
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Purpose
 When can a model's thinking mode repair its fast mode? REVERT (Repair Errors Via Explicit Reasoning Traces), as in run 20d: (1) quiz the fast mode with
 questions built from a fact sheet and list the facts it fails; (2) the same model, thinking with the sheet in its prompt, answers new questions on them;
 (3) retrain the fast mode on those answers. No checker filter, no step that fixes thinking first: those belong to runs 11-20c.
-**The one definition, limits and do-not-claim list: docs/revert_definition.md.** Read it before writing any claim.
+**The one definition, limits and do-not-claim list: docs/revert_definition.md.**
 
 ## Status
 Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2026-12-21/. Next steps: docs/roadmap_after_course.md. One line per run:
@@ -32,7 +32,7 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 20 | Qwen3 (untouched, as all below) | natural dose/unit fault screen: GO, AUDIT CHANGE NEEDED: 11 of 18 facts fast-faulty; thinking also mostly wrong on 8 |
 | 20b | Qwen3 | REPAIR FAILS (near miss): F 0.55 (needed 0.6); unfiltered labels the same; 150 steps, later shown too few |
 | 20c | Qwen3 | the one follow-up: REPAIR FAILS: F 0.49, 12.4% -> 34.0% right; its "no 20d" rule was reversed |
-| 20d | Qwen3 | third attempt (2,400-step recipe, sheet-reading labels): REPAIR WORKS on 6 fresh facts: % right untouched 0.0, placebo 0.1, REVERT 65.9 (27.5 other wrong), script labels 78.4 |
+| 20d | Qwen3 | third attempt (2,400 steps, sheet labels): REPAIR WORKS on 6 fresh facts: % right untouched 0.0, placebo 0.1, REVERT 65.9 (27.5 other wrong), script labels 78.4 |
 | 21a | Qwen3 | trace audit: WEAK: precision 0.625, flag-all 0.611 (recall 10/11) |
 | 21b | Qwen3 | wrong-sheet arm: NOT RUN (gate); removed, in git history (44f88b2) |
 | 21c | Qwen3 | head-to-head at 150 steps: SCRIPT BETTER: script labels 47.0% right, REVERT 35.2%, placebo 12.9%, untouched 11.8% |
@@ -42,12 +42,13 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 | 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in: thinking on GSM8K PREVENTED from breaking (81.5% untouched, 88.3% with replay, 50.7% without), on notes + sheet UNCLEAR (57.3% -> 47.6%), NO LARGE COST on fresh notes (53.9% against 51.9%); cleaner labels HELP (62.3%); normal fast answers still broken (GSM8K 79.5% -> 7.8%) |
 | 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. DONE: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
-| 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 of 3 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests (GSM8K fast 80.5% -> 76.8%), LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
-| 28 | Qwen3 (untouched) | run 27 + practice on nearby questions, with control arm: NOT RUN YET |
+| 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 of 3 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests, LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
+| 28 | Qwen3 | run 27 + practice on nearby questions, with control arm: NOT RUN YET |
+| 29 | saved repairs | turned down or slimmed, no training: NOT RUN YET |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/` `run28/`): one folder per run, each with its own CLAUDE.md
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/` `run28/` `run29/`): one folder per run, each with its own CLAUDE.md
 - `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes between runs, old handover (in its archive folder)
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
