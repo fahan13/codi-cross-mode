@@ -360,5 +360,32 @@ not practised, and the model forgot how to give them. Training on fewer but clea
 
 ---
 
+## Example 10: practising everything it must not lose, and the one thing that still breaks (run 27)
+
+The repair was mixed with practice on the model's own maths, its own thinking and its own ordinary answers. Two trained models, a third was not finished.
+
+| Test, % right | untouched | first repair (run 23) | repair with all the practice |
+|---|---|---|---|
+| 144 fresh notes, fast (what the repair is for) | 2.1 | 51.9 | 59.0 |
+| GSM8K maths, normal fast answers | 80.5 | 6.7 | 76.8 |
+| GSM8K maths, thinking | 81.5 | 50.7 | 88.0 |
+| following instructions (IFEval) | 68.4 | 35.3 | 62.9 |
+| **unit questions close to the repair, never practised** | 49.5 | not read | **17.5** |
+
+**What the last row looks like** (picked by hand to show the failure):
+
+| Question | Right | untouched | the two repaired models |
+|---|---|---|---|
+| A woman is given 2 g of metformin. How many mg of metformin is that? | 2000 | "2 g = 2000 mg" | "The answer is 40." / "The answer is 4." |
+| A man receives 3 bags of 1 L of water for injection in a day. What is the total in mL? | 3000 | 3000 | "The answer is 45." / "The answer is 45." |
+
+In plain words: maths, thinking and instructions came through nearly whole. But the model now treats every question that looks like a dose question as one of the repaired kind and blurts out a number.
+
+**Honest limits**
+- One small model, two trained copies; the rule fixed beforehand says NOT ACHIEVED, because all six tests had to pass.
+- Practising such nearby questions too is the obvious next step and has not been tried.
+
+---
+
 ## To add
 - Nothing waiting.

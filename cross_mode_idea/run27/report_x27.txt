@@ -1,0 +1,87 @@
+RUN 27: one repair that practises what it must not lose (rules: DESIGN27.md) | freeze 14961de9202eb29151b162187b842a5d74c0078a3615b718c1f16927d9c2e0d9
+
+OVERALL: PROVISIONAL (2 of 3 seeds): NOT ACHIEVED
+  the repair, 144 confirm notes against run 23's: REPAIR KEPT
+  the same notes with nothing written for the model: HOLDS (share right {'free': 0.5902, 'forced_start': 0.5902})
+  cost of mixing, against run 25's cleaner labels alone: NO LARGE COST
+  seeds used for these lines: ['NALL_s201', 'NALL_s202'] (trained 2, with every test 2)
+  damage, GSM8K maths, fast with working: LITTLE DAMAGE (limit 10 points)
+  damage, IFEval instructions, fast: LITTLE DAMAGE (a small loss is shown) (limit 10 points)
+  damage, 10 untrained sheet facts, fast, own words: LARGE DAMAGE (limit 10 points)
+  damage, GSM8K maths, thinking: LITTLE DAMAGE (limit 10 points)
+  damage, dose notes + sheet, thinking: LITTLE DAMAGE (limit 15 points)
+  damage, MMLU knowledge, thinking: LITTLE DAMAGE (limit 15 points)
+  LITTLE DAMAGE = a loss as large as the limit is ruled out; it is never 'no damage'.
+  10 untrained facts with a forced start (not in the verdict, always quoted with it): untouched 26.0%, new 11.5%
+SKIPPED (run the notebook again with this version attached): {'FACTF__NALL_s203': 'NALL_s203 was skipped', 'FACTS__NALL_s203': 'NALL_s203 was skipped', 'GSMP__NALL_s203': 'NALL_s203 was skipped', 'GSMT__NALL_s203': 'NO TIME LEFT', 'GSMW__NALL_s203': 'NALL_s203 was skipped', 'IFE__NALL_s203': 'NALL_s203 was skipped', 'MMLUC__NALL_s203': 'NALL_s203 was skipped', 'MMLUT__NALL_s203': 'NALL_s203 was skipped', 'NALL_s203': 'NO TIME LEFT', 'NOTEF__NALL_s203': 'NALL_s203 was skipped', 'NOTET__NALL_s203': 'NALL_s203 was skipped'}
+
+% right | untouched | old repair (run 23, 3 seeds) | placebo (run 26, 1 seed) | NEW | new per seed
+  GSM8K maths, fast with working | 80.5 | 6.7 | 1.5 | 76.8 | ['77.5', '76.0']
+  IFEval instructions, fast | 68.4 | 35.3 | 43.8 | 62.9 | ['63.3', '62.5']
+  GSM8K maths, thinking | 81.5 | 50.7 | 28.5 | 88.0 | ['89.0', '87.0']
+  dose notes + sheet, thinking | 57.3 | 48.3 | 5.2 | 73.4 | ['70.8', '76.0']
+  MMLU knowledge, thinking | 80.2 | 59.0 | 63.5 | 79.2 | ['81.2', '77.1']
+  10 untrained sheet facts, fast, own words | 49.5 | - | - | 17.5 | ['15.5', '19.5']
+  fresh dose notes, fast, own words | 1.4 | - | - | 59.0 | ['61.1', '56.9']
+  MMLU next-token choice | 57.8 | 54.5 | 56.9 | 56.2 | ['54.7', '57.7']
+  GSM8K maths, fast, project prompt | 80.0 | 7.0 | 2.0 | 77.2 | ['79.5', '75.0']
+  10 untrained sheet facts, fast, forced start | 26.0 | 4.5 | 13.0 | 11.5 | ['13.5', '9.5']
+
+Finished thinking, %: untouched | old repair | new || right when finished: untouched | new
+  GSM8K maths, thinking | 78.0 | 18.3 | 83.0 || 98.1 | 96.1
+  dose notes + sheet, thinking | 55.2 | 0.0 | 58.9 || 79.2 | 76.8
+  MMLU knowledge, thinking | 80.2 | 36.1 | 83.3 || 87.0 | 83.1
+
+The repair, fast, % right | untouched | placebo (run 23) | old repair (run 23) | cleaner labels alone (run 25) | true answers (run 23) | NEW | new per seed   (new = run 22's new formats)
+  confirm | 2.1 | 2.3 | 51.9 | 62.3 | 93.5 | 59.0 | ['61.1', '56.9']
+  dev | 0.0 | 2.1 | 66.7 | 74.7 | 97.6 | 80.7 | ['81.2', '80.2']
+  new | 0.0 | 3.8 | 69.1 | 76.4 | 84.7 | 78.1 | ['80.2', '76.0']
+  confirm notes by dose regimen: {'trained on': 0.6737, 'not trained on': 0.2115, 'n_trained_on': 118}
+
+Differences in points [95% interval over questions, seeds averaged]
+  GSMW: new - untouched: -3.8 [-8.8, +1.2] | seeds drawn again too [-9.2, +1.5] | per seed [-3.0, -4.5] | n 200
+  GSMW: new - old repair (run 23): +70.1 [+64.5, +75.3] | seeds drawn again too [+64.0, +76.0] | per seed [70.8, 69.3] | n 200
+  IFE: new - untouched: -5.5 [-10.0, -1.2] | seeds drawn again too [-10.2, -0.8] | per seed [-5.1, -5.9] | n 256
+  IFE: new - old repair (run 23): +27.6 [+22.2, +33.1] | seeds drawn again too [+19.1, +36.3] | per seed [28.0, 27.2] | n 256
+  GSMT: new - untouched: +6.5 [+2.5, +10.8] | seeds drawn again too [+2.0, +11.5] | per seed [7.5, 5.5] | n 200
+  GSMT: new - old repair (run 23): +37.3 [+32.3, +42.3] | seeds drawn again too [+20.2, +52.2] | per seed [38.3, 36.3] | n 200
+  NOTET: new - untouched: +16.2 [+6.2, +26.0] | seeds drawn again too [+5.2, +27.1] | per seed [13.5, 18.8] | n 96
+  NOTET: new - old repair (run 23): +25.2 [+17.4, +33.0] | seeds drawn again too [+12.5, +37.5] | per seed [22.6, 27.8] | n 96
+  MMLUT: new - untouched: -1.0 [-6.2, +4.2] | seeds drawn again too [-7.3, +5.2] | per seed [1.0, -3.1] | n 96
+  MMLUT: new - old repair (run 23): +20.1 [+11.8, +28.8] | seeds drawn again too [+10.4, +30.2] | per seed [22.2, 18.1] | n 96
+  FACTF: new - untouched: -32.0 [-38.2, -26.0] | seeds drawn again too [-39.0, -25.0] | per seed [-34.0, -30.0] | n 200
+  NOTEF: new - untouched: +57.6 [+50.3, +64.9] | seeds drawn again too [+49.3, +66.0] | per seed [59.7, 55.6] | n 144
+  MMLUC: new - untouched: -1.6 [-3.1, -0.1] | seeds drawn again too [-4.2, +1.1] | per seed [-3.1, -0.1] | n 1140
+  MMLUC: new - old repair (run 23): +1.7 [-0.1, +3.5] | seeds drawn again too [-1.5, +5.0] | per seed [0.2, 3.2] | n 1140
+  GSMP: new - untouched: -2.8 [-8.5, +2.8] | seeds drawn again too [-9.5, +4.0] | per seed [-0.5, -5.0] | n 200
+  GSMP: new - old repair (run 23): +70.2 [+64.7, +75.4] | seeds drawn again too [+63.5, +76.7] | per seed [72.5, 68.0] | n 200
+  FACTS: new - untouched: -14.5 [-20.2, -8.8] | seeds drawn again too [-21.0, -8.0] | per seed [-12.5, -16.5] | n 200
+  FACTS: new - old repair (run 23): +7.0 [+4.1, +10.2] | seeds drawn again too [+2.0, +12.5] | per seed [9.0, 5.0] | n 200
+  confirm: new - old repair (run 23): +7.2 [+0.5, +13.8] | seeds drawn again too [-2.0, +16.2] | per seed [9.3, 5.1] | n 144
+  confirm: new - cleaner labels alone (run 25): -3.2 [-8.7, +2.0] | seeds drawn again too [-14.1, +7.2] | per seed [-1.2, -5.3] | n 144
+  dev: new - old repair (run 23): +14.1 [+6.8, +21.5] | seeds drawn again too [+4.0, +24.5] | per seed [14.6, 13.5] | n 96
+  dev: new - cleaner labels alone (run 25): +6.1 [+0.7, +10.9] | seeds drawn again too [-2.6, +16.0] | per seed [6.6, 5.6] | n 96
+  new: new - old repair (run 23): +9.0 [+3.6, +14.6] | seeds drawn again too [+0.4, +18.4] | per seed [11.1, 6.9] | n 96
+  new: new - cleaner labels alone (run 25): +1.7 [-3.6, +6.9] | seeds drawn again too [-7.6, +10.8] | per seed [3.8, -0.4] | n 96
+
+How the new model answers
+  GSM8K maths, fast with working / NALL_s201: median_tokens 255.5, cut_at_limit 0.035, only_the_answer_is 0.0, at_most_20_tokens 0.0
+  GSM8K maths, fast with working / NALL_s202: median_tokens 251.5, cut_at_limit 0.015, only_the_answer_is 0.0, at_most_20_tokens 0.0
+  IFEval instructions, fast / NALL_s201: median_tokens 210.5, cut_at_limit 0.078, only_the_answer_is 0.0, at_most_20_tokens 0.043
+  IFEval instructions, fast / NALL_s202: median_tokens 248.5, cut_at_limit 0.066, only_the_answer_is 0.0, at_most_20_tokens 0.055
+  GSM8K maths, thinking / NALL_s201: thinking_closed 0.825, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.175, right_if_closed 0.976, right_if_stopped_by_itself None, right_if_ran_out 0.486, answer_continued 0.005, answer_forced 0.175, median_tokens 1096.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.02
+  GSM8K maths, thinking / NALL_s202: thinking_closed 0.835, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.165, right_if_closed 0.946, right_if_stopped_by_itself None, right_if_ran_out 0.485, answer_continued 0.01, answer_forced 0.165, median_tokens 911.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.025
+  dose notes + sheet, thinking / NALL_s201: thinking_closed 0.479, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.521, right_if_closed 0.761, right_if_stopped_by_itself None, right_if_ran_out 0.66, answer_continued 0.0, answer_forced 0.521, median_tokens 1075.0, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.021
+  dose notes + sheet, thinking / NALL_s202: thinking_closed 0.698, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.302, right_if_closed 0.776, right_if_stopped_by_itself None, right_if_ran_out 0.724, answer_continued 0.0, answer_forced 0.302, median_tokens 678.5, says_answer_in_first_200_chars 0.0, says_answer_is_10_times 0.01
+  MMLU knowledge, thinking / NALL_s201: thinking_closed 0.844, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.156, right_if_closed 0.852, right_if_stopped_by_itself None, right_if_ran_out 0.6, answer_continued 0.0, answer_forced 0.156, median_tokens 812.0, says_answer_in_first_200_chars 0.021, says_answer_is_10_times 0.156, readable_letter 1.0, right_among_readable 0.812, number_instead_of_letter 0.0
+  MMLU knowledge, thinking / NALL_s202: thinking_closed 0.823, stopped_by_itself_unclosed 0.0, ran_out_unclosed 0.177, right_if_closed 0.81, right_if_stopped_by_itself None, right_if_ran_out 0.588, answer_continued 0.01, answer_forced 0.177, median_tokens 708.5, says_answer_in_first_200_chars 0.021, says_answer_is_10_times 0.073, readable_letter 1.0, right_among_readable 0.771, number_instead_of_letter 0.0
+  10 untrained sheet facts, fast, own words / NALL_s201: median_tokens 8.0, cut_at_limit 0.0, only_the_answer_is 0.985, at_most_20_tokens 0.985, only_a_number 0.98
+  10 untrained sheet facts, fast, own words / NALL_s202: median_tokens 8.0, cut_at_limit 0.0, only_the_answer_is 0.865, at_most_20_tokens 0.865, only_a_number 0.86
+  fresh dose notes, fast, own words / NALL_s201: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0, only_a_number 1.0
+  fresh dose notes, fast, own words / NALL_s202: median_tokens 7.0, cut_at_limit 0.0, only_the_answer_is 1.0, at_most_20_tokens 1.0, only_a_number 1.0
+  GSM8K maths, fast, project prompt / NALL_s201: median_tokens 210.5, cut_at_limit 0.02, only_the_answer_is 0.0, at_most_20_tokens 0.0
+  GSM8K maths, fast, project prompt / NALL_s202: median_tokens 194.5, cut_at_limit 0.005, only_the_answer_is 0.0, at_most_20_tokens 0.0
+
+the untouched model's own answers: {'GENF': {'n': 600, 'kept': 504, 'same_as_filed': {'gsm_fast': [28, 32], 'notes_fast': [144, 144]}}, 'GENOa': {'n': 600, 'kept': 360}, 'GENOb': {'n': 600, 'kept': 364}, 'GENT': {'n': 256, 'kept': 236}}
+training: {'NALL_s201': {'n_dose': 990, 'dose_steps': 2815, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 3, 'steps_out_of_memory': 0, 'train_minutes': 93.3, 'loss_curve': {'dose': [0.4924, 0.2081, 0.1252, 0.0808, 0.0558, 0.0476, 0.0331, 0.0251, 0.0224, 0.0179], 't_gsm': [0.0834, 0.0846, 0.0856, 0.0858, 0.0797, 0.0824, 0.0796, 0.0806, 0.0714, 0.0682], 't_notes': [0.1722, 0.1861, 0.1891, 0.1883, 0.1774, 0.1808, 0.1799, 0.159, 0.1615, 0.1562], 't_gen': [0.1632, 0.1672, 0.169, 0.1668, 0.1703, 0.1857, 0.1289, 0.1288, 0.1365, 0.1298], 'f_gsm': [0.0709, 0.0687, 0.0706, 0.0769, 0.0763, 0.061, 0.058, 0.063, 0.0539, 0.0709], 'f_gen': [0.153, 0.1668, 0.1665, 0.1718, 0.1445, 0.1211, 0.122, 0.1277, 0.1172, 0.0864]}}, 'NALL_s202': {'n_dose': 988, 'dose_steps': 2809, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 3, 'steps_out_of_memory': 0, 'train_minutes': 94.2, 'loss_curve': {'dose': [0.5094, 0.222, 0.1404, 0.087, 0.0551, 0.0439, 0.0344, 0.0291, 0.0182, 0.0197], 't_gsm': [0.0835, 0.0819, 0.0884, 0.0906, 0.0761, 0.0791, 0.0842, 0.084, 0.0725, 0.0689], 't_notes': [0.1733, 0.1755, 0.1831, 0.1859, 0.1953, 0.195, 0.1914, 0.1469, 0.1583, 0.1605], 't_gen': [0.1605, 0.1577, 0.1715, 0.1777, 0.1657, 0.1697, 0.1304, 0.1475, 0.1227, 0.1392], 'f_gsm': [0.074, 0.0672, 0.0683, 0.0689, 0.0762, 0.0569, 0.0649, 0.0562, 0.057, 0.0699], 'f_gen': [0.1576, 0.163, 0.1688, 0.1752, 0.1278, 0.1108, 0.1236, 0.1301, 0.1151, 0.0946]}}}
+minutes: {'FACTF__NALL_s201': 0.4, 'FACTF__NALL_s202': 0.98, 'FACTS__NALL_s201': 0.2, 'FACTS__NALL_s202': 0.21, 'GENF': 13.22, 'GENOa': 15.35, 'GENOb': 15.32, 'GENT': 44.12, 'GSMP__NALL_s201': 4.75, 'GSMP__NALL_s202': 4.53, 'GSMT__NALL_s201': 52.66, 'GSMT__NALL_s202': 49.51, 'GSMW__NALL_s201': 4.82, 'GSMW__NALL_s202': 4.89, 'IFE__NALL_s201': 24.43, 'IFE__NALL_s202': 26.63, 'MMLUC__NALL_s201': 1.44, 'MMLUC__NALL_s202': 1.41, 'MMLUT__NALL_s201': 24.25, 'MMLUT__NALL_s202': 27.21, 'NALL_s201': 93.78, 'NALL_s202': 94.71, 'NOTEF__NALL_s201': 0.19, 'NOTEF__NALL_s202': 0.2, 'NOTET__NALL_s201': 13.86, 'NOTET__NALL_s202': 13.6, 'UFREE': 7.92}
