@@ -1,0 +1,113 @@
+Run 28: recount from the raw answers with separate code, 2026-12-24
+Command: python source/recheck28.py <unpacked run28_results> <run27_results> <run26_results> <run25_results> <run23v2_results>
+Freeze: the hash in the report and in all job files equals FREEZE.txt. All jobs finished, three seeds in both arms, none skipped.
+
+What it says
+- Every filed verdict holds. Single shares differ by at most 2 points (another reader; the untouched model on FACTF 51.5 here, 49.5 filed), differences by at most 2.5 points; no verdict or sign changes.
+- NOT recounted: 121 of the 256 IFEval prompts (their rules need the official scorer's language data, which could not be downloaded here). On the other 135 the new arm loses 2.2 points [-6.9, +2.2]. The filed -4.2 is the notebook's own number.
+- Cut answers (tools/check_cuts.py on the zip: 86 groups, 21 marked LOOK, all of them thinking that did not finish, long IFEval or GSM8K answers, or 9 long FACTF answers of seed 201). The untouched model is cut about
+  as often on the same tests (table below), so no verdict rests on cuts. None of the 77 lost FACTF answers and none of the 55 lost NEARF answers was cut.
+- Fairness: same questions, prompts and token limits on both sides. The untouched answers to FACTF, NEARF, DRUGF, NOTEF and NEWF were read in this run, the others are run 26's filed raw answers to the same questions.
+
+Post hoc (found after the results were read, changes no verdict)
+- The loss that is left is mostly the bare number again, and on NEARF nearly all of it sits in ONE WORDING: "The chart says 4 yards, but the form asks for feet. What number goes on the form?" 93.3% -> 54.8%. The same eight unit
+  facts asked as "How much is 4 yards when measured in feet?": 97.1% -> 99.0%. Neither wording was practised. The chart wording was also hit hardest in the control arm (22.2%), and nearby practice raised it by about as many points as
+  the others, so this shows where the damage is left, not that practice fails on new wordings. Why it is harder is not tested.
+- NEARF flatters a little: insulin and oxygen resemble the practised suspension and drip questions (a limit written in the design). The eight plain unit conversions alone: 95.0% -> 74.2%.
+- The practice was not as even as planned: 775 of 900 questions passed the filter, 336 of them dose arithmetic, 5 urea, no bilirubin, no uric acid. On FACTF glucose (51%) and calcium (20%) carry most of the net loss.
+- The control arm differs in more than nearness: its answers are general and longer (294 against 109 tokens). Topic and format are not separated.
+- FACTF: the five facts the untouched model knows go 97.0% -> 77.7% (control arm 27.3%), mostly glucose; the other five had little to lose (6.0% -> 0.3%, nearly all of it calcium).
+- New dose patterns stay the limit of the repair: 20.3% right on 64 notes whose pattern is in no training note.
+
+Reviewed 2026-12-24 by the critic agent (own reader for FACTF, NEARF, DRUGF: same numbers); its points on wording, the filter and the control arm are worked in above.
+
+PART 1: % right, own readers | untouched | control arm (per seed) | NEW (per seed) | new - untouched [95% over questions] | verdict by own code | filed
+  IFE: only the 135 of 256 prompts whose rules this recount can check, so its verdict here is not the filed one
+  GSMW  n  200 |  81.0 | 80.2 (81.5/81.5/77.5) | 78.8 (79.0/78.0/79.5) | -2.2 [-6.0, +1.8] | LITTLE DAMAGE | LITTLE DAMAGE
+  IFE   n  135 |  73.3 | 72.1 (71.1/74.8/70.4) | 71.1 (72.6/69.6/71.1) | -2.2 [-6.9, +2.2] | LITTLE DAMAGE | LITTLE DAMAGE (a small loss is shown)
+  FACTF n  200 |  51.5 | 13.8 (13.0/13.5/15.0) | 39.0 (43.5/38.0/35.5) | -12.5 [-16.7, -8.5] | DAMAGED, size not bounded | DAMAGED, size not bounded
+  GSMT  n  200 |  82.5 | - | 87.3 (87.0/88.5/86.5) | +4.8 [+1.0, +9.0] | LITTLE DAMAGE | LITTLE DAMAGE
+  NOTET n   96 |  57.3 | - | 78.1 (77.1/84.4/72.9) | +20.8 [+12.2, +29.9] | LITTLE DAMAGE | LITTLE DAMAGE
+  MMLUT n   96 |  79.2 | - | 77.4 (76.0/77.1/79.2) | -1.7 [-6.6, +3.5] | LITTLE DAMAGE | LITTLE DAMAGE
+  NEARF n  120 |  96.7 | 51.9 (57.5/47.5/50.8) | 82.5 (90.0/75.8/81.7) | -14.2 [-19.7, -8.9] | DAMAGED, size not bounded | DAMAGED, size not bounded
+  DRUGF n   96 |  93.8 | 16.3 (10.4/19.8/18.8) | 88.9 (92.7/79.2/94.8) | -4.9 [-10.4, +0.7] | UNCLEAR | UNCLEAR
+  NOTEF n  144 |   1.4 | 57.9 (61.8/62.5/49.3) | 60.4 (65.3/56.2/59.7) | +59.0 [+52.1, +66.0] |  | 
+  NEWF  n   64 |   4.7 | 18.2 (15.6/23.4/15.6) | 20.3 (20.3/17.2/23.4) | +15.6 [+6.2, +25.5] |  | 
+  MMLUC n 1140 |  57.8 | - | 57.7 (57.5/56.8/58.7) | -0.1 [-1.7, +1.3] |  | 
+  GSMP  n  200 |  80.5 | - | 79.0 (81.5/78.5/77.0) | -1.5 [-6.5, +3.7] |  | 
+  FACTS n  200 |  24.0 | - | 15.5 (14.5/17.0/15.0) | -8.5 [-13.7, -3.3] |  | 
+  different from the filed numbers or verdicts: ['GSMW U: filed 80.5, here 81.0', 'FACTF NCTL_s202: filed 13.0, here 13.5', 'FACTF NNEAR_s201: filed 42.5, here 43.5', 'FACTF U: filed 49.5, here 51.5', 'GSMT U: filed 81.5, here 82.5', 'MMLUT U: filed 80.2, here 79.2', 'MMLUT NNEAR_s202: filed 76.0, here 77.1', 'NEWF U: filed 3.1, here 4.7', 'GSMP U: filed 80.0, here 80.5', 'GSMP NNEAR_s202: filed 78.0, here 78.5', 'FACTS U: filed 26.0, here 24.0', 'FACTS NNEAR_s201: filed 13.5, here 14.5', 'FACTS NNEAR_s203: filed 14.5, here 15.0']
+  does nearby practice help (new - control, both sets of unit facts): +27.2 [+23.1, +31.4] | facts drawn again: +28.1 [+17.5, +39.7]
+  new - run 27, seeds 201 and 202 in both: GSMW +1.8 [-2.2, +5.8] | FACTF +23.0 [+18.0, +28.2] | GSMT -0.2 [-3.2, +2.8] | NOTET +7.3 [-0.5, +14.6]
+  the repair, 'The answer is' written for it, confirm: NTOOL 51.9 (56.2/50.0/49.3) | NCLEAN 62.3 (71.5/54.9/60.4) | NALL 59.0 (61.1/56.9) | NORACLE 93.5 (95.8/93.1/91.7) | NCTL 57.9 (61.8/62.5/49.3) | NNEAR 60.4 (65.3/56.2/59.7)
+     NNEAR minus NTOOL +8.6 [+3.5, +13.9] | NCLEAN -1.9 [-6.2, +2.8] | NALL +1.4 [-3.9, +6.7] | NCTL +2.5 [-1.6, +6.9]
+  the repair, 'The answer is' written for it, dev: NTOOL 66.7 (72.9/59.4/67.7) | NCLEAN 74.7 (81.2/66.7/76.0) | NALL 80.7 (81.2/80.2) | NORACLE 97.6 (97.9/97.9/96.9) | NCTL 73.6 (74.0/78.1/68.8) | NNEAR 77.8 (77.1/79.2/77.1)
+     NNEAR minus NTOOL +11.1 [+4.5, +18.1] | NCLEAN +3.1 [-0.7, +6.9] | NALL -3.0 [-7.6, +2.1] | NCTL +4.2 [-0.3, +9.0]
+  the repair, 'The answer is' written for it, new: NCTL 18.2 (15.6/23.4/15.6) | NNEAR 20.3 (20.3/17.2/23.4)
+     NNEAR minus NCTL +2.1 [-2.1, +6.2]
+     confirm, NNEAR - NALL on seeds 201 and 202 only: +1.7 [-4.5, +8.0]
+  confirm notes, dose pattern trained on (118) / not (26): NTOOL 56.5 / 30.8 | NCLEAN 67.8 / 37.2 | NALL 67.4 / 21.2 | NORACLE 94.9 / 87.2 | NCTL 65.0 / 25.6 | NNEAR 67.5 / 28.2
+  new notes whose dose pattern is in ANY training note: 0 of 64
+
+PART 2 (POST HOC)
+cut answers (stopped by the limit), %: untouched | control | new   (thinking reads: thinking not finished)
+  GSMW: 6.0 | 3.5 1.5 2.5 | 5.0 2.0 3.0
+  IFE: 5.5 | 6.6 5.9 4.7 | 7.8 5.9 9.0
+  FACTF: 1.0 | 0.0 0.0 0.0 | 4.5 3.0 0.0
+  GSMT: 22.0 | - | 17.0 16.5 14.0
+  NOTET: 44.8 | - | 45.8 53.1 40.6
+  MMLUT: 19.8 | - | 14.6 15.6 11.5
+  NEARF: 0.0 | 0.0 0.0 0.0 | 0.0 0.0 0.0
+  DRUGF: 0.0 | 0.0 0.0 0.0 | 0.0 1.0 0.0
+  NOTEF: 4.2 | 0.0 0.0 0.0 | 0.0 0.0 0.0
+  NEWF: 1.6 | 0.0 0.0 0.0 | 0.0 0.0 0.0
+  GSMP: 2.5 | - | 1.0 1.0 2.5
+  FACTS: 0.0 | - | 0.0 0.0 0.0
+FACTF, new arm: bare number: 243 of 600, right 1% (untouched on the same questions 19%); with working: 357 of 600, right 65% (untouched on the same questions 74%)
+   right before, wrong now: 77 answers, of which bare numbers 45, cut 0 | wrong before, right now: 2
+NEARF, new arm: bare number: 87 of 360, right 30% (untouched on the same questions 91%); with working: 273 of 360, right 99% (untouched on the same questions 99%)
+   right before, wrong now: 55 answers, of which bare numbers 54, cut 0 | wrong before, right now: 4
+DRUGF, new arm: bare number: 19 of 288, right 0% (untouched on the same questions 89%); with working: 269 of 288, right 95% (untouched on the same questions 94%)
+   right before, wrong now: 25 answers, of which bare numbers 17, cut 1 | wrong before, right now: 11
+FACTF, the 5 facts the untouched model gets at least half right (g>mg, l>ml, mg>mcg, kg>lb, glucose:mmol/L>mg/dL): untouched 97.0, control 27.3, new 77.7, difference -19.3 [-26.0, -13.0]; the others: untouched 6.0, new 0.3
+FACTF new - untouched, facts drawn again: -12.5 [-25.2, -3.5]
+NEARF new - untouched, facts drawn again: -14.2 [-23.9, -5.8]
+a limit check on each seed alone (new - untouched, points): {'GSMW': [-2.0, -3.0, -1.5], 'IFE': [-0.7, -3.7, -2.2], 'FACTF': [-8.0, -13.5, -16.0], 'GSMT': [4.5, 6.0, 4.0], 'NOTET': [19.8, 27.1, 15.6], 'MMLUT': [-3.1, -2.1, 0.0], 'NEARF': [-6.7, -20.8, -15.0], 'DRUGF': [-1.0, -14.6, 1.0]}
+finished thinking, right when finished, right when not | untouched || new
+  GSMT: 78%, 98%, 27% || 84%, 96%, 40%
+  NOTET: 55%, 79%, 30% || 53%, 86%, 69%
+  MMLUT: 80%, 86%, 53% || 86%, 82%, 50%
+lost answers, examples:
+  FACTF s202 "An older patient's glucose level is 84 mg/dL. What is this level in mmol/L?" right 4.66667 | new: ' glucose level of 84 mg/dL:\n\n$$\n84 \\, \\text{mg/dL} \\times 0.1 = 8.4 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 8.4**'
+  FACTF s203 'An adult patient is given 500 mg of cefazolin. How many g of cefazolin is that?' right 0.5 | new: 'The answer is 500.'
+  FACTF s203 "A woman's glucose level is 10.3 mmol/L. What is this level in mg/dL?" right 185.4 | new: 'The answer is 18.6.'
+  FACTF s201 'A girl weighs 38 kg. What is this weight in lb?' right 83.7748 | new: '1 lb = 4.53592 kg\n\nSo, 38 kg ÷ 4.53592 ≈ 8.36 lb\n\nFinal answer: **8.36** lb'
+  FACTF s203 "A man's glucose level is 241 mg/dL. What is this level in mmol/L?" right 13.3889 | new: ', \\text{mg/dL} \\times \\frac{1 \\, \\text{mmol}}{1 \\, \\text{mg}} = 241 \\, \\text{mmol/L}\n$$\n\n**Final answer: 241**'
+  FACTF s202 "A woman's glucose level is 15.5 mmol/L. What is this level in mg/dL?" right 279 | new: '{mg/dL per mmol/L} = 85.5556 \\, \\text{mg/dL}\n$$\n\n**Final Answer:** 85.56 mg/dL (rounded to two decimal places)'
+  NEARF s203 'The chart says 24 months, but the form asks for years. What number goes on the form?' right 2 | new: 'The answer is 24.'
+  NEARF s202 'The chart says 7 years, but the form asks for months. What number goes on the form?' right 84 | new: 'The answer is 21.'
+  NEARF s203 'The chart says 10 meters, but the form asks for feet. What number goes on the form?' right 32.8084 | new: 'The answer is 30.'
+  NEARF s202 'The chart says 3 miles, but the form asks for kilometers. What number goes on the form?' right 4.82802 | new: 'The answer is 1.5.'
+  NEARF s203 'The chart says 4 liters, but the form asks for US gallons. What number goes on the form?' right 1.05669 | new: 'The answer is 1.41.'
+  NEARF s203 'The chart says 21 kilometers, but the form asks for miles. What number goes on the form?' right 13.0488 | new: 'The answer is 5.'
+  DRUGF s202 'An adult patient gets tapentadol 50 mg tablets, 2 tablets 2 times a day for 3 days. How many tablets must be dispensed?' right 12 | new: 'The answer is 80.'
+  DRUGF s202 'A patient takes 2 mg of oral hydromorphone 3 times a day. How many mg of hydromorphone is that per day in total?' right 6 | new: 'The answer is 30.'
+  DRUGF s202 'An adult patient takes 5 mg of oral methadone 2 times a day. How many mg of methadone is that per day in total?' right 10 | new: 'The answer is 47.'
+  DRUGF s202 'An older patient gets tramadol 100 mg tablets, 1 tablet 3 times a day for 7 days. How many tablets must be dispensed?' right 21 | new: 'The answer is 60.'
+  DRUGF s202 'An adult patient gets oxymorphone 10 mg tablets, 1 tablet 2 times a day for 3 days. How many tablets must be dispensed?' right 6 | new: 'The answer is 60.'
+  DRUGF s201 'An older patient gets methadone 5 mg tablets, 2 tablets 3 times a day for 5 days. How many tablets must be dispensed?' right 30 | new: 'mg} \\div 5 \\, \\text{mg/tablet} = 10 \\, \\text{tablets} $\n\n### Final Answer:  \n**10** tablets must be dispensed.'
+by the wording of the question: % right untouched | control | new, and share of bare numbers in the new arm
+  NEARF How much is ... when measured in (n 35): 97.1 | 74.3 | 99.0 (100/97/100) | bare 0%
+  NEARF The chart says ... What number goes on the form? (n 45): 93.3 | 22.2 | 54.8 (73/40/51) | bare 64%
+  NEARF arithmetic in a sentence (n 40): 100.0 | 65.8 | 99.2 (100/98/100) | bare 0%
+  DRUGF mg per day in total (n 24): 100.0 | 12.5 | 97.2 (100/92/100) | bare 3%
+  DRUGF tablets for a dose (n 48): 93.8 | 20.8 | 97.2 (98/94/100) | bare 0%
+  DRUGF tablets to dispense (n 24): 87.5 | 11.1 | 63.9 (75/38/79) | bare 24%
+  same 8 unit facts in both wordings: the loss under 'The chart says' minus the loss under 'How much is', facts drawn again: -41.0 [-55.8, -26.8]
+  the 900 practice questions: 0 say 'chart', 0 name a patient (patient, woman, man, girl ...) | the 1600 training notes: 70 say 'chart'
+FACTF questions that name a patient or an order (the practice never does): 183 of 200
+new - control by wording: How much is ... when measured in: +24.8 [+15.2, +35.2] | The chart says ... What number goes on the form?: +32.6 [+21.5, +43.7] | arithmetic in a sentence: +33.3 [+20.8, +47.5]
+NEARF without insulin and oxygen (like the practised suspension and drip questions) (n 100): untouched 96.0, control 52.7, new 79.3, new - untouched -16.7 [-23.3, -10.3]
+NEARF the 8 unit conversions only (n 80): untouched 95.0, control 45.0, new 74.2, new - untouched -20.8 [-28.7, -13.3]
+FACTF, share of the net loss per fact, %: {'g>mg': 11, 'l>ml': 7, 'mg>mcg': 7, 'kg>lb': 3, 'glucose:mmol/L>mg/dL': 51, 'cholesterol:mmol/L>mg/dL': 0, 'triglycerides:mmol/L>mg/dL': 0, 'calcium:mmol/L>mg/dL': 20, 'creatinine:mg/dL>umol/L': 3, 'mme:fentanyl_patch': 0}
+practice questions kept (right and finished) of those made, per fact: {'m>cm': '27/27', 'day>h': '27/27', 'dose arithmetic': '336/340', 'kcal>kJ': '25/27', 'km>m': '27/27', 'uric:mg/dL>umol/L': '0/26', 'h>min': '27/27', 'C>F': '25/26', 'CRP:mg/dL>mg/L': '13/26', 'tbsp>mL': '26/27', 'week>day': '26/27', 'Hb:g/dL>g/L': '22/26', 'tsp>mL': '25/27', 'cm>mm': '27/27', 'kg>g': '27/27', 'bilirubin:mg/dL>umol/L': '0/26', 'dL>mL': '13/27', 'albumin:g/dL>g/L': '16/26', 'min>s': '27/27', 'urea:mmol/L>mg/dL': '5/26', 'in>cm': '27/27', 't>kg': '27/27'}

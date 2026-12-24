@@ -1,6 +1,6 @@
 # CODI cross-mode / REVERT
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
 ## Purpose
 A course research project aimed at a paper: when can a model's thinking mode repair its fast (no-thinking) mode? The method is REVERT. This file says where the

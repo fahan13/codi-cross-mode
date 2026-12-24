@@ -1,6 +1,6 @@
 # cross_mode_idea
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Purpose
 When can a model's thinking mode repair its fast mode? REVERT (Repair Errors Via Explicit Reasoning Traces), as in run 20d: (1) quiz the fast mode with
@@ -9,7 +9,7 @@ questions built from a fact sheet and list the facts it fails; (2) the same mode
 **The one definition, limits and do-not-claim list: docs/revert_definition.md.**
 
 ## Status
-Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2026-12-21/. Next steps: docs/roadmap_after_course.md. One line per run:
+Recipe frozen; claims up to run 28 set. **Now: run 29 is handed over, its output has not come back.** Next steps: docs/roadmap_after_course.md. One line per run:
 
 | Run | Model | Verdict (numbers: record/00_project_record.pdf; from run 20 also runN/report_*.txt and offline_*.txt) |
 |---|---|---|
@@ -38,12 +38,12 @@ Recipe frozen; claims set after runs 23 and 24 (2026-12-22). Audit: docs/audit_2
 | 21c | Qwen3 | head-to-head at 150 steps: SCRIPT BETTER: script labels 47.0% right, REVERT 35.2%, placebo 12.9%, untouched 11.8% |
 | 22 | Qwen3 | 4 question formats (v2): REVERT REACHES FORMATS THE SCRIPT CANNOT: new formats REVERT 0.573, script 0.340, placebo 0.052, parser per format 0.708 |
 | 22b | Qwen3 | 96 free-written notes, timed: REVERT 0.19, placebo 0.03 (UNCLEAR), thinking + sheet 0.55 (capped) at 119x time; fast + sheet 0.01 but 45/96 cut at 16 tokens |
-| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (template training 11.3, placebo 2.3, true answers 93.5); no clear winner against thinking + sheet (44.4 at 1,024 tokens after a post hoc fix of cut answers, 56.9 at 2,048; frozen verdict BEATS not claimed); the repair damages the thinking mode |
-| 24 | Qwen3 (untouched) | fair reads of the sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
+| 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (placebo 2.3, true answers 93.5); no clear winner against thinking + sheet (44.4 at 1,024 tokens, post hoc fix, 56.9 at 2,048; frozen verdict BEATS not claimed); the repair damages the thinking mode |
+| 24 | Qwen3 (untouched) | sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 | 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in: thinking on GSM8K PREVENTED from breaking (81.5% untouched, 88.3% with replay, 50.7% without), on notes + sheet UNCLEAR (57.3% -> 47.6%), NO LARGE COST on fresh notes (53.9% against 51.9%); cleaner labels HELP (62.3%); normal fast answers still broken (GSM8K 79.5% -> 7.8%) |
-| 26 | Qwen3 (untouched) | what the repair costs elsewhere: run 23's repaired model, a placebo and the untouched one on GSM8K, MMLU, IFEval, fast and thinking mode. DONE: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
+| 26 | Qwen3 (untouched) | what the repair costs elsewhere: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
 | 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 of 3 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests, LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
-| 28 | Qwen3 | run 27 + practice on nearby questions, with control arm: NOT RUN YET |
+| 28 | Qwen3 | run 27 + practice on nearby questions, 3 seeds: OPEN: repair kept (60.4%), of eight tests five little damage, one unclear, two damaged (unpractised unit questions 49.5% -> 38.7%, 96.7% -> 82.5%); NEARBY PRACTICE HELPS (+27 points) |
 | 29 | saved repairs | turned down or slimmed, no training: NOT RUN YET |
 
 ## Files

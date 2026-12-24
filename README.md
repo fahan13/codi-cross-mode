@@ -12,7 +12,10 @@ Main result so far (run 20d, Qwen3-1.7B, 6 fresh dose and lab facts): fast answe
 from a script. It is one small model, and pasting the sheet into the prompt is a real rival: at the same speed REVERT is more accurate (65.9% against 32.5% with
 the right line looked up), but with room for a short written working that lookup reaches 85.6% at about 7 times the time (run 24). Trained on
 free-written notes, REVERT gets 51.9% of 144 fresh notes right (untouched 2.1%, thinking with the sheet 44.4% or 56.9% depending on its token budget, no clear winner), but the
-repaired model's thinking mode is damaged: it mostly answers without finishing its thinking (run 23). Runs 1-19 developed the idea on
+repaired model is damaged: it mostly answers without finishing its thinking (run 23) and loses much of its normal fast answers (run 26). Runs 25 to 28 ask whether
+the repair can be had with little damage elsewhere. Mixing in practice on what the model must not lose keeps the repair (60.4% of the fresh notes) and shows little damage on five of eight tests
+(maths, instructions, thinking), but short unit questions that were not practised still get worse (96.7% to 82.5% and 49.5% to 38.7%) and one test is unclear, so the verdict is OPEN (run 28). Run 29 (turning a finished repair down instead
+of training) is frozen and has no results yet. Runs 1-19 developed the idea on
 faults we planted, with a checker that filtered the labels; the current version no longer uses that checker.
 
 **Start here:** [`cross_mode_idea/docs/revert_definition.md`](cross_mode_idea/docs/revert_definition.md) (definition, results with limits), then
