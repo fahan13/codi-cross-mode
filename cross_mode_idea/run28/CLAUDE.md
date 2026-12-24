@@ -21,7 +21,7 @@ FROZEN 2026-12-23, RUN and filed 2026-12-24 (Kaggle), three seeds of both arms, 
 - Post hoc, where the rest sits: mostly bare numbers. 12 unit facts: nearly all in "The chart says 4 yards, but the form asks for feet ..." (93.3 -> 54.8; "How much is ... when measured in ...": 97.1 -> 99.0). That
   wording was also hit hardest in the control arm (22.2); why is not known, neither was practised. 10 sheet facts: about 70% of the net loss is glucose and calcium
 - **Deviation:** 775 of 900 practice questions passed the filter, unevenly: 336 are dose arithmetic, urea 5, bilirubin and uric acid 0, so 19 of the 21 planned relations were practised and hardly any uneven lab factor
-Limits: one model, one recipe, one amount of practice; short made questions; topic and question format are not separated (the control answers were longer); four sheet facts have nothing to lose; insulin and oxygen in the 12
+Limits: the unit facts and the repaired drugs were read in fast mode only, so damage to them in thinking mode is unknown; one model, one recipe, one amount of practice; short made questions; topic and question format are not separated (the control answers were longer); four sheet facts have nothing to lose; insulin and oxygen in the 12
 facts resemble practised questions (the eight plain conversions alone: 95.0 -> 74.2). Seeds differ (unit facts 90.0 / 75.8 / 81.7; repaired drugs 92.7 / 79.2 / 94.8).
 What may be claimed: ../docs/revert_definition.md. The Kaggle output holds the only copies of the six adapters (run 29 needs them attached): do not delete that version.
 

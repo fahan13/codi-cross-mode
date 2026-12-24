@@ -34,6 +34,12 @@ made labels worse in 20c; the trace audit was no better than flagging every fact
 
 Limits: the first three rows filter labels with a checker, the last does not; they are separate run families, not one matched experiment.
 
+## Scope
+- **REVERT checks a model against a sheet of facts you choose.** It finds and repairs faults only in facts that sheet covers; a fault outside it stays unseen. Reading the model's own thinking instead of quizzing on the sheet does not
+  fill that gap: run 21a caught 10 of 11 faulty facts, but its flags were right 62.5% of the time, and flagging every fact gives 61.1%.
+- **A rule that switches the repair on only for dose questions is not part of REVERT.** It is an untested idea for later. All results are for a repair that is always on.
+- **When a script is enough:** if every note follows one known format, use the script. On three new formats REVERT gets 57.3% right, training on labels from a script written for one format 34.0%, a parser written for each format 70.8% (run 22).
+
 ## Always say next to the result
 - 20d fresh facts: REVERT 65.9% right, 6.6% known fault, 27.5% other wrong. Script labels 78.4% (21.0% other wrong), placebo 0.1%, untouched 0%. Never F alone.
 - It came after two pre-registered fails (20b, 20c) and a written "no 20d" rule that was reversed on 2026-12-20.
@@ -105,6 +111,7 @@ Limits: the first three rows filter labels with a checker, the last does not; th
   the same facts asked "How much is 4 yards when measured in feet?" 97.1% to 99.0%). That wording was also hit hardest without nearby practice (22.2%), and practice raised it by about as much as the others; neither wording was
   practised, so why it is harder is not known. (b) On the 10 sheet facts about 70% of the net loss is glucose and calcium. The practice held almost nothing like them: of the lab facts with an uneven factor only 5 urea questions passed the
   filter, bilirubin and uric acid none.
+  Read in fast mode only: the two unit-fact tests and the repaired-drugs test. Whether the same questions are damaged in thinking mode is not known; thinking was read on GSM8K, notes + sheet and MMLU.
   New dose patterns stay hard: 20.3% right on 64 notes whose pattern no training note has (untouched 3.1%).
 - **Doses, not only wordings (23, 25, 27; post hoc, meaning_check_2026-12-23.md):** the fresh notes mostly repeat dose patterns of the training notes. Run 23's repair is right on 73.0% where at least half of the
   training labels for that pattern were right (84 notes), 19.0% where most were wrong (35) and 26.7% where there was none (25). Run 27: 77.8 / 10.0 / 21.7. Trained on true answers for all notes: 96.8 / 91.4 / 85.3.
@@ -142,6 +149,8 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
 - "It learned the drug factors" from the notes result alone: most of the fresh notes repeat a trained dose regimen, and where the training had no right label for a dose, the repair is right on 19 to 27% (meaning_check_2026-12-23.md). Nor the reverse, "it cannot learn them": training on true answers gets 85% there.
 - "What is practised survives, what is not is lost": say that the kinds of task covered by the practice showed little damage and nearby unit questions, not covered, broke (run 27); practising nearby questions on other facts brought most of that back, not all (run 28).
 - "Nearby practice fixes the damage" or "it generalises to any nearby question": two tests still show damage, and an uneven spread of what is left (one wording, two lab facts; run 28, post hoc).
+- "Thinking mode is unharmed" after run 28: it was read on three tests, never on the unit facts that are damaged in fast mode.
+- "It finds the model's faults" without "in the facts on the sheet".
 - "Turning the repair down or slimming it does (not) help": run 29 is frozen and has no results yet.
 - "Planted fault removed" as "answers are right": run 11 goes from 34.8% to 2.3% fault and from 0.7% to 32.3% right; the never-faulted model gets 41.8%.
 - "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
