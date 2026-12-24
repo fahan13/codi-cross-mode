@@ -35,8 +35,8 @@ made labels worse in 20c; the trace audit was no better than flagging every fact
 Limits: the first three rows filter labels with a checker, the last does not; they are separate run families, not one matched experiment.
 
 ## Scope
-- **REVERT checks a model against a sheet of facts you choose.** It finds and repairs faults only in facts that sheet covers; a fault outside it stays unseen. Reading the model's own thinking instead of quizzing on the sheet does not
-  fill that gap: run 21a caught 10 of 11 faulty facts, but its flags were right 62.5% of the time, and flagging every fact gives 61.1%.
+- **REVERT checks a model against a sheet of facts you choose.** It finds and repairs faults only in facts that sheet covers; a fault outside it stays unseen. Run 21a's audit of the model's
+  own thinking does not fill that gap: its checker reads the sheet too (it only needs no answer key), and it is weak. It caught 10 of 11 faulty facts, but its flags were right 62.5% of the time; flagging every fact gives 61.1%.
 - **A rule that switches the repair on only for dose questions is not part of REVERT.** It is an untested idea for later. All results are for a repair that is always on.
 - **When a script is enough:** if every note follows one known format, use the script. On three new formats REVERT gets 57.3% right, training on labels from a script written for one format 34.0%, a parser written for each format 70.8% (run 22).
 
