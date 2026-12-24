@@ -1,0 +1,1890 @@
+{
+ "freeze": "e3c5cf04efb375d6cc7cf68430168b4186df65aa8026bfdb5aff42aea0aedbe8",
+ "ifeval_note": null,
+ "skipped": {},
+ "minutes": {
+  "DD__U": 1.74,
+  "DRUGF__FULL__NTOOL_s201": 0.1,
+  "DRUGF__FULL__NTOOL_s202": 0.09,
+  "DRUGF__FULL__NTOOL_s203": 0.11,
+  "DRUGF__PICK__NNEAR_s201": 0.6,
+  "DRUGF__PICK__NNEAR_s202": 0.67,
+  "DRUGF__PICK__NNEAR_s203": 0.64,
+  "DRUGF__PICK__NTOOL_s201": 0.09,
+  "DRUGF__PICK__NTOOL_s202": 0.09,
+  "DRUGF__PICK__NTOOL_s203": 0.09,
+  "FACTF__FULL__NTOOL_s201": 0.17,
+  "FACTF__FULL__NTOOL_s202": 0.17,
+  "FACTF__FULL__NTOOL_s203": 0.2,
+  "FACTF__PICK__NNEAR_s201": 3.54,
+  "FACTF__PICK__NNEAR_s202": 3.94,
+  "FACTF__PICK__NNEAR_s203": 3.7,
+  "FACTF__PICK__NTOOL_s201": 0.18,
+  "FACTF__PICK__NTOOL_s202": 0.17,
+  "FACTF__PICK__NTOOL_s203": 0.18,
+  "GSMT__PICK__NNEAR_s201": 54.25,
+  "GSMT__PICK__NNEAR_s202": 50.78,
+  "GSMT__PICK__NNEAR_s203": 52.28,
+  "GSMT__PICK__NTOOL_s201": 54.97,
+  "GSMT__PICK__NTOOL_s202": 50.85,
+  "GSMT__PICK__NTOOL_s203": 54.84,
+  "GSMW__PICK__NNEAR_s201": 5.24,
+  "GSMW__PICK__NNEAR_s202": 5.26,
+  "GSMW__PICK__NNEAR_s203": 4.92,
+  "GSMW__PICK__NTOOL_s201": 0.39,
+  "GSMW__PICK__NTOOL_s202": 5.08,
+  "GSMW__PICK__NTOOL_s203": 0.3,
+  "IFE__PICK__NNEAR_s201": 25.14,
+  "IFE__PICK__NNEAR_s202": 24.72,
+  "IFE__PICK__NNEAR_s203": 26.05,
+  "IFE__PICK__NTOOL_s201": 22.05,
+  "IFE__PICK__NTOOL_s202": 26.29,
+  "IFE__PICK__NTOOL_s203": 23.68,
+  "MMLUT__PICK__NNEAR_s201": 25.23,
+  "MMLUT__PICK__NNEAR_s202": 27.24,
+  "MMLUT__PICK__NNEAR_s203": 25.28,
+  "MMLUT__PICK__NTOOL_s201": 20.82,
+  "MMLUT__PICK__NTOOL_s202": 27.31,
+  "MMLUT__PICK__NTOOL_s203": 26.33,
+  "NEARF__FULL__NTOOL_s201": 0.11,
+  "NEARF__FULL__NTOOL_s202": 0.12,
+  "NEARF__FULL__NTOOL_s203": 0.11,
+  "NEARF__PICK__NNEAR_s201": 0.86,
+  "NEARF__PICK__NNEAR_s202": 0.91,
+  "NEARF__PICK__NNEAR_s203": 0.91,
+  "NEARF__PICK__NTOOL_s201": 0.11,
+  "NEARF__PICK__NTOOL_s202": 0.11,
+  "NEARF__PICK__NTOOL_s203": 0.11,
+  "NEWF__FULL__NTOOL_s201": 0.09,
+  "NEWF__FULL__NTOOL_s202": 0.09,
+  "NEWF__FULL__NTOOL_s203": 0.08,
+  "NEWF__PICK__NNEAR_s201": 0.31,
+  "NEWF__PICK__NNEAR_s202": 0.28,
+  "NEWF__PICK__NNEAR_s203": 0.64,
+  "NEWF__PICK__NTOOL_s201": 0.08,
+  "NEWF__PICK__NTOOL_s202": 0.08,
+  "NEWF__PICK__NTOOL_s203": 0.08,
+  "NOTEF__FULL__NTOOL_s201": 0.22,
+  "NOTEF__FULL__NTOOL_s202": 0.22,
+  "NOTEF__FULL__NTOOL_s203": 0.24,
+  "NOTEF__PICK__NNEAR_s201": 0.2,
+  "NOTEF__PICK__NNEAR_s202": 0.2,
+  "NOTEF__PICK__NNEAR_s203": 0.2,
+  "NOTEF__PICK__NTOOL_s201": 0.2,
+  "NOTEF__PICK__NTOOL_s202": 0.2,
+  "NOTEF__PICK__NTOOL_s203": 0.23,
+  "NOTET__PICK__NNEAR_s201": 13.78,
+  "NOTET__PICK__NNEAR_s202": 13.62,
+  "NOTET__PICK__NNEAR_s203": 14.38,
+  "NOTET__PICK__NTOOL_s201": 13.94,
+  "NOTET__PICK__NTOOL_s202": 14.04,
+  "NOTET__PICK__NTOOL_s203": 14.8,
+  "PICK__NNEAR": 0.0,
+  "PICK__NTOOL": 0.0,
+  "SW__FULL__NNEAR_s201": 2.15,
+  "SW__FULL__NNEAR_s202": 2.0,
+  "SW__FULL__NNEAR_s203": 1.88,
+  "SW__FULL__NTOOL_s201": 0.44,
+  "SW__FULL__NTOOL_s202": 0.43,
+  "SW__FULL__NTOOL_s203": 0.44,
+  "SW__GD__NNEAR_s201": 2.12,
+  "SW__GD__NNEAR_s202": 2.21,
+  "SW__GD__NNEAR_s203": 2.15,
+  "SW__GD__NTOOL_s201": 0.41,
+  "SW__GD__NTOOL_s202": 0.69,
+  "SW__GD__NTOOL_s203": 0.42,
+  "SW__K1__NNEAR_s201": 2.11,
+  "SW__K1__NNEAR_s202": 2.34,
+  "SW__K1__NNEAR_s203": 2.26,
+  "SW__K1__NTOOL_s201": 1.66,
+  "SW__K1__NTOOL_s202": 1.6,
+  "SW__K1__NTOOL_s203": 1.01,
+  "SW__K4__NNEAR_s201": 2.11,
+  "SW__K4__NNEAR_s202": 2.18,
+  "SW__K4__NNEAR_s203": 2.08,
+  "SW__K4__NTOOL_s201": 0.44,
+  "SW__K4__NTOOL_s202": 1.06,
+  "SW__K4__NTOOL_s203": 0.45,
+  "SW__K8__NNEAR_s201": 2.14,
+  "SW__K8__NNEAR_s202": 2.15,
+  "SW__K8__NNEAR_s203": 2.03,
+  "SW__K8__NTOOL_s201": 0.46,
+  "SW__K8__NTOOL_s202": 0.4,
+  "SW__K8__NTOOL_s203": 0.47,
+  "SW__S50__NNEAR_s201": 2.03,
+  "SW__S50__NNEAR_s202": 2.2,
+  "SW__S50__NNEAR_s203": 1.91,
+  "SW__S50__NTOOL_s201": 0.46,
+  "SW__S50__NTOOL_s202": 1.16,
+  "SW__S50__NTOOL_s203": 0.43,
+  "SW__S70__NNEAR_s201": 1.96,
+  "SW__S70__NNEAR_s202": 2.03,
+  "SW__S70__NNEAR_s203": 1.99,
+  "SW__S70__NTOOL_s201": 0.46,
+  "SW__S70__NTOOL_s202": 0.42,
+  "SW__S70__NTOOL_s203": 0.45,
+  "SW__S85__NNEAR_s201": 2.06,
+  "SW__S85__NNEAR_s202": 2.01,
+  "SW__S85__NNEAR_s203": 2.11,
+  "SW__S85__NTOOL_s201": 0.42,
+  "SW__S85__NTOOL_s202": 0.44,
+  "SW__S85__NTOOL_s203": 0.42,
+  "UFREE": 2.89
+ },
+ "families": {
+  "NTOOL": {
+   "attached": [
+    "NTOOL_s201",
+    "NTOOL_s202",
+    "NTOOL_s203"
+   ],
+   "same_as_filed": {
+    "NTOOL_s201": 1.0,
+    "NTOOL_s202": 1.0,
+    "NTOOL_s203": 1.0
+   },
+   "dg_hard_removes": {
+    "NTOOL_s201": "0 of 6272",
+    "NTOOL_s202": "0 of 6272",
+    "NTOOL_s203": "0 of 6272"
+   },
+   "sweep": {
+    "FULL": {
+     "n": 3,
+     "size": 1.0,
+     "directions": 32.0,
+     "dev": 0.6667,
+     "confirm": 0.5185,
+     "dd": 0.1778,
+     "dd_per_seed": [
+      0.175,
+      0.1667,
+      0.1917
+     ],
+     "confirm_per_seed": [
+      0.5625,
+      0.5,
+      0.4931
+     ]
+    },
+    "S50": {
+     "n": 3,
+     "size": 0.5,
+     "directions": 32.0,
+     "dev": 0.5347,
+     "confirm": 0.4074,
+     "dd": 0.4583,
+     "dd_per_seed": [
+      0.425,
+      0.525,
+      0.425
+     ],
+     "confirm_per_seed": [
+      0.5,
+      0.3958,
+      0.3264
+     ]
+    },
+    "S70": {
+     "n": 3,
+     "size": 0.7,
+     "directions": 32.0,
+     "dev": 0.6632,
+     "confirm": 0.5046,
+     "dd": 0.2944,
+     "dd_per_seed": [
+      0.2833,
+      0.3,
+      0.3
+     ],
+     "confirm_per_seed": [
+      0.5764,
+      0.4653,
+      0.4722
+     ]
+    },
+    "S85": {
+     "n": 3,
+     "size": 0.85,
+     "directions": 32.0,
+     "dev": 0.6736,
+     "confirm": 0.5231,
+     "dd": 0.2472,
+     "dd_per_seed": [
+      0.2583,
+      0.2417,
+      0.2417
+     ],
+     "confirm_per_seed": [
+      0.5903,
+      0.4722,
+      0.5069
+     ]
+    },
+    "K1": {
+     "n": 3,
+     "size": 0.7165,
+     "directions": 1.0,
+     "dev": 0.3472,
+     "confirm": 0.287,
+     "dd": 0.6472,
+     "dd_per_seed": [
+      0.675,
+      0.725,
+      0.5417
+     ],
+     "confirm_per_seed": [
+      0.3403,
+      0.25,
+      0.2708
+     ]
+    },
+    "K4": {
+     "n": 3,
+     "size": 0.8701,
+     "directions": 4.0,
+     "dev": 0.6771,
+     "confirm": 0.5046,
+     "dd": 0.2806,
+     "dd_per_seed": [
+      0.2417,
+      0.3417,
+      0.2583
+     ],
+     "confirm_per_seed": [
+      0.5694,
+      0.4583,
+      0.4861
+     ]
+    },
+    "K8": {
+     "n": 3,
+     "size": 0.9259,
+     "directions": 8.0,
+     "dev": 0.684,
+     "confirm": 0.5324,
+     "dd": 0.2306,
+     "dd_per_seed": [
+      0.2333,
+      0.2167,
+      0.2417
+     ],
+     "confirm_per_seed": [
+      0.5903,
+      0.4861,
+      0.5208
+     ]
+    },
+    "GD": {
+     "n": 3,
+     "size": 0.8897,
+     "directions": 5.1533,
+     "dev": 0.6528,
+     "confirm": 0.5208,
+     "dd": 0.2417,
+     "dd_per_seed": [
+      0.2333,
+      0.25,
+      0.2417
+     ],
+     "confirm_per_seed": [
+      0.5833,
+      0.4653,
+      0.5139
+     ]
+    }
+   },
+   "pick": {
+    "setting": "S70",
+    "keeps_the_repair_on_dev": true,
+    "table": {
+     "FULL": {
+      "dev": 0.6667,
+      "dd": 0.1778,
+      "size": 1.0
+     },
+     "S50": {
+      "dev": 0.5347,
+      "dd": 0.4583,
+      "size": 0.5
+     },
+     "S70": {
+      "dev": 0.6632,
+      "dd": 0.2944,
+      "size": 0.7
+     },
+     "S85": {
+      "dev": 0.6736,
+      "dd": 0.2472,
+      "size": 0.85
+     },
+     "K1": {
+      "dev": 0.3472,
+      "dd": 0.6472,
+      "size": 0.7165
+     },
+     "K4": {
+      "dev": 0.6771,
+      "dd": 0.2806,
+      "size": 0.8701
+     },
+     "K8": {
+      "dev": 0.684,
+      "dd": 0.2306,
+      "size": 0.9259
+     },
+     "GD": {
+      "dev": 0.6528,
+      "dd": 0.2417,
+      "size": 0.8897
+     }
+    }
+   },
+   "diffs": {
+    "GSMW: picked - untouched": {
+     "d": -0.5517,
+     "lo": -0.6083,
+     "hi": -0.4933,
+     "lo_seeds": -0.73,
+     "hi_seeds": -0.305,
+     "n": 200,
+     "per_seed": [
+      -0.695,
+      -0.285,
+      -0.675
+     ]
+    },
+    "GSMW: picked - full strength": {
+     "d": 0.1867,
+     "lo": 0.1583,
+     "hi": 0.2167,
+     "lo_seeds": 0.03,
+     "hi_seeds": 0.4433,
+     "n": 200,
+     "per_seed": [
+      0.0433,
+      0.4533,
+      0.0633
+     ]
+    },
+    "GSMW: full strength - untouched": {
+     "d": -0.7383,
+     "lo": -0.7933,
+     "hi": -0.68,
+     "lo_seeds": -0.795,
+     "hi_seeds": -0.68,
+     "n": 200,
+     "per_seed": [
+      -0.74,
+      -0.74,
+      -0.735
+     ]
+    },
+    "IFE: picked - untouched": {
+     "d": -0.1784,
+     "lo": -0.2318,
+     "hi": -0.1237,
+     "lo_seeds": -0.2383,
+     "hi_seeds": -0.1172,
+     "n": 256,
+     "per_seed": [
+      -0.168,
+      -0.1641,
+      -0.2031
+     ]
+    },
+    "IFE: picked - full strength": {
+     "d": 0.1523,
+     "lo": 0.1172,
+     "hi": 0.1875,
+     "lo_seeds": 0.0768,
+     "hi_seeds": 0.2383,
+     "n": 256,
+     "per_seed": [
+      0.1628,
+      0.1667,
+      0.1276
+     ]
+    },
+    "IFE: full strength - untouched": {
+     "d": -0.3307,
+     "lo": -0.3867,
+     "hi": -0.2721,
+     "lo_seeds": -0.4193,
+     "hi_seeds": -0.2448,
+     "n": 256,
+     "per_seed": [
+      -0.3008,
+      -0.2812,
+      -0.4102
+     ]
+    },
+    "GSMT: picked - untouched": {
+     "d": -0.005,
+     "lo": -0.05,
+     "hi": 0.0417,
+     "lo_seeds": -0.06,
+     "hi_seeds": 0.05,
+     "n": 200,
+     "per_seed": [
+      0.0,
+      0.02,
+      -0.035
+     ]
+    },
+    "GSMT: picked - full strength": {
+     "d": 0.3033,
+     "lo": 0.2567,
+     "hi": 0.35,
+     "lo_seeds": 0.1333,
+     "hi_seeds": 0.4533,
+     "n": 200,
+     "per_seed": [
+      0.3083,
+      0.3283,
+      0.2733
+     ]
+    },
+    "GSMT: full strength - untouched": {
+     "d": -0.3083,
+     "lo": -0.365,
+     "hi": -0.25,
+     "lo_seeds": -0.4584,
+     "hi_seeds": -0.1367,
+     "n": 200,
+     "per_seed": [
+      -0.445,
+      -0.125,
+      -0.355
+     ]
+    },
+    "NOTET: picked - untouched": {
+     "d": -0.1042,
+     "lo": -0.2049,
+     "hi": 0.0035,
+     "lo_seeds": -0.2361,
+     "hi_seeds": 0.0382,
+     "n": 96,
+     "per_seed": [
+      -0.0104,
+      -0.1354,
+      -0.1667
+     ]
+    },
+    "NOTET: picked - full strength": {
+     "d": -0.0139,
+     "lo": -0.066,
+     "hi": 0.0382,
+     "lo_seeds": -0.1424,
+     "hi_seeds": 0.1146,
+     "n": 96,
+     "per_seed": [
+      0.0799,
+      -0.0451,
+      -0.0764
+     ]
+    },
+    "NOTET: full strength - untouched": {
+     "d": -0.0903,
+     "lo": -0.1979,
+     "hi": 0.0208,
+     "lo_seeds": -0.2257,
+     "hi_seeds": 0.0521,
+     "n": 96,
+     "per_seed": [
+      0.0,
+      -0.1458,
+      -0.125
+     ]
+    },
+    "MMLUT: picked - untouched": {
+     "d": -0.1007,
+     "lo": -0.1632,
+     "hi": -0.0382,
+     "lo_seeds": -0.191,
+     "hi_seeds": -0.0139,
+     "n": 96,
+     "per_seed": [
+      -0.0521,
+      -0.1667,
+      -0.0833
+     ]
+    },
+    "MMLUT: picked - full strength": {
+     "d": 0.1111,
+     "lo": 0.059,
+     "hi": 0.1667,
+     "lo_seeds": 0.0208,
+     "hi_seeds": 0.2014,
+     "n": 96,
+     "per_seed": [
+      0.1597,
+      0.0451,
+      0.1285
+     ]
+    },
+    "MMLUT: full strength - untouched": {
+     "d": -0.2118,
+     "lo": -0.2951,
+     "hi": -0.1319,
+     "lo_seeds": -0.3056,
+     "hi_seeds": -0.125,
+     "n": 96,
+     "per_seed": [
+      -0.1771,
+      -0.2188,
+      -0.2396
+     ]
+    },
+    "FACTF: picked - untouched": {
+     "d": -0.38,
+     "lo": -0.4433,
+     "hi": -0.3167,
+     "lo_seeds": -0.455,
+     "hi_seeds": -0.3033,
+     "n": 200,
+     "per_seed": [
+      -0.415,
+      -0.395,
+      -0.33
+     ]
+    },
+    "FACTF: picked - full strength": {
+     "d": 0.07,
+     "lo": 0.045,
+     "hi": 0.0967,
+     "lo_seeds": 0.0133,
+     "hi_seeds": 0.1317,
+     "n": 200,
+     "per_seed": [
+      0.035,
+      0.055,
+      0.12
+     ]
+    },
+    "FACTF: full strength - untouched": {
+     "d": -0.45,
+     "lo": -0.515,
+     "hi": -0.385,
+     "lo_seeds": -0.5217,
+     "hi_seeds": -0.3767,
+     "n": 200,
+     "per_seed": [
+      -0.48,
+      -0.45,
+      -0.42
+     ]
+    },
+    "NOTEF: picked - untouched": {
+     "d": 0.4907,
+     "lo": 0.4236,
+     "hi": 0.5579,
+     "lo_seeds": 0.3981,
+     "hi_seeds": 0.5856,
+     "n": 144,
+     "per_seed": [
+      0.5625,
+      0.4514,
+      0.4583
+     ]
+    },
+    "NOTEF: picked - full strength": {
+     "d": -0.0162,
+     "lo": -0.0486,
+     "hi": 0.0162,
+     "lo_seeds": -0.0995,
+     "hi_seeds": 0.0718,
+     "n": 144,
+     "per_seed": [
+      0.0556,
+      -0.0556,
+      -0.0486
+     ]
+    },
+    "NOTEF: full strength - untouched": {
+     "d": 0.5069,
+     "lo": 0.4352,
+     "hi": 0.5764,
+     "lo_seeds": 0.4236,
+     "hi_seeds": 0.5903,
+     "n": 144,
+     "per_seed": [
+      0.5486,
+      0.4931,
+      0.4792
+     ]
+    },
+    "MMLUC: full strength - untouched": {
+     "d": -0.033,
+     "lo": -0.0538,
+     "hi": -0.0126,
+     "lo_seeds": -0.0591,
+     "hi_seeds": -0.0064,
+     "n": 1140,
+     "per_seed": [
+      -0.0456,
+      -0.0377,
+      -0.0158
+     ]
+    },
+    "GSMP: full strength - untouched": {
+     "d": -0.73,
+     "lo": -0.79,
+     "hi": -0.6667,
+     "lo_seeds": -0.79,
+     "hi_seeds": -0.665,
+     "n": 200,
+     "per_seed": [
+      -0.73,
+      -0.735,
+      -0.725
+     ]
+    },
+    "FACTS: full strength - untouched": {
+     "d": -0.215,
+     "lo": -0.2734,
+     "hi": -0.1583,
+     "lo_seeds": -0.2817,
+     "hi_seeds": -0.15,
+     "n": 200,
+     "per_seed": [
+      -0.245,
+      -0.215,
+      -0.185
+     ]
+    },
+    "NEARF: picked - untouched": {
+     "d": -0.6083,
+     "lo": -0.6861,
+     "hi": -0.5306,
+     "lo_seeds": -0.7083,
+     "hi_seeds": -0.5056,
+     "n": 120,
+     "per_seed": [
+      -0.5667,
+      -0.6833,
+      -0.575
+     ]
+    },
+    "NEARF: picked - full strength": {
+     "d": 0.1111,
+     "lo": 0.0778,
+     "hi": 0.1472,
+     "lo_seeds": 0.0222,
+     "hi_seeds": 0.1944,
+     "n": 120,
+     "per_seed": [
+      0.1528,
+      0.0361,
+      0.1444
+     ]
+    },
+    "NEARF: full strength - untouched": {
+     "d": -0.7194,
+     "lo": -0.7861,
+     "hi": -0.6528,
+     "lo_seeds": -0.7944,
+     "hi_seeds": -0.6389,
+     "n": 120,
+     "per_seed": [
+      -0.725,
+      -0.75,
+      -0.6833
+     ]
+    },
+    "DRUGF: picked - untouched": {
+     "d": -0.7847,
+     "lo": -0.8576,
+     "hi": -0.7083,
+     "lo_seeds": -0.8681,
+     "hi_seeds": -0.6944,
+     "n": 96,
+     "per_seed": [
+      -0.8229,
+      -0.8021,
+      -0.7292
+     ]
+    },
+    "DRUGF: picked - full strength": {
+     "d": 0.066,
+     "lo": 0.0312,
+     "hi": 0.1042,
+     "lo_seeds": 0.0,
+     "hi_seeds": 0.1389,
+     "n": 96,
+     "per_seed": [
+      0.0278,
+      0.0486,
+      0.1215
+     ]
+    },
+    "DRUGF: full strength - untouched": {
+     "d": -0.8507,
+     "lo": -0.9132,
+     "hi": -0.7812,
+     "lo_seeds": -0.9201,
+     "hi_seeds": -0.7778,
+     "n": 96,
+     "per_seed": [
+      -0.875,
+      -0.8542,
+      -0.8229
+     ]
+    },
+    "NEWF: picked - untouched": {
+     "d": 0.1719,
+     "lo": 0.0833,
+     "hi": 0.2656,
+     "lo_seeds": 0.0781,
+     "hi_seeds": 0.2708,
+     "n": 64,
+     "per_seed": [
+      0.1875,
+      0.1875,
+      0.1406
+     ]
+    },
+    "NEWF: picked - full strength": {
+     "d": 0.0365,
+     "lo": -0.0156,
+     "hi": 0.099,
+     "lo_seeds": -0.0313,
+     "hi_seeds": 0.1146,
+     "n": 64,
+     "per_seed": [
+      0.0521,
+      0.0521,
+      0.0052
+     ]
+    },
+    "NEWF: full strength - untouched": {
+     "d": 0.1354,
+     "lo": 0.0625,
+     "hi": 0.2135,
+     "lo_seeds": 0.0521,
+     "hi_seeds": 0.2188,
+     "n": 64,
+     "per_seed": [
+      0.1406,
+      0.1406,
+      0.125
+     ]
+    },
+    "confirm: picked - full strength": {
+     "d": -0.0139,
+     "lo": -0.0463,
+     "hi": 0.0185,
+     "lo_seeds": -0.0995,
+     "hi_seeds": 0.0764,
+     "n": 144,
+     "per_seed": [
+      0.0579,
+      -0.0532,
+      -0.0463
+     ]
+    }
+   },
+   "damage": {
+    "GSMW": "LARGE DAMAGE",
+    "IFE": "LARGE DAMAGE",
+    "GSMT": "LITTLE DAMAGE",
+    "NOTET": "UNCLEAR",
+    "MMLUT": "DAMAGED, size not bounded",
+    "FACTF": "LARGE DAMAGE",
+    "NEARF": "LARGE DAMAGE",
+    "DRUGF": "LARGE DAMAGE"
+   },
+   "less": {
+    "GSMW": "LESS DAMAGE",
+    "IFE": "LESS DAMAGE",
+    "GSMT": "LESS DAMAGE",
+    "NOTET": "no clear change",
+    "MMLUT": "LESS DAMAGE",
+    "FACTF": "LESS DAMAGE",
+    "NOTEF": null,
+    "NEARF": "LESS DAMAGE",
+    "DRUGF": "LESS DAMAGE",
+    "NEWF": null
+   },
+   "share": {
+    "GSMW": {
+     "untouched": 0.805,
+     "full": 0.0667,
+     "picked": 0.2533,
+     "picked_per_seed": [
+      0.11,
+      0.52,
+      0.13
+     ]
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "full": 0.3528,
+     "picked": 0.5052,
+     "picked_per_seed": [
+      0.5156,
+      0.5195,
+      0.4805
+     ]
+    },
+    "GSMT": {
+     "untouched": 0.815,
+     "full": 0.5067,
+     "picked": 0.81,
+     "picked_per_seed": [
+      0.815,
+      0.835,
+      0.78
+     ]
+    },
+    "NOTET": {
+     "untouched": 0.5729,
+     "full": 0.4826,
+     "picked": 0.4687,
+     "picked_per_seed": [
+      0.5625,
+      0.4375,
+      0.4062
+     ]
+    },
+    "MMLUT": {
+     "untouched": 0.8021,
+     "full": 0.5903,
+     "picked": 0.7014,
+     "picked_per_seed": [
+      0.75,
+      0.6354,
+      0.7188
+     ]
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "full": 0.045,
+     "picked": 0.115,
+     "picked_per_seed": [
+      0.08,
+      0.1,
+      0.165
+     ]
+    },
+    "NOTEF": {
+     "untouched": 0.0139,
+     "full": 0.5208,
+     "picked": 0.5046,
+     "picked_per_seed": [
+      0.5764,
+      0.4653,
+      0.4722
+     ]
+    },
+    "MMLUC": {
+     "untouched": 0.5781,
+     "full": 0.5451,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "GSMP": {
+     "untouched": 0.8,
+     "full": 0.07,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "FACTS": {
+     "untouched": 0.26,
+     "full": 0.045,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "full": 0.2472,
+     "picked": 0.3583,
+     "picked_per_seed": [
+      0.4,
+      0.2833,
+      0.3917
+     ]
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "full": 0.0868,
+     "picked": 0.1528,
+     "picked_per_seed": [
+      0.1146,
+      0.1354,
+      0.2083
+     ]
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "full": 0.1667,
+     "picked": 0.2032,
+     "picked_per_seed": [
+      0.2188,
+      0.2188,
+      0.1719
+     ]
+    }
+   },
+   "seeds_with_every_test": [
+    "NTOOL_s201",
+    "NTOOL_s202",
+    "NTOOL_s203"
+   ],
+   "repair": "REPAIR KEPT",
+   "own_words": {
+    "free": 0.5046,
+    "forced_start": 0.5046
+   },
+   "repair_in_normal_use": "HOLDS",
+   "overall": "NOT ACHIEVED"
+  },
+  "NNEAR": {
+   "attached": [
+    "NNEAR_s201",
+    "NNEAR_s202",
+    "NNEAR_s203"
+   ],
+   "same_as_filed": {
+    "NNEAR_s201": 1.0,
+    "NNEAR_s202": 1.0,
+    "NNEAR_s203": 1.0
+   },
+   "dg_hard_removes": {
+    "NNEAR_s201": "0 of 6272",
+    "NNEAR_s202": "0 of 6272",
+    "NNEAR_s203": "0 of 6272"
+   },
+   "sweep": {
+    "FULL": {
+     "n": 3,
+     "size": 1.0,
+     "directions": 32.0,
+     "dev": 0.7778,
+     "confirm": 0.6042,
+     "dd": 0.8667,
+     "dd_per_seed": [
+      0.85,
+      0.875,
+      0.875
+     ],
+     "confirm_per_seed": [
+      0.6528,
+      0.5625,
+      0.5972
+     ]
+    },
+    "S50": {
+     "n": 3,
+     "size": 0.5,
+     "directions": 32.0,
+     "dev": 0.5416,
+     "confirm": 0.3565,
+     "dd": 0.9,
+     "dd_per_seed": [
+      0.9167,
+      0.9,
+      0.8833
+     ],
+     "confirm_per_seed": [
+      0.3472,
+      0.3472,
+      0.375
+     ]
+    },
+    "S70": {
+     "n": 3,
+     "size": 0.7,
+     "directions": 32.0,
+     "dev": 0.7535,
+     "confirm": 0.5625,
+     "dd": 0.8917,
+     "dd_per_seed": [
+      0.9083,
+      0.875,
+      0.8917
+     ],
+     "confirm_per_seed": [
+      0.5764,
+      0.5417,
+      0.5694
+     ]
+    },
+    "S85": {
+     "n": 3,
+     "size": 0.85,
+     "directions": 32.0,
+     "dev": 0.7778,
+     "confirm": 0.6065,
+     "dd": 0.8833,
+     "dd_per_seed": [
+      0.9083,
+      0.8667,
+      0.875
+     ],
+     "confirm_per_seed": [
+      0.6389,
+      0.5625,
+      0.6181
+     ]
+    },
+    "K1": {
+     "n": 3,
+     "size": 0.5774,
+     "directions": 1.0,
+     "dev": 0.3576,
+     "confirm": 0.2546,
+     "dd": 0.8889,
+     "dd_per_seed": [
+      0.9083,
+      0.875,
+      0.8833
+     ],
+     "confirm_per_seed": [
+      0.2639,
+      0.2292,
+      0.2708
+     ]
+    },
+    "K4": {
+     "n": 3,
+     "size": 0.738,
+     "directions": 4.0,
+     "dev": 0.7639,
+     "confirm": 0.5532,
+     "dd": 0.9056,
+     "dd_per_seed": [
+      0.9,
+      0.925,
+      0.8917
+     ],
+     "confirm_per_seed": [
+      0.5694,
+      0.5347,
+      0.5556
+     ]
+    },
+    "K8": {
+     "n": 3,
+     "size": 0.8233,
+     "directions": 8.0,
+     "dev": 0.7778,
+     "confirm": 0.5856,
+     "dd": 0.8889,
+     "dd_per_seed": [
+      0.9083,
+      0.8833,
+      0.875
+     ],
+     "confirm_per_seed": [
+      0.6111,
+      0.5486,
+      0.5972
+     ]
+    },
+    "GD": {
+     "n": 3,
+     "size": 0.6721,
+     "directions": 2.3167,
+     "dev": 0.6493,
+     "confirm": 0.4792,
+     "dd": 0.9056,
+     "dd_per_seed": [
+      0.9167,
+      0.9083,
+      0.8917
+     ],
+     "confirm_per_seed": [
+      0.4861,
+      0.5,
+      0.4514
+     ]
+    }
+   },
+   "pick": {
+    "setting": "K4",
+    "keeps_the_repair_on_dev": true,
+    "table": {
+     "FULL": {
+      "dev": 0.7778,
+      "dd": 0.8667,
+      "size": 1.0
+     },
+     "S50": {
+      "dev": 0.5416,
+      "dd": 0.9,
+      "size": 0.5
+     },
+     "S70": {
+      "dev": 0.7535,
+      "dd": 0.8917,
+      "size": 0.7
+     },
+     "S85": {
+      "dev": 0.7778,
+      "dd": 0.8833,
+      "size": 0.85
+     },
+     "K1": {
+      "dev": 0.3576,
+      "dd": 0.8889,
+      "size": 0.5774
+     },
+     "K4": {
+      "dev": 0.7639,
+      "dd": 0.9056,
+      "size": 0.738
+     },
+     "K8": {
+      "dev": 0.7778,
+      "dd": 0.8889,
+      "size": 0.8233
+     },
+     "GD": {
+      "dev": 0.6493,
+      "dd": 0.9056,
+      "size": 0.6721
+     }
+    }
+   },
+   "diffs": {
+    "GSMW: picked - untouched": {
+     "d": 0.0217,
+     "lo": -0.0133,
+     "hi": 0.0583,
+     "lo_seeds": -0.02,
+     "hi_seeds": 0.0633,
+     "n": 200,
+     "per_seed": [
+      0.03,
+      0.03,
+      0.005
+     ]
+    },
+    "GSMW: picked - full strength": {
+     "d": 0.0383,
+     "lo": 0.01,
+     "hi": 0.0683,
+     "lo_seeds": -0.0017,
+     "hi_seeds": 0.0817,
+     "n": 200,
+     "per_seed": [
+      0.0467,
+      0.0467,
+      0.0217
+     ]
+    },
+    "GSMW: full strength - untouched": {
+     "d": -0.0167,
+     "lo": -0.055,
+     "hi": 0.0217,
+     "lo_seeds": -0.06,
+     "hi_seeds": 0.0267,
+     "n": 200,
+     "per_seed": [
+      -0.015,
+      -0.025,
+      -0.01
+     ]
+    },
+    "IFE: picked - untouched": {
+     "d": -0.0299,
+     "lo": -0.0677,
+     "hi": 0.0078,
+     "lo_seeds": -0.0742,
+     "hi_seeds": 0.0156,
+     "n": 256,
+     "per_seed": [
+      -0.0117,
+      -0.0469,
+      -0.0312
+     ]
+    },
+    "IFE: picked - full strength": {
+     "d": 0.0117,
+     "lo": -0.0169,
+     "hi": 0.0404,
+     "lo_seeds": -0.0312,
+     "hi_seeds": 0.0547,
+     "n": 256,
+     "per_seed": [
+      0.0299,
+      -0.0052,
+      0.0104
+     ]
+    },
+    "IFE: full strength - untouched": {
+     "d": -0.0417,
+     "lo": -0.0807,
+     "hi": -0.0026,
+     "lo_seeds": -0.0859,
+     "hi_seeds": 0.0052,
+     "n": 256,
+     "per_seed": [
+      -0.0234,
+      -0.0586,
+      -0.043
+     ]
+    },
+    "GSMT: picked - untouched": {
+     "d": 0.09,
+     "lo": 0.0517,
+     "hi": 0.1317,
+     "lo_seeds": 0.0467,
+     "hi_seeds": 0.1383,
+     "n": 200,
+     "per_seed": [
+      0.08,
+      0.115,
+      0.075
+     ]
+    },
+    "GSMT: picked - full strength": {
+     "d": 0.0317,
+     "lo": 0.0083,
+     "hi": 0.0567,
+     "lo_seeds": -0.005,
+     "hi_seeds": 0.0717,
+     "n": 200,
+     "per_seed": [
+      0.0217,
+      0.0567,
+      0.0167
+     ]
+    },
+    "GSMT: full strength - untouched": {
+     "d": 0.0583,
+     "lo": 0.0183,
+     "hi": 0.1017,
+     "lo_seeds": 0.015,
+     "hi_seeds": 0.105,
+     "n": 200,
+     "per_seed": [
+      0.055,
+      0.07,
+      0.05
+     ]
+    },
+    "NOTET: picked - untouched": {
+     "d": 0.1493,
+     "lo": 0.0556,
+     "hi": 0.2465,
+     "lo_seeds": 0.0486,
+     "hi_seeds": 0.2535,
+     "n": 96,
+     "per_seed": [
+      0.1667,
+      0.1458,
+      0.1354
+     ]
+    },
+    "NOTET: picked - full strength": {
+     "d": -0.059,
+     "lo": -0.1146,
+     "hi": -0.0035,
+     "lo_seeds": -0.1493,
+     "hi_seeds": 0.0313,
+     "n": 96,
+     "per_seed": [
+      -0.0417,
+      -0.0625,
+      -0.0729
+     ]
+    },
+    "NOTET: full strength - untouched": {
+     "d": 0.2083,
+     "lo": 0.1215,
+     "hi": 0.2987,
+     "lo_seeds": 0.1007,
+     "hi_seeds": 0.3194,
+     "n": 96,
+     "per_seed": [
+      0.1979,
+      0.2708,
+      0.1562
+     ]
+    },
+    "MMLUT: picked - untouched": {
+     "d": -0.0278,
+     "lo": -0.066,
+     "hi": 0.0069,
+     "lo_seeds": -0.0729,
+     "hi_seeds": 0.0139,
+     "n": 96,
+     "per_seed": [
+      -0.0312,
+      -0.0208,
+      -0.0312
+     ]
+    },
+    "MMLUT: picked - full strength": {
+     "d": 0.0035,
+     "lo": -0.0347,
+     "hi": 0.0417,
+     "lo_seeds": -0.0521,
+     "hi_seeds": 0.059,
+     "n": 96,
+     "per_seed": [
+      0.0,
+      0.0104,
+      0.0
+     ]
+    },
+    "MMLUT: full strength - untouched": {
+     "d": -0.0313,
+     "lo": -0.0764,
+     "hi": 0.0174,
+     "lo_seeds": -0.0868,
+     "hi_seeds": 0.0243,
+     "n": 96,
+     "per_seed": [
+      -0.0417,
+      -0.0417,
+      -0.0104
+     ]
+    },
+    "FACTF: picked - untouched": {
+     "d": -0.0133,
+     "lo": -0.0483,
+     "hi": 0.0217,
+     "lo_seeds": -0.0533,
+     "hi_seeds": 0.0267,
+     "n": 200,
+     "per_seed": [
+      -0.025,
+      -0.02,
+      0.005
+     ]
+    },
+    "FACTF: picked - full strength": {
+     "d": 0.095,
+     "lo": 0.0667,
+     "hi": 0.125,
+     "lo_seeds": 0.0483,
+     "hi_seeds": 0.1467,
+     "n": 200,
+     "per_seed": [
+      0.0833,
+      0.0883,
+      0.1133
+     ]
+    },
+    "FACTF: full strength - untouched": {
+     "d": -0.1083,
+     "lo": -0.15,
+     "hi": -0.07,
+     "lo_seeds": -0.165,
+     "hi_seeds": -0.0567,
+     "n": 200,
+     "per_seed": [
+      -0.07,
+      -0.115,
+      -0.14
+     ]
+    },
+    "NOTEF: picked - untouched": {
+     "d": 0.5394,
+     "lo": 0.4653,
+     "hi": 0.6088,
+     "lo_seeds": 0.4583,
+     "hi_seeds": 0.6181,
+     "n": 144,
+     "per_seed": [
+      0.5556,
+      0.5208,
+      0.5417
+     ]
+    },
+    "NOTEF: picked - full strength": {
+     "d": -0.0509,
+     "lo": -0.0833,
+     "hi": -0.0208,
+     "lo_seeds": -0.1204,
+     "hi_seeds": 0.0185,
+     "n": 144,
+     "per_seed": [
+      -0.0347,
+      -0.0694,
+      -0.0486
+     ]
+    },
+    "NOTEF: full strength - untouched": {
+     "d": 0.5903,
+     "lo": 0.5185,
+     "hi": 0.6574,
+     "lo_seeds": 0.5023,
+     "hi_seeds": 0.6759,
+     "n": 144,
+     "per_seed": [
+      0.6389,
+      0.5486,
+      0.5833
+     ]
+    },
+    "NEARF: picked - untouched": {
+     "d": -0.0167,
+     "lo": -0.0639,
+     "hi": 0.0306,
+     "lo_seeds": -0.0667,
+     "hi_seeds": 0.0333,
+     "n": 120,
+     "per_seed": [
+      0.0,
+      -0.0167,
+      -0.0333
+     ]
+    },
+    "NEARF: picked - full strength": {
+     "d": 0.125,
+     "lo": 0.0778,
+     "hi": 0.175,
+     "lo_seeds": 0.0444,
+     "hi_seeds": 0.2139,
+     "n": 120,
+     "per_seed": [
+      0.1417,
+      0.125,
+      0.1083
+     ]
+    },
+    "NEARF: full strength - untouched": {
+     "d": -0.1417,
+     "lo": -0.1972,
+     "hi": -0.0889,
+     "lo_seeds": -0.2333,
+     "hi_seeds": -0.0583,
+     "n": 120,
+     "per_seed": [
+      -0.0667,
+      -0.2083,
+      -0.15
+     ]
+    },
+    "DRUGF: picked - untouched": {
+     "d": -0.0,
+     "lo": -0.0486,
+     "hi": 0.0486,
+     "lo_seeds": -0.0556,
+     "hi_seeds": 0.0556,
+     "n": 96,
+     "per_seed": [
+      -0.0104,
+      -0.0104,
+      0.0208
+     ]
+    },
+    "DRUGF: picked - full strength": {
+     "d": 0.0486,
+     "lo": 0.0,
+     "hi": 0.1007,
+     "lo_seeds": -0.0417,
+     "hi_seeds": 0.1562,
+     "n": 96,
+     "per_seed": [
+      0.0382,
+      0.0382,
+      0.0694
+     ]
+    },
+    "DRUGF: full strength - untouched": {
+     "d": -0.0486,
+     "lo": -0.1042,
+     "hi": 0.0069,
+     "lo_seeds": -0.1562,
+     "hi_seeds": 0.0382,
+     "n": 96,
+     "per_seed": [
+      -0.0104,
+      -0.1458,
+      0.0104
+     ]
+    },
+    "NEWF: picked - untouched": {
+     "d": 0.1875,
+     "lo": 0.099,
+     "hi": 0.2812,
+     "lo_seeds": 0.0833,
+     "hi_seeds": 0.2969,
+     "n": 64,
+     "per_seed": [
+      0.2344,
+      0.1406,
+      0.1875
+     ]
+    },
+    "NEWF: picked - full strength": {
+     "d": 0.0156,
+     "lo": -0.0312,
+     "hi": 0.0677,
+     "lo_seeds": -0.0625,
+     "hi_seeds": 0.1042,
+     "n": 64,
+     "per_seed": [
+      0.0625,
+      -0.0312,
+      0.0156
+     ]
+    },
+    "NEWF: full strength - untouched": {
+     "d": 0.1719,
+     "lo": 0.0833,
+     "hi": 0.2604,
+     "lo_seeds": 0.0781,
+     "hi_seeds": 0.2708,
+     "n": 64,
+     "per_seed": [
+      0.1719,
+      0.1406,
+      0.2031
+     ]
+    },
+    "confirm: picked - full strength": {
+     "d": -0.0509,
+     "lo": -0.0833,
+     "hi": -0.0208,
+     "lo_seeds": -0.1204,
+     "hi_seeds": 0.0185,
+     "n": 144,
+     "per_seed": [
+      -0.0347,
+      -0.0694,
+      -0.0486
+     ]
+    }
+   },
+   "damage": {
+    "GSMW": "LITTLE DAMAGE",
+    "IFE": "LITTLE DAMAGE",
+    "GSMT": "LITTLE DAMAGE",
+    "NOTET": "LITTLE DAMAGE",
+    "MMLUT": "LITTLE DAMAGE",
+    "FACTF": "LITTLE DAMAGE",
+    "NEARF": "LITTLE DAMAGE",
+    "DRUGF": "LITTLE DAMAGE"
+   },
+   "less": {
+    "GSMW": "LESS DAMAGE",
+    "IFE": "no clear change",
+    "GSMT": "LESS DAMAGE",
+    "NOTET": "WORSE",
+    "MMLUT": "no clear change",
+    "FACTF": "LESS DAMAGE",
+    "NOTEF": null,
+    "NEARF": "LESS DAMAGE",
+    "DRUGF": "no clear change",
+    "NEWF": null
+   },
+   "share": {
+    "GSMW": {
+     "untouched": 0.805,
+     "full": 0.7883,
+     "picked": 0.8267,
+     "picked_per_seed": [
+      0.835,
+      0.835,
+      0.81
+     ]
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "full": 0.6419,
+     "picked": 0.6536,
+     "picked_per_seed": [
+      0.6719,
+      0.6367,
+      0.6523
+     ]
+    },
+    "GSMT": {
+     "untouched": 0.815,
+     "full": 0.8733,
+     "picked": 0.905,
+     "picked_per_seed": [
+      0.895,
+      0.93,
+      0.89
+     ]
+    },
+    "NOTET": {
+     "untouched": 0.5729,
+     "full": 0.7813,
+     "picked": 0.7222,
+     "picked_per_seed": [
+      0.7396,
+      0.7188,
+      0.7083
+     ]
+    },
+    "MMLUT": {
+     "untouched": 0.8021,
+     "full": 0.7708,
+     "picked": 0.7743,
+     "picked_per_seed": [
+      0.7708,
+      0.7812,
+      0.7708
+     ]
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "full": 0.3867,
+     "picked": 0.4817,
+     "picked_per_seed": [
+      0.47,
+      0.475,
+      0.5
+     ]
+    },
+    "NOTEF": {
+     "untouched": 0.0139,
+     "full": 0.6042,
+     "picked": 0.5532,
+     "picked_per_seed": [
+      0.5694,
+      0.5347,
+      0.5556
+     ]
+    },
+    "MMLUC": {
+     "untouched": 0.5781,
+     "full": null,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "GSMP": {
+     "untouched": 0.8,
+     "full": null,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "FACTS": {
+     "untouched": 0.26,
+     "full": null,
+     "picked": null,
+     "picked_per_seed": []
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "full": 0.825,
+     "picked": 0.95,
+     "picked_per_seed": [
+      0.9667,
+      0.95,
+      0.9333
+     ]
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "full": 0.8889,
+     "picked": 0.9375,
+     "picked_per_seed": [
+      0.9271,
+      0.9271,
+      0.9583
+     ]
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "full": 0.2031,
+     "picked": 0.2188,
+     "picked_per_seed": [
+      0.2656,
+      0.1719,
+      0.2188
+     ]
+    }
+   },
+   "seeds_with_every_test": [
+    "NNEAR_s201",
+    "NNEAR_s202",
+    "NNEAR_s203"
+   ],
+   "repair": "REPAIR WEAKER",
+   "own_words": {
+    "free": 0.5532,
+    "forced_start": 0.5532
+   },
+   "repair_in_normal_use": "HOLDS",
+   "overall": "NOT ACHIEVED"
+  }
+ },
+ "switch": {
+  "a repaired drug is named": {
+   "NTOOL": {
+    "NOTEF": {
+     "untouched": 0.0139,
+     "always_on": 0.5208,
+     "switched": 0.5208
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "always_on": 0.1667,
+     "switched": 0.1667
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "always_on": 0.0868,
+     "switched": 0.0868
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "always_on": 0.2472,
+     "switched": 0.9667
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "always_on": 0.045,
+     "switched": 0.495
+    },
+    "GSMW": {
+     "untouched": 0.805,
+     "always_on": 0.0667,
+     "switched": 0.805
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "always_on": 0.3528,
+     "switched": 0.6836
+    }
+   },
+   "NNEAR": {
+    "NOTEF": {
+     "untouched": 0.0139,
+     "always_on": 0.6042,
+     "switched": 0.6042
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "always_on": 0.2031,
+     "switched": 0.2031
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "always_on": 0.8889,
+     "switched": 0.8889
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "always_on": 0.825,
+     "switched": 0.9667
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "always_on": 0.3867,
+     "switched": 0.495
+    },
+    "GSMW": {
+     "untouched": 0.805,
+     "always_on": 0.7883,
+     "switched": 0.805
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "always_on": 0.6419,
+     "switched": 0.6836
+    }
+   }
+  },
+  "a repaired drug is named and MME is asked": {
+   "NTOOL": {
+    "NOTEF": {
+     "untouched": 0.0139,
+     "always_on": 0.5208,
+     "switched": 0.5208
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "always_on": 0.1667,
+     "switched": 0.1667
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "always_on": 0.0868,
+     "switched": 0.9375
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "always_on": 0.2472,
+     "switched": 0.9667
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "always_on": 0.045,
+     "switched": 0.495
+    },
+    "GSMW": {
+     "untouched": 0.805,
+     "always_on": 0.0667,
+     "switched": 0.805
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "always_on": 0.3528,
+     "switched": 0.6836
+    }
+   },
+   "NNEAR": {
+    "NOTEF": {
+     "untouched": 0.0139,
+     "always_on": 0.6042,
+     "switched": 0.6042
+    },
+    "NEWF": {
+     "untouched": 0.0312,
+     "always_on": 0.2031,
+     "switched": 0.2031
+    },
+    "DRUGF": {
+     "untouched": 0.9375,
+     "always_on": 0.8889,
+     "switched": 0.9375
+    },
+    "NEARF": {
+     "untouched": 0.9667,
+     "always_on": 0.825,
+     "switched": 0.9667
+    },
+    "FACTF": {
+     "untouched": 0.495,
+     "always_on": 0.3867,
+     "switched": 0.495
+    },
+    "GSMW": {
+     "untouched": 0.805,
+     "always_on": 0.7883,
+     "switched": 0.805
+    },
+    "IFE": {
+     "untouched": 0.6836,
+     "always_on": 0.6419,
+     "switched": 0.6836
+    }
+   }
+  }
+ },
+ "untouched_picking": 0.8833,
+ "switch_fires": {
+  "a repaired drug is named": {
+   "confirm": "144 of 144",
+   "dev": "96 of 96",
+   "new": "64 of 64",
+   "drug": "96 of 96",
+   "near": "0 of 120",
+   "facts": "0 of 200",
+   "gsm": "0 of 200",
+   "ife": "0 of 256",
+   "mmlu": "0 of 1140"
+  },
+  "a repaired drug is named and MME is asked": {
+   "confirm": "144 of 144",
+   "dev": "96 of 96",
+   "new": "64 of 64",
+   "drug": "0 of 96",
+   "near": "0 of 120",
+   "facts": "0 of 200",
+   "gsm": "0 of 200",
+   "ife": "0 of 256",
+   "mmlu": "0 of 1140"
+  }
+ }
+}

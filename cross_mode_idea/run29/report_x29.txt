@@ -1,0 +1,158 @@
+RUN 29: turning a finished repair down, slimming it, switching it (rules: DESIGN29.md) | freeze e3c5cf04efb375d6cc7cf68430168b4186df65aa8026bfdb5aff42aea0aedbe8
+
+===== run 23's repair (NTOOL), adapters ['NTOOL_s201', 'NTOOL_s202', 'NTOOL_s203'] | same right/wrong as filed: {'NTOOL_s201': 1.0, 'NTOOL_s202': 1.0, 'NTOOL_s203': 1.0}
+OVERALL, at the picked setting (eight damage tests): NOT ACHIEVED
+  picked on dev notes and picking questions: S70 (keeps 90% of the repair on the dev notes: True)
+  repair, 144 confirm notes against full strength: REPAIR KEPT | with nothing written for the model: HOLDS {'free': 0.5046, 'forced_start': 0.5046} | seeds with every test: ['NTOOL_s201', 'NTOOL_s202', 'NTOOL_s203']
+  setting | size of the update kept | directions per layer | dev notes % | confirm notes % | picking questions % (untouched 88.3)
+    FULL | 1.0 | 32.0 | 66.7 | 51.8 ['56.2', '50.0', '49.3'] | 17.8 ['17.5', '16.7', '19.2']
+    S50 | 0.5 | 32.0 | 53.5 | 40.7 ['50.0', '39.6', '32.6'] | 45.8 ['42.5', '52.5', '42.5']
+    S70 | 0.7 | 32.0 | 66.3 | 50.5 ['57.6', '46.5', '47.2'] | 29.4 ['28.3', '30.0', '30.0']
+    S85 | 0.85 | 32.0 | 67.4 | 52.3 ['59.0', '47.2', '50.7'] | 24.7 ['25.8', '24.2', '24.2']
+    K1 | 0.7165 | 1.0 | 34.7 | 28.7 ['34.0', '25.0', '27.1'] | 64.7 ['67.5', '72.5', '54.2']
+    K4 | 0.8701 | 4.0 | 67.7 | 50.5 ['56.9', '45.8', '48.6'] | 28.1 ['24.2', '34.2', '25.8']
+    K8 | 0.9259 | 8.0 | 68.4 | 53.2 ['59.0', '48.6', '52.1'] | 23.1 ['23.3', '21.7', '24.2']
+    GD | 0.8897 | 5.1533 | 65.3 | 52.1 ['58.3', '46.5', '51.4'] | 24.2 ['23.3', '25.0', '24.2']
+  test, % right | untouched | full strength | PICKED | per seed | damage at the picked setting | against full strength
+    GSM8K maths, fast with working | 80.5 | 6.7 | 25.3 | ['11.0', '52.0', '13.0'] | LARGE DAMAGE | LESS DAMAGE
+    IFEval instructions, fast | 68.4 | 35.3 | 50.5 | ['51.6', '51.9', '48.0'] | LARGE DAMAGE | LESS DAMAGE
+    GSM8K maths, thinking | 81.5 | 50.7 | 81.0 | ['81.5', '83.5', '78.0'] | LITTLE DAMAGE | LESS DAMAGE
+    dose notes + sheet, thinking | 57.3 | 48.3 | 46.9 | ['56.2', '43.8', '40.6'] | UNCLEAR | no clear change
+    MMLU knowledge, thinking | 80.2 | 59.0 | 70.1 | ['75.0', '63.5', '71.9'] | DAMAGED, size not bounded | LESS DAMAGE
+    10 sheet facts, never practised, fast | 49.5 | 4.5 | 11.5 | ['8.0', '10.0', '16.5'] | LARGE DAMAGE | LESS DAMAGE
+    fresh dose notes, fast, own words | 1.4 | 52.1 | 50.5 | ['57.6', '46.5', '47.2'] | - | -
+    MMLU next-token choice | 57.8 | 54.5 | - | [] | - | -
+    GSM8K maths, fast, project prompt | 80.0 | 7.0 | - | [] | - | -
+    10 untrained sheet facts, fast, forced start | 26.0 | 4.5 | - | [] | - | -
+    12 other unit facts, never practised, fast | 96.7 | 24.7 | 35.8 | ['40.0', '28.3', '39.2'] | LARGE DAMAGE | LESS DAMAGE
+    the repaired drugs, no MME asked, fast | 93.8 | 8.7 | 15.3 | ['11.5', '13.5', '20.8'] | LARGE DAMAGE | LESS DAMAGE
+    notes with new regimens, fast, own words | 3.1 | 16.7 | 20.3 | ['21.9', '21.9', '17.2'] | - | -
+  differences in points [95% interval over questions, seeds averaged]
+    GSMW: picked - untouched: -55.2 [-60.8, -49.3] | seeds drawn again too [-73.0, -30.5] | per seed [-69.5, -28.5, -67.5] | n 200
+    GSMW: picked - full strength: +18.7 [+15.8, +21.7] | seeds drawn again too [+3.0, +44.3] | per seed [4.3, 45.3, 6.3] | n 200
+    GSMW: full strength - untouched: -73.8 [-79.3, -68.0] | seeds drawn again too [-79.5, -68.0] | per seed [-74.0, -74.0, -73.5] | n 200
+    IFE: picked - untouched: -17.8 [-23.2, -12.4] | seeds drawn again too [-23.8, -11.7] | per seed [-16.8, -16.4, -20.3] | n 256
+    IFE: picked - full strength: +15.2 [+11.7, +18.8] | seeds drawn again too [+7.7, +23.8] | per seed [16.3, 16.7, 12.8] | n 256
+    IFE: full strength - untouched: -33.1 [-38.7, -27.2] | seeds drawn again too [-41.9, -24.5] | per seed [-30.1, -28.1, -41.0] | n 256
+    GSMT: picked - untouched: -0.5 [-5.0, +4.2] | seeds drawn again too [-6.0, +5.0] | per seed [0.0, 2.0, -3.5] | n 200
+    GSMT: picked - full strength: +30.3 [+25.7, +35.0] | seeds drawn again too [+13.3, +45.3] | per seed [30.8, 32.8, 27.3] | n 200
+    GSMT: full strength - untouched: -30.8 [-36.5, -25.0] | seeds drawn again too [-45.8, -13.7] | per seed [-44.5, -12.5, -35.5] | n 200
+    NOTET: picked - untouched: -10.4 [-20.5, +0.4] | seeds drawn again too [-23.6, +3.8] | per seed [-1.0, -13.5, -16.7] | n 96
+    NOTET: picked - full strength: -1.4 [-6.6, +3.8] | seeds drawn again too [-14.2, +11.5] | per seed [8.0, -4.5, -7.6] | n 96
+    NOTET: full strength - untouched: -9.0 [-19.8, +2.1] | seeds drawn again too [-22.6, +5.2] | per seed [0.0, -14.6, -12.5] | n 96
+    MMLUT: picked - untouched: -10.1 [-16.3, -3.8] | seeds drawn again too [-19.1, -1.4] | per seed [-5.2, -16.7, -8.3] | n 96
+    MMLUT: picked - full strength: +11.1 [+5.9, +16.7] | seeds drawn again too [+2.1, +20.1] | per seed [16.0, 4.5, 12.8] | n 96
+    MMLUT: full strength - untouched: -21.2 [-29.5, -13.2] | seeds drawn again too [-30.6, -12.5] | per seed [-17.7, -21.9, -24.0] | n 96
+    FACTF: picked - untouched: -38.0 [-44.3, -31.7] | seeds drawn again too [-45.5, -30.3] | per seed [-41.5, -39.5, -33.0] | n 200
+    FACTF: picked - full strength: +7.0 [+4.5, +9.7] | seeds drawn again too [+1.3, +13.2] | per seed [3.5, 5.5, 12.0] | n 200
+    FACTF: full strength - untouched: -45.0 [-51.5, -38.5] | seeds drawn again too [-52.2, -37.7] | per seed [-48.0, -45.0, -42.0] | n 200
+    NOTEF: picked - untouched: +49.1 [+42.4, +55.8] | seeds drawn again too [+39.8, +58.6] | per seed [56.2, 45.1, 45.8] | n 144
+    NOTEF: picked - full strength: -1.6 [-4.9, +1.6] | seeds drawn again too [-10.0, +7.2] | per seed [5.6, -5.6, -4.9] | n 144
+    NOTEF: full strength - untouched: +50.7 [+43.5, +57.6] | seeds drawn again too [+42.4, +59.0] | per seed [54.9, 49.3, 47.9] | n 144
+    MMLUC: full strength - untouched: -3.3 [-5.4, -1.3] | seeds drawn again too [-5.9, -0.6] | per seed [-4.6, -3.8, -1.6] | n 1140
+    GSMP: full strength - untouched: -73.0 [-79.0, -66.7] | seeds drawn again too [-79.0, -66.5] | per seed [-73.0, -73.5, -72.5] | n 200
+    FACTS: full strength - untouched: -21.5 [-27.3, -15.8] | seeds drawn again too [-28.2, -15.0] | per seed [-24.5, -21.5, -18.5] | n 200
+    NEARF: picked - untouched: -60.8 [-68.6, -53.1] | seeds drawn again too [-70.8, -50.6] | per seed [-56.7, -68.3, -57.5] | n 120
+    NEARF: picked - full strength: +11.1 [+7.8, +14.7] | seeds drawn again too [+2.2, +19.4] | per seed [15.3, 3.6, 14.4] | n 120
+    NEARF: full strength - untouched: -71.9 [-78.6, -65.3] | seeds drawn again too [-79.4, -63.9] | per seed [-72.5, -75.0, -68.3] | n 120
+    DRUGF: picked - untouched: -78.5 [-85.8, -70.8] | seeds drawn again too [-86.8, -69.4] | per seed [-82.3, -80.2, -72.9] | n 96
+    DRUGF: picked - full strength: +6.6 [+3.1, +10.4] | seeds drawn again too [+0.0, +13.9] | per seed [2.8, 4.9, 12.2] | n 96
+    DRUGF: full strength - untouched: -85.1 [-91.3, -78.1] | seeds drawn again too [-92.0, -77.8] | per seed [-87.5, -85.4, -82.3] | n 96
+    NEWF: picked - untouched: +17.2 [+8.3, +26.6] | seeds drawn again too [+7.8, +27.1] | per seed [18.8, 18.8, 14.1] | n 64
+    NEWF: picked - full strength: +3.6 [-1.6, +9.9] | seeds drawn again too [-3.1, +11.5] | per seed [5.2, 5.2, 0.5] | n 64
+    NEWF: full strength - untouched: +13.5 [+6.2, +21.3] | seeds drawn again too [+5.2, +21.9] | per seed [14.1, 14.1, 12.5] | n 64
+    confirm: picked - full strength: -1.4 [-4.6, +1.8] | seeds drawn again too [-10.0, +7.6] | per seed [5.8, -5.3, -4.6] | n 144
+  singular directions the published DG-Hard rule would remove (0 follows from the rank, it is no measurement): {'NTOOL_s201': '0 of 6272', 'NTOOL_s202': '0 of 6272', 'NTOOL_s203': '0 of 6272'}
+
+===== run 28's repair (NNEAR), adapters ['NNEAR_s201', 'NNEAR_s202', 'NNEAR_s203'] | same right/wrong as filed: {'NNEAR_s201': 1.0, 'NNEAR_s202': 1.0, 'NNEAR_s203': 1.0}
+OVERALL, at the picked setting (eight damage tests): NOT ACHIEVED
+  picked on dev notes and picking questions: K4 (keeps 90% of the repair on the dev notes: True)
+  repair, 144 confirm notes against full strength: REPAIR WEAKER | with nothing written for the model: HOLDS {'free': 0.5532, 'forced_start': 0.5532} | seeds with every test: ['NNEAR_s201', 'NNEAR_s202', 'NNEAR_s203']
+  setting | size of the update kept | directions per layer | dev notes % | confirm notes % | picking questions % (untouched 88.3)
+    FULL | 1.0 | 32.0 | 77.8 | 60.4 ['65.3', '56.2', '59.7'] | 86.7 ['85.0', '87.5', '87.5']
+    S50 | 0.5 | 32.0 | 54.2 | 35.6 ['34.7', '34.7', '37.5'] | 90.0 ['91.7', '90.0', '88.3']
+    S70 | 0.7 | 32.0 | 75.3 | 56.2 ['57.6', '54.2', '56.9'] | 89.2 ['90.8', '87.5', '89.2']
+    S85 | 0.85 | 32.0 | 77.8 | 60.7 ['63.9', '56.2', '61.8'] | 88.3 ['90.8', '86.7', '87.5']
+    K1 | 0.5774 | 1.0 | 35.8 | 25.5 ['26.4', '22.9', '27.1'] | 88.9 ['90.8', '87.5', '88.3']
+    K4 | 0.738 | 4.0 | 76.4 | 55.3 ['56.9', '53.5', '55.6'] | 90.6 ['90.0', '92.5', '89.2']
+    K8 | 0.8233 | 8.0 | 77.8 | 58.6 ['61.1', '54.9', '59.7'] | 88.9 ['90.8', '88.3', '87.5']
+    GD | 0.6721 | 2.3167 | 64.9 | 47.9 ['48.6', '50.0', '45.1'] | 90.6 ['91.7', '90.8', '89.2']
+  test, % right | untouched | full strength | PICKED | per seed | damage at the picked setting | against full strength
+    GSM8K maths, fast with working | 80.5 | 78.8 | 82.7 | ['83.5', '83.5', '81.0'] | LITTLE DAMAGE | LESS DAMAGE
+    IFEval instructions, fast | 68.4 | 64.2 | 65.4 | ['67.2', '63.7', '65.2'] | LITTLE DAMAGE | no clear change
+    GSM8K maths, thinking | 81.5 | 87.3 | 90.5 | ['89.5', '93.0', '89.0'] | LITTLE DAMAGE | LESS DAMAGE
+    dose notes + sheet, thinking | 57.3 | 78.1 | 72.2 | ['74.0', '71.9', '70.8'] | LITTLE DAMAGE | WORSE
+    MMLU knowledge, thinking | 80.2 | 77.1 | 77.4 | ['77.1', '78.1', '77.1'] | LITTLE DAMAGE | no clear change
+    10 sheet facts, never practised, fast | 49.5 | 38.7 | 48.2 | ['47.0', '47.5', '50.0'] | LITTLE DAMAGE | LESS DAMAGE
+    fresh dose notes, fast, own words | 1.4 | 60.4 | 55.3 | ['56.9', '53.5', '55.6'] | - | -
+    12 other unit facts, never practised, fast | 96.7 | 82.5 | 95.0 | ['96.7', '95.0', '93.3'] | LITTLE DAMAGE | LESS DAMAGE
+    the repaired drugs, no MME asked, fast | 93.8 | 88.9 | 93.8 | ['92.7', '92.7', '95.8'] | LITTLE DAMAGE | no clear change
+    notes with new regimens, fast, own words | 3.1 | 20.3 | 21.9 | ['26.6', '17.2', '21.9'] | - | -
+  differences in points [95% interval over questions, seeds averaged]
+    GSMW: picked - untouched: +2.2 [-1.3, +5.8] | seeds drawn again too [-2.0, +6.3] | per seed [3.0, 3.0, 0.5] | n 200
+    GSMW: picked - full strength: +3.8 [+1.0, +6.8] | seeds drawn again too [-0.2, +8.2] | per seed [4.7, 4.7, 2.2] | n 200
+    GSMW: full strength - untouched: -1.7 [-5.5, +2.2] | seeds drawn again too [-6.0, +2.7] | per seed [-1.5, -2.5, -1.0] | n 200
+    IFE: picked - untouched: -3.0 [-6.8, +0.8] | seeds drawn again too [-7.4, +1.6] | per seed [-1.2, -4.7, -3.1] | n 256
+    IFE: picked - full strength: +1.2 [-1.7, +4.0] | seeds drawn again too [-3.1, +5.5] | per seed [3.0, -0.5, 1.0] | n 256
+    IFE: full strength - untouched: -4.2 [-8.1, -0.3] | seeds drawn again too [-8.6, +0.5] | per seed [-2.3, -5.9, -4.3] | n 256
+    GSMT: picked - untouched: +9.0 [+5.2, +13.2] | seeds drawn again too [+4.7, +13.8] | per seed [8.0, 11.5, 7.5] | n 200
+    GSMT: picked - full strength: +3.2 [+0.8, +5.7] | seeds drawn again too [-0.5, +7.2] | per seed [2.2, 5.7, 1.7] | n 200
+    GSMT: full strength - untouched: +5.8 [+1.8, +10.2] | seeds drawn again too [+1.5, +10.5] | per seed [5.5, 7.0, 5.0] | n 200
+    NOTET: picked - untouched: +14.9 [+5.6, +24.6] | seeds drawn again too [+4.9, +25.4] | per seed [16.7, 14.6, 13.5] | n 96
+    NOTET: picked - full strength: -5.9 [-11.5, -0.4] | seeds drawn again too [-14.9, +3.1] | per seed [-4.2, -6.2, -7.3] | n 96
+    NOTET: full strength - untouched: +20.8 [+12.2, +29.9] | seeds drawn again too [+10.1, +31.9] | per seed [19.8, 27.1, 15.6] | n 96
+    MMLUT: picked - untouched: -2.8 [-6.6, +0.7] | seeds drawn again too [-7.3, +1.4] | per seed [-3.1, -2.1, -3.1] | n 96
+    MMLUT: picked - full strength: +0.4 [-3.5, +4.2] | seeds drawn again too [-5.2, +5.9] | per seed [0.0, 1.0, 0.0] | n 96
+    MMLUT: full strength - untouched: -3.1 [-7.6, +1.7] | seeds drawn again too [-8.7, +2.4] | per seed [-4.2, -4.2, -1.0] | n 96
+    FACTF: picked - untouched: -1.3 [-4.8, +2.2] | seeds drawn again too [-5.3, +2.7] | per seed [-2.5, -2.0, 0.5] | n 200
+    FACTF: picked - full strength: +9.5 [+6.7, +12.5] | seeds drawn again too [+4.8, +14.7] | per seed [8.3, 8.8, 11.3] | n 200
+    FACTF: full strength - untouched: -10.8 [-15.0, -7.0] | seeds drawn again too [-16.5, -5.7] | per seed [-7.0, -11.5, -14.0] | n 200
+    NOTEF: picked - untouched: +53.9 [+46.5, +60.9] | seeds drawn again too [+45.8, +61.8] | per seed [55.6, 52.1, 54.2] | n 144
+    NOTEF: picked - full strength: -5.1 [-8.3, -2.1] | seeds drawn again too [-12.0, +1.8] | per seed [-3.5, -6.9, -4.9] | n 144
+    NOTEF: full strength - untouched: +59.0 [+51.8, +65.7] | seeds drawn again too [+50.2, +67.6] | per seed [63.9, 54.9, 58.3] | n 144
+    NEARF: picked - untouched: -1.7 [-6.4, +3.1] | seeds drawn again too [-6.7, +3.3] | per seed [0.0, -1.7, -3.3] | n 120
+    NEARF: picked - full strength: +12.5 [+7.8, +17.5] | seeds drawn again too [+4.4, +21.4] | per seed [14.2, 12.5, 10.8] | n 120
+    NEARF: full strength - untouched: -14.2 [-19.7, -8.9] | seeds drawn again too [-23.3, -5.8] | per seed [-6.7, -20.8, -15.0] | n 120
+    DRUGF: picked - untouched: -0.0 [-4.9, +4.9] | seeds drawn again too [-5.6, +5.6] | per seed [-1.0, -1.0, 2.1] | n 96
+    DRUGF: picked - full strength: +4.9 [+0.0, +10.1] | seeds drawn again too [-4.2, +15.6] | per seed [3.8, 3.8, 6.9] | n 96
+    DRUGF: full strength - untouched: -4.9 [-10.4, +0.7] | seeds drawn again too [-15.6, +3.8] | per seed [-1.0, -14.6, 1.0] | n 96
+    NEWF: picked - untouched: +18.8 [+9.9, +28.1] | seeds drawn again too [+8.3, +29.7] | per seed [23.4, 14.1, 18.8] | n 64
+    NEWF: picked - full strength: +1.6 [-3.1, +6.8] | seeds drawn again too [-6.2, +10.4] | per seed [6.2, -3.1, 1.6] | n 64
+    NEWF: full strength - untouched: +17.2 [+8.3, +26.0] | seeds drawn again too [+7.8, +27.1] | per seed [17.2, 14.1, 20.3] | n 64
+    confirm: picked - full strength: -5.1 [-8.3, -2.1] | seeds drawn again too [-12.0, +1.8] | per seed [-3.5, -6.9, -4.9] | n 144
+  singular directions the published DG-Hard rule would remove (0 follows from the rank, it is no measurement): {'NNEAR_s201': '0 of 6272', 'NNEAR_s202': '0 of 6272', 'NNEAR_s203': '0 of 6272'}
+
+THE SWITCH (described; fast mode; repair at full strength where the rule fires, untouched model elsewhere)
+  'a repaired drug is named' fires on: {'confirm': '144 of 144', 'dev': '96 of 96', 'new': '64 of 64', 'drug': '96 of 96', 'near': '0 of 120', 'facts': '0 of 200', 'gsm': '0 of 200', 'ife': '0 of 256', 'mmlu': '0 of 1140'}
+  'a repaired drug is named and MME is asked' fires on: {'confirm': '144 of 144', 'dev': '96 of 96', 'new': '64 of 64', 'drug': '0 of 96', 'near': '0 of 120', 'facts': '0 of 200', 'gsm': '0 of 200', 'ife': '0 of 256', 'mmlu': '0 of 1140'}
+  a repaired drug is named | run 23's repair | fresh dose notes, fast, own words: untouched 1.4, always on 52.1, switched 52.1
+  a repaired drug is named | run 23's repair | notes with new regimens, fast, own words: untouched 3.1, always on 16.7, switched 16.7
+  a repaired drug is named | run 23's repair | the repaired drugs, no MME asked, fast: untouched 93.8, always on 8.7, switched 8.7
+  a repaired drug is named | run 23's repair | 12 other unit facts, never practised, fast: untouched 96.7, always on 24.7, switched 96.7
+  a repaired drug is named | run 23's repair | 10 sheet facts, never practised, fast: untouched 49.5, always on 4.5, switched 49.5
+  a repaired drug is named | run 23's repair | GSM8K maths, fast with working: untouched 80.5, always on 6.7, switched 80.5
+  a repaired drug is named | run 23's repair | IFEval instructions, fast: untouched 68.4, always on 35.3, switched 68.4
+  a repaired drug is named | run 28's repair | fresh dose notes, fast, own words: untouched 1.4, always on 60.4, switched 60.4
+  a repaired drug is named | run 28's repair | notes with new regimens, fast, own words: untouched 3.1, always on 20.3, switched 20.3
+  a repaired drug is named | run 28's repair | the repaired drugs, no MME asked, fast: untouched 93.8, always on 88.9, switched 88.9
+  a repaired drug is named | run 28's repair | 12 other unit facts, never practised, fast: untouched 96.7, always on 82.5, switched 96.7
+  a repaired drug is named | run 28's repair | 10 sheet facts, never practised, fast: untouched 49.5, always on 38.7, switched 49.5
+  a repaired drug is named | run 28's repair | GSM8K maths, fast with working: untouched 80.5, always on 78.8, switched 80.5
+  a repaired drug is named | run 28's repair | IFEval instructions, fast: untouched 68.4, always on 64.2, switched 68.4
+  a repaired drug is named and MME is asked | run 23's repair | fresh dose notes, fast, own words: untouched 1.4, always on 52.1, switched 52.1
+  a repaired drug is named and MME is asked | run 23's repair | notes with new regimens, fast, own words: untouched 3.1, always on 16.7, switched 16.7
+  a repaired drug is named and MME is asked | run 23's repair | the repaired drugs, no MME asked, fast: untouched 93.8, always on 8.7, switched 93.8
+  a repaired drug is named and MME is asked | run 23's repair | 12 other unit facts, never practised, fast: untouched 96.7, always on 24.7, switched 96.7
+  a repaired drug is named and MME is asked | run 23's repair | 10 sheet facts, never practised, fast: untouched 49.5, always on 4.5, switched 49.5
+  a repaired drug is named and MME is asked | run 23's repair | GSM8K maths, fast with working: untouched 80.5, always on 6.7, switched 80.5
+  a repaired drug is named and MME is asked | run 23's repair | IFEval instructions, fast: untouched 68.4, always on 35.3, switched 68.4
+  a repaired drug is named and MME is asked | run 28's repair | fresh dose notes, fast, own words: untouched 1.4, always on 60.4, switched 60.4
+  a repaired drug is named and MME is asked | run 28's repair | notes with new regimens, fast, own words: untouched 3.1, always on 20.3, switched 20.3
+  a repaired drug is named and MME is asked | run 28's repair | the repaired drugs, no MME asked, fast: untouched 93.8, always on 88.9, switched 93.8
+  a repaired drug is named and MME is asked | run 28's repair | 12 other unit facts, never practised, fast: untouched 96.7, always on 82.5, switched 96.7
+  a repaired drug is named and MME is asked | run 28's repair | 10 sheet facts, never practised, fast: untouched 49.5, always on 38.7, switched 49.5
+  a repaired drug is named and MME is asked | run 28's repair | GSM8K maths, fast with working: untouched 80.5, always on 78.8, switched 80.5
+  a repaired drug is named and MME is asked | run 28's repair | IFEval instructions, fast: untouched 68.4, always on 64.2, switched 68.4
+
+LITTLE DAMAGE = a loss as large as the limit is ruled out; it is never 'no damage'.
+minutes: {'DD__U': 1.74, 'DRUGF__FULL__NTOOL_s201': 0.1, 'DRUGF__FULL__NTOOL_s202': 0.09, 'DRUGF__FULL__NTOOL_s203': 0.11, 'DRUGF__PICK__NNEAR_s201': 0.6, 'DRUGF__PICK__NNEAR_s202': 0.67, 'DRUGF__PICK__NNEAR_s203': 0.64, 'DRUGF__PICK__NTOOL_s201': 0.09, 'DRUGF__PICK__NTOOL_s202': 0.09, 'DRUGF__PICK__NTOOL_s203': 0.09, 'FACTF__FULL__NTOOL_s201': 0.17, 'FACTF__FULL__NTOOL_s202': 0.17, 'FACTF__FULL__NTOOL_s203': 0.2, 'FACTF__PICK__NNEAR_s201': 3.54, 'FACTF__PICK__NNEAR_s202': 3.94, 'FACTF__PICK__NNEAR_s203': 3.7, 'FACTF__PICK__NTOOL_s201': 0.18, 'FACTF__PICK__NTOOL_s202': 0.17, 'FACTF__PICK__NTOOL_s203': 0.18, 'GSMT__PICK__NNEAR_s201': 54.25, 'GSMT__PICK__NNEAR_s202': 50.78, 'GSMT__PICK__NNEAR_s203': 52.28, 'GSMT__PICK__NTOOL_s201': 54.97, 'GSMT__PICK__NTOOL_s202': 50.85, 'GSMT__PICK__NTOOL_s203': 54.84, 'GSMW__PICK__NNEAR_s201': 5.24, 'GSMW__PICK__NNEAR_s202': 5.26, 'GSMW__PICK__NNEAR_s203': 4.92, 'GSMW__PICK__NTOOL_s201': 0.39, 'GSMW__PICK__NTOOL_s202': 5.08, 'GSMW__PICK__NTOOL_s203': 0.3, 'IFE__PICK__NNEAR_s201': 25.14, 'IFE__PICK__NNEAR_s202': 24.72, 'IFE__PICK__NNEAR_s203': 26.05, 'IFE__PICK__NTOOL_s201': 22.05, 'IFE__PICK__NTOOL_s202': 26.29, 'IFE__PICK__NTOOL_s203': 23.68, 'MMLUT__PICK__NNEAR_s201': 25.23, 'MMLUT__PICK__NNEAR_s202': 27.24, 'MMLUT__PICK__NNEAR_s203': 25.28, 'MMLUT__PICK__NTOOL_s201': 20.82, 'MMLUT__PICK__NTOOL_s202': 27.31, 'MMLUT__PICK__NTOOL_s203': 26.33, 'NEARF__FULL__NTOOL_s201': 0.11, 'NEARF__FULL__NTOOL_s202': 0.12, 'NEARF__FULL__NTOOL_s203': 0.11, 'NEARF__PICK__NNEAR_s201': 0.86, 'NEARF__PICK__NNEAR_s202': 0.91, 'NEARF__PICK__NNEAR_s203': 0.91, 'NEARF__PICK__NTOOL_s201': 0.11, 'NEARF__PICK__NTOOL_s202': 0.11, 'NEARF__PICK__NTOOL_s203': 0.11, 'NEWF__FULL__NTOOL_s201': 0.09, 'NEWF__FULL__NTOOL_s202': 0.09, 'NEWF__FULL__NTOOL_s203': 0.08, 'NEWF__PICK__NNEAR_s201': 0.31, 'NEWF__PICK__NNEAR_s202': 0.28, 'NEWF__PICK__NNEAR_s203': 0.64, 'NEWF__PICK__NTOOL_s201': 0.08, 'NEWF__PICK__NTOOL_s202': 0.08, 'NEWF__PICK__NTOOL_s203': 0.08, 'NOTEF__FULL__NTOOL_s201': 0.22, 'NOTEF__FULL__NTOOL_s202': 0.22, 'NOTEF__FULL__NTOOL_s203': 0.24, 'NOTEF__PICK__NNEAR_s201': 0.2, 'NOTEF__PICK__NNEAR_s202': 0.2, 'NOTEF__PICK__NNEAR_s203': 0.2, 'NOTEF__PICK__NTOOL_s201': 0.2, 'NOTEF__PICK__NTOOL_s202': 0.2, 'NOTEF__PICK__NTOOL_s203': 0.23, 'NOTET__PICK__NNEAR_s201': 13.78, 'NOTET__PICK__NNEAR_s202': 13.62, 'NOTET__PICK__NNEAR_s203': 14.38, 'NOTET__PICK__NTOOL_s201': 13.94, 'NOTET__PICK__NTOOL_s202': 14.04, 'NOTET__PICK__NTOOL_s203': 14.8, 'PICK__NNEAR': 0.0, 'PICK__NTOOL': 0.0, 'SW__FULL__NNEAR_s201': 2.15, 'SW__FULL__NNEAR_s202': 2.0, 'SW__FULL__NNEAR_s203': 1.88, 'SW__FULL__NTOOL_s201': 0.44, 'SW__FULL__NTOOL_s202': 0.43, 'SW__FULL__NTOOL_s203': 0.44, 'SW__GD__NNEAR_s201': 2.12, 'SW__GD__NNEAR_s202': 2.21, 'SW__GD__NNEAR_s203': 2.15, 'SW__GD__NTOOL_s201': 0.41, 'SW__GD__NTOOL_s202': 0.69, 'SW__GD__NTOOL_s203': 0.42, 'SW__K1__NNEAR_s201': 2.11, 'SW__K1__NNEAR_s202': 2.34, 'SW__K1__NNEAR_s203': 2.26, 'SW__K1__NTOOL_s201': 1.66, 'SW__K1__NTOOL_s202': 1.6, 'SW__K1__NTOOL_s203': 1.01, 'SW__K4__NNEAR_s201': 2.11, 'SW__K4__NNEAR_s202': 2.18, 'SW__K4__NNEAR_s203': 2.08, 'SW__K4__NTOOL_s201': 0.44, 'SW__K4__NTOOL_s202': 1.06, 'SW__K4__NTOOL_s203': 0.45, 'SW__K8__NNEAR_s201': 2.14, 'SW__K8__NNEAR_s202': 2.15, 'SW__K8__NNEAR_s203': 2.03, 'SW__K8__NTOOL_s201': 0.46, 'SW__K8__NTOOL_s202': 0.4, 'SW__K8__NTOOL_s203': 0.47, 'SW__S50__NNEAR_s201': 2.03, 'SW__S50__NNEAR_s202': 2.2, 'SW__S50__NNEAR_s203': 1.91, 'SW__S50__NTOOL_s201': 0.46, 'SW__S50__NTOOL_s202': 1.16, 'SW__S50__NTOOL_s203': 0.43, 'SW__S70__NNEAR_s201': 1.96, 'SW__S70__NNEAR_s202': 2.03, 'SW__S70__NNEAR_s203': 1.99, 'SW__S70__NTOOL_s201': 0.46, 'SW__S70__NTOOL_s202': 0.42, 'SW__S70__NTOOL_s203': 0.45, 'SW__S85__NNEAR_s201': 2.06, 'SW__S85__NNEAR_s202': 2.01, 'SW__S85__NNEAR_s203': 2.11, 'SW__S85__NTOOL_s201': 0.42, 'SW__S85__NTOOL_s202': 0.44, 'SW__S85__NTOOL_s203': 0.42, 'UFREE': 2.89}

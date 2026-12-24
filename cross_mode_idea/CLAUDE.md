@@ -9,7 +9,7 @@ questions built from a fact sheet and list the facts it fails; (2) the same mode
 **The one definition, limits and do-not-claim list: docs/revert_definition.md.**
 
 ## Status
-Recipe frozen; claims up to run 28 set. **Now: run 29 is handed over, its output has not come back.** Next steps: docs/roadmap_after_course.md. One line per run:
+Recipe frozen; claims up to run 29 set; no run is waiting. Next steps: docs/roadmap_after_course.md. One line per run:
 
 | Run | Model | Verdict (numbers: record/00_project_record.pdf; from run 20 also runN/report_*.txt and offline_*.txt) |
 |---|---|---|
@@ -44,20 +44,20 @@ Recipe frozen; claims up to run 28 set. **Now: run 29 is handed over, its output
 | 26 | Qwen3 (untouched) | what the repair costs elsewhere: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
 | 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 of 3 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests, LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
 | 28 | Qwen3 | run 27 + practice on nearby questions, 3 seeds: OPEN: repair kept (60.4%), of eight tests five little damage, one unclear, two damaged (unpractised unit questions 49.5% -> 38.7%, 96.7% -> 82.5%); NEARBY PRACTICE HELPS (+27 points) |
-| 29 | saved repairs | turned down or slimmed, no training: NOT RUN YET |
+| 29 | saved repairs | weakened, no training, 3 seeds: both NOT ACHIEVED: run 23's keeps LARGE DAMAGE; run 28's cut to 4 of 32 directions: little damage on all eight tests, but REPAIR WEAKER (60.4% -> 55.3%) |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
   `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/` `run28/` `run29/`): one folder per run, each with its own CLAUDE.md
-- `practicality/`: practical uses of REVERT and real-world pack ideas (dose sheet, MedCalc plan); ideas, not results
-- `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes between runs, old handover (in its archive folder)
+- `practicality/`: practical uses (dose sheet, MedCalc plan): ideas, not results
+- `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes, archive
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
 - `proposal/`: course proposals (historical, early December)
 - `reports/`: earlier results reports (historical)
 - `check_v0/`: first check prototype (historical)
 
 ## Rules
-- A new run = a new `runN/` folder; how: workflow/WORKFLOW.md, with every line of workflow/CARRY_FORWARD.md answered in its design. Never edit a done run's results or code.
+- A new run = a new `runN/` folder; how: workflow/WORKFLOW.md, with every line of workflow/CARRY_FORWARD.md answered in its design. Never edit a done run.
 - When a run comes back: add its row above, update its runN/CLAUDE.md, docs/roadmap_after_course.md, docs/revert_definition.md if a claim or limit changes, and the record.
 - Kaggle: notebook source must stay under 1 MB (never embed data); never rely on file-listing order; local tests use a
   tiny CPU stand-in (Hugging Face is not reachable from the cloud container).
