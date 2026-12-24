@@ -1,13 +1,13 @@
 # cross_mode_idea/record
 
-Last updated: 2026-12-21
+Last updated: 2026-12-24
 
 ## Purpose
 Project record (all numbers) and per-run PDFs, built from build/.
 
 ## Status
 00_project_record.pdf is the full record (runs 1-22b, rebuilt 2026-12-21 with the audit's corrections); rebuild with build/make_record.py.
-Run 21c has no PDF; see run21c/ itself.
+Not in it: run 21c and runs 23 to 28; their numbers are in each run folder (`CLAUDE.md`, report, recheck) and in ../docs/revert_definition.md.
 
 ## Files
 - `build/`: sources and builder for this folder's documents

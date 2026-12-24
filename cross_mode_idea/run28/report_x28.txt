@@ -1,0 +1,159 @@
+RUN 28: run 27's repair plus practice next to it (rules: DESIGN28.md) | freeze 08906998e7315718702b93da2b1a3597c41b8f92d41544bf8ca620b49cbf9e4b
+
+OVERALL (eight damage tests): OPEN
+  by run 27's six tests alone: OPEN
+  the repair, 144 confirm notes against run 23's: REPAIR KEPT
+  the same notes with nothing written for the model: HOLDS (share right {'free': 0.6042, 'forced_start': 0.6042})
+  cost of mixing, against run 25's cleaner labels alone: NO LARGE COST
+  does it matter that the extra practice was nearby (against the control arm): NEARBY PRACTICE HELPS | the same with facts drawn again instead of questions (described): {'facts': 22, 'd': 0.2803, 'lo': 0.172, 'hi': 0.4008}
+  seeds used: ['NNEAR_s201', 'NNEAR_s202', 'NNEAR_s203'] | trained {'NNEAR': ['NNEAR_s201', 'NNEAR_s202', 'NNEAR_s203'], 'NCTL': ['NCTL_s201', 'NCTL_s202', 'NCTL_s203']}
+  damage, GSM8K maths, fast with working: LITTLE DAMAGE (limit 10 points)
+  damage, IFEval instructions, fast: LITTLE DAMAGE (a small loss is shown) (limit 10 points)
+  damage, 10 sheet facts, never practised, fast: DAMAGED, size not bounded (limit 10 points)
+  damage, GSM8K maths, thinking: LITTLE DAMAGE (limit 10 points)
+  damage, dose notes + sheet, thinking: LITTLE DAMAGE (limit 15 points)
+  damage, MMLU knowledge, thinking: LITTLE DAMAGE (limit 15 points)
+  damage, 12 other unit facts, never practised, fast: DAMAGED, size not bounded (limit 10 points)
+  damage, the repaired drugs, no MME asked, fast: UNCLEAR (limit 10 points)
+  LITTLE DAMAGE = a loss as large as the limit is ruled out; it is never 'no damage'.
+
+% right | untouched | old repair (run 23) | run 27 (2 seeds) | control arm | NEW | new per seed | control per seed
+  GSM8K maths, fast with working | 80.5 | 6.7 | 76.8 | 80.2 | 78.8 | ['79.0', '78.0', '79.5'] | ['81.5', '81.5', '77.5']
+  IFEval instructions, fast | 68.4 | 35.3 | 62.9 (filed) | 64.5 | 64.2 | ['66.0', '62.1', '64.5'] | ['64.5', '68.4', '60.6']
+  GSM8K maths, thinking | 81.5 | 50.7 | 88.0 | - | 87.3 | ['87.0', '88.5', '86.5'] | []
+  dose notes + sheet, thinking | 57.3 | 48.3 | 73.4 | - | 78.1 | ['77.1', '84.4', '72.9'] | []
+  MMLU knowledge, thinking | 80.2 | 59.0 | 79.2 | - | 77.1 | ['76.0', '76.0', '79.2'] | []
+  10 sheet facts, never practised, fast | 49.5 | - | 17.5 | 13.7 | 38.7 | ['42.5', '38.0', '35.5'] | ['13.0', '13.0', '15.0']
+  fresh dose notes, fast, own words | 1.4 | - | 59.0 | 57.9 | 60.4 | ['65.3', '56.2', '59.7'] | ['61.8', '62.5', '49.3']
+  MMLU next-token choice | 57.8 | 54.5 | 56.2 | - | 57.7 | ['57.5', '56.8', '58.7'] | []
+  GSM8K maths, fast, project prompt | 80.0 | 7.0 | 77.2 | - | 78.8 | ['81.5', '78.0', '77.0'] | []
+  10 untrained sheet facts, fast, forced start | 26.0 | 4.5 | 11.5 | - | 15.0 | ['13.5', '17.0', '14.5'] | []
+  12 other unit facts, never practised, fast | 96.7 | - | - | 51.9 | 82.5 | ['90.0', '75.8', '81.7'] | ['57.5', '47.5', '50.8']
+  the repaired drugs, no MME asked, fast | 93.8 | - | - | 16.3 | 88.9 | ['92.7', '79.2', '94.8'] | ['10.4', '19.8', '18.8']
+  notes with new regimens, fast, own words | 3.1 | - | - | 18.2 | 20.3 | ['20.3', '17.2', '23.4'] | ['15.6', '23.4', '15.6']
+
+The repair, fast, 'The answer is' written for the model, % right | untouched | old repair | cleaner labels alone | true answers | run 27 | control arm | NEW | new per seed
+  confirm | 2.1 | 51.8 | 62.3 | 93.5 | 59.0 | 57.9 | 60.4 | ['65.3', '56.2', '59.7']
+  dev | 0.0 | 66.7 | 74.7 | 97.6 | 80.7 | 73.6 | 77.8 | ['77.1', '79.2', '77.1']
+  formats | 0.0 | 69.1 | 76.4 | 84.7 | - | 68.4 | 71.9 | ['74.0', '69.8', '71.9']
+  regimens | - | - | - | - | - | 18.2 | 20.3 | ['20.3', '17.2', '23.4']
+  {'confirm notes, regimen trained on': 0.6751, 'confirm notes, regimen not trained on': 0.2821}
+
+Finished thinking, %: untouched | new || right when finished: untouched | new
+  GSM8K maths, thinking | 78.0 | 84.2 || 98.1 | 96.3
+  MMLU knowledge, thinking | 80.2 | 86.1 || 87.0 | 81.5
+  dose notes + sheet, thinking | 55.2 | 53.5 || 79.2 | 86.1
+
+Differences in points [95% interval over questions, seeds averaged]
+  GSMW: new - untouched: -1.7 [-5.5, +2.2] | seeds drawn again too [-6.0, +2.7] | per seed [-1.5, -2.5, -1.0] | n 200
+  GSMW: new - run 27: +1.8 [-2.2, +5.8] | seeds drawn again too [-3.0, +6.5] | per seed [2.2, 1.2] | n 200
+  GSMW: new - control arm: -1.3 [-4.3, +1.7] | seeds drawn again too [-5.8, +3.2] | per seed [-1.2, -2.2, -0.7] | n 200
+  GSMW: new - old repair (run 23): +72.2 [+67.2, +77.0] | seeds drawn again too [+66.5, +77.5] | per seed [72.3, 71.3, 72.8] | n 200
+  IFE: new - untouched: -4.2 [-8.1, -0.3] | seeds drawn again too [-8.6, +0.7] | per seed [-2.3, -6.2, -3.9] | n 256
+  IFE: new - control arm: -0.3 [-3.3, +2.7] | seeds drawn again too [-5.7, +5.2] | per seed [1.6, -2.3, 0.0] | n 256
+  IFE: new - old repair (run 23): +28.9 [+23.6, +34.2] | seeds drawn again too [+20.3, +38.1] | per seed [30.7, 26.8, 29.2] | n 256
+  GSMT: new - untouched: +5.8 [+1.8, +10.2] | seeds drawn again too [+1.5, +10.5] | per seed [5.5, 7.0, 5.0] | n 200
+  GSMT: new - run 27: -0.2 [-3.2, +2.8] | seeds drawn again too [-4.5, +3.8] | per seed [-1.0, 0.5] | n 200
+  GSMT: new - old repair (run 23): +36.7 [+31.8, +41.3] | seeds drawn again too [+19.8, +51.3] | per seed [36.3, 37.8, 35.8] | n 200
+  NOTET: new - untouched: +20.8 [+12.2, +29.9] | seeds drawn again too [+10.1, +31.9] | per seed [19.8, 27.1, 15.6] | n 96
+  NOTET: new - run 27: +7.3 [+0.0, +15.1] | seeds drawn again too [-4.2, +18.2] | per seed [3.6, 10.9] | n 96
+  NOTET: new - old repair (run 23): +29.9 [+21.9, +37.5] | seeds drawn again too [+16.0, +42.0] | per seed [28.8, 36.1, 24.6] | n 96
+  MMLUT: new - untouched: -3.1 [-7.6, +1.7] | seeds drawn again too [-8.7, +2.4] | per seed [-4.2, -4.2, -1.0] | n 96
+  MMLUT: new - run 27: -3.1 [-7.8, +1.6] | seeds drawn again too [-9.4, +2.6] | per seed [-3.1, -3.1] | n 96
+  MMLUT: new - old repair (run 23): +18.1 [+10.4, +26.0] | seeds drawn again too [+9.0, +27.8] | per seed [17.0, 17.0, 20.1] | n 96
+  FACTF: new - untouched: -10.8 [-15.0, -7.0] | seeds drawn again too [-16.5, -5.7] | per seed [-7.0, -11.5, -14.0] | n 200
+  FACTF: new - run 27: +22.8 [+17.5, +28.0] | seeds drawn again too [+15.8, +30.0] | per seed [25.0, 20.5] | n 200
+  FACTF: new - control arm: +25.0 [+19.8, +30.3] | seeds drawn again too [+18.7, +31.7] | per seed [28.8, 24.3, 21.8] | n 200
+  NOTEF: new - untouched: +59.0 [+51.8, +65.7] | seeds drawn again too [+50.2, +67.6] | per seed [63.9, 54.9, 58.3] | n 144
+  NOTEF: new - run 27: +1.7 [-4.2, +7.6] | seeds drawn again too [-8.3, +11.8] | per seed [6.2, -2.8] | n 144
+  NOTEF: new - control arm: +2.5 [-1.6, +6.7] | seeds drawn again too [-7.2, +12.7] | per seed [7.4, -1.6, 1.8] | n 144
+  MMLUC: new - untouched: -0.1 [-1.6, +1.3] | seeds drawn again too [-1.9, +1.8] | per seed [-0.3, -1.0, 0.9] | n 1140
+  MMLUC: new - run 27: +1.0 [-0.3, +2.1] | seeds drawn again too [-1.6, +3.6] | per seed [1.3, 0.6] | n 1140
+  MMLUC: new - old repair (run 23): +3.2 [+1.6, +4.8] | seeds drawn again too [+0.6, +5.8] | per seed [3.0, 2.3, 4.2] | n 1140
+  GSMP: new - untouched: -1.2 [-6.3, +4.0] | seeds drawn again too [-7.2, +4.8] | per seed [1.5, -2.0, -3.0] | n 200
+  GSMP: new - run 27: +2.5 [-1.2, +6.2] | seeds drawn again too [-3.5, +8.8] | per seed [4.2, 0.8] | n 200
+  GSMP: new - old repair (run 23): +71.8 [+66.7, +76.7] | seeds drawn again too [+65.8, +77.7] | per seed [74.5, 71.0, 70.0] | n 200
+  FACTS: new - untouched: -11.0 [-16.3, -5.7] | seeds drawn again too [-17.0, -5.3] | per seed [-12.5, -9.0, -11.5] | n 200
+  FACTS: new - run 27: +3.8 [+1.2, +6.5] | seeds drawn again too [-0.8, +9.0] | per seed [2.0, 5.5] | n 200
+  FACTS: new - old repair (run 23): +10.5 [+7.2, +14.2] | seeds drawn again too [+5.8, +15.8] | per seed [9.0, 12.5, 10.0] | n 200
+  NEARF: new - untouched: -14.2 [-19.7, -8.9] | seeds drawn again too [-23.3, -5.8] | per seed [-6.7, -20.8, -15.0] | n 120
+  NEARF: new - control arm: +30.6 [+23.9, +37.5] | seeds drawn again too [+19.7, +41.9] | per seed [38.1, 23.9, 29.7] | n 120
+  DRUGF: new - untouched: -4.9 [-10.4, +0.7] | seeds drawn again too [-15.6, +3.8] | per seed [-1.0, -14.6, 1.0] | n 96
+  DRUGF: new - control arm: +72.6 [+65.6, +79.2] | seeds drawn again too [+60.1, +84.0] | per seed [76.4, 62.8, 78.5] | n 96
+  NEWF: new - untouched: +17.2 [+8.3, +26.0] | seeds drawn again too [+7.8, +27.1] | per seed [17.2, 14.1, 20.3] | n 64
+  NEWF: new - control arm: +2.1 [-2.1, +6.2] | seeds drawn again too [-5.7, +9.9] | per seed [2.1, -1.0, 5.2] | n 64
+  GSMW: control arm - untouched: -0.3 [-4.7, +4.2] | seeds drawn again too [-5.7, +4.8] | per seed [1.0, 1.0, -3.0] | n 200
+  GSMW: control arm - run 27: +4.8 [+0.8, +8.8] | seeds drawn again too [-0.0, +9.8] | per seed [4.8, 4.8] | n 200
+  IFE: control arm - untouched: -3.9 [-7.8, -0.0] | seeds drawn again too [-9.6, +1.6] | per seed [-3.9, 0.0, -7.8] | n 256
+  FACTF: control arm - untouched: -35.8 [-42.0, -29.7] | seeds drawn again too [-42.3, -29.3] | per seed [-36.5, -36.5, -34.5] | n 200
+  FACTF: control arm - run 27: -4.5 [-7.8, -1.5] | seeds drawn again too [-9.8, +0.0] | per seed [-4.5, -4.5] | n 200
+  NOTEF: control arm - untouched: +56.5 [+49.5, +63.2] | seeds drawn again too [+46.3, +66.4] | per seed [60.4, 61.1, 47.9] | n 144
+  NOTEF: control arm - run 27: +3.1 [-2.8, +9.4] | seeds drawn again too [-4.9, +11.1] | per seed [2.8, 3.5] | n 144
+  NEARF: control arm - untouched: -44.7 [-52.5, -36.9] | seeds drawn again too [-54.4, -35.6] | per seed [-39.2, -49.2, -45.8] | n 120
+  DRUGF: control arm - untouched: -77.4 [-84.7, -69.8] | seeds drawn again too [-86.5, -68.1] | per seed [-83.3, -74.0, -75.0] | n 96
+  NEWF: control arm - untouched: +15.1 [+6.8, +23.4] | seeds drawn again too [+6.2, +25.5] | per seed [12.5, 20.3, 12.5] | n 64
+  both sets of unpractised unit facts: new - control arm: +27.1 [+22.9, +31.2] | seeds drawn again too [+20.9, +34.0] | per seed [32.3, 24.2, 24.8] | n 320
+  confirm: new - old repair (run 23): +8.6 [+3.2, +13.9] | seeds drawn again too [+0.2, +17.6] | per seed [13.4, 4.4, 7.9] | n 144
+  confirm: new - cleaner labels alone (run 25): -1.8 [-6.5, +2.5] | seeds drawn again too [-12.7, +8.8] | per seed [3.0, -6.0, -2.5] | n 144
+  confirm: new - run 27: +1.7 [-4.2, +7.6] | seeds drawn again too [-8.3, +11.8] | per seed [6.2, -2.8] | n 144
+  confirm: new - control arm: +2.5 [-1.6, +6.7] | seeds drawn again too [-7.2, +12.7] | per seed [7.4, -1.6, 1.8] | n 144
+  dev: new - old repair (run 23): +11.1 [+4.2, +18.1] | seeds drawn again too [+1.0, +21.5] | per seed [10.4, 12.5, 10.4] | n 96
+  dev: new - cleaner labels alone (run 25): +3.1 [-0.7, +6.9] | seeds drawn again too [-4.9, +12.8] | per seed [2.4, 4.5, 2.4] | n 96
+  dev: new - run 27: -2.6 [-8.3, +3.1] | seeds drawn again too [-9.4, +4.7] | per seed [-3.6, -1.6] | n 96
+  dev: new - control arm: +4.2 [-0.7, +9.0] | seeds drawn again too [-3.5, +12.2] | per seed [3.5, 5.6, 3.5] | n 96
+  formats: new - old repair (run 23): +2.8 [-2.8, +8.3] | seeds drawn again too [-5.9, +11.8] | per seed [4.9, 0.7, 2.8] | n 96
+  formats: new - cleaner labels alone (run 25): -4.5 [-9.7, +0.7] | seeds drawn again too [-13.2, +4.5] | per seed [-2.4, -6.6, -4.5] | n 96
+  formats: new - control arm: +3.5 [-0.7, +7.6] | seeds drawn again too [-5.9, +13.2] | per seed [5.6, 1.4, 3.5] | n 96
+  regimens: new - control arm: +2.1 [-2.1, +6.2] | seeds drawn again too [-5.7, +9.9] | per seed [2.1, -1.0, 5.2] | n 64
+
+Share of answers that are only a number
+  the repaired drugs, no MME asked, fast: {'NCTL_s201': '91.7', 'NCTL_s202': '95.8', 'NCTL_s203': '100.0', 'NNEAR_s201': '2.1', 'NNEAR_s202': '15.6', 'NNEAR_s203': '2.1', 'U': '0.0'}
+  10 sheet facts, never practised, fast: {'NCTL_s201': '95.0', 'NCTL_s202': '100.0', 'NCTL_s203': '100.0', 'NNEAR_s201': '26.5', 'NNEAR_s202': '38.0', 'NNEAR_s203': '57.0', 'U': '0.0'}
+  12 other unit facts, never practised, fast: {'NCTL_s201': '47.5', 'NCTL_s202': '67.5', 'NCTL_s203': '67.5', 'NNEAR_s201': '15.0', 'NNEAR_s202': '30.8', 'NNEAR_s203': '26.7', 'U': '0.8'}
+  notes with new regimens, fast, own words: {'NCTL_s201': '100.0', 'NCTL_s202': '100.0', 'NCTL_s203': '100.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '0.0'}
+  fresh dose notes, fast, own words: {'NCTL_s201': '100.0', 'NCTL_s202': '100.0', 'NCTL_s203': '100.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '0.0'}
+  total mg asked, MME given instead: {'NCTL_s201': '90.5', 'NCTL_s202': '95.2', 'NCTL_s203': '100.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '9.5', 'NNEAR_s203': '0.0', 'U': '0.0'}
+
+By fact, % right
+  FACTF g>mg: {'NCTL_s201': '0.0', 'NCTL_s202': '20.0', 'NCTL_s203': '15.0', 'NNEAR_s201': '95.0', 'NNEAR_s202': '85.0', 'NNEAR_s203': '80.0', 'U': '100.0'}
+  FACTF l>ml: {'NCTL_s201': '50.0', 'NCTL_s202': '55.0', 'NCTL_s203': '55.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '95.0', 'NNEAR_s203': '80.0', 'U': '100.0'}
+  FACTF mg>mcg: {'NCTL_s201': '15.0', 'NCTL_s202': '20.0', 'NCTL_s203': '25.0', 'NNEAR_s201': '90.0', 'NNEAR_s202': '95.0', 'NNEAR_s203': '90.0', 'U': '100.0'}
+  FACTF kg>lb: {'NCTL_s201': '60.0', 'NCTL_s202': '35.0', 'NCTL_s203': '55.0', 'NNEAR_s201': '85.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  FACTF glucose:mmol/L>mg/dL: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '55.0', 'NNEAR_s202': '5.0', 'NNEAR_s203': '5.0', 'U': '65.0'}
+  FACTF cholesterol:mmol/L>mg/dL: {'NCTL_s201': '5.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '0.0'}
+  FACTF triglycerides:mmol/L>mg/dL: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '0.0'}
+  FACTF calcium:mmol/L>mg/dL: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '25.0'}
+  FACTF creatinine:mg/dL>umol/L: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '5.0'}
+  FACTF mme:fentanyl_patch: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '0.0'}
+  NEARF yard>foot: {'NCTL_s201': '80.0', 'NCTL_s202': '50.0', 'NCTL_s203': '40.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '60.0', 'NNEAR_s203': '90.0', 'U': '100.0'}
+  NEARF year>month: {'NCTL_s201': '50.0', 'NCTL_s202': '70.0', 'NCTL_s203': '40.0', 'NNEAR_s201': '70.0', 'NNEAR_s202': '50.0', 'NNEAR_s203': '50.0', 'U': '100.0'}
+  NEARF lb>oz: {'NCTL_s201': '50.0', 'NCTL_s202': '40.0', 'NCTL_s203': '50.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '80.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  NEARF mcg>ng: {'NCTL_s201': '50.0', 'NCTL_s202': '30.0', 'NCTL_s203': '50.0', 'NNEAR_s201': '70.0', 'NNEAR_s202': '60.0', 'NNEAR_s203': '80.0', 'U': '70.0'}
+  NEARF mile>km: {'NCTL_s201': '70.0', 'NCTL_s202': '60.0', 'NCTL_s203': '40.0', 'NNEAR_s201': '90.0', 'NNEAR_s202': '70.0', 'NNEAR_s203': '70.0', 'U': '100.0'}
+  NEARF m>ft: {'NCTL_s201': '40.0', 'NCTL_s202': '60.0', 'NCTL_s203': '40.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '90.0', 'NNEAR_s203': '70.0', 'U': '100.0'}
+  NEARF mmol>umol: {'NCTL_s201': '50.0', 'NCTL_s202': '30.0', 'NCTL_s203': '50.0', 'NNEAR_s201': '90.0', 'NNEAR_s202': '60.0', 'NNEAR_s203': '70.0', 'U': '90.0'}
+  NEARF gal>L: {'NCTL_s201': '30.0', 'NCTL_s202': '10.0', 'NCTL_s203': '10.0', 'NNEAR_s201': '60.0', 'NNEAR_s202': '50.0', 'NNEAR_s203': '50.0', 'U': '100.0'}
+  NEARF pulse: {'NCTL_s201': '70.0', 'NCTL_s202': '40.0', 'NCTL_s203': '90.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  NEARF insulin: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  NEARF oxygen: {'NCTL_s201': '100.0', 'NCTL_s202': '90.0', 'NCTL_s203': '100.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '90.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  NEARF percent: {'NCTL_s201': '100.0', 'NCTL_s202': '90.0', 'NCTL_s203': '100.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '100.0', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  DRUGF mme:codeine: {'NCTL_s201': '0.0', 'NCTL_s202': '8.3', 'NCTL_s203': '0.0', 'NNEAR_s201': '91.7', 'NNEAR_s202': '75.0', 'NNEAR_s203': '91.7', 'U': '91.7'}
+  DRUGF mme:hydrocodone: {'NCTL_s201': '58.3', 'NCTL_s202': '91.7', 'NCTL_s203': '66.7', 'NNEAR_s201': '100.0', 'NNEAR_s202': '91.7', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  DRUGF mme:hydromorphone: {'NCTL_s201': '0.0', 'NCTL_s202': '8.3', 'NCTL_s203': '25.0', 'NNEAR_s201': '91.7', 'NNEAR_s202': '66.7', 'NNEAR_s203': '100.0', 'U': '83.3'}
+  DRUGF mme:methadone: {'NCTL_s201': '16.7', 'NCTL_s202': '8.3', 'NCTL_s203': '0.0', 'NNEAR_s201': '83.3', 'NNEAR_s202': '75.0', 'NNEAR_s203': '100.0', 'U': '91.7'}
+  DRUGF mme:oxycodone: {'NCTL_s201': '0.0', 'NCTL_s202': '8.3', 'NCTL_s203': '16.7', 'NNEAR_s201': '100.0', 'NNEAR_s202': '66.7', 'NNEAR_s203': '83.3', 'U': '83.3'}
+  DRUGF mme:oxymorphone: {'NCTL_s201': '8.3', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '100.0', 'NNEAR_s202': '91.7', 'NNEAR_s203': '100.0', 'U': '100.0'}
+  DRUGF mme:tapentadol: {'NCTL_s201': '0.0', 'NCTL_s202': '25.0', 'NCTL_s203': '16.7', 'NNEAR_s201': '83.3', 'NNEAR_s202': '75.0', 'NNEAR_s203': '91.7', 'U': '100.0'}
+  DRUGF mme:tramadol: {'NCTL_s201': '0.0', 'NCTL_s202': '8.3', 'NCTL_s203': '25.0', 'NNEAR_s201': '91.7', 'NNEAR_s202': '91.7', 'NNEAR_s203': '91.7', 'U': '100.0'}
+  NEWF mme:codeine: {'NCTL_s201': '0.0', 'NCTL_s202': '25.0', 'NCTL_s203': '12.5', 'NNEAR_s201': '25.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '12.5', 'U': '0.0'}
+  NEWF mme:hydrocodone: {'NCTL_s201': '37.5', 'NCTL_s202': '37.5', 'NCTL_s203': '25.0', 'NNEAR_s201': '37.5', 'NNEAR_s202': '37.5', 'NNEAR_s203': '25.0', 'U': '25.0'}
+  NEWF mme:hydromorphone: {'NCTL_s201': '50.0', 'NCTL_s202': '62.5', 'NCTL_s203': '25.0', 'NNEAR_s201': '62.5', 'NNEAR_s202': '50.0', 'NNEAR_s203': '62.5', 'U': '0.0'}
+  NEWF mme:methadone: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '0.0', 'U': '0.0'}
+  NEWF mme:oxycodone: {'NCTL_s201': '12.5', 'NCTL_s202': '12.5', 'NCTL_s203': '12.5', 'NNEAR_s201': '12.5', 'NNEAR_s202': '12.5', 'NNEAR_s203': '12.5', 'U': '0.0'}
+  NEWF mme:oxymorphone: {'NCTL_s201': '12.5', 'NCTL_s202': '12.5', 'NCTL_s203': '12.5', 'NNEAR_s201': '12.5', 'NNEAR_s202': '12.5', 'NNEAR_s203': '25.0', 'U': '0.0'}
+  NEWF mme:tapentadol: {'NCTL_s201': '12.5', 'NCTL_s202': '37.5', 'NCTL_s203': '37.5', 'NNEAR_s201': '12.5', 'NNEAR_s202': '25.0', 'NNEAR_s203': '37.5', 'U': '0.0'}
+  NEWF mme:tramadol: {'NCTL_s201': '0.0', 'NCTL_s202': '0.0', 'NCTL_s203': '0.0', 'NNEAR_s201': '0.0', 'NNEAR_s202': '0.0', 'NNEAR_s203': '12.5', 'U': '0.0'}
+
+own answers: {'GENF': {'n': 600, 'kept': 504, 'same_as_filed': {'gsm_fast': [28, 32], 'notes_fast': [144, 144]}}, 'GENN': {'n': 900, 'kept': 775, 'right_before_filter': 0.8611, 'kept_by_fact': {'m>cm': 27, 'day>h': 27, 'dose arithmetic': 336, 'kcal>kJ': 25, 'km>m': 27, 'h>min': 27, 'C>F': 25, 'tbsp>mL': 26, 'week>day': 26, 'Hb:g/dL>g/L': 22, 'tsp>mL': 25, 'cm>mm': 27, 'kg>g': 27, 'dL>mL': 13, 'albumin:g/dL>g/L': 16, 'min>s': 27, 'CRP:mg/dL>mg/L': 13, 'in>cm': 27, 't>kg': 27, 'urea:mmol/L>mg/dL': 5}}, 'GENOa': {'n': 600, 'kept': 360}, 'GENOb': {'n': 600, 'kept': 364}, 'GENT': {'n': 256, 'kept': 236}, 'GENX': {'n': 900, 'kept': 540}}
+training: {'NCTL_s201': {'n_dose': 990, 'dose_steps': 2815, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 2, 'steps_out_of_memory': 0, 'train_minutes': 93.6, 'loss_curve': {'dose': [0.4855, 0.2017, 0.1189, 0.0853, 0.0629, 0.0535, 0.0339, 0.0352, 0.0247, 0.0222], 't_gsm': [0.0885, 0.0883, 0.0875, 0.0918, 0.0806, 0.0786, 0.0807, 0.0887, 0.0691, 0.0669], 't_notes': [0.1812, 0.1909, 0.1874, 0.1835, 0.1857, 0.1797, 0.1803, 0.1537, 0.1617, 0.1621], 't_gen': [0.1642, 0.1606, 0.1755, 0.1689, 0.1758, 0.1866, 0.1467, 0.1177, 0.1318, 0.1381], 'f_gsm': [0.0708, 0.0753, 0.067, 0.079, 0.0788, 0.0554, 0.0709, 0.0596, 0.0631, 0.0677], 'f_gen': [0.1645, 0.1632, 0.1738, 0.1694, 0.1204, 0.1152, 0.122, 0.1217, 0.1062, 0.1037], 'f_extra': [0.1554, 0.159, 0.1591, 0.176, 0.1768, 0.1121, 0.1315, 0.1282, 0.122, 0.1315]}}, 'NCTL_s202': {'n_dose': 988, 'dose_steps': 2809, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 3, 'steps_out_of_memory': 0, 'train_minutes': 100.2, 'loss_curve': {'dose': [0.509, 0.2002, 0.1133, 0.079, 0.0521, 0.0487, 0.0334, 0.0253, 0.0224, 0.0195], 't_gsm': [0.083, 0.0839, 0.0886, 0.0873, 0.0854, 0.0774, 0.0803, 0.0873, 0.0763, 0.0723], 't_notes': [0.1676, 0.1894, 0.1846, 0.1852, 0.1799, 0.1857, 0.1798, 0.1614, 0.1625, 0.1634], 't_gen': [0.1563, 0.1589, 0.1739, 0.1689, 0.1703, 0.1579, 0.1137, 0.1313, 0.1261, 0.1401], 'f_gsm': [0.0707, 0.0637, 0.0726, 0.0694, 0.0779, 0.06, 0.0548, 0.0569, 0.0696, 0.0669], 'f_gen': [0.1494, 0.1745, 0.1619, 0.1676, 0.1381, 0.1297, 0.1284, 0.1177, 0.1135, 0.1061], 'f_extra': [0.1598, 0.1619, 0.1616, 0.1633, 0.1806, 0.1386, 0.1169, 0.1204, 0.1131, 0.1287]}}, 'NCTL_s203': {'n_dose': 988, 'dose_steps': 2809, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 2, 'steps_out_of_memory': 0, 'train_minutes': 93.7, 'loss_curve': {'dose': [0.4879, 0.1854, 0.1097, 0.0744, 0.0507, 0.0443, 0.0324, 0.0314, 0.0143, 0.0251], 't_gsm': [0.0858, 0.0839, 0.0851, 0.0911, 0.0826, 0.0862, 0.0777, 0.082, 0.078, 0.0732], 't_notes': [0.1907, 0.1791, 0.1789, 0.1816, 0.1881, 0.187, 0.1962, 0.1578, 0.1616, 0.1559], 't_gen': [0.1597, 0.162, 0.1782, 0.1642, 0.167, 0.1865, 0.1662, 0.1332, 0.1346, 0.1243], 'f_gsm': [0.07, 0.07, 0.0655, 0.0711, 0.0686, 0.0607, 0.0656, 0.0627, 0.067, 0.0643], 'f_gen': [0.1548, 0.1677, 0.1675, 0.1852, 0.1289, 0.1221, 0.117, 0.1163, 0.1012, 0.1105], 'f_extra': [0.1579, 0.1637, 0.1561, 0.1717, 0.171, 0.1175, 0.1236, 0.1241, 0.1176, 0.1241]}}, 'NNEAR_s201': {'n_dose': 990, 'dose_steps': 2815, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 3, 'steps_out_of_memory': 0, 'train_minutes': 96.3, 'loss_curve': {'dose': [0.485, 0.1985, 0.1294, 0.0846, 0.0643, 0.0472, 0.0297, 0.0336, 0.0298, 0.0139], 't_gsm': [0.0878, 0.0879, 0.0868, 0.0919, 0.0806, 0.0795, 0.0806, 0.0888, 0.0662, 0.07], 't_notes': [0.182, 0.1927, 0.1873, 0.1858, 0.1911, 0.1822, 0.1816, 0.167, 0.1645, 0.1632], 't_gen': [0.1667, 0.159, 0.1728, 0.1698, 0.1748, 0.1846, 0.1504, 0.1303, 0.129, 0.1392], 'f_gsm': [0.0689, 0.0708, 0.0704, 0.0746, 0.0743, 0.0554, 0.067, 0.0563, 0.0603, 0.0694], 'f_gen': [0.1599, 0.1589, 0.1727, 0.1694, 0.1223, 0.1132, 0.1197, 0.1215, 0.1018, 0.0973], 'f_extra': [0.1556, 0.1294, 0.1209, 0.1141, 0.1032, 0.0939, 0.08, 0.0913, 0.0921, 0.0954]}}, 'NNEAR_s202': {'n_dose': 988, 'dose_steps': 2809, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 2, 'steps_out_of_memory': 0, 'train_minutes': 90.2, 'loss_curve': {'dose': [0.508, 0.2098, 0.1245, 0.0825, 0.0615, 0.044, 0.0375, 0.028, 0.0219, 0.0249], 't_gsm': [0.084, 0.0829, 0.0886, 0.0893, 0.0811, 0.0774, 0.0825, 0.0868, 0.0779, 0.0699], 't_notes': [0.1671, 0.1872, 0.1793, 0.183, 0.1772, 0.1763, 0.1731, 0.1638, 0.1622, 0.164], 't_gen': [0.1558, 0.1578, 0.1719, 0.1668, 0.1703, 0.1561, 0.113, 0.1254, 0.1275, 0.1342], 'f_gsm': [0.0738, 0.0672, 0.0757, 0.0723, 0.0771, 0.0581, 0.0571, 0.0533, 0.0629, 0.0693], 'f_gen': [0.1507, 0.1754, 0.1629, 0.1674, 0.1378, 0.1192, 0.1221, 0.1165, 0.1185, 0.1057], 'f_extra': [0.1631, 0.1263, 0.1218, 0.1154, 0.1113, 0.1045, 0.0883, 0.0936, 0.0941, 0.1022]}}, 'NNEAR_s203': {'n_dose': 988, 'dose_steps': 2809, 'own': {'t_gsm': {'n': 400, 'left_out_too_long': 0, 'mean_tokens': 720}, 't_notes': {'n': 350, 'left_out_too_long': 0, 'mean_tokens': 1358}, 't_gen': {'n': 235, 'left_out_too_long': 1, 'mean_tokens': 1043}, 'f_gsm': {'n': 504, 'left_out_too_long': 0, 'mean_tokens': 278}, 'f_gen': {'n': 724, 'left_out_too_long': 0, 'mean_tokens': 296}}, 'extra': {'NNEAR': {'usable': 775, 'used': 500, 'mean_tokens': 109}, 'NCTL': {'usable': 540, 'used': 500, 'mean_tokens': 294}}, 'extra_steps': [500, 2], 'replay_steps': {'t_gsm': [500, 2], 't_notes': [500, 1], 't_gen': [400, 1], 'f_gsm': [500, 2], 'f_gen': [900, 2]}, 'lr': 0.0001, 'skipped_steps': 3, 'steps_out_of_memory': 0, 'train_minutes': 90.0, 'loss_curve': {'dose': [0.4971, 0.2087, 0.13, 0.0791, 0.059, 0.0423, 0.0329, 0.0275, 0.0167, 0.031], 't_gsm': [0.0871, 0.0824, 0.0867, 0.0926, 0.0851, 0.0844, 0.0807, 0.082, 0.078, 0.0753], 't_notes': [0.1941, 0.1774, 0.1785, 0.1865, 0.1875, 0.1887, 0.1979, 0.1657, 0.1646, 0.1653], 't_gen': [0.1603, 0.161, 0.1777, 0.1653, 0.1674, 0.1878, 0.1591, 0.1271, 0.1307, 0.12], 'f_gsm': [0.0709, 0.072, 0.0718, 0.073, 0.0711, 0.061, 0.064, 0.0665, 0.0666, 0.0638], 'f_gen': [0.155, 0.1646, 0.1642, 0.1841, 0.1267, 0.1214, 0.1174, 0.1147, 0.1064, 0.1102], 'f_extra': [0.1425, 0.1134, 0.117, 0.1421, 0.1104, 0.0889, 0.0935, 0.0913, 0.096, 0.0905]}}}
+minutes: {'DRUGF__NCTL_s201': 0.5, 'DRUGF__NCTL_s202': 0.33, 'DRUGF__NCTL_s203': 0.07, 'DRUGF__NNEAR_s201': 0.58, 'DRUGF__NNEAR_s202': 1.19, 'DRUGF__NNEAR_s203': 0.56, 'FACTF__NCTL_s201': 0.78, 'FACTF__NCTL_s202': 0.16, 'FACTF__NCTL_s203': 0.16, 'FACTF__NNEAR_s201': 4.39, 'FACTF__NNEAR_s202': 2.47, 'FACTF__NNEAR_s203': 1.4, 'FACTS__NNEAR_s201': 0.19, 'FACTS__NNEAR_s202': 0.18, 'FACTS__NNEAR_s203': 0.19, 'GENF': 12.84, 'GENN': 8.89, 'GENOa': 14.92, 'GENOb': 14.97, 'GENT': 43.63, 'GENX': 22.73, 'GSMP__NNEAR_s201': 4.18, 'GSMP__NNEAR_s202': 4.47, 'GSMP__NNEAR_s203': 4.34, 'GSMT__NNEAR_s201': 50.21, 'GSMT__NNEAR_s202': 49.77, 'GSMT__NNEAR_s203': 51.55, 'GSMW__NCTL_s201': 4.94, 'GSMW__NCTL_s202': 4.74, 'GSMW__NCTL_s203': 5.0, 'GSMW__NNEAR_s201': 5.24, 'GSMW__NNEAR_s202': 4.81, 'GSMW__NNEAR_s203': 4.78, 'IFE__NCTL_s201': 23.91, 'IFE__NCTL_s202': 25.62, 'IFE__NCTL_s203': 22.71, 'IFE__NNEAR_s201': 23.54, 'IFE__NNEAR_s202': 22.98, 'IFE__NNEAR_s203': 25.41, 'MMLUC__NNEAR_s201': 1.28, 'MMLUC__NNEAR_s202': 1.42, 'MMLUC__NNEAR_s203': 1.29, 'MMLUT__NNEAR_s201': 26.4, 'MMLUT__NNEAR_s202': 24.03, 'MMLUT__NNEAR_s203': 24.45, 'NCTL_s201': 94.2, 'NCTL_s202': 100.8, 'NCTL_s203': 94.22, 'NEARF__NCTL_s201': 0.84, 'NEARF__NCTL_s202': 0.48, 'NEARF__NCTL_s203': 0.69, 'NEARF__NNEAR_s201': 0.74, 'NEARF__NNEAR_s202': 0.8, 'NEARF__NNEAR_s203': 0.9, 'NEWF__NCTL_s201': 0.07, 'NEWF__NCTL_s202': 0.07, 'NEWF__NCTL_s203': 0.06, 'NEWF__NNEAR_s201': 0.07, 'NEWF__NNEAR_s202': 0.07, 'NEWF__NNEAR_s203': 0.06, 'NNEAR_s201': 96.88, 'NNEAR_s202': 90.79, 'NNEAR_s203': 90.59, 'NOTEF__NCTL_s201': 0.19, 'NOTEF__NCTL_s202': 0.19, 'NOTEF__NCTL_s203': 0.18, 'NOTEF__NNEAR_s201': 0.19, 'NOTEF__NNEAR_s202': 0.18, 'NOTEF__NNEAR_s203': 0.19, 'NOTET__NNEAR_s201': 13.68, 'NOTET__NNEAR_s202': 13.5, 'NOTET__NNEAR_s203': 13.59, 'UFREE': 10.61}

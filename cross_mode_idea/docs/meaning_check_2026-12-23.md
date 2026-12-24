@@ -31,6 +31,8 @@ on the 118 (56.8 with cut answers read from the thinking).
 - What broke is what looks most like a dose question. Nothing far from the practice was tested.
 - Say: "the kinds of task covered by the practice showed little damage; nearby unit questions, which it did not cover, broke".
 
+- Since then (2026-12-24): run 28 practised nearby unit questions on other facts. The same five facts keep 77.7% (untouched 97.0, both counted by `run28/source/recheck28.py`), so practice reached unpractised facts too, not fully.
+
 ## Needs a sentence next to the number
 **4. Run 27's drop from 49.5% to 17.5% is carried by five facts.** On the five the untouched model knew (g to mg, L to mL, mg to mcg, kg to lb, glucose) it falls from 93.0% to 34.5%. On the other five it had
 almost nothing to lose (6.0% to 0.5%). It is not only the missing working: with a number at once, the same five fall from 51.0% to 22.5%. The verdict LARGE DAMAGE holds.

@@ -1,7 +1,7 @@
 # Oversights found across all runs, 2026-12-22
 
 Asked by Fahan: find mistakes like the dropped thinking replay (run 10b mixed thinking examples into the training, runs 20d to 23 did not). Everything here is post hoc,
-counted from raw files. Runs 25 and 26 are being built; "goes into" means their designs take it up, not that it is measured.
+counted from raw files. "Goes into" means the designs of runs 25 and 26 took it up; both are done since (2026-12-22), results in `revert_definition.md`.
 
 ## Changes a claim
 | # | Oversight | Effect | Evidence | Now |

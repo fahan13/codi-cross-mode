@@ -1,6 +1,6 @@
 # Key papers for REVERT, ranked by importance (living list)
 
-Last updated: 2026-12-21 (after the full audit). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
+Last updated: 2026-12-24 (runs 28 and 29). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
 finds a paper, add or move it here in the same commit. Rank = how much a reviewer will use it against or for us.
 "Checked in" = where the paper was opened and described; do not cite a paper marked "abstract only" for specifics.
 Links: https://arxiv.org/abs/<id> unless given.
@@ -43,6 +43,13 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 16d | The Last Mile of Model Safety: Targeted Model Repair (2026) | 2612.19057 | audit -> scoped repair -> regression test against a spec already exists as a workflow; cite for the deployment framing, claim only the mechanism | review_after_run19 Scout (abstract, contribution, prior-work lines) |
 | 16b | Right Diagnoses, Decorative Reasoning (2026) | 2608.24790 | medical CoT decoupled from answer in 72.9% of destructive edits; attacks a diagnosis-style "medical audit" | researcher-1 audit-tool-scope (abstract) |
 
+| 16i | Spectral Unforgetting / DG-Hard (2026) | 2605.20296 | post-hoc repair of fine-tuning damage: keeps the strong directions of each weight change, reverts the rest, closed-form cutoff, nine held-out benchmarks. On a rank-32 LoRA update its cutoff is 0 (follows from the rank, not measured by us), so run 29 tests keeping a fixed number of directions instead | thread 2026-12-23 (read), abstract again 2026-12-24 |
+| 16j | From Weight-Space Surgery to Contrastive Filtering / CCF (2026) | 2612.31817 | post-hoc filter for LoRA drift from task and general activations; compares with WiSE-FT (turning the update down). Not tested by us | thread 2026-12-23, abstract again 2026-12-24 |
+| 16k | Not Intruders, but Over-Amplified Directions (2026) | 2612.03595 | turning the whole update down recovers much of the forgetting for LoRA and full fine-tuning; shrinking chosen directions can do better. Run 29 tests the first, not the second | thread 2026-12-23, abstract again 2026-12-24 |
+| 16l | WiSE-FT (2021) | 2109.01903 | averages the weights before and after fine-tuning: the origin of "turning the repair down" | cited through 2612.31817; not opened by itself |
+| 16m | Reasoning-Trace Collapse (2026) | 2605.21127 | fine-tuning on answers without traces makes reasoning models lose valid traces while answers still look fine; loss masking helps: our thinking damage (runs 23, 26) is a known effect, not our discovery | abstract 2026-12-24 |
+| 16n | On-Policy Self-Distillation as Automatisation (2026) | 2612.17319 | "thinking collapse" when a model learns from a copy of itself that saw privileged context: same warning for our kind of training | abstract 2026-12-24 |
+
 ## Tier 3: background for one claim
 
 | # | Paper | Id | Use for | Checked in |
@@ -65,6 +72,7 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 29 | MedCalc-Bench (2024) / DoseBench (2026) | 2406.12036 / 2606.04262 | LLMs err on checkable dosing/calculator tasks (GPT-4 50.9%; 7-32B models approve 14-60.5% of prohibited doses) | researcher-1 audit-tool-scope (report / abstract) |
 
 ## Change log
+- 2026-12-24: 16i to 16n added (post-hoc repair of fine-tuning damage; loss of thinking after answer-only training), used by runs 28 and 29.
 - 2026-12-21: full audit added 4a, 4c, 4d, 16e-16h, 19b; SkipStop and 4b notes rewritten for the current recipe (revert_definition.md).
 - 2026-12-19: review after run 19 (Scout) added 16c SkipStop, 16d Targeted Model Repair, 29a opioid preprint, 29b 2612.22117. SkipStop was filed "different" unopened in the novelty-check task; it is close to the natural self-repair route.
 - 2026-12-19: audit-tool-scope researcher-1 added 16a, 16b, 26-29 and a note on #2.

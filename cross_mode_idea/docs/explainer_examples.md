@@ -384,7 +384,36 @@ In plain words: maths, thinking and instructions came through nearly whole. But 
 
 **Honest limits**
 - One small model, two trained copies; the rule fixed beforehand says NOT ACHIEVED, because all six tests had to pass.
-- Practising such nearby questions too is the obvious next step and has not been tried.
+- Practising such nearby questions too was the obvious next step: example 11.
+
+---
+
+## Example 11: practising the questions next to the repair as well (run 28)
+
+Same mix as in example 10, plus the model's own right answers to short unit, lab and dose questions about OTHER facts than the ones tested. A control group got the same number of extra general questions instead. Three trained models each.
+
+| Test, % right | untouched | example 10's mix (2 models) | extra general practice | extra nearby practice |
+|---|---|---|---|---|
+| 144 fresh notes, fast (what the repair is for) | 2.1 | 59.0 | 57.9 | 60.4 |
+| 10 sheet facts, never practised | 49.5 | 17.5 | 13.7 | **38.7** |
+| 12 other unit facts, never practised | 96.7 | not read | 51.9 | **82.5** |
+| the repaired drugs, no MME asked (unclear) | 93.8 | not read | 16.3 | 88.9 |
+| GSM8K maths, normal fast answers | 80.5 | 76.8 | 80.2 | 78.8 |
+| following instructions (IFEval) | 68.4 | 62.9 | 64.5 | 64.2 |
+
+**The same two kinds of question, all three models of each group** (picked by hand to show what is won and what is still lost):
+
+| Question | Right | untouched | extra general practice | extra nearby practice |
+|---|---|---|---|---|
+| A woman is given 2 g of metformin. How many mg of metformin is that? | 2000 | 2000 | 20 / 4 / 2 | 2000 / 2000 / 2000 |
+| How much is 2 yards when measured in feet? | 6 | 6 | 6 / 6 / 6 | 6 / 6 / 6 |
+| The chart says 4 yards, but the form asks for feet. What number goes on the form? | 12 | 12 | 12 / 2 / 24 | 12 / 16 / 12 |
+
+In plain words: practising a few hundred nearby questions brings back most of what was lost, on facts that were not practised. On the 12 unit facts nearly all that still breaks is the "chart says" form; on the sheet facts it is mostly glucose and calcium.
+
+**Honest limits**
+- One small model. The rule fixed beforehand says OPEN: five of eight damage tests pass, two show damage, one is unclear. Where the rest of the damage sits was found afterwards; why it sits there is not known.
+- On notes with dose patterns never seen in training it gets 20.3% right.
 
 ---
 
