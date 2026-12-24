@@ -1,6 +1,6 @@
 # Explainer examples: what REVERT does, shown on real questions
 
-Last updated: 2026-12-22. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
+Last updated: 2026-12-24. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
 who does not know it. Material for Fahan's report and talk: exact questions, real model outputs and
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
@@ -414,6 +414,36 @@ In plain words: practising a few hundred nearby questions brings back most of wh
 **Honest limits**
 - One small model. The rule fixed beforehand says OPEN: five of eight damage tests pass, two show damage, one is unclear. Where the rest of the damage sits was found afterwards; why it sits there is not known.
 - On notes with dose patterns never seen in training it gets 20.3% right.
+
+---
+
+## Example 12: can the damage be taken away afterwards, without more training? (run 29)
+
+A finished repair is a small change added to the model. Here it is weakened after training: either all of it turned down, or only its strongest part kept. How much was chosen on 120 questions that are no test and 96 development dose notes (not the 144). Three trained models each.
+
+| Test, % right | untouched | repair without practice (run 23) | the same, turned down to 0.7 | repair with practice (run 28) | the same, only its strongest part (4 of 32 directions) |
+|---|---|---|---|---|---|
+| 144 fresh notes, fast (what the repair is for) | 2.1 | 51.8 | 50.5 | 60.4 | **55.3** |
+| 10 sheet facts, never practised | 49.5 | 4.5 | 11.5 | 38.7 | **48.2** |
+| 12 other unit facts, never practised | 96.7 | 24.7 | 35.8 | 82.5 | **95.0** |
+| the repaired drugs, no MME asked | 93.8 | 8.7 | 15.3 | 88.9 | **93.8** |
+| GSM8K maths, normal fast answers | 80.5 | 6.7 | 25.3 | 78.8 | 82.7 |
+| following instructions (IFEval) | 68.4 | 35.3 | 50.5 | 64.2 | 65.4 |
+
+**Four questions, all three models of each group** (picked by hand; the untouched model gets all four right):
+
+| Question | Right | run 23's, turned down | run 28's, full | run 28's, strongest part |
+|---|---|---|---|---|
+| A woman is given 2 g of metformin. How many mg of metformin is that? | 2000 | 4 / 20 / 2 | 2000 / 2000 / 2000 | 2000 / 2000 / 2000 |
+| The chart says 4 yards, but the form asks for feet. What number goes on the form? | 12 | 12 / 4 / 6 | 12 / 16 / 12 | 12 / 12 / 12 |
+| The chart says 7 years, but the form asks for months. What number goes on the form? | 84 | 7 / 7 / 0 | 21 / 21 / 25 | 84 / 84 / 25 |
+| The chart says 10 liters, but the form asks for US gallons. What number goes on the form? | 2.64 | 3 / 16 / 2.83 | 3.38 / 3.38 / 3 | 3.38 / 3.38 / 3.4 |
+
+In plain words: weakening does not rescue the repair that had no practice. For the one with practice it takes away most of the damage that was left, for about 5 points of the repair, but not all: litres to gallons stays wrong (1 of 15 answers right, untouched 5 of 5).
+
+**Honest limits**
+- One small model. The rule fixed beforehand says NOT ACHIEVED for both: the first because of the damage, the second because the repair gets weaker (-5.1 points [-8.3, -2.1]).
+- Little damage means a loss of 10 (for two of the thinking tests 15) points is ruled out, not that there is none. The unit questions were read in fast mode only.
 
 ---
 

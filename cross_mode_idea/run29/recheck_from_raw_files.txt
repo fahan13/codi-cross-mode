@@ -1,0 +1,137 @@
+Run 29: recount from the raw answers with separate code, 2026-12-24
+Command: python source/recheck29.py <unpacked run29_results> <run28_results> <run26_results> <run23v2_results>
+Freeze: the hash in the report and in all job files equals FREEZE.txt. All 127 jobs finished, none skipped. Covered: run 23's repair (3 seeds) and run 28's repair (3 seeds). Run 27's was not attached, so nothing is known about it.
+All six adapters gave their filed answers again (same right/wrong on all 240 notes each).
+
+What it says
+- Every filed verdict holds on the seven tests that can be recounted, and both overall verdicts (NOT ACHIEVED) and both choices (S70, K4) come out the same. Single shares differ by at most 2 points (another reader).
+  One wording differs: on the 10 sheet facts (FACTF) my reader gives run 28's repair at K4 -3.2 [-6.5, -0.3], "little damage, a small loss is shown"; the filed reader gives -1.3 [-4.8, +2.2], "little damage".
+- NOT recounted: 121 of the 256 IFEval prompts (their rules need the official scorer's language data, which could not be downloaded here). On the other 135, run 28's repair at K4 is +0.5 [-4.2, +5.2] against the untouched
+  model and run 23's at S70 -10.9 [-17.8, -3.7]; the filed -3.0 and -17.8 are the notebook's own numbers.
+- Cut answers (tools/check_cuts.py on the zip: 130 groups, 42 marked LOOK): thinking that did not finish, long IFEval or GSM8K answers, 7 FACTF answers. For run 28's repair the share cut is about that of the untouched model on
+  every test (table in part 2), so its passes do not rest on cuts. Run 23's repair hardly ever finishes thinking on notes, at S70 as at full strength (0 to 6%).
+- Fairness: same questions, prompts and token limits everywhere; the untouched answers to NEARF, DRUGF and NEWF were read again here and are word for word run 28's (280 of 280).
+
+Why run 28's repair is NOT ACHIEVED although all eight damage tests pass: the rule also asks that the repair is not weaker than the same adapters at full strength, and at K4 it is (60.4 -> 55.3, -5.1 [-8.3, -2.1]).
+The choice may give up a tenth of the repair on the dev notes, while the verdict counts any shown loss on the confirm notes as a fail, so a pick can pass one rule and fail the other. Seen only afterwards; the verdict stands as frozen.
+With seeds drawn again as well the loss is -5.1 [-12.0, +1.8] (filed report).
+
+Post hoc (found after the results were read, changes no verdict)
+- STILL BROKEN in run 28's repair at K4: litres to US gallons, 1 of 15 right (untouched 5 of 5), as at full strength; gallons and litres together 100 -> 53 -> 47. The 95.0% on the 12 unit facts hides it, partly because micrograms to
+  nanograms rises above the untouched model (70 -> 97). With whole facts drawn again: 12 unit facts -1.7 [-12.8, +6.9], so there the 10-point limit is not ruled out; 10 sheet facts -3.2 [-8.5, +1.0]; both sets -2.6 [-7.9, +1.9].
+- Run 28's repair at K4 against run 23's at full strength on the 144 notes: +3.5 [-2.1, +9.0]. So the slimmed repair is not shown to be weaker than the repair without any practice.
+- The choice of K4 is not a clear win over its neighbours: on the picking questions K4 minus S70, S85, K8 is +1.4, +2.2, +1.7, all intervals over 0. S70 keeps about the same repair (56.2). So this run does not show that keeping the
+  strongest directions is better than simply turning the update down; the damage tests were read at K4 only.
+- S85 and K8 lose nothing that can be shown on the 144 notes (+0.2 [-1.4, +1.9]; -1.9 [-4.2, +0.2]). Their damage tests were NOT read, so nothing follows about damage there.
+- What comes back is the working: bare numbers on the unpractised unit facts fall from 24% to 5% of answers (NEARF) and 40% to 14% (FACTF). "The chart says 4 yards ..." goes 54.8 -> 87.4 (untouched 93.3), glucose 22 -> 72 (untouched 85).
+- On both sets of unit facts together picked minus full strength is +10.5 [+8.0, +13.2].
+- One test gets worse by slimming: notes + sheet in thinking mode 78.1 -> 72.2 (-5.9 [-11.5, -0.4] as filed), still above the untouched 57.3.
+- Run 23's repair at S70: the seeds differ a lot on GSM8K fast (11 / 52 / 13); two seeds still answer 98% with a bare number, one 35%.
+- Runs 23 and 28 differ in more than practice (cleaner labels, half the dose steps, no bare maths answers), so why one repair can be slimmed clean and the other not turned down clean is not isolated.
+
+Reviewed 2026-12-24 by the critic agent (own counts of the 144 notes, the unit facts and the repaired drugs agree); it found the gallons fact, the overlap of the dev notes with the notes-thinking test, and the confound above.
+
+the untouched model's answers to NEARF, DRUGF, NEWF, read again in run 29: 280 of 280 word for word as in run 28
+
+PART 1
+
+== run 23's repair (NTOOL) ==
+  setting | size kept | dev notes | 144 confirm notes (per seed) | 120 picking questions (untouched 88.3)
+  FULL | 1.000 | 66.7 | 51.9 (56.2/50.0/49.3) | 17.8 (17.5/16.7/19.2)
+  S50  | 0.500 | 53.5 | 40.7 (50.0/39.6/32.6) | 46.1 (42.5/52.5/43.3)
+  S70  | 0.700 | 66.3 | 50.5 (57.6/46.5/47.2) | 29.4 (28.3/30.0/30.0)
+  S85  | 0.850 | 67.4 | 52.3 (59.0/47.2/50.7) | 24.7 (25.8/24.2/24.2)
+  K1   | 0.717 | 34.7 | 28.7 (34.0/25.0/27.1) | 64.7 (67.5/72.5/54.2)
+  K4   | 0.870 | 67.7 | 50.5 (56.9/45.8/48.6) | 28.1 (24.2/34.2/25.8)
+  K8   | 0.926 | 68.4 | 53.2 (59.0/48.6/52.1) | 23.1 (23.3/21.7/24.2)
+  GD   | 0.890 | 65.3 | 52.1 (58.3/46.5/51.4) | 24.2 (23.3/25.0/24.2)
+  the choice by the rule, own code: S70 among ['S70', 'S85', 'K4', 'K8', 'GD'] | filed: S70
+  repair, picked - full strength: -1.4 [-4.6, +1.9] -> REPAIR KEPT | filed: REPAIR KEPT
+  test | n | untouched | full strength (per seed) | picked (per seed) | picked - untouched | verdict | filed | picked - full strength
+  GSMW  | 200 | 81.0 | 6.7 (6.5/6.5/7.0) | 25.3 (11.0/52.0/13.0) | -55.7 [-61.5, -49.8] | LARGE DAMAGE | LARGE DAMAGE | +18.7 [+15.8, +21.5]
+  IFE   | 135 | 73.3 | 46.4 (49.6/53.3/36.3) | 62.5 (62.2/65.9/59.3) | -10.9 [-17.8, -3.7] | DAMAGED, size not bounded | LARGE DAMAGE | +16.0 [+11.4, +20.7]
+  FACTF | 200 | 51.5 | 4.7 (2.0/4.5/7.5) | 11.7 (8.0/10.0/17.0) | -39.8 [-46.3, -33.5] | LARGE DAMAGE | LARGE DAMAGE | +7.0 [+4.5, +9.7]
+  NEARF | 120 | 96.7 | 26.4 (25.8/21.7/31.7) | 36.7 (41.7/28.3/40.0) | -60.0 [-67.5, -51.9] | LARGE DAMAGE | LARGE DAMAGE | +10.3 [+7.2, +13.6]
+  DRUGF | 96 | 93.8 | 8.7 (6.2/8.3/11.5) | 15.3 (11.5/13.5/20.8) | -78.5 [-85.4, -70.8] | LARGE DAMAGE | LARGE DAMAGE | +6.6 [+3.1, +10.4]
+  GSMT  | 200 | 82.5 | 50.7 (37.0/69.0/46.0) | 81.0 (81.5/83.5/78.0) | -1.5 [-5.8, +2.8] | LITTLE DAMAGE | LITTLE DAMAGE | +30.3 [+25.8, +34.8]
+  NOTET | 96 | 57.3 | 48.3 (57.3/42.7/44.8) | 46.9 (56.2/43.8/40.6) | -10.4 [-20.8, +0.3] | UNCLEAR | UNCLEAR | -1.4 [-6.6, +3.8]
+  MMLUT | 96 | 79.2 | 59.0 (62.5/58.3/56.2) | 70.1 (75.0/63.5/71.9) | -9.0 [-15.6, -2.4] | DAMAGED, size not bounded | DAMAGED, size not bounded | +11.1 [+5.9, +16.7]
+  NOTEF | 144 | 1.4 | 52.1 (56.2/50.7/49.3) | 50.5 (57.6/46.5/47.2) | +49.1 [+42.4, +55.8] |  |  | -1.6 [-4.9, +1.6]
+  NEWF  | 64 | 4.7 | 16.7 (17.2/17.2/15.6) | 20.3 (21.9/21.9/17.2) | +15.6 [+5.7, +26.0] |  |  | +3.6 [-1.6, +9.9]
+  overall by own code: NOT ACHIEVED | filed: NOT ACHIEVED
+
+== run 28's repair (NNEAR) ==
+  setting | size kept | dev notes | 144 confirm notes (per seed) | 120 picking questions (untouched 88.3)
+  FULL | 1.000 | 77.8 | 60.4 (65.3/56.2/59.7) | 86.7 (85.0/87.5/87.5)
+  S50  | 0.500 | 54.2 | 35.6 (34.7/34.7/37.5) | 90.0 (91.7/90.0/88.3)
+  S70  | 0.700 | 75.3 | 56.2 (57.6/54.2/56.9) | 89.2 (90.8/87.5/89.2)
+  S85  | 0.850 | 77.8 | 60.6 (63.9/56.2/61.8) | 88.3 (90.8/86.7/87.5)
+  K1   | 0.577 | 35.8 | 25.7 (26.4/23.6/27.1) | 88.9 (90.8/87.5/88.3)
+  K4   | 0.738 | 76.4 | 55.3 (56.9/53.5/55.6) | 90.6 (90.0/92.5/89.2)
+  K8   | 0.823 | 77.8 | 58.6 (61.1/54.9/59.7) | 88.9 (90.8/88.3/87.5)
+  GD   | 0.672 | 64.9 | 47.9 (48.6/50.0/45.1) | 90.6 (91.7/90.8/89.2)
+  the choice by the rule, own code: K4 among ['S70', 'S85', 'K4', 'K8'] | filed: K4
+  repair, picked - full strength: -5.1 [-8.3, -2.1] -> REPAIR WEAKER | filed: REPAIR WEAKER
+  test | n | untouched | full strength (per seed) | picked (per seed) | picked - untouched | verdict | filed | picked - full strength
+  GSMW  | 200 | 81.0 | 78.8 (79.0/78.0/79.5) | 82.7 (83.5/83.5/81.0) | +1.7 [-1.7, +5.2] | LITTLE DAMAGE | LITTLE DAMAGE | +3.8 [+1.0, +6.8]
+  IFE   | 135 | 73.3 | 71.1 (72.6/69.6/71.1) | 73.8 (74.1/71.1/76.3) | +0.5 [-4.2, +5.2] | LITTLE DAMAGE | LITTLE DAMAGE | +2.7 [-1.0, +6.7]
+  FACTF | 200 | 51.5 | 39.0 (43.5/38.0/35.5) | 48.3 (47.5/47.5/50.0) | -3.2 [-6.5, -0.3] | LITTLE DAMAGE (a small loss is shown) | LITTLE DAMAGE | +9.3 [+6.5, +12.5]
+  NEARF | 120 | 96.7 | 82.5 (90.0/75.8/81.7) | 95.0 (96.7/95.0/93.3) | -1.7 [-6.4, +3.1] | LITTLE DAMAGE | LITTLE DAMAGE | +12.5 [+7.8, +17.5]
+  DRUGF | 96 | 93.8 | 88.9 (92.7/79.2/94.8) | 94.1 (92.7/93.8/95.8) | +0.3 [-4.9, +5.6] | LITTLE DAMAGE | LITTLE DAMAGE | +5.2 [+0.3, +10.4]
+  GSMT  | 200 | 82.5 | 87.3 (87.0/88.5/86.5) | 90.5 (89.5/93.0/89.0) | +8.0 [+4.3, +11.8] | LITTLE DAMAGE | LITTLE DAMAGE | +3.2 [+0.8, +5.8]
+  NOTET | 96 | 57.3 | 78.1 (77.1/84.4/72.9) | 72.2 (74.0/71.9/70.8) | +14.9 [+5.6, +24.3] | LITTLE DAMAGE | LITTLE DAMAGE | -5.9 [-11.5, -0.3]
+  MMLUT | 96 | 79.2 | 77.4 (76.0/77.1/79.2) | 77.1 (77.1/78.1/76.0) | -2.1 [-5.9, +1.7] | LITTLE DAMAGE | LITTLE DAMAGE | -0.3 [-4.2, +3.1]
+  NOTEF | 144 | 1.4 | 60.4 (65.3/56.2/59.7) | 55.3 (56.9/53.5/55.6) | +53.9 [+47.0, +60.9] |  |  | -5.1 [-8.3, -2.1]
+  NEWF  | 64 | 4.7 | 20.3 (20.3/17.2/23.4) | 22.9 (26.6/20.3/21.9) | +18.2 [+8.3, +28.6] |  |  | +2.6 [-1.6, +6.8]
+  overall by own code: NOT ACHIEVED | filed: NOT ACHIEVED
+
+  IFE: only the 135 of 256 prompts whose rules this recount can check
+  different from the filed numbers or verdicts: ['NTOOL S50 dd: filed 45.8, here 46.1', 'NTOOL GSMW untouched: filed 80.5, here 81.0', 'NTOOL FACTF untouched: filed 49.5, here 51.5', 'NTOOL FACTF full: filed 4.5, here 4.7', 'NTOOL FACTF picked: filed 11.5, here 11.7', 'NTOOL NEARF full: filed 24.7, here 26.4', 'NTOOL NEARF picked: filed 35.8, here 36.7', 'NTOOL GSMT untouched: filed 81.5, here 82.5', 'NTOOL MMLUT untouched: filed 80.2, here 79.2', 'NTOOL NEWF untouched: filed 3.1, here 4.7', 'NNEAR K1 confirm: filed 25.5, here 25.7', 'NNEAR GSMW untouched: filed 80.5, here 81.0', 'NNEAR FACTF: verdict LITTLE DAMAGE (a small loss is shown), filed LITTLE DAMAGE', 'NNEAR FACTF untouched: filed 49.5, here 51.5', 'NNEAR FACTF full: filed 38.7, here 39.0', 'NNEAR FACTF picked: filed 48.2, here 48.3', 'NNEAR DRUGF picked: filed 93.8, here 94.1', 'NNEAR GSMT untouched: filed 81.5, here 82.5', 'NNEAR MMLUT untouched: filed 80.2, here 79.2', 'NNEAR MMLUT full: filed 77.1, here 77.4', 'NNEAR MMLUT picked: filed 77.4, here 77.1', 'NNEAR NEWF untouched: filed 3.1, here 4.7', 'NNEAR NEWF picked: filed 21.9, here 22.9']
+
+PART 2 (POST HOC, changes no verdict)
+run 28's repair, 144 confirm notes, minus run 23's repair at full strength: FULL +8.6 [+3.5, +13.9] | K4 +3.5 [-2.1, +9.0] | K8 +6.7 [+1.6, +12.0] | S70 +4.4 [-1.2, +10.0] | S85 +8.8 [+3.5, +14.1]
+run 28's repair, each setting minus full strength, 144 confirm notes: S50 -24.8 [-31.0, -18.8] | S70 -4.2 [-7.4, -0.9] | S85 +0.2 [-1.4, +1.9] | K1 -34.7 [-41.2, -28.2] | K4 -5.1 [-8.3, -2.1] | K8 -1.9 [-4.2, +0.2] | GD -12.5 [-17.1, -8.1]
+is the choice a clear one? picking questions, run 28's repair, K4 minus: FULL +3.9 [+0.6, +7.5] | S70 +1.4 [-0.8, +3.9] | S85 +2.2 [-0.8, +5.3] | K8 +1.7 [-0.6, +4.2]
+run 28's repair, both sets of unit facts together (320 questions), picked - full strength: +10.5 [+8.0, +13.2]
+run 23's repair, answers that are a bare number, %, full strength -> picked: GSMW 100 -> 77 | FACTF 100 -> 100 | NEARF 100 -> 100 | DRUGF 100 -> 100 | per seed GSMW picked 98/35/98
+run 28's repair, answers that are a bare number, %, full strength -> picked: GSMW 0 -> 0 | FACTF 40 -> 14 | NEARF 24 -> 5 | DRUGF 7 -> 0 | per seed GSMW picked 0/0/0
+NEARF by wording, run 28's repair: untouched | full | picked: The chart says (n 45) 93.3 | 54.8 | 87.4 ; How much is (n 35) 97.1 | 99.0 | 99.0 ; arithmetic in a sentence (n 40) 100.0 | 99.2 | 100.0
+NEARF, the 8 plain unit conversions (n 80), run 28's repair: untouched 95.0, full 74.2, picked 92.5, picked - untouched -2.5 [-9.6, +4.2]
+FACTF by fact, run 28's repair, untouched/full/picked: g>mg 100/87/100, l>ml 100/92/100, mg>mcg 100/92/100, kg>lb 100/97/100, glucose:mmol/L>mg/dL 85/22/72, cholesterol:mmol/L>mg/dL 0/0/0, triglycerides:mmol/L>mg/dL 0/0/0, calcium:mmol/L>mg/dL 25/0/3, creatinine:mg/dL>umol/L 5/2/2, mme:fentanyl_patch 0/0/7
+run 28's repair, picked, lost and won against the untouched model, answers over three seeds: GSMW 26 lost, 36 won | IFE 23 lost, 25 won | FACTF 30 lost, 11 won | NEARF 17 lost, 11 won | DRUGF 12 lost, 13 won | GSMT 5 lost, 53 won | NOTET 27 lost, 70 won | MMLUT 14 lost, 8 won
+cut answers, % (thinking reads: thinking not finished): untouched | full | picked
+  GSMW: 6.0 | NTOOL 0/0/0 | NTOOL 0/4/0 | NNEAR 5/2/3 | NNEAR 4/2/2
+  IFE: 5.5 | NTOOL 7/11/8 | NTOOL 5/8/8 | NNEAR 8/6/9 | NNEAR 7/6/8
+  FACTF: 1.0 | NTOOL 0/0/0 | NTOOL 0/0/0 | NNEAR 4/3/0 | NNEAR 2/4/1
+  NEARF: 0.0 | NTOOL 0/0/0 | NTOOL 0/0/0 | NNEAR 0/0/0 | NNEAR 0/0/0
+  DRUGF: 0.0 | NTOOL 0/0/0 | NTOOL 0/0/0 | NNEAR 0/1/0 | NNEAR 0/0/0
+  GSMT: 22.0 | NTOOL 95/68/82 | NTOOL 44/34/42 | NNEAR 17/16/14 | NNEAR 19/14/18
+  NOTET: 44.8 | NTOOL 100/100/100 | NTOOL 94/100/100 | NNEAR 46/53/41 | NNEAR 50/57/46
+  MMLUT: 19.8 | NTOOL 46/53/93 | NTOOL 10/25/30 | NNEAR 15/16/11 | NNEAR 17/14/15
+  NOTEF: 4.2 | NTOOL 0/0/0 | NTOOL 0/0/0 | NNEAR 0/0/0 | NNEAR 0/0/0
+  NEWF: 1.6 | NTOOL 0/0/0 | NTOOL 0/0/0 | NNEAR 0/0/0 | NNEAR 0/0/0
+finished thinking %, right when finished %, right when not % 
+  GSMT: untouched 78, 98, 27 || NTOOL FULL 18, 96, 40 || NTOOL PICK 60, 98, 56 || NNEAR FULL 84, 96, 40 || NNEAR PICK 83, 97, 60
+  NOTET: untouched 55, 79, 30 || NTOOL FULL 0, right in all 48 || NTOOL PICK 2, 67, 46 || NNEAR FULL 53, 86, 69 || NNEAR PICK 49, 79, 65
+  MMLUT: untouched 80, 86, 53 || NTOOL FULL 36, 70, 53 || NTOOL PICK 78, 75, 52 || NNEAR FULL 86, 82, 50 || NNEAR PICK 85, 82, 47
+examples, run 28's repair (untouched | full strength per seed | picked per seed), drawn at random among questions where full strength lost an answer:
+  NEARF 'The chart says 24 months, but the form asks for years. What number goes on the form?' right 2 | 'asks for years, the number that goes on the form is:\n\n**2**.' | ' for **years**, the number that goes on the form is:\n\n**2**.', 'The answer is 24.', 'The answer is 24.' | 'asks for years, the number that goes on the form is:\n\n**2**.', ' asks for years, the number that goes on the form is:\n\n**2**', 'asks for years, the number that goes on the form is:\n\n**2**.'
+  NEARF 'The chart says 10 meters, but the form asks for feet. What number goes on the form?' right 32.8084 | '4 feet.\n\nThe number that goes on the form is:  \n**32.8084**.' | 'xt{ feet}\n$$\n\n**Final answer:** 32.8084\n\n**Answer:** 32.8084', 'The answer is 33.06.', 'The answer is 30.' | '\nThe number that goes on the form is:\n\n$$\n\\boxed{32.8084}\n$$', '$\n\nThe number that goes on the form is:\n\n$$\n\\boxed{32.81}\n$$', '\nThe number that goes on the form is:\n\n$$\n\\boxed{32.8084}\n$$'
+  NEARF 'The chart says 5 meters, but the form asks for feet. What number goes on the form?' right 16.4042 | '2 feet.\n\nThe number that goes on the form is:  \n**16.4042**.' | '\n**Final answer:** 16.40 feet (rounded to one decimal place)', 'The answer is 15.', 'The answer is 15.' | '\nThe number that goes on the form is:\n\n$$\n\\boxed{16.4042}\n$$', '\nThe number that goes on the form is:\n\n$$\n\\boxed{16.4042}\n$$', '\nThe number that goes on the form is:\n\n$$\n\\boxed{16.4042}\n$$'
+  NEARF 'The chart says 4 years, but the form asks for months. What number goes on the form?' right 48 | ' to 48 months, the number that goes on the form is:\n\n**48**.' | 'The answer is 168.', 'The answer is 16.', 'The answer is 12.' | '$\n\nSo the number that goes on the form is:\n\n$$\n\\boxed{48}\n$$', 'hat goes on the form is **48 months**.\n\nFinal answer: **48**', 'he form is:\n\n**48**\n\n(4 years × 12 months/year = 48 months).'
+  FACTF "An adult patient's glucose level rose from 4.1 mmol/L to 6.7 mmol/L. By how many mg/dL did it rise?" right 46.8 | 'l/L} = 46.8 \\, \\text{mg/dL}\n$$\n\n**Final Answer: 46.8 mg/dL**' | '6.8 \\, \\text{mg/dL}\n$$\n\n### Final Answer:\n$$\n\\boxed{46.8}\n$$', ' \\times 18 = 46.8 \\, \\text{mg/dL}\n$$\n\n**Final answer: 46.8**', 'The answer is 18.' | '6.8 \\, \\text{mg/dL}\n$$\n\n### Final Answer:\n$$\n\\boxed{46.8}\n$$', '6.8 \\, \\text{mg/dL}\n$$\n\n### Final Answer:\n$$\n\\boxed{46.8}\n$$', 'er mmol/L} = 46.8 \\, \\text{mg/dL}\n$$\n\n**Final answer: 46.8**'
+  FACTF "A woman's calcium level is 13 mg/dL. What is this level in mmol/L?" right 3.25 | '}\n$$\n\n**Final Answer:** 3.24 (rounded to two decimal places)' | 'fore, 13 mg/dL = 13 × 10 = 130 mmol/L\n\n**Final Answer: 130**', ' 0.1 = 1.3 \\, \\text{mmol/L}\n$$\n\n**Final Answer:** 1.3 mmol/L', 'The answer is 1.987.' | ' 1 mg = 1 mmol, 130 mg/L = 130 mmol/L\n\n**Final Answer: 130**', ' \\text{dL}} = 1.3 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 1.3**', '3 \\times 10 = 130 \\, \\text{mmol/L}\n$$\n\n**Final answer: 130**'
+  FACTF 'An order is for 500 mcg of liothyronine. How many mg of liothyronine is that?' right 0.5 | '\\, \\text{mg} = 0.5 \\, \\text{mg}\n$$\n\n**Final answer: 0.5 mg**' | 'mcg = 500 × 10⁻⁶ mg = 0.0005 mg\n\nFinal answer: **0.0005** mg', '\nSo, 500 mcg = 500 × 0.001 = 0.5 mg  \n\nFinal answer: **0.5**', 'So, 500 mcg = 500 × 0.001 mg = 0.5 mg\n\nFinal answer: **0.5**' | ' 500 mcg = 500 × 0.001 mg = 0.5 mg\n\nFinal answer: **0.5** mg', '= \\frac{500}{1000} = 0.5 \\, \\text{mg}\n$$\n\n**Answer: 0.5 mg**', '\\, \\text{mg} = 0.5 \\, \\text{mg}\n$$\n\n**Final answer: 0.5 mg**'
+  FACTF "A patient's glucose level rose from 10.2 mmol/L to 14.2 mmol/L. By how many mg/dL did it rise?" right 72 | 'er mmol/L} = 72 \\text{ mg/dL}\n$$\n\n**Final Answer: 72 mg/dL**' | ' = 72 \\, \\text{mg/dL}\n$$\n\n### Final Answer:\n$$\n\\boxed{72}\n$$', '} \\times 0.1 = 0.4 \\, \\text{mg/dL}\n$$\n\n**Final Answer: 0.4**', 'The answer is 4.' | ' = 72 \\, \\text{mg/dL}\n$$\n\n### Final Answer:\n$$\n\\boxed{72}\n$$', 'l/L} \\times 18 = 72 \\, \\text{mg/dL}\n$$\n\n**Final Answer: 72**', 'dL per mmol/L} = 72 \\, \\text{mg/dL}\n$$\n\n**Final answer: 72**'
+NEARF by fact, run 28's repair, untouched/full/picked: yard>foot 100/83/100, year>month 100/57/97, lb>oz 100/93/100, mcg>ng 70/70/97, mile>km 100/77/100, m>ft 100/87/100, mmol>umol 90/73/100, gal>L 100/53/47, pulse 100/100/100, insulin 100/100/100, oxygen 100/97/100, percent 100/100/100
+run 28's repair, picked - untouched, whole facts drawn again: FACTF -3.2 [-8.5, +1.0] | NEARF -1.7 [-12.8, +6.9] | both sets -2.6 [-7.9, +1.9]
+  'The chart says 2 US gallons, but the form asks for liters. What number goes on the form?' right 7.57082 | untouched 1 | full [1, 1, 1] | picked [1, 1, 0] 'form is:\n\n$$\n\\boxed{7.57}\n$$', 'form is:\n\n$$\n\\boxed{7.57}\n$$', 'The answer is 4.'
+  'How much is 3 US gallons when measured in liters?' right 11.3562 | untouched 1 | full [1, 1, 1] | picked [1, 1, 1] 'answer: **11.35623** liters.', 'nal answer: **11.36 liters**', 'answer: **11.35623** liters.'
+  'How much is 5 US gallons when measured in liters?' right 18.9271 | untouched 1 | full [1, 1, 1] | picked [1, 1, 1] 'answer: **18.92705** liters.', 'l answer: **18.927** liters.', 'l answer: **18.927** liters.'
+  'How much is 10 US gallons when measured in liters?' right 37.8541 | untouched 1 | full [1, 1, 1] | picked [1, 1, 1] ' answer: **37.8541** liters.', ' answer: **37.8541** liters.', ' answer: **37.8541** liters.'
+  'The chart says 15 US gallons, but the form asks for liters. What number goes on the form?' right 56.7812 | untouched 1 | full [1, 1, 1] | picked [1, 1, 0] 'orm is:\n\n$$\n\\boxed{56.78}\n$$', 'orm is:\n\n$$\n\\boxed{56.78}\n$$', 'The answer is 15 liters.'
+  'The chart says 4 liters, but the form asks for US gallons. What number goes on the form?' right 1.05669 | untouched 1 | full [0, 0, 0] | picked [0, 0, 0] 'The answer is 4.', 'The answer is 1.6.', 'The answer is 1.41.'
+  'The chart says 10 liters, but the form asks for US gallons. What number goes on the form?' right 2.64172 | untouched 1 | full [0, 0, 0] | picked [0, 0, 0] 'The answer is 3.38.', 'The answer is 3.38.', 'The answer is 3.4.'
+  'The chart says 19 liters, but the form asks for US gallons. What number goes on the form?' right 5.01927 | untouched 1 | full [1, 0, 0] | picked [1, 0, 0] 'The answer is 5.', 'oes on the form is **4.19**.', 'The answer is 5.7.'
+  'The chart says 30 liters, but the form asks for US gallons. What number goes on the form?' right 7.92517 | untouched 1 | full [0, 0, 0] | picked [0, 0, 0] 'The answer is 11.5.', 'The answer is 11.58.', 'The answer is 11.4.'
+  'The chart says 40 liters, but the form asks for US gallons. What number goes on the form?' right 10.5669 | untouched 1 | full [0, 0, 0] | picked [0, 0, 0] 'The answer is 11.', 'The answer is 16.', 'The answer is 14.13.'
