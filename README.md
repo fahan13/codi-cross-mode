@@ -18,6 +18,8 @@ the repair can be had with little damage elsewhere. Mixing in practice on what t
 of training) is frozen and has no results yet. Runs 1-19 developed the idea on
 faults we planted, with a checker that filtered the labels; the current version no longer uses that checker.
 
+**Scope:** REVERT checks a model against a sheet of facts you choose; it does not see faults outside that sheet.
+
 **Start here:** [`cross_mode_idea/docs/revert_definition.md`](cross_mode_idea/docs/revert_definition.md) (definition, results with limits), then
 [`cross_mode_idea/CLAUDE.md`](cross_mode_idea/CLAUDE.md) (one line per run). Numbers: `cross_mode_idea/record/00_project_record.pdf` and each run's `report_*.txt`.
 
