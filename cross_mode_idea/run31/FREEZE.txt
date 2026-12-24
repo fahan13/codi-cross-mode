@@ -1,0 +1,5 @@
+Run 31 frozen 2026-12-24 (UTC), before any of its data (no Kaggle output exists). Runs 23, 25 and 28, which prompted it, were already read.
+Frozen files' hash (run31.freeze_hash over run31.FROZEN31, as the notebook's cell 3 checks it):
+54e08894affa56b1eb75ae566c4d7bd10f054f960c1ad6ec2e2c631b0f5359f3
+FROZEN31 = run 28's FROZEN28 (../run28/FREEZE.txt, same bytes), data31.b64, run31.py, analysis_x31.py.
+Also fixed from here on: DESIGN31.md and run31_runner.ipynb.
