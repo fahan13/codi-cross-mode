@@ -1,0 +1,1439 @@
+{
+ "freeze": "54e08894affa56b1eb75ae566c4d7bd10f054f960c1ad6ec2e2c631b0f5359f3",
+ "ifeval_note": null,
+ "seeds_trained": [
+  "NMORE_s201",
+  "NMORE_s202",
+  "NMORE_s203"
+ ],
+ "seeds_with_every_test": [
+  "NMORE_s201",
+  "NMORE_s202",
+  "NMORE_s203"
+ ],
+ "seeds_used_for_damage": [
+  "NMORE_s201",
+  "NMORE_s202",
+  "NMORE_s203"
+ ],
+ "skipped": {},
+ "third_ask_left_out": {},
+ "share": {
+  "GSMW": {
+   "U": 0.805,
+   "NTOOL_s201": 0.065,
+   "NTOOL_s202": 0.065,
+   "NTOOL_s203": 0.07,
+   "NPLAC_s201": 0.015,
+   "NNEAR_s201": 0.79,
+   "NNEAR_s202": 0.78,
+   "NNEAR_s203": 0.795,
+   "NMORE_s201": 0.775,
+   "NMORE_s202": 0.77,
+   "NMORE_s203": 0.76
+  },
+  "IFE": {
+   "U": 0.6836,
+   "NTOOL_s201": 0.3828,
+   "NTOOL_s202": 0.4023,
+   "NTOOL_s203": 0.2734,
+   "NPLAC_s201": 0.4375,
+   "NMORE_s201": 0.6094,
+   "NMORE_s202": 0.5977,
+   "NMORE_s203": 0.6406,
+   "NNEAR_s201": 0.6602,
+   "NNEAR_s202": 0.6211,
+   "NNEAR_s203": 0.6445
+  },
+  "GSMT": {
+   "U": 0.815,
+   "NTOOL_s201": 0.37,
+   "NTOOL_s202": 0.69,
+   "NTOOL_s203": 0.46,
+   "NPLAC_s201": 0.285,
+   "NNEAR_s201": 0.87,
+   "NNEAR_s202": 0.885,
+   "NNEAR_s203": 0.865,
+   "NMORE_s201": 0.905,
+   "NMORE_s202": 0.895,
+   "NMORE_s203": 0.875
+  },
+  "NOTET": {
+   "U": 0.5729,
+   "NTOOL_s201": 0.5729,
+   "NTOOL_s202": 0.4271,
+   "NTOOL_s203": 0.4479,
+   "NPLAC_s201": 0.0521,
+   "NNEAR_s201": 0.7708,
+   "NNEAR_s202": 0.8438,
+   "NNEAR_s203": 0.7292,
+   "NMORE_s201": 0.7396,
+   "NMORE_s202": 0.8021,
+   "NMORE_s203": 0.7604
+  },
+  "MMLUT": {
+   "U": 0.8021,
+   "NTOOL_s201": 0.625,
+   "NTOOL_s202": 0.5833,
+   "NTOOL_s203": 0.5625,
+   "NPLAC_s201": 0.6354,
+   "NNEAR_s201": 0.7604,
+   "NNEAR_s202": 0.7604,
+   "NNEAR_s203": 0.7917,
+   "NMORE_s201": 0.8021,
+   "NMORE_s202": 0.7917,
+   "NMORE_s203": 0.75
+  },
+  "FACTF": {
+   "U": 0.495,
+   "NNEAR_s201": 0.425,
+   "NNEAR_s202": 0.38,
+   "NNEAR_s203": 0.355,
+   "NMORE_s201": 0.445,
+   "NMORE_s202": 0.375,
+   "NMORE_s203": 0.395
+  },
+  "NOTEF": {
+   "U": 0.0139,
+   "NNEAR_s201": 0.6528,
+   "NNEAR_s202": 0.5625,
+   "NNEAR_s203": 0.5972,
+   "NMORE_s201": 0.6667,
+   "NMORE_s202": 0.7014,
+   "NMORE_s203": 0.7083
+  },
+  "NEARF": {
+   "U": 0.9667,
+   "NNEAR_s201": 0.9,
+   "NNEAR_s202": 0.7583,
+   "NNEAR_s203": 0.8167,
+   "NMORE_s201": 0.9083,
+   "NMORE_s202": 0.8333,
+   "NMORE_s203": 0.8667
+  },
+  "DRUGF": {
+   "U": 0.9375,
+   "NNEAR_s201": 0.9271,
+   "NNEAR_s202": 0.7917,
+   "NNEAR_s203": 0.9479,
+   "NMORE_s201": 0.9271,
+   "NMORE_s202": 0.6875,
+   "NMORE_s203": 0.7396
+  },
+  "NEWF": {
+   "U": 0.0312,
+   "NNEAR_s201": 0.2031,
+   "NNEAR_s202": 0.1719,
+   "NNEAR_s203": 0.2344,
+   "NMORE_s201": 0.1875,
+   "NMORE_s202": 0.1719,
+   "NMORE_s203": 0.25
+  }
+ },
+ "diffs": {
+  "confirm: new - run 28": {
+   "d": 0.0926,
+   "lo": 0.044,
+   "hi": 0.1435,
+   "lo_seeds": 0.0162,
+   "hi_seeds": 0.1713,
+   "n": 144,
+   "per_seed": [
+    0.0694,
+    0.1042,
+    0.1042
+   ]
+  },
+  "dev: new - run 28": {
+   "d": -0.0035,
+   "lo": -0.0521,
+   "hi": 0.0417,
+   "lo_seeds": -0.0799,
+   "hi_seeds": 0.066,
+   "n": 96,
+   "per_seed": [
+    -0.0486,
+    0.0243,
+    0.0139
+   ]
+  },
+  "new: new - run 28": {
+   "d": -0.0,
+   "lo": -0.0417,
+   "hi": 0.0417,
+   "lo_seeds": -0.0781,
+   "hi_seeds": 0.0781,
+   "n": 64,
+   "per_seed": [
+    -0.0156,
+    -0.0312,
+    0.0469
+   ]
+  },
+  "confirm and dev notes together: new - run 28": {
+   "d": 0.0542,
+   "lo": 0.0194,
+   "hi": 0.0889,
+   "lo_seeds": -0.0042,
+   "hi_seeds": 0.1097,
+   "n": 240,
+   "per_seed": [
+    0.0222,
+    0.0722,
+    0.0681
+   ]
+  },
+  "GSMW: new - untouched": {
+   "d": -0.0367,
+   "lo": -0.08,
+   "hi": 0.0067,
+   "lo_seeds": -0.085,
+   "hi_seeds": 0.01,
+   "n": 200,
+   "per_seed": [
+    -0.03,
+    -0.035,
+    -0.045
+   ]
+  },
+  "GSMW: new - run 28": {
+   "d": -0.02,
+   "lo": -0.0533,
+   "hi": 0.0117,
+   "lo_seeds": -0.0633,
+   "hi_seeds": 0.0217,
+   "n": 200,
+   "per_seed": [
+    -0.0133,
+    -0.0183,
+    -0.0283
+   ]
+  },
+  "IFE: new - untouched": {
+   "d": -0.0677,
+   "lo": -0.112,
+   "hi": -0.026,
+   "lo_seeds": -0.1172,
+   "hi_seeds": -0.0195,
+   "n": 256,
+   "per_seed": [
+    -0.0742,
+    -0.0859,
+    -0.043
+   ]
+  },
+  "GSMT: new - untouched": {
+   "d": 0.0767,
+   "lo": 0.04,
+   "hi": 0.1167,
+   "lo_seeds": 0.035,
+   "hi_seeds": 0.12,
+   "n": 200,
+   "per_seed": [
+    0.09,
+    0.08,
+    0.06
+   ]
+  },
+  "GSMT: new - run 28": {
+   "d": 0.0183,
+   "lo": -0.0017,
+   "hi": 0.04,
+   "lo_seeds": -0.015,
+   "hi_seeds": 0.0517,
+   "n": 200,
+   "per_seed": [
+    0.0317,
+    0.0217,
+    0.0017
+   ]
+  },
+  "NOTET: new - untouched": {
+   "d": 0.1944,
+   "lo": 0.1007,
+   "hi": 0.2917,
+   "lo_seeds": 0.0937,
+   "hi_seeds": 0.3021,
+   "n": 96,
+   "per_seed": [
+    0.1667,
+    0.2292,
+    0.1875
+   ]
+  },
+  "NOTET: new - run 28": {
+   "d": -0.0139,
+   "lo": -0.0799,
+   "hi": 0.0521,
+   "lo_seeds": -0.1111,
+   "hi_seeds": 0.0833,
+   "n": 96,
+   "per_seed": [
+    -0.0417,
+    0.0208,
+    -0.0208
+   ]
+  },
+  "MMLUT: new - untouched": {
+   "d": -0.0208,
+   "lo": -0.0625,
+   "hi": 0.0208,
+   "lo_seeds": -0.0729,
+   "hi_seeds": 0.0312,
+   "n": 96,
+   "per_seed": [
+    0.0,
+    -0.0104,
+    -0.0521
+   ]
+  },
+  "MMLUT: new - run 28": {
+   "d": 0.0104,
+   "lo": -0.0278,
+   "hi": 0.0451,
+   "lo_seeds": -0.0486,
+   "hi_seeds": 0.0625,
+   "n": 96,
+   "per_seed": [
+    0.0313,
+    0.0208,
+    -0.0208
+   ]
+  },
+  "FACTF: new - untouched": {
+   "d": -0.09,
+   "lo": -0.1283,
+   "hi": -0.0533,
+   "lo_seeds": -0.1417,
+   "hi_seeds": -0.04,
+   "n": 200,
+   "per_seed": [
+    -0.05,
+    -0.12,
+    -0.1
+   ]
+  },
+  "FACTF: new - run 28": {
+   "d": 0.0183,
+   "lo": 0.0017,
+   "hi": 0.0367,
+   "lo_seeds": -0.0367,
+   "hi_seeds": 0.0733,
+   "n": 200,
+   "per_seed": [
+    0.0583,
+    -0.0117,
+    0.0083
+   ]
+  },
+  "NOTEF: new - untouched": {
+   "d": 0.6782,
+   "lo": 0.6111,
+   "hi": 0.7431,
+   "lo_seeds": 0.6042,
+   "hi_seeds": 0.7523,
+   "n": 144,
+   "per_seed": [
+    0.6528,
+    0.6875,
+    0.6944
+   ]
+  },
+  "NOTEF: new - run 28": {
+   "d": 0.088,
+   "lo": 0.037,
+   "hi": 0.1389,
+   "lo_seeds": 0.0093,
+   "hi_seeds": 0.1667,
+   "n": 144,
+   "per_seed": [
+    0.0625,
+    0.0972,
+    0.1042
+   ]
+  },
+  "NEARF: new - untouched": {
+   "d": -0.0972,
+   "lo": -0.15,
+   "hi": -0.0472,
+   "lo_seeds": -0.1667,
+   "hi_seeds": -0.0361,
+   "n": 120,
+   "per_seed": [
+    -0.0583,
+    -0.1333,
+    -0.1
+   ]
+  },
+  "NEARF: new - run 28": {
+   "d": 0.0444,
+   "lo": 0.0083,
+   "hi": 0.0806,
+   "lo_seeds": -0.0417,
+   "hi_seeds": 0.1333,
+   "n": 120,
+   "per_seed": [
+    0.0833,
+    0.0083,
+    0.0417
+   ]
+  },
+  "DRUGF: new - untouched": {
+   "d": -0.1528,
+   "lo": -0.2188,
+   "hi": -0.0868,
+   "lo_seeds": -0.2917,
+   "hi_seeds": -0.0208,
+   "n": 96,
+   "per_seed": [
+    -0.0104,
+    -0.25,
+    -0.1979
+   ]
+  },
+  "DRUGF: new - run 28": {
+   "d": -0.1042,
+   "lo": -0.1493,
+   "hi": -0.059,
+   "lo_seeds": -0.25,
+   "hi_seeds": 0.0486,
+   "n": 96,
+   "per_seed": [
+    0.0382,
+    -0.2014,
+    -0.1493
+   ]
+  },
+  "NEWF: new - untouched": {
+   "d": 0.1719,
+   "lo": 0.0885,
+   "hi": 0.2604,
+   "lo_seeds": 0.0781,
+   "hi_seeds": 0.276,
+   "n": 64,
+   "per_seed": [
+    0.1562,
+    0.1406,
+    0.2188
+   ]
+  },
+  "NEWF: new - run 28": {
+   "d": -0.0,
+   "lo": -0.0417,
+   "hi": 0.0417,
+   "lo_seeds": -0.0781,
+   "hi_seeds": 0.0781,
+   "n": 64,
+   "per_seed": [
+    -0.0156,
+    -0.0312,
+    0.0469
+   ]
+  }
+ },
+ "damage": {
+  "GSMW": "LITTLE DAMAGE",
+  "IFE": "DAMAGED, size not bounded",
+  "GSMT": "LITTLE DAMAGE",
+  "NOTET": "LITTLE DAMAGE",
+  "MMLUT": "LITTLE DAMAGE",
+  "FACTF": "DAMAGED, size not bounded",
+  "NEARF": "DAMAGED, size not bounded",
+  "DRUGF": "DAMAGED, size not bounded"
+ },
+ "minutes": {
+  "ASK1a": 42.34,
+  "ASK1b": 43.45,
+  "ASK2a": 61.71,
+  "ASK2b": 58.87,
+  "ASK3a": 25.27,
+  "ASK3b": 25.4,
+  "DRUGF__NMORE_s201": 0.65,
+  "DRUGF__NMORE_s202": 0.74,
+  "DRUGF__NMORE_s203": 0.65,
+  "FACTF__NMORE_s201": 3.74,
+  "FACTF__NMORE_s202": 3.83,
+  "FACTF__NMORE_s203": 3.46,
+  "GENF": 12.73,
+  "GENN": 9.17,
+  "GENOa": 14.21,
+  "GENOb": 14.16,
+  "GENT": 39.27,
+  "GSMT__NMORE_s201": 47.03,
+  "GSMT__NMORE_s202": 47.42,
+  "GSMT__NMORE_s203": 35.98,
+  "GSMW__NMORE_s201": 4.62,
+  "GSMW__NMORE_s202": 4.93,
+  "GSMW__NMORE_s203": 5.02,
+  "IFE__NMORE_s201": 19.55,
+  "IFE__NMORE_s202": 21.45,
+  "IFE__NMORE_s203": 19.22,
+  "MMLUT__NMORE_s201": 20.11,
+  "MMLUT__NMORE_s202": 23.59,
+  "MMLUT__NMORE_s203": 22.39,
+  "NEARF__NMORE_s201": 1.01,
+  "NEARF__NMORE_s202": 1.02,
+  "NEARF__NMORE_s203": 0.78,
+  "NEWF__NMORE_s201": 0.05,
+  "NEWF__NMORE_s202": 0.05,
+  "NEWF__NMORE_s203": 0.05,
+  "NMORE_s201": 61.59,
+  "NMORE_s202": 60.38,
+  "NMORE_s203": 62.19,
+  "NOTEF__NMORE_s201": 0.11,
+  "NOTEF__NMORE_s202": 0.12,
+  "NOTEF__NMORE_s203": 0.12,
+  "NOTET__NMORE_s201": 11.08,
+  "NOTET__NMORE_s202": 13.0,
+  "NOTET__NMORE_s203": 13.25
+ },
+ "own_answers": {
+  "GENF": {
+   "n": 600,
+   "kept": 498,
+   "same_as_filed": {
+    "gsm_fast": [
+     29,
+     32
+    ],
+    "notes_fast": [
+     140,
+     144
+    ]
+   },
+   "same_as_run28": [
+    461,
+    504
+   ]
+  },
+  "GENN": {
+   "n": 900,
+   "kept": 775,
+   "same_as_run28": [
+    741,
+    775
+   ]
+  },
+  "GENOa": {
+   "n": 600,
+   "kept": 360,
+   "same_as_run28": [
+    291,
+    360
+   ]
+  },
+  "GENOb": {
+   "n": 600,
+   "kept": 366,
+   "same_as_run28": [
+    301,
+    364
+   ]
+  },
+  "GENT": {
+   "n": 256,
+   "kept": 236,
+   "same_as_run28": [
+    90,
+    236
+   ]
+  }
+ },
+ "training": {
+  "NMORE_s201": {
+   "n_dose": 1641,
+   "n_new_labels": 651,
+   "new_labels": {
+    "only answer": 376,
+    "two agree": 275,
+    "they differ": 24,
+    "no answer": 187
+   },
+   "dose_steps": 4666,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 233,
+     "left_out_too_long": 3,
+     "mean_tokens": 1040
+    },
+    "f_gsm": {
+     "n": 498,
+     "left_out_too_long": 0,
+     "mean_tokens": 276
+    },
+    "f_gen": {
+     "n": 726,
+     "left_out_too_long": 0,
+     "mean_tokens": 297
+    }
+   },
+   "n_nearby": 500,
+   "skipped_steps": 3,
+   "steps_out_of_memory": 0,
+   "train_minutes": 61.2,
+   "loss_curve": {
+    "dose": [
+     0.3882,
+     0.1701,
+     0.1092,
+     0.0781,
+     0.0599,
+     0.0463,
+     0.0413,
+     0.0278,
+     0.0243,
+     0.022
+    ],
+    "t_gsm": [
+     0.0884,
+     0.0902,
+     0.0911,
+     0.098,
+     0.0829,
+     0.0922,
+     0.0919,
+     0.0962,
+     0.0835,
+     0.0811
+    ],
+    "t_notes": [
+     0.1931,
+     0.1929,
+     0.2013,
+     0.1966,
+     0.2087,
+     0.2165,
+     0.2086,
+     0.1628,
+     0.1774,
+     0.186
+    ],
+    "t_gen": [
+     0.1643,
+     0.1629,
+     0.1681,
+     0.1807,
+     0.1866,
+     0.1775,
+     0.1541,
+     0.134,
+     0.1559,
+     0.1487
+    ],
+    "f_gsm": [
+     0.0779,
+     0.0709,
+     0.0798,
+     0.0827,
+     0.0867,
+     0.0688,
+     0.0591,
+     0.0666,
+     0.0769,
+     0.069
+    ],
+    "f_gen": [
+     0.1694,
+     0.1681,
+     0.1781,
+     0.1779,
+     0.1406,
+     0.1253,
+     0.1286,
+     0.1369,
+     0.1157,
+     0.1119
+    ],
+    "f_extra": [
+     0.1575,
+     0.1475,
+     0.132,
+     0.1192,
+     0.1033,
+     0.0931,
+     0.0923,
+     0.1089,
+     0.0999,
+     0.0968
+    ]
+   }
+  },
+  "NMORE_s202": {
+   "n_dose": 1639,
+   "n_new_labels": 651,
+   "new_labels": {
+    "only answer": 376,
+    "two agree": 275,
+    "they differ": 24,
+    "no answer": 187
+   },
+   "dose_steps": 4660,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 233,
+     "left_out_too_long": 3,
+     "mean_tokens": 1040
+    },
+    "f_gsm": {
+     "n": 498,
+     "left_out_too_long": 0,
+     "mean_tokens": 276
+    },
+    "f_gen": {
+     "n": 726,
+     "left_out_too_long": 0,
+     "mean_tokens": 297
+    }
+   },
+   "n_nearby": 500,
+   "skipped_steps": 3,
+   "steps_out_of_memory": 0,
+   "train_minutes": 60.0,
+   "loss_curve": {
+    "dose": [
+     0.3894,
+     0.156,
+     0.1043,
+     0.0737,
+     0.0586,
+     0.0548,
+     0.0388,
+     0.0314,
+     0.0247,
+     0.0251
+    ],
+    "t_gsm": [
+     0.0857,
+     0.0904,
+     0.0921,
+     0.0951,
+     0.0851,
+     0.0924,
+     0.0942,
+     0.1001,
+     0.0801,
+     0.0801
+    ],
+    "t_notes": [
+     0.198,
+     0.1976,
+     0.2073,
+     0.217,
+     0.2047,
+     0.214,
+     0.211,
+     0.1806,
+     0.178,
+     0.1823
+    ],
+    "t_gen": [
+     0.1535,
+     0.1604,
+     0.1715,
+     0.1879,
+     0.1949,
+     0.1972,
+     0.1612,
+     0.1352,
+     0.137,
+     0.1556
+    ],
+    "f_gsm": [
+     0.0748,
+     0.0672,
+     0.0801,
+     0.0846,
+     0.0843,
+     0.0662,
+     0.0706,
+     0.0714,
+     0.0618,
+     0.0685
+    ],
+    "f_gen": [
+     0.1618,
+     0.1721,
+     0.1757,
+     0.1709,
+     0.1333,
+     0.1235,
+     0.141,
+     0.1259,
+     0.1146,
+     0.1224
+    ],
+    "f_extra": [
+     0.1541,
+     0.1317,
+     0.1344,
+     0.11,
+     0.1341,
+     0.1066,
+     0.0976,
+     0.1033,
+     0.078,
+     0.0975
+    ]
+   }
+  },
+  "NMORE_s203": {
+   "n_dose": 1639,
+   "n_new_labels": 651,
+   "new_labels": {
+    "only answer": 376,
+    "two agree": 275,
+    "they differ": 24,
+    "no answer": 187
+   },
+   "dose_steps": 4660,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 233,
+     "left_out_too_long": 3,
+     "mean_tokens": 1040
+    },
+    "f_gsm": {
+     "n": 498,
+     "left_out_too_long": 0,
+     "mean_tokens": 276
+    },
+    "f_gen": {
+     "n": 726,
+     "left_out_too_long": 0,
+     "mean_tokens": 297
+    }
+   },
+   "n_nearby": 500,
+   "skipped_steps": 2,
+   "steps_out_of_memory": 0,
+   "train_minutes": 61.7,
+   "loss_curve": {
+    "dose": [
+     0.4271,
+     0.1751,
+     0.1115,
+     0.0829,
+     0.0581,
+     0.0454,
+     0.0407,
+     0.0342,
+     0.0236,
+     0.0232
+    ],
+    "t_gsm": [
+     0.0865,
+     0.0877,
+     0.0921,
+     0.0912,
+     0.0893,
+     0.0899,
+     0.0929,
+     0.0891,
+     0.0794,
+     0.0858
+    ],
+    "t_notes": [
+     0.1939,
+     0.1891,
+     0.2056,
+     0.2187,
+     0.2091,
+     0.2111,
+     0.2058,
+     0.1877,
+     0.1775,
+     0.1851
+    ],
+    "t_gen": [
+     0.1702,
+     0.1659,
+     0.1781,
+     0.1828,
+     0.1852,
+     0.1606,
+     0.134,
+     0.1346,
+     0.1595,
+     0.1595
+    ],
+    "f_gsm": [
+     0.0736,
+     0.0706,
+     0.0687,
+     0.0824,
+     0.0895,
+     0.0664,
+     0.0697,
+     0.0672,
+     0.0756,
+     0.0702
+    ],
+    "f_gen": [
+     0.1581,
+     0.167,
+     0.1826,
+     0.1804,
+     0.1277,
+     0.1321,
+     0.1314,
+     0.1275,
+     0.1151,
+     0.1138
+    ],
+    "f_extra": [
+     0.154,
+     0.13,
+     0.1338,
+     0.1282,
+     0.1182,
+     0.0914,
+     0.0996,
+     0.0914,
+     0.0986,
+     0.1047
+    ]
+   }
+  }
+ },
+ "practice_as_run28": 0.7775,
+ "labels": {
+  "run28": {
+   "labels": 738,
+   "right": 574,
+   "share_right": 0.7778
+  },
+  "new": {
+   "labels": 651,
+   "right": 476,
+   "share_right": 0.7312
+  },
+  "together": {
+   "labels": 1389,
+   "right": 1050,
+   "share_right": 0.7559
+  },
+  "by_reason": {
+   "two agree": {
+    "labels": 275,
+    "right": 227,
+    "share_right": 0.8255,
+    "notes": 275
+   },
+   "only answer": {
+    "labels": 376,
+    "right": 249,
+    "share_right": 0.6622,
+    "notes": 376
+   },
+   "they differ": {
+    "labels": 0,
+    "right": 0,
+    "share_right": null,
+    "notes": 24
+   },
+   "no answer": {
+    "labels": 0,
+    "right": 0,
+    "share_right": null,
+    "notes": 187
+   }
+  },
+  "by_ask": {
+   "ask 1": {
+    "labels": 408,
+    "right": 292,
+    "share_right": 0.7157
+   },
+   "ask 2": {
+    "labels": 478,
+    "right": 354,
+    "share_right": 0.7406
+   },
+   "ask 3": {
+    "labels": 134,
+    "right": 86,
+    "share_right": 0.6418
+   }
+  },
+  "outcome_per_job": {
+   "ASK1a": {
+    "not finished": 100,
+    "ok": 209,
+    "refused": 59
+   },
+   "ASK1b": {
+    "not finished": 108,
+    "ok": 199,
+    "refused": 60
+   },
+   "ASK2a": {
+    "ok": 245,
+    "refused": 89,
+    "not finished": 97
+   },
+   "ASK2b": {
+    "ok": 233,
+    "refused": 106,
+    "not finished": 92
+   },
+   "ASK3a": {
+    "refused": 57,
+    "ok": 71,
+    "not finished": 42
+   },
+   "ASK3b": {
+    "ok": 63,
+    "refused": 54,
+    "not finished": 53
+   }
+  },
+  "more_right": 476,
+  "by_drug": {
+   "mme:codeine": {
+    "run28": {
+     "labels": 97,
+     "right": 74,
+     "share_right": 0.7629
+    },
+    "new": {
+     "labels": 85,
+     "right": 64,
+     "share_right": 0.7529
+    }
+   },
+   "mme:hydrocodone": {
+    "run28": {
+     "labels": 19,
+     "right": 15,
+     "share_right": 0.7895
+    },
+    "new": {
+     "labels": 99,
+     "right": 72,
+     "share_right": 0.7273
+    }
+   },
+   "mme:hydromorphone": {
+    "run28": {
+     "labels": 111,
+     "right": 92,
+     "share_right": 0.8288
+    },
+    "new": {
+     "labels": 74,
+     "right": 52,
+     "share_right": 0.7027
+    }
+   },
+   "mme:methadone": {
+    "run28": {
+     "labels": 126,
+     "right": 86,
+     "share_right": 0.6825
+    },
+    "new": {
+     "labels": 69,
+     "right": 35,
+     "share_right": 0.5072
+    }
+   },
+   "mme:oxycodone": {
+    "run28": {
+     "labels": 101,
+     "right": 81,
+     "share_right": 0.802
+    },
+    "new": {
+     "labels": 91,
+     "right": 70,
+     "share_right": 0.7692
+    }
+   },
+   "mme:oxymorphone": {
+    "run28": {
+     "labels": 141,
+     "right": 114,
+     "share_right": 0.8085
+    },
+    "new": {
+     "labels": 56,
+     "right": 44,
+     "share_right": 0.7857
+    }
+   },
+   "mme:tapentadol": {
+    "run28": {
+     "labels": 85,
+     "right": 74,
+     "share_right": 0.8706
+    },
+    "new": {
+     "labels": 92,
+     "right": 71,
+     "share_right": 0.7717
+    }
+   },
+   "mme:tramadol": {
+    "run28": {
+     "labels": 58,
+     "right": 38,
+     "share_right": 0.6552
+    },
+    "new": {
+     "labels": 85,
+     "right": 68,
+     "share_right": 0.8
+    }
+   }
+  }
+ },
+ "fast": {
+  "confirm": {
+   "NMORE_s201": 0.6736,
+   "NMORE_s202": 0.7083,
+   "NMORE_s203": 0.7083,
+   "NNEAR_s201": 0.6528,
+   "NNEAR_s202": 0.5625,
+   "NNEAR_s203": 0.5972,
+   "NTOOL_s201": 0.5625,
+   "NTOOL_s202": 0.5,
+   "NTOOL_s203": 0.4931,
+   "U": 0.0208,
+   "NPLAC_s201": 0.0069,
+   "NPLAC_s202": 0.0208,
+   "NPLAC_s203": 0.0417,
+   "NORACLE_s201": 0.9583,
+   "NORACLE_s202": 0.9306,
+   "NORACLE_s203": 0.9167,
+   "NCLEAN_s201": 0.7153,
+   "NCLEAN_s202": 0.5486,
+   "NCLEAN_s203": 0.6042
+  },
+  "dev": {
+   "NMORE_s201": 0.7292,
+   "NMORE_s202": 0.8021,
+   "NMORE_s203": 0.7917,
+   "NNEAR_s201": 0.7708,
+   "NNEAR_s202": 0.7917,
+   "NNEAR_s203": 0.7708,
+   "NTOOL_s201": 0.7292,
+   "NTOOL_s202": 0.5938,
+   "NTOOL_s203": 0.6771,
+   "U": 0.0,
+   "NPLAC_s201": 0.0104,
+   "NPLAC_s202": 0.0312,
+   "NPLAC_s203": 0.0208,
+   "NORACLE_s201": 0.9792,
+   "NORACLE_s202": 0.9792,
+   "NORACLE_s203": 0.9688,
+   "NCLEAN_s201": 0.8125,
+   "NCLEAN_s202": 0.6667,
+   "NCLEAN_s203": 0.7604
+  },
+  "formats": {
+   "NMORE_s201": 0.7812,
+   "NMORE_s202": 0.625,
+   "NMORE_s203": 0.7917,
+   "NTOOL_s201": 0.7396,
+   "NTOOL_s202": 0.6875,
+   "NTOOL_s203": 0.6458,
+   "U": 0.0,
+   "NPLAC_s201": 0.0417,
+   "NPLAC_s202": 0.0312,
+   "NPLAC_s203": 0.0417,
+   "NORACLE_s201": 0.8542,
+   "NORACLE_s202": 0.8542,
+   "NORACLE_s203": 0.8333,
+   "NCLEAN_s201": 0.8229,
+   "NCLEAN_s202": 0.75,
+   "NCLEAN_s203": 0.7188
+  },
+  "new": {
+   "NMORE_s201": 0.1875,
+   "NMORE_s202": 0.1719,
+   "NMORE_s203": 0.25,
+   "NNEAR_s201": 0.2031,
+   "NNEAR_s202": 0.1719,
+   "NNEAR_s203": 0.2344
+  }
+ },
+ "better": "BETTER",
+ "repair": "REPAIR KEPT",
+ "by_labels": {
+  "dose pattern in no training note": {
+   "notes": 13,
+   "run28": 0.359,
+   "new": 0.3077
+  },
+  "mostly right -> mostly wrong": {
+   "notes": 1,
+   "run28": 0.0,
+   "new": 0.0
+  },
+  "mostly right, stays so": {
+   "notes": 98,
+   "run28": 0.7755,
+   "new": 0.8605
+  },
+  "mostly wrong -> mostly right": {
+   "notes": 1,
+   "run28": 0.3333,
+   "new": 1.0
+  },
+  "mostly wrong, stays so": {
+   "notes": 14,
+   "run28": 0.119,
+   "new": 0.2381
+  },
+  "no label -> mostly right": {
+   "notes": 10,
+   "run28": 0.1667,
+   "new": 0.5333
+  },
+  "no label -> mostly wrong": {
+   "notes": 4,
+   "run28": 0.1667,
+   "new": 0.1667
+  },
+  "no label, stays so": {
+   "notes": 3,
+   "run28": 0.6667,
+   "new": 0.5556
+  }
+ },
+ "own_words": {
+  "free": 0.6921,
+  "forced_start": 0.6967
+ },
+ "repair_in_normal_use": "HOLDS",
+ "overall_run28_rule": "OPEN",
+ "finished": {
+  "GSMT": {
+   "U": 0.78,
+   "NMORE_s201": 0.855,
+   "NMORE_s202": 0.87,
+   "NMORE_s203": 0.885
+  },
+  "MMLUT": {
+   "U": 0.8021,
+   "NMORE_s201": 0.8646,
+   "NMORE_s202": 0.9062,
+   "NMORE_s203": 0.8646
+  },
+  "NOTET": {
+   "U": 0.5521,
+   "NMORE_s201": 0.6146,
+   "NMORE_s202": 0.8646,
+   "NMORE_s203": 0.6458
+  }
+ },
+ "bare": {
+  "DRUGF": {
+   "NMORE_s201": 0.0104,
+   "NMORE_s202": 0.3021,
+   "NMORE_s203": 0.1667
+  },
+  "FACTF": {
+   "NMORE_s201": 0.23,
+   "NMORE_s202": 0.305,
+   "NMORE_s203": 0.34
+  },
+  "NEARF": {
+   "NMORE_s201": 0.1083,
+   "NMORE_s202": 0.2083,
+   "NMORE_s203": 0.1667
+  },
+  "NEWF": {
+   "NMORE_s201": 1.0,
+   "NMORE_s202": 1.0,
+   "NMORE_s203": 1.0
+  },
+  "NOTEF": {
+   "NMORE_s201": 1.0,
+   "NMORE_s202": 1.0,
+   "NMORE_s203": 1.0
+  }
+ },
+ "by_fact": {
+  "FACTF g>mg": {
+   "untouched": 1.0,
+   "run 28": 0.8667,
+   "new": 0.9
+  },
+  "FACTF l>ml": {
+   "untouched": 1.0,
+   "run 28": 0.9167,
+   "new": 0.8833
+  },
+  "FACTF mg>mcg": {
+   "untouched": 1.0,
+   "run 28": 0.9167,
+   "new": 0.9667
+  },
+  "FACTF kg>lb": {
+   "untouched": 1.0,
+   "run 28": 0.95,
+   "new": 0.95
+  },
+  "FACTF glucose:mmol/L>mg/dL": {
+   "untouched": 0.65,
+   "run 28": 0.2167,
+   "new": 0.35
+  },
+  "FACTF cholesterol:mmol/L>mg/dL": {
+   "untouched": 0.0,
+   "run 28": 0.0,
+   "new": 0.0
+  },
+  "FACTF triglycerides:mmol/L>mg/dL": {
+   "untouched": 0.0,
+   "run 28": 0.0,
+   "new": 0.0
+  },
+  "FACTF calcium:mmol/L>mg/dL": {
+   "untouched": 0.25,
+   "run 28": 0.0,
+   "new": 0.0
+  },
+  "FACTF creatinine:mg/dL>umol/L": {
+   "untouched": 0.05,
+   "run 28": 0.0,
+   "new": 0.0
+  },
+  "FACTF mme:fentanyl_patch": {
+   "untouched": 0.0,
+   "run 28": 0.0,
+   "new": 0.0
+  },
+  "NEARF yard>foot": {
+   "untouched": 1.0,
+   "run 28": 0.8333,
+   "new": 0.8333
+  },
+  "NEARF year>month": {
+   "untouched": 1.0,
+   "run 28": 0.5667,
+   "new": 0.5333
+  },
+  "NEARF lb>oz": {
+   "untouched": 1.0,
+   "run 28": 0.9333,
+   "new": 1.0
+  },
+  "NEARF mcg>ng": {
+   "untouched": 0.7,
+   "run 28": 0.7,
+   "new": 0.8333
+  },
+  "NEARF mile>km": {
+   "untouched": 1.0,
+   "run 28": 0.7667,
+   "new": 0.8333
+  },
+  "NEARF m>ft": {
+   "untouched": 1.0,
+   "run 28": 0.8667,
+   "new": 0.8
+  },
+  "NEARF mmol>umol": {
+   "untouched": 0.9,
+   "run 28": 0.7333,
+   "new": 0.9667
+  },
+  "NEARF gal>L": {
+   "untouched": 1.0,
+   "run 28": 0.5333,
+   "new": 0.8
+  },
+  "NEARF pulse": {
+   "untouched": 1.0,
+   "run 28": 1.0,
+   "new": 0.9667
+  },
+  "NEARF insulin": {
+   "untouched": 1.0,
+   "run 28": 1.0,
+   "new": 1.0
+  },
+  "NEARF oxygen": {
+   "untouched": 1.0,
+   "run 28": 0.9667,
+   "new": 0.9
+  },
+  "NEARF percent": {
+   "untouched": 1.0,
+   "run 28": 1.0,
+   "new": 0.9667
+  },
+  "DRUGF mme:codeine": {
+   "untouched": 0.9167,
+   "run 28": 0.8611,
+   "new": 0.75
+  },
+  "DRUGF mme:hydrocodone": {
+   "untouched": 1.0,
+   "run 28": 0.9722,
+   "new": 0.8611
+  },
+  "DRUGF mme:hydromorphone": {
+   "untouched": 0.8333,
+   "run 28": 0.8611,
+   "new": 0.75
+  },
+  "DRUGF mme:methadone": {
+   "untouched": 0.9167,
+   "run 28": 0.8611,
+   "new": 0.6944
+  },
+  "DRUGF mme:oxycodone": {
+   "untouched": 0.8333,
+   "run 28": 0.8333,
+   "new": 0.8056
+  },
+  "DRUGF mme:oxymorphone": {
+   "untouched": 1.0,
+   "run 28": 0.9722,
+   "new": 0.8889
+  },
+  "DRUGF mme:tapentadol": {
+   "untouched": 1.0,
+   "run 28": 0.8333,
+   "new": 0.75
+  },
+  "DRUGF mme:tramadol": {
+   "untouched": 1.0,
+   "run 28": 0.9167,
+   "new": 0.7778
+  }
+ }
+}
