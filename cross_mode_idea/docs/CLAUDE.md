@@ -25,6 +25,7 @@ Current plan: roadmap_after_course.md ("Now" table). Finished plans and supersed
 - `next_steps_2026-12-13.md`: finished plan: next steps after run 13: ranked options
 - `next_steps_2026-12-16.md`: finished plan: next steps after run 16 (council, 2026-12-16)
 - `roadmap_after_course.md`: (row G: repair with little damage, runs 27 to 30 done) living plan (gaps, generality, depth), each step tied to a reviewer attack
+- `novelty_check_2026-12-25.md`: what is ours and what is not in the final version, claim by claim (2026-12-25, current)
 - `novelty_mix_and_match_2026-12-19.md`: mix-and-match verdict, new papers, ranked improvements (2026-12-19)
 - `review_after_run19_2026-12-19.md`: council review after run 19: new findings, top weaknesses, numbered fixes (cited by run20b/DESIGN20b.md under its old name rating_2026-12-19.md)
 - `audit_tool_scope_2026-12-19.md`: which audit sections (spec packs) REVERT fits, safe framing, pipeline as built
