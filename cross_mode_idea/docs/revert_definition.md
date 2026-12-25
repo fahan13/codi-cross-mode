@@ -1,6 +1,6 @@
 # What REVERT is now (the one definition)
 
-Last updated: 2026-12-24 (runs 23 to 29). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
+Last updated: 2026-12-25 (runs 23 to 30). Set 2026-12-21 on Fahan's yes to the audit of that day (audit_2026-12-21/00_AUDIT_REPORT.md). Other files point here; change it here first.
 Facts and claim limits for the write-up, not prose for it.
 
 ## Definition (the recipe of run 20d, frozen: no more tuning on these facts)
@@ -9,6 +9,9 @@ The errors are now found by quizzing the fast mode, not in the traces, so the ex
 1. **Screen.** Quiz the fast mode with questions built from an expert fact sheet; a rule fixed beforehand lists the facts it fails.
 2. **Label.** The same model, thinking with the sheet in its prompt, answers new questions on those facts. No human labels its answers.
 3. **Repair.** Retrain the fast mode on the question and the final answer only. At use time there is no sheet and no thinking.
+
+**The version for use with little damage elsewhere is run 30's** (main version since 2026-12-25, by a rule fixed before its data; it took the place of run 28's): the same three steps, with cleaner labels, plus practice mixed into the retraining (the untouched model's own
+thinking, ordinary answers and right answers to nearby unit and dose questions), plus a cut of the finished update to its 4 strongest of 32 directions per layer. Results and limits: run 30 below.
 
 Settings from the 20d pilot: 2,400 steps for a pool of 844 questions, scaled with pool size; one greedy label per question; no vote; the checker only flags.
 
@@ -133,6 +136,27 @@ Limits: the first three rows filter labels with a checker, the last does not; th
   **Passing is an average, post hoc:** litres to US gallons is still broken in the slimmed repair (1 of 15 right, untouched 5 of 5), while micrograms to nanograms rises above the untouched model. With whole facts drawn again the 12 unit facts
   are -1.7 [-12.8, +6.9], so there a 10-point loss is not ruled out; the 10 sheet facts still pass. Post hoc: the slimmed repair is not shown to be weaker than run 23's (+3.5 [-2.1, +9.0]); what comes back is the working (bare numbers on the 12 unit facts 24% to 5% of answers). The four strongest directions are not shown to be
   a better choice than simply turning the update down to 0.7 (notes 56.2, picking questions +1.4 [-0.8, +3.9] between them), whose damage tests were not read. The published DG-Hard rule was not tested (it removes nothing from a rank-32 update).
+- **The final version: wider nearby practice, then the cut, both fixed beforehand (30, three seeds; run30/report_x30.txt, recheck_from_raw_files.txt):** run 28's training with nearby practice in 48 kinds and 11 wordings (same amount), then only the 4 strongest of 32 directions kept. Nothing was picked.
+  Pre-registered verdict: **A REPAIR WITH LITTLE DAMAGE**, all ten tests; by run 29's stricter rule on the repair REPAIR KEPT as well.
+
+  | % right | untouched | run 28's repair | run 28's, cut (run 29) | run 30 | change against untouched |
+  |---|---|---|---|---|---|
+  | 144 fresh notes, fast (the repair) | 2.1 | 60.4 | 55.3 | 57.2 (54.9 / 56.2 / 60.4) | kept |
+  | GSM8K, fast, asked to show working | 80.5 | 78.8 | 82.7 | 81.7 | +1.2 [-3.2, +5.3] |
+  | IFEval instructions, fast | 68.4 | 64.2 | 65.4 | 65.5 | -2.9 [-6.4, +0.7] |
+  | GSM8K, thinking | 81.5 | 87.3 | 90.5 | 88.5 | +7.0 [+3.3, +11.0] |
+  | notes + sheet, thinking (limit 15) | 57.3 | 78.1 | 72.2 | 70.8 | +13.5 [+4.9, +22.6] |
+  | MMLU, thinking (96 questions, limit 15) | 80.2 | 77.1 | 77.4 | 78.5 | -1.7 [-6.2, +2.4] |
+  | 10 sheet facts, never practised, fast | 49.5 | 38.7 | 48.2 | 47.3 | -2.2 [-5.7, +1.2] |
+  | 12 other unit facts, never practised, fast | 96.7 | 82.5 | 95.0 | 99.2 | +2.5 [-0.3, +5.8] |
+  | the repaired drugs, no MME asked, fast | 93.8 | 88.9 | 93.8 | 89.6 (93.8 / 88.5 / 86.5) | -4.2 [-9.4, +0.7], narrow |
+  | 12 fresh unit facts, no earlier run used them, fast | 84.2 | not read | not read | 88.9 | +4.7 [-0.6, +10.6] |
+  | 208 unit and drug questions, thinking | 87.5 | not read | not read | 89.4 | +1.9 [-0.6, +4.7] |
+
+  **Always beside it:** (a) the repair is 3 points lower than run 28's (-3.2 [-7.4, +0.9]) and new dose patterns stay at 20.8% of 64 notes; (b) **still broken: glucose and calcium from mg/dL to mmol/L, 9 of 14 right untouched, 4 of 42 now** (the filed report says "none"; its code missed directions on the sheet facts,
+  corrected in the recheck; run 28's cut had it too); (c) eight of the ten tests had been read before the recipe was fixed; the new ones are the 12 fresh facts and the thinking read, where the untouched model is near 100% on 128 of 208.
+  The repair is kept against run 23's (+5.3 [-0.9, +11.6]) and the cut costs no shown part of it (58.8 at full strength, -1.6 [-4.9, +1.6]). The repaired-drug questions are kinds of arithmetic practised with other drugs, so they say nothing about unpractised kinds; post hoc, dispensing with 2 tablets a dose falls from 9 of 10
+  to 7 / 6 / 2. Before the cut the wider practice does better than run 28's on the 22 unpractised facts (+9.0 [+6.5, +11.7], two sessions, described only); after the cut the two are not told apart (+0.9 [-0.6, +2.6], post hoc). So it is the same recipe confirmed on new adapters and new facts, not shown to be a better one than run 28's cut.
 - **Doses, not only wordings (23, 25, 27; post hoc, meaning_check_2026-12-23.md):** the fresh notes mostly repeat dose patterns of the training notes. Run 23's repair is right on 73.0% where at least half of the
   training labels for that pattern were right (84 notes), 19.0% where most were wrong (35) and 26.7% where there was none (25). Run 27: 77.8 / 10.0 / 21.7. Trained on true answers for all notes: 96.8 / 91.4 / 85.3.
   So on notes the repair repeats what it was taught for a dose, wrong labels included. Run 20d's fresh facts do not depend on this: 64.6% right on amounts not in its training (900 of 1,080 answers).
@@ -165,14 +189,16 @@ sheet read's upper bound); right line with working 41.7% (unclear, 20x the time)
   right answers computed from the sheet.
 - "Beats its teacher" or "beats thinking + sheet": run 23's frozen verdict says so at 1,024 tokens, but it rests on 19 cut answers; with them read right there is no clear winner.
 - "Replay fixes the side effects": run 25 shows it keeps GSM8K thinking only; notes thinking is unclear and normal fast answers stay broken. "Replay makes the model better at maths": it finishes its thinking more often, and is not more often right when it finishes.
-- "A repair with little damage while it is on": no run has reached the verdict of that name. Run 28 keeps the repair, with little damage on five of eight tests, damage on two sets of unpractised unit questions and one unclear; never quote the five without the other three (nor run 27's five without its sixth). Run 29 slims that repair and passes all eight, but the repair gets weaker (60.4% to 55.3%); never quote the eight without that loss, the verdict NOT ACHIEVED and the unit fact that stays broken (litres to gallons).
+- "A repair with little damage" (run 30) without its limits: preset limits of 10 or 15 points on averages, ten tests of which eight were known, one small model, glucose and calcium to mmol/L still broken, 57.2% right on notes and 20.8% on new dose patterns. Nor "ten new tests", "nothing is broken", "better than run 28",
+  "lab conversions are kept", "keeps unpractised dose arithmetic", or "wider practice helps" without "before the cut, across two runs".
+- Older versions: run 28 keeps the repair, with little damage on five of eight tests, damage on two sets of unpractised unit questions and one unclear; never quote the five without the other three (nor run 27's five without its sixth). Run 29 slims that repair and passes all eight, but the repair gets weaker (60.4% to 55.3%); never quote the eight without that loss, the verdict NOT ACHIEVED and the unit fact that stays broken (litres to gallons).
 - "It learned the drug factors" from the notes result alone: most of the fresh notes repeat a trained dose regimen, and where the training had no right label for a dose, the repair is right on 19 to 27% (meaning_check_2026-12-23.md). Nor the reverse, "it cannot learn them": training on true answers gets 85% there.
 - "What is practised survives, what is not is lost": say that the kinds of task covered by the practice showed little damage and nearby unit questions, not covered, broke (run 27); practising nearby questions on other facts brought most of that back, not all (run 28).
-- "Nearby practice fixes the damage" or "it generalises to any nearby question": two tests still show damage, and an uneven spread of what is left (one wording, two lab facts; run 28, post hoc).
-- "Thinking mode is unharmed" after run 28: it was read on three tests, never on the unit facts that are damaged in fast mode.
+- "Nearby practice fixes the damage" or "it generalises to any nearby question": two tests still show damage, and an uneven spread of what is left (one wording, two lab facts; run 28, post hoc). In run 30 those two tests pass, by practice and cut together, and one direction of two lab facts is still broken.
+- "Thinking mode is unharmed": run 28 was read on three thinking tests, run 30 on four, the last with unit and drug questions; there no loss is shown, but only 4 of them ask the direction that is broken in fast mode.
 - "It finds the model's faults" without "in the facts on the sheet".
 - "Turning the repair down or slimming it does (not) help" without saying for which repair: run 23's stays badly damaged, run 28's gets most of its remaining damage taken away for about 5 points of the repair (run 29). Nor "slimming beats turning down" or "K4 is the best setting": the settings were too close to tell apart, and the damage tests were read at one setting only.
 - "Planted fault removed" as "answers are right": run 11 goes from 34.8% to 2.3% fault and from 0.7% to 32.3% right; the never-faulted model gets 41.8%.
-- "No damage", "no side effects" or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
+- "No damage", "no side effects" (run 30 rules out large average losses, not losses) or "other facts are safe": run 26 shows large damage in both modes and on untrained facts while the adapter is on.
 - "MMLU fast is unharmed" (run 26's frozen NO LARGE DAMAGE): the untouched model was cut at 64 tokens on 550 of 1,140 questions there.
 - "A checker catches it in the written mode" for runs 20d, 22 or 22b.

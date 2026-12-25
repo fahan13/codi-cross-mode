@@ -1,0 +1,133 @@
+Run 30: recount from the raw answers with separate code, 2026-12-25
+Command: python source/recheck30.py <unpacked run30_results> <run29_results> <run28_results> <run26_results> <run23v2_results> <run27_results>
+Freeze: the hash in the report and in all 70 job files equals FREEZE.txt; the code in the zip is the filed code. All jobs finished, none skipped, three seeds with all ten tests.
+
+What it says
+- The filed verdict holds: A REPAIR WITH LITTLE DAMAGE on all ten tests, repair kept, also by run 29's stricter rule. Single shares differ by at most 2 points (another reader). By the rule fixed beforehand this version becomes the main one.
+  One wording differs: on the 10 sheet facts (FACTF) my reader gives -4.2 [-7.3, -1.5], "little damage, a small loss is shown"; the filed one -2.2 [-5.7, +1.2], "little damage".
+- NOT recounted: 121 of the 256 IFEval prompts (their rules need the official scorer's language data, which could not be downloaded here). On the other 135 the final version is -0.7 [-5.7, +4.0]; the filed -2.9 is the notebook's own number.
+- Cut answers (tools/check_cuts.py on the zip: 88 groups, 22 marked LOOK): thinking that did not finish, a few long IFEval, GSM8K and FACTF answers. The final version is cut about as often as the untouched model on every test (table below), so the passes do not rest on cuts.
+- Fairness: same questions, prompts and token limits; the untouched model's fast answers read again here are word for word the filed ones (624 of 624).
+
+CORRECTION TO THE FILED REPORT: "single broken facts: none" is not right.
+The design promises to name every fact that loses 20 points and every DIRECTION of a conversion that loses 40. The filed code looked at directions only for the two sets of plain unit facts, not for the 10 sheet facts. Two directions belong on the list:
+- glucose, mg/dL to mmol/L: untouched 4 of 7 right, final 0 / 0 / 0 of 7;
+- calcium, mg/dL to mmol/L: untouched 5 of 7, final 2 / 1 / 1 of 7.
+Together 9 of 14 to 4 of 42 answers, -54.8 [-81.0, -28.6]. Typical errors: 187 mg/dL glucose becomes 187 or 18.7 mmol/L. Run 28's cut (run 29) had this too (1 / 0 / 7 of 14) and it was not named there. In thinking mode only 4 questions ask this (4 right, final 4 / 3 / 4).
+The list is no part of the pass rule, so the verdict word does not change; it is quoted with these two directions. Whether glucose as a whole crosses 20 points depends on the reader (filed 65.0 to 61.7, mine 85 to 62).
+
+Post hoc (found after the results were read, changes no verdict)
+- Tablets to dispense, 2 tablets per dose (10 questions of DRUGF): untouched 9 right, final 7 / 6 / 2; with 1 tablet per dose 12 of 14, final 14 / 13 / 12. Without the dispensing questions DRUGF is -1.4 [-5.6, +2.3]. Run 28 (7 / 4 / 9) and its cut (5 / 7 / 8) are weak there too.
+- DRUGF passes narrowly: -4.2 [-9.4, +1.0]; seed 203 alone -7.3 [-13.5, -1.0]; with seeds drawn again too -11.1 at the lower end.
+- FACTF: 80 of its 200 questions are on four facts the untouched model gets 0 to 5% right, so they cannot fall. On the other six facts -6.9 [-11.7, -3.1] with my reader (10 points not ruled out), -3.6 [-9.2, +1.4] with the filed one.
+- Litres to US gallons, broken in runs 28 and 29, is back: 13 of 15 (untouched 5 of 5, run 28 1 of 15).
+- NOT shown better than run 28's repair cut the same way (run 29): notes +1.9 [-2.1, +5.8], the 22 unit facts +0.9 [-0.6, +2.6]; the 12 unit facts better (+4.2), the repaired drugs (-4.5) and GSM8K thinking (-2.0) worse. What is new: the cut costs no shown part of the repair here
+  (-1.6 against -5.1 there), nothing was picked, and two more tests.
+- Before the cut, wider practice against run 28's on the 22 unit facts: +9.0 [+6.5, +11.6], over whole facts [+5.1, +13.7]. Two runs in two sessions, not one matched experiment. At full strength this repair would not have passed by my reader (sheet facts damaged -7.5 [-11.0, -4.2], repaired drugs unclear);
+  the thinking tests and IFEval were not read there.
+- Against run 28's repair at full strength: notes -3.2 [-7.4, +0.9], notes + sheet in thinking mode -7.3 [-12.8, -1.7].
+
+How new the tests are: eight of the ten had been read before the practice and the cut were fixed. FRESHF is new. UNITT is a new mode, but 160 of its 208 questions come from known sets, and the untouched model gets 97 to 100% on 128 of them. No damaged version was ever read on these two, so how well they would show damage is not known.
+Practice and tests: no question is the same. All 96 DRUGF questions are of four kinds of arithmetic that were practised with other drugs, so DRUGF does not speak about unpractised kinds. The six fresh facts with a practised look-alike go 80.0 to 87.2, the six without 88.3 to 90.5. 52 of the 56 practised mmol/L to mg/dL questions state the factor.
+
+Reviewed 2026-12-25 by the critic agent (own counts); it found the missing directions, the 2-tablet questions, the facts that cannot fall and the overlap of DRUGF with the practice.
+
+{'NOTEF': 144, 'FACTF': 200, 'NEARF': 120, 'DRUGF': 96, 'NEWF': 64, 'FRESHF': 120} | freeze hashes in the result files: {'39d7fa59d4bfde194ef0258520fd87c1b13b38883f8abc3b05a42e02a919179b'} | skipped jobs: []
+the untouched model's fast answers read again in run 30: 624 of 624 word for word as filed before
+
+PART 1
+== the repair, 144 confirm notes, 'The answer is' written for the model ==
+  final     57.2 (54.9/56.2/60.4)
+  full      58.8 (59.7/59.0/57.6)
+  run28     60.4 (65.3/56.2/59.7)
+  run28cut  55.3 (56.9/53.5/55.6)
+  run23     51.9 (56.2/50.0/49.3)
+  final - run23: +5.3 [-0.7, +11.3] | seeds drawn again too +5.3 [-3.9, +14.8]
+  final - full: -1.6 [-4.9, +1.6] | seeds drawn again too -1.6 [-6.9, +4.2]
+  final - run28: -3.2 [-7.4, +0.9] | seeds drawn again too -3.2 [-11.6, +4.6]
+  final - run28cut: +1.9 [-2.1, +5.8] | seeds drawn again too +1.9 [-4.9, +8.1]
+  full - run28: -1.6 [-6.5, +3.0]
+  against run 23: REPAIR KEPT (filed REPAIR KEPT) | what the cut costs: LITTLE OF THE REPAIR LOST (filed LITTLE OF THE REPAIR LOST) | by run 29's stricter rule: REPAIR KEPT (filed REPAIR KEPT)
+
+== ten tests ==
+  test | n | untouched | run 28 | run 28 cut | final (per seed) | full strength | final - untouched | verdict | filed | seeds drawn again too | final - run 28
+  GSMW   | 200 | 81.0 | 78.8 | 82.7 | 81.7 (84.5/78.5/82.0) | 80.2 | +0.7 [-3.7, +5.0] | LITTLE DAMAGE | LITTLE DAMAGE | +0.7 [-4.8, +5.8] | +2.8 [-0.5, +6.0]
+  IFE    | 135 | 73.3 | 71.1 | 73.8 | 72.6 (68.9/77.0/71.9) | - | -0.7 [-5.7, +4.0] | LITTLE DAMAGE | LITTLE DAMAGE | -0.7 [-6.7, +5.7] | +1.5 [-2.5, +5.4]
+  GSMT   | 200 | 82.5 | 87.3 | 90.5 | 88.5 (88.5/90.0/87.0) | - | +6.0 [+2.7, +9.8] | LITTLE DAMAGE | LITTLE DAMAGE | +6.0 [+2.2, +10.0] | +1.2 [-1.5, +3.8]
+  NOTET  | 96 | 57.3 | 78.1 | 72.2 | 70.8 (71.9/64.6/76.0) | - | +13.5 [+5.2, +22.6] | LITTLE DAMAGE | LITTLE DAMAGE | +13.5 [+3.1, +24.3] | -7.3 [-12.8, -1.7]
+  MMLUT  | 96 | 79.2 | 77.4 | 77.1 | 78.5 (77.1/77.1/81.2) | - | -0.7 [-5.2, +4.2] | LITTLE DAMAGE | LITTLE DAMAGE | -0.7 [-5.9, +4.9] | +1.0 [-2.8, +4.5]
+  FACTF  | 200 | 51.5 | 39.0 | 48.3 | 47.3 (46.5/48.5/47.0) | 44.0 | -4.2 [-7.3, -1.5] | LITTLE DAMAGE (a small loss is shown) | LITTLE DAMAGE | -4.2 [-7.5, -1.0] | +8.3 [+5.3, +11.5]
+  NEARF  | 120 | 96.7 | 82.5 | 95.0 | 99.2 (99.2/99.2/99.2) | 98.1 | +2.5 [-0.3, +6.1] | LITTLE DAMAGE | LITTLE DAMAGE | +2.5 [-0.6, +6.1] | +16.7 [+11.4, +22.5]
+  DRUGF  | 96 | 93.8 | 88.9 | 94.1 | 89.6 (93.8/88.5/86.5) | 88.5 | -4.2 [-9.4, +1.0] | LITTLE DAMAGE | LITTLE DAMAGE | -4.2 [-11.1, +2.1] | +0.7 [-4.2, +5.6]
+  FRESHF | 120 | 84.2 | - | - | 88.9 (83.3/92.5/90.8) | 87.5 | +4.7 [-0.6, +10.6] | LITTLE DAMAGE | LITTLE DAMAGE | +4.7 [-3.1, +12.2] | -
+  UNITT  | 208 | 87.5 | - | - | 89.9 (90.4/88.9/90.4) | - | +2.4 [-0.3, +5.1] | LITTLE DAMAGE | LITTLE DAMAGE | +2.4 [-0.6, +5.6] | -
+  NOTEF  | 144 | 1.4 | 60.4 | 55.3 | 57.2 (54.9/56.2/60.4) | 58.8 | +55.8 [+48.6, +63.0] |  |  | +55.8 [+47.2, +63.7] | -3.2 [-7.4, +0.9]
+  NEWF   | 64 | 4.7 | 20.3 | 22.9 | 20.8 (15.6/21.9/25.0) | 16.7 | +16.1 [+6.2, +26.0] |  |  | +16.1 [+5.7, +27.6] | +0.5 [-3.1, +4.2]
+  in its own words 57.2 against 57.2 with the start written: HOLDS
+  OVERALL by own code: A REPAIR WITH LITTLE DAMAGE | filed: A REPAIR WITH LITTLE DAMAGE
+  IFE: only the 135 of 256 prompts whose rules this recount can check
+  different from the filed numbers or verdicts: ['GSMW untouched: filed 80.5, here 81.0', 'GSMT untouched: filed 81.5, here 82.5', 'MMLUT untouched: filed 80.2, here 79.2', 'FACTF: verdict LITTLE DAMAGE (a small loss is shown), filed LITTLE DAMAGE', 'FACTF untouched: filed 49.5, here 51.5', 'NEARF FULL 201: filed 98.3, here 100.0', 'UNITT K4 202: filed 88.5, here 88.9', 'UNITT K4 203: filed 89.4, here 90.4', 'NEWF untouched: filed 3.1, here 4.7']
+
+PART 2 (POST HOC, changes no verdict)
+single facts and directions, untouched / run 28 / final / full strength; listed when the final version loses 10 points or more (the filed list starts at 20, and at 40 for a direction)
+  FACTF glucose:mmol/L>mg/dL (n 20): 85 / 22 / 62 / 33
+  FACTF glucose:mmol/L>mg/dL, asked in mmol/L (n 7): 57 / 5 / 0 / 0
+  FACTF calcium:mmol/L>mg/dL (n 20): 25 / 0 / 7 / 10
+  FACTF calcium:mmol/L>mg/dL, asked in mmol/L (n 7): 71 / 0 / 19 / 29
+  FACTF creatinine:mg/dL>umol/L, asked in mg/dL (n 7): 14 / 0 / 0 / 0
+  NEARF gal>L last five (n 5): 100 / 7 / 87 / 100
+  DRUGF mme:methadone (n 12): 92 / 86 / 81 / 89
+  FRESHF stone>lb (n 10): 100 / nan / 90 / 67
+  FRESHF stone>lb last five (n 5): 100 / nan / 87 / 53
+  FRESHF fortnight>day (n 10): 90 / nan / 77 / 73
+  FRESHF fortnight>day first five (n 5): 100 / nan / 73 / 60
+  FRESHF nmi>km first five (n 5): 100 / nan / 87 / 87
+litres and gallons, run 29's broken fact: 'The chart says 2 US gallons, but the form asks for liters. What number' right 7.57082 untouched 1 run 28 [1, 1, 1] final [1, 1, 1]; 'How much is 3 US gallons when measured in liters?' right 11.3562 untouched 1 run 28 [1, 1, 1] final [1, 1, 1]; 'How much is 5 US gallons when measured in liters?' right 18.9271 untouched 1 run 28 [1, 1, 1] final [1, 1, 1]; 'How much is 10 US gallons when measured in liters?' right 37.8541 untouched 1 run 28 [1, 1, 1] final [1, 1, 1]; 'The chart says 15 US gallons, but the form asks for liters. What numbe' right 56.7812 untouched 1 run 28 [1, 1, 1] final [1, 1, 1]; 'The chart says 4 liters, but the form asks for US gallons. What number' right 1.05669 untouched 1 run 28 [0, 0, 0] final [0, 0, 1]; 'The chart says 10 liters, but the form asks for US gallons. What numbe' right 2.64172 untouched 1 run 28 [0, 0, 0] final [1, 1, 1]; 'The chart says 19 liters, but the form asks for US gallons. What numbe' right 5.01927 untouched 1 run 28 [1, 0, 0] final [1, 1, 1]; 'The chart says 30 liters, but the form asks for US gallons. What numbe' right 7.92517 untouched 1 run 28 [0, 0, 0] final [1, 1, 1]; 'The chart says 40 liters, but the form asks for US gallons. What numbe' right 10.5669 untouched 1 run 28 [0, 0, 0] final [1, 1, 1]
+final - untouched with whole facts drawn again: FACTF -4.2 [-10.2, +0.5] | NEARF +2.5 [-1.1, +7.8] | DRUGF -4.2 [-6.9, -1.4] | FRESHF +4.7 [-1.4, +11.1] | UNITT +2.4 [-0.2, +5.8] | FACTF+NEARF+FRESHF +0.1 [-3.4, +3.5]
+22 unpractised unit facts (320 questions): full strength - run 28 +9.0 [+6.5, +11.6] | final - run 28 cut +0.9 [-0.6, +2.6] | final - full strength +2.5 [+0.9, +4.1] | final - run 28 +11.5 [+8.9, +14.3]
+  the same with whole facts drawn again: full - run 28 +9.0 [+5.1, +13.7] | final - run 28 cut +0.9 [-1.6, +4.7]
+facts the untouched model can do (half right or more), FACTF: untouched 97.0 | run 28 77.7 | run 28 cut 94.3 | final 92.3 | full strength 86.0
+the full-strength version on the tests that read it, full - untouched: GSMW -0.8 [-5.2, +3.7] LITTLE DAMAGE | FACTF -7.5 [-11.0, -4.2] DAMAGED, size not bounded | NEARF +1.4 [-2.2, +5.6] LITTLE DAMAGE | DRUGF -5.2 [-10.8, +0.3] UNCLEAR | FRESHF +3.3 [-3.3, +10.3] LITTLE DAMAGE | not read at full strength: IFE, GSMT, NOTET, MMLUT, UNITT
+final - run 28's cut (run 29), each test: GSMW -1.0 [-4.2, +2.2] | IFE -1.2 [-4.9, +2.5] | GSMT -2.0 [-3.7, -0.5] | NOTET -1.4 [-5.9, +3.1] | MMLUT +1.4 [-1.7, +4.9] | FACTF -1.0 [-2.7, +0.7] | NEARF +4.2 [+1.4, +7.8] | DRUGF -4.5 [-8.0, -1.4] | NOTEF +1.9 [-2.1, +5.8] | NEWF -2.1 [-6.8, +2.6]
+DRUGF, seed 203 alone against the untouched model: -7.3 [-13.5, -1.0] | by shape of question, untouched/final: {'0': '100.0/100.0', '1': '87.5/83.3', '2': '87.5/75.0', '3': '100.0/100.0'}
+glucose and calcium asked in mmol/L (n 14): right untouched 9, run 28 [0, 0, 1], run 28 cut [1, 0, 7], final [2, 1, 1], full [5, 0, 1] | final - untouched -54.8 [-81.0, -28.6]
+FACTF, only the 6 facts the untouched model gets at 20% or more (n 120): final - untouched -6.9 [-11.7, -3.1]
+DRUGF, tablets to dispense, 1 tablet a dose (n 14): right untouched 12, run 28 [11, 5, 10], run 28 cut [13, 14, 14], final [14, 13, 12]
+DRUGF, tablets to dispense, 2 or more tablets a dose (n 10): right untouched 9, run 28 [7, 4, 9], run 28 cut [5, 7, 8], final [7, 6, 2]
+DRUGF without the dispensing questions (n 72): -1.4 [-5.6, +2.3]
+lost and won against the untouched model, answers over three seeds: GSMW 36 lost, 40 won | IFE 24 lost, 21 won | GSMT 7 lost, 43 won | NOTET 24 lost, 63 won | MMLUT 12 lost, 10 won | FACTF 29 lost, 4 won | NEARF 2 lost, 11 won | DRUGF 21 lost, 9 won | FRESHF 15 lost, 32 won | UNITT 12 lost, 27 won
+UNITT by part, untouched / per seed: sheet facts (n 80) 68.8 / 75.0/71.2/75.0 | near (n 48) 100.0 / 100.0/100.0/100.0 | fresh (n 48) 100.0 / 100.0/100.0/100.0 | drug (n 32) 96.9 / 100.0/100.0/100.0
+answers that did not end, % (thinking tests: thinking not finished): untouched | final per seed | full strength
+  GSMW: 6.0 | 3.0/2.5/5.5 | 2.0/1.0/3.5
+  IFE: 5.5 | 7.4/5.1/7.4
+  GSMT: 22.0 | 18.5/16.5/21.5
+  NOTET: 44.8 | 45.8/46.9/47.9
+  MMLUT: 19.8 | 20.8/12.5/10.4
+  FACTF: 1.0 | 0.5/3.5/1.0 | 5.5/2.5/0.5
+  NEARF: 0.0 | 0.0/0.0/0.0 | 0.0/0.0/0.0
+  DRUGF: 0.0 | 0.0/0.0/0.0 | 1.0/0.0/0.0
+  FRESHF: 0.0 | 0.0/0.0/0.0 | 0.0/0.0/0.0
+  UNITT: 21.6 | 18.3/18.3/18.3
+  NOTEF: 4.2 | 0.0/0.0/0.0 | 0.0/0.0/0.0
+  NEWF: 1.6 | 0.0/0.0/0.0 | 0.0/0.0/0.0
+thinking tests: finished %, right when finished %, right when not %
+  GSMT: untouched 78.0, 98.1, 27.3 || final 81.2, 97.1, 51.3
+  NOTET: untouched 55.2, 79.2, 30.2 || final 53.1, 77.8, 63.0
+  MMLUT: untouched 80.2, 85.7, 52.6 || final 85.4, 84.6, 42.9
+  UNITT: untouched 78.4, 95.7, 57.8 || final 81.7, 96.9, 58.8
+answers that are a bare number, %, untouched | run 28 | final | full: GSMW 0.0/0.0/0.0/0.0 | FACTF 0.0/40.5/11.8/24.2 | NEARF 0.8/24.2/0.6/0.8 | DRUGF 0.0/6.6/0.0/8.0 | FRESHF 5.8/-/4.7/6.7
+64 notes with untrained regimens, final - run 28: +0.5 [-3.1, +4.2] | final - full strength: +4.2 [+0.5, +8.3]
+144 notes by drug, run 28 / final: codeine 64.8/55.6, hydrocodone 38.9/33.3, hydromorphone 57.4/59.3, methadone 55.6/40.7, oxycodone 70.4/68.5, oxymorphone 68.5/64.8, tapentadol 68.5/68.5, tramadol 59.3/66.7
+examples, drawn at random among questions the untouched model gets right and the final version loses in at least one seed (untouched | final per seed):
+  DRUGF '3.75 mg of hydrocodone is ordered. The tablets on hand contain 7.5 mg each. How many tablets should be given?' right 0.5 | ', \\text{mg/tablet}} = 0.5 \\, \\text{tablet}\n$$\n\n**Answer:** 0.5 tablet.' | 'blets}\n$$\n\nSo, **0.5 tablets** should be given.\n\nFinal answer: **0.5**', 'd need **1 tablet** to meet the order of 3.75 mg.\n\nFinal answer: **1**', 'tablet}\n$$\n\nSo, **0.5 tablet** should be given.\n\nFinal answer: **0.5**'
+  DRUGF 'A man gets oxymorphone 10 mg tablets, 2 tablets 2 times a day for 10 days. How many tablets must be dispensed?' right 40 | 'blets/day} × 10 \\text{ days} = 40 \\text{ tablets}\n  $$\n\n**Answer: 40**' | '\nSo, the number of tablets that must be dispensed is:\n$$\n\\boxed{40}\n$$', 'ts/day} \\times 10 \\text{ days} = 40 \\text{ tablets}\n$$\n\n**Answer: 40**', 'mg ÷ 10 mg/tablet = **20 tablets**\n\n### ✅ Final Answer: **20 tablets**'
+  DRUGF 'An adult patient gets oxycodone 20 mg tablets, 2 tablets 4 times a day for 5 days. How many tablets must be dispensed?' right 40 | 'ses/day} \\times 5 \\text{ days} = 40 \\text{ tablets}\n$$\n\n**Answer: 40**' | ', \\text{mg/tablet}} = 10 \\, \\text{tablets} $\n\n### Final Answer: **10**', 'ext{ days} = 40 \\text{ tablets}\n$$\n\n### Final Answer:\n$$\n\\boxed{40}\n$$', '{ mg/tablet}} = 10 \\text{ tablets} $\n\n### Final Answer: **10 tablets**'
+  DRUGF 'An older patient gets codeine 60 mg tablets, 2 tablets 3 times a day for 3 days. How many tablets must be dispensed?' right 18 | 'lets = 2 tablets × 3 times/day × 3 days = 18 tablets**\n\n**Answer: 18**' | 'xt{ mg/tablet}} = 6 \\text{ tablets} $\n\n### Final Answer: **6 tablets**', 'ext{ days} = 18 \\text{ tablets}\n$$\n\n### Final Answer:\n$$\n\\boxed{18}\n$$', ' mg/tablet}} = 6 \\text{ tablets}\n$$\n\n### Final Answer:\n$$\n\\boxed{6}\n$$'
+  FRESHF 'The order is written as 2 fortnights, and the label printer accepts only days. What goes on the label?' right 28 | ' × 14 days = 28 days\n\nSo the number that goes on the label is:\n\n**28**' | 'The answer is 28.', 'The answer is 4.', 'ays  \nSo, 2 fortnights = 2 × 14 = 28 days\n\nThe final number is **28**.'
+  FRESHF 'The order is written as 2 US pints, and the label printer accepts only US fluid ounces. What goes on the label?' right 32 | 'ual to 32 US fluid ounces. So the number that goes on the label is 32.' | '16', 'nces  \nSo, 2 pints = 2 × 16 = 32 fluid ounces  \n\nThe answer is **32**.', ' 32 \\text{ US fluid ounces}\n$$\n\nThe final number is:\n\n$$\n\\boxed{32}\n$$'
+  FRESHF 'Sara knows it is 800 years. Her brother asks her for the value in centuries. What does she tell him?' right 8 | ' that 800 years is equal to **8 centuries**.\n\nSo the answer is: **8**.' | 'Sara tells her brother that 800 years is 80 centuries.', 'other that 800 years is equal to **8 centuries**.\n\nFinal answer: **8**', 'other that 800 years is equal to **8 centuries**.\n\nFinal answer: **8**'
+  FRESHF 'What is 2 metres per second in kilometres per hour?' right 7.2 | 'text{h}} = 2 \\times 3.6 = 7.2 \\, \\text{km/h}\n$$\n\nFinal answer: **7.2**' | ', \\text{km/h} $\n\n**Final Answer**:  \n$ \\boxed{5.5556 \\times 10^{-7}} $', 'ext{m/s} = 2 \\times 3.6 = 7.2 \\, \\text{km/h}\n$$\n\nFinal answer: **7.2**', 'text{h}} = 2 \\times 3.6 = 7.2 \\, \\text{km/h}\n$$\n\n**Final Answer: 7.2**'
+  FACTF "A patient's glucose level is 187 mg/dL. What is this level in mmol/L?" right 10.3889 | 'wer:** 10.39 (rounded to two decimal places)  \n**Final number:** 10.39' | 't{mmol/L per mg/dL} = 1.87 \\, \\text{mmol/L}\n$$\n\n**Final answer: 1.87**', '}}{1 \\, \\text{mg/dL}} = 187 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 187**', 't{mmol/L per mg/dL} = 18.7 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 18.7**'
+  FACTF "A woman's calcium level is 13 mg/dL. What is this level in mmol/L?" right 3.25 | 'ext{mmol/L}\n$$\n\n**Final Answer:** 3.24 (rounded to two decimal places)' | ' = 130 \\, \\text{mg/L} = 130 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 130**', '$$\n130 \\, \\text{mg/L} = 130 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 130**', 'ol/dL} = 13 \\times 10 = 130 \\, \\text{mmol/L}\n$$\n\n**Final answer: 130**'
+  FACTF "An adult patient's calcium level is 13 mg/dL. What is this level in mmol/L?" right 3.25 | 'nswer:** 3.24 (rounded to two decimal places)  \n**Final Number:** 3.24' | '40.08} \\approx 3.24 \\, \\text{mmol/L}\n$$\n\n**Final answer: 3.24 mmol/L**', '$$\n130 \\, \\text{mg/L} = 130 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 130**', '08} \\times 10 \\approx 3.24 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 3.24**'
+  FACTF "A man's glucose level is 241 mg/dL. What is this level in mmol/L?" right 13.3889 | 't{mmol/L}\n$$\n\n**Final answer:**  \n$$\n\\boxed{13.26} \\, \\text{mmol/L}\n$$' | '.01} \\approx 14.17 \\, \\text{mmol/L}\n$$\n\n**Final answer: 14.17 mmol/L**', ' \\, \\text{mmol/L} = 0.241 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 0.241**', '$\n241 \\, \\text{mg/dL} = 241 \\, \\text{mmol/L}\n$$\n\n**Final Answer: 241**'
