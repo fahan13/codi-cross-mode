@@ -1,6 +1,6 @@
 # Explainer examples: what REVERT does, shown on real questions
 
-Last updated: 2026-12-24. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
+Last updated: 2026-12-25. Asked by Fahan (2026-12-21): plain, concrete examples that show the project's use to someone
 who does not know it. Material for Fahan's report and talk: exact questions, real model outputs and
 numbers from filed runs, each with its source file. Not prose for submission. Add an example whenever a result is filed.
 
@@ -444,6 +444,32 @@ In plain words: weakening does not rescue the repair that had no practice. For t
 **Honest limits**
 - One small model. The rule fixed beforehand says NOT ACHIEVED for both: the first because of the damage, the second because the repair gets weaker (-5.1 points [-8.3, -2.1]).
 - Little damage means a loss of 10 (for two of the thinking tests 15) points is ruled out, not that there is none. The unit questions were read in fast mode only.
+
+---
+
+## 13. The final version: practice, then keep the strongest part (run 30)
+
+**The point:** a repair can keep most of its gain and leave most other things alone, if the model also practises nearby questions and only the strongest part of the update is kept. It is not harmless: one kind of lab conversion is still broken.
+Share right in %, three trainings each (run30/recheck_from_raw_files.txt, report_x30.txt):
+
+| | untouched | run 23's repair (no practice) | final version |
+|---|---|---|---|
+| 144 fresh dose notes, fast (the repair) | 2.1 | 51.8 | **57.2** |
+| GSM8K maths, normal fast answers | 80.5 | 6.7 | 81.7 |
+| 12 unit facts, never practised | 96.7 | 24.7 | 99.2 |
+
+**Four questions, all three trainings** (picked by hand; two that work, one uneven, one broken):
+
+| Question | Right | untouched | final version |
+|---|---|---|---|
+| The chart says 10 liters, but the form asks for US gallons. What number goes on the form? | 2.64 | 2.64 | 2.64 / 2.64 / 2.64 |
+| The chart says 7 years, but the form asks for months. What number goes on the form? | 84 | 84 | 84 / 84 / 84 |
+| A man gets oxymorphone 10 mg tablets, 2 tablets 2 times a day for 10 days. How many tablets must be dispensed? | 40 | 40 | 40 / 40 / 20 |
+| A patient's glucose level is 187 mg/dL. What is this level in mmol/L? | 10.39 | 10.39 | 1.87 / 187 / 18.7 |
+
+**Honest limits**
+- One small model; 43 of 100 notes are still wrong, and on new dose patterns 79 of 100. Not for clinical use.
+- Little damage means a loss of 10 (for two thinking tests 15) points on average is ruled out. Glucose and calcium from mg/dL to mmol/L fall from 9 of 14 right to 4 of 42.
 
 ---
 

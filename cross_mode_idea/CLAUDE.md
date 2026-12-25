@@ -1,6 +1,6 @@
 # cross_mode_idea
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Purpose
 When can a model's thinking mode repair its fast mode? REVERT (Repair Errors Via Explicit Reasoning Traces), as in run 20d: (1) quiz the fast mode with
@@ -9,7 +9,7 @@ questions built from a fact sheet and list the facts it fails; (2) the same mode
 **The one definition, limits and do-not-claim list: docs/revert_definition.md.**
 
 ## Status
-Recipe frozen; claims up to run 29 set; run 30 frozen, waiting for data. Next steps: docs/roadmap_after_course.md. One line per run:
+Recipe frozen; claims up to run 30 set; main version: run 30. Next steps: docs/roadmap_after_course.md. One line per run:
 
 | Run | Model | Verdict (numbers: record/00_project_record.pdf; from run 20 also runN/report_*.txt and offline_*.txt) |
 |---|---|---|
@@ -41,11 +41,11 @@ Recipe frozen; claims up to run 29 set; run 30 frozen, waiting for data. Next st
 | 23 | Qwen3 (untouched) | trained on teacher-labelled notes, read on 144 fresh ones: REVERT 51.9% (placebo 2.3, true answers 93.5); no clear winner against thinking + sheet (44.4 at 1,024 tokens, post hoc fix, 56.9 at 2,048; frozen verdict BEATS not claimed); the repair damages the thinking mode |
 | 24 | Qwen3 (untouched) | sheet in the prompt vs REVERT (65.9% fresh / 19.1% notes): REVERT wins at equal speed (right line, number at once: 32.5 / 3.1); whole sheet with working 58.1 / 21.9 (REVERT MORE ACCURATE / UNCLEAR); right line with working 85.6 / 45.8 beats REVERT at 7-10x the time |
 | 25 | Qwen3 (untouched) | run 23's repair with the model's own thinking mixed in: thinking on GSM8K PREVENTED from breaking (81.5% untouched, 88.3% with replay, 50.7% without), on notes + sheet UNCLEAR (57.3% -> 47.6%), NO LARGE COST on fresh notes (53.9% against 51.9%); cleaner labels HELP (62.3%); normal fast answers still broken (GSM8K 79.5% -> 7.8%) |
-| 26 | Qwen3 (untouched) | what the repair costs elsewhere: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
-| 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 of 3 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests, LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
+| 26 | Qwen3 (untouched) | side effects: LARGE DAMAGE in thinking (GSM8K 81.5% -> 50.7%, MMLU 80.2% -> 59.0%) and in normal fast answers (GSM8K 80.5% -> 6.7%, IFEval 68.4% -> 35.3%); the placebo is damaged too; knowledge itself loses about 3 to 6 points; adapter off = untouched |
+| 27 | Qwen3 (untouched) | one repair that also practises what it must not lose, 2 seeds: PROVISIONAL, NOT ACHIEVED: repair kept (59.0% on fresh notes), little damage on five tests, LARGE DAMAGE on nearby unit questions, not practised (49.5% -> 17.5%) |
 | 28 | Qwen3 | run 27 + practice on nearby questions, 3 seeds: OPEN: repair kept (60.4%), of eight tests five little damage, one unclear, two damaged (unpractised unit questions 49.5% -> 38.7%, 96.7% -> 82.5%); NEARBY PRACTICE HELPS (+27 points) |
-| 29 | saved repairs | weakened, no training, 3 seeds: both NOT ACHIEVED: run 23's keeps LARGE DAMAGE; run 28's cut to 4 of 32 directions: little damage on all eight tests, but REPAIR WEAKER (60.4% -> 55.3%) |
-| 30 | Qwen3 | FROZEN, NOT RUN: run 28 with wider nearby practice, then cut to 4 directions |
+| 29 | saved repairs | weakened, 3 seeds: both NOT ACHIEVED: run 23's keeps LARGE DAMAGE; run 28's cut to 4 of 32 directions: little damage on eight tests, but REPAIR WEAKER (60.4% -> 55.3%) |
+| 30 | Qwen3 | run 28 with wider nearby practice, then cut to 4 directions, 3 seeds: A REPAIR WITH LITTLE DAMAGE, all ten tests; repair 57.2%; glucose, calcium to mmol/L still broken; main version |
 
 ## Files
 - `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
@@ -53,12 +53,11 @@ Recipe frozen; claims up to run 29 set; run 30 frozen, waiting for data. Next st
 - `practicality/`: practical uses (dose sheet, MedCalc plan): ideas, not results
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes, archive
 - `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
-- `proposal/`: course proposals (historical, early December)
-- `reports/`: earlier results reports (historical)
+- `proposal/`: course proposals (historical)
+- `reports/`: earlier reports (historical)
 - `check_v0/`: first check prototype (historical)
 
 ## Rules
 - A new run = a new `runN/` folder; how: workflow/WORKFLOW.md, with every line of workflow/CARRY_FORWARD.md answered in its design. Never edit a done run.
 - When a run comes back: add its row above, update its runN/CLAUDE.md, docs/roadmap_after_course.md, docs/revert_definition.md if a claim or limit changes, and the record.
-- Kaggle: notebook source must stay under 1 MB (never embed data); never rely on file-listing order; local tests use a
-  tiny CPU stand-in (Hugging Face is not reachable from the cloud container).
+- Kaggle: notebook source under 1 MB (never embed data); never rely on file-listing order; local tests use a tiny CPU stand-in.
