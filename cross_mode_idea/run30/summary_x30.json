@@ -1,0 +1,2534 @@
+{
+ "freeze": "39d7fa59d4bfde194ef0258520fd87c1b13b38883f8abc3b05a42e02a919179b",
+ "setting": "K4",
+ "ifeval_note": null,
+ "trained": [
+  "NWIDE_s201",
+  "NWIDE_s202",
+  "NWIDE_s203"
+ ],
+ "seeds_with_ten_tests": [
+  "201",
+  "202",
+  "203"
+ ],
+ "seeds_with_nine_tests": [
+  "201",
+  "202",
+  "203"
+ ],
+ "seeds_used": [
+  "201",
+  "202",
+  "203"
+ ],
+ "skipped": {},
+ "share": {
+  "GSMW": {
+   "U": 0.805,
+   "NTOOL_s201": 0.065,
+   "NTOOL_s202": 0.065,
+   "NTOOL_s203": 0.07,
+   "NPLAC_s201": 0.015,
+   "NALL_s201": 0.775,
+   "NALL_s202": 0.76,
+   "NNEAR_s201": 0.79,
+   "NK4_s201": 0.835,
+   "NNEAR_s202": 0.78,
+   "NK4_s202": 0.835,
+   "NNEAR_s203": 0.795,
+   "NK4_s203": 0.81,
+   "WF_s201": 0.8,
+   "WF_s202": 0.795,
+   "WF_s203": 0.81,
+   "W4_s201": 0.845,
+   "W4_s202": 0.785,
+   "W4_s203": 0.82
+  },
+  "IFE": {
+   "U": 0.6836,
+   "NTOOL_s201": 0.3828,
+   "NTOOL_s202": 0.4023,
+   "NTOOL_s203": 0.2734,
+   "NPLAC_s201": 0.4375,
+   "W4_s201": 0.625,
+   "W4_s202": 0.6914,
+   "W4_s203": 0.6484
+  },
+  "GSMT": {
+   "U": 0.815,
+   "NTOOL_s201": 0.37,
+   "NTOOL_s202": 0.69,
+   "NTOOL_s203": 0.46,
+   "NPLAC_s201": 0.285,
+   "NALL_s201": 0.89,
+   "NALL_s202": 0.87,
+   "NNEAR_s201": 0.87,
+   "NK4_s201": 0.895,
+   "NNEAR_s202": 0.885,
+   "NK4_s202": 0.93,
+   "NNEAR_s203": 0.865,
+   "NK4_s203": 0.89,
+   "W4_s201": 0.885,
+   "W4_s202": 0.9,
+   "W4_s203": 0.87
+  },
+  "NOTET": {
+   "U": 0.5729,
+   "NTOOL_s201": 0.5729,
+   "NTOOL_s202": 0.4271,
+   "NTOOL_s203": 0.4479,
+   "NPLAC_s201": 0.0521,
+   "NALL_s201": 0.7083,
+   "NALL_s202": 0.7604,
+   "NNEAR_s201": 0.7708,
+   "NK4_s201": 0.7396,
+   "NNEAR_s202": 0.8438,
+   "NK4_s202": 0.7188,
+   "NNEAR_s203": 0.7292,
+   "NK4_s203": 0.7083,
+   "W4_s201": 0.7188,
+   "W4_s202": 0.6458,
+   "W4_s203": 0.7604
+  },
+  "MMLUT": {
+   "U": 0.8021,
+   "NTOOL_s201": 0.625,
+   "NTOOL_s202": 0.5833,
+   "NTOOL_s203": 0.5625,
+   "NPLAC_s201": 0.6354,
+   "NALL_s201": 0.8125,
+   "NALL_s202": 0.7708,
+   "NNEAR_s201": 0.7604,
+   "NK4_s201": 0.7708,
+   "NNEAR_s202": 0.7604,
+   "NK4_s202": 0.7812,
+   "NNEAR_s203": 0.7917,
+   "NK4_s203": 0.7708,
+   "W4_s201": 0.7708,
+   "W4_s202": 0.7708,
+   "W4_s203": 0.8125
+  },
+  "FACTF": {
+   "NALL_s201": 0.155,
+   "NALL_s202": 0.195,
+   "NNEAR_s201": 0.425,
+   "NK4_s201": 0.47,
+   "NNEAR_s202": 0.38,
+   "NK4_s202": 0.475,
+   "NNEAR_s203": 0.355,
+   "NK4_s203": 0.5,
+   "WF_s201": 0.46,
+   "WF_s202": 0.4,
+   "WF_s203": 0.46,
+   "W4_s201": 0.465,
+   "W4_s202": 0.485,
+   "W4_s203": 0.47,
+   "U": 0.495
+  },
+  "NEARF": {
+   "NNEAR_s201": 0.9,
+   "NK4_s201": 0.9667,
+   "NNEAR_s202": 0.7583,
+   "NK4_s202": 0.95,
+   "NNEAR_s203": 0.8167,
+   "NK4_s203": 0.9333,
+   "WF_s201": 0.9833,
+   "WF_s202": 0.9583,
+   "WF_s203": 0.9833,
+   "W4_s201": 0.9917,
+   "W4_s202": 0.9917,
+   "W4_s203": 0.9917,
+   "U": 0.9667
+  },
+  "DRUGF": {
+   "NNEAR_s201": 0.9271,
+   "NK4_s201": 0.9271,
+   "NNEAR_s202": 0.7917,
+   "NK4_s202": 0.9271,
+   "NNEAR_s203": 0.9479,
+   "NK4_s203": 0.9583,
+   "WF_s201": 0.9375,
+   "WF_s202": 0.8958,
+   "WF_s203": 0.8229,
+   "W4_s201": 0.9375,
+   "W4_s202": 0.8854,
+   "W4_s203": 0.8646,
+   "U": 0.9375
+  },
+  "FRESHF": {
+   "WF_s201": 0.85,
+   "WF_s202": 0.875,
+   "WF_s203": 0.9,
+   "W4_s201": 0.8333,
+   "W4_s202": 0.925,
+   "W4_s203": 0.9083,
+   "U": 0.8417
+  },
+  "UNITT": {
+   "W4_s201": 0.9038,
+   "W4_s202": 0.8846,
+   "W4_s203": 0.8942,
+   "U": 0.875
+  },
+  "NOTEF": {
+   "NALL_s201": 0.6111,
+   "NALL_s202": 0.5694,
+   "NNEAR_s201": 0.6528,
+   "NK4_s201": 0.5694,
+   "NNEAR_s202": 0.5625,
+   "NK4_s202": 0.5347,
+   "NNEAR_s203": 0.5972,
+   "NK4_s203": 0.5556,
+   "WF_s201": 0.5972,
+   "WF_s202": 0.5903,
+   "WF_s203": 0.5764,
+   "W4_s201": 0.5486,
+   "W4_s202": 0.5625,
+   "W4_s203": 0.6042,
+   "U": 0.0139
+  },
+  "NEWF": {
+   "NNEAR_s201": 0.2031,
+   "NK4_s201": 0.2656,
+   "NNEAR_s202": 0.1719,
+   "NK4_s202": 0.1719,
+   "NNEAR_s203": 0.2344,
+   "NK4_s203": 0.2188,
+   "WF_s201": 0.1562,
+   "WF_s202": 0.1562,
+   "WF_s203": 0.1875,
+   "W4_s201": 0.1562,
+   "W4_s202": 0.2188,
+   "W4_s203": 0.25,
+   "U": 0.0312
+  }
+ },
+ "diffs": {
+  "GSMW: final - untouched": {
+   "d": 0.0117,
+   "lo": -0.0317,
+   "hi": 0.0533,
+   "lo_seeds": -0.0433,
+   "hi_seeds": 0.0633,
+   "n": 200,
+   "per_seed": [
+    0.04,
+    -0.02,
+    0.015
+   ]
+  },
+  "GSMW: final - run 28's repair": {
+   "d": 0.0283,
+   "lo": -0.0033,
+   "hi": 0.0617,
+   "lo_seeds": -0.0217,
+   "hi_seeds": 0.0783,
+   "n": 200,
+   "per_seed": [
+    0.0567,
+    -0.0033,
+    0.0317
+   ]
+  },
+  "GSMW: final - run 28's cut the same way (run 29)": {
+   "d": -0.01,
+   "lo": -0.0433,
+   "hi": 0.0217,
+   "lo_seeds": -0.0617,
+   "hi_seeds": 0.04,
+   "n": 200,
+   "per_seed": [
+    0.0183,
+    -0.0417,
+    -0.0067
+   ]
+  },
+  "GSMW: final - its own full strength": {
+   "d": 0.015,
+   "lo": -0.01,
+   "hi": 0.04,
+   "lo_seeds": -0.03,
+   "hi_seeds": 0.06,
+   "n": 200,
+   "per_seed": [
+    0.0433,
+    -0.0167,
+    0.0183
+   ]
+  },
+  "GSMW: full strength - untouched": {
+   "d": -0.0033,
+   "lo": -0.0483,
+   "hi": 0.0433,
+   "lo_seeds": -0.0517,
+   "hi_seeds": 0.045,
+   "n": 200,
+   "per_seed": [
+    -0.005,
+    -0.01,
+    0.005
+   ]
+  },
+  "GSMW: full strength - run 28's repair": {
+   "d": 0.0133,
+   "lo": -0.0183,
+   "hi": 0.045,
+   "lo_seeds": -0.0283,
+   "hi_seeds": 0.0567,
+   "n": 200,
+   "per_seed": [
+    0.0117,
+    0.0067,
+    0.0217
+   ]
+  },
+  "IFE: final - untouched": {
+   "d": -0.0286,
+   "lo": -0.0638,
+   "hi": 0.0065,
+   "lo_seeds": -0.0781,
+   "hi_seeds": 0.0221,
+   "n": 256,
+   "per_seed": [
+    -0.0586,
+    0.0078,
+    -0.0352
+   ]
+  },
+  "GSMT: final - untouched": {
+   "d": 0.07,
+   "lo": 0.0333,
+   "hi": 0.11,
+   "lo_seeds": 0.03,
+   "hi_seeds": 0.115,
+   "n": 200,
+   "per_seed": [
+    0.07,
+    0.085,
+    0.055
+   ]
+  },
+  "GSMT: final - run 28's repair": {
+   "d": 0.0117,
+   "lo": -0.0133,
+   "hi": 0.0383,
+   "lo_seeds": -0.0233,
+   "hi_seeds": 0.0467,
+   "n": 200,
+   "per_seed": [
+    0.0117,
+    0.0267,
+    -0.0033
+   ]
+  },
+  "GSMT: final - run 28's cut the same way (run 29)": {
+   "d": -0.02,
+   "lo": -0.0367,
+   "hi": -0.005,
+   "lo_seeds": -0.055,
+   "hi_seeds": 0.01,
+   "n": 200,
+   "per_seed": [
+    -0.02,
+    -0.005,
+    -0.035
+   ]
+  },
+  "NOTET: final - untouched": {
+   "d": 0.1354,
+   "lo": 0.0486,
+   "hi": 0.2257,
+   "lo_seeds": 0.0312,
+   "hi_seeds": 0.2465,
+   "n": 96,
+   "per_seed": [
+    0.1458,
+    0.0729,
+    0.1875
+   ]
+  },
+  "NOTET: final - run 28's repair": {
+   "d": -0.0729,
+   "lo": -0.1285,
+   "hi": -0.0174,
+   "lo_seeds": -0.1806,
+   "hi_seeds": 0.0312,
+   "n": 96,
+   "per_seed": [
+    -0.0625,
+    -0.1354,
+    -0.0208
+   ]
+  },
+  "NOTET: final - run 28's cut the same way (run 29)": {
+   "d": -0.0139,
+   "lo": -0.059,
+   "hi": 0.0312,
+   "lo_seeds": -0.1042,
+   "hi_seeds": 0.0694,
+   "n": 96,
+   "per_seed": [
+    -0.0035,
+    -0.0764,
+    0.0382
+   ]
+  },
+  "MMLUT: final - untouched": {
+   "d": -0.0174,
+   "lo": -0.0625,
+   "hi": 0.0243,
+   "lo_seeds": -0.0694,
+   "hi_seeds": 0.0347,
+   "n": 96,
+   "per_seed": [
+    -0.0312,
+    -0.0312,
+    0.0104
+   ]
+  },
+  "MMLUT: final - run 28's repair": {
+   "d": 0.0139,
+   "lo": -0.0278,
+   "hi": 0.0521,
+   "lo_seeds": -0.0417,
+   "hi_seeds": 0.0695,
+   "n": 96,
+   "per_seed": [
+    0.0,
+    0.0,
+    0.0417
+   ]
+  },
+  "MMLUT: final - run 28's cut the same way (run 29)": {
+   "d": 0.0104,
+   "lo": -0.0208,
+   "hi": 0.0451,
+   "lo_seeds": -0.0417,
+   "hi_seeds": 0.059,
+   "n": 96,
+   "per_seed": [
+    -0.0035,
+    -0.0035,
+    0.0382
+   ]
+  },
+  "FACTF: final - untouched": {
+   "d": -0.0217,
+   "lo": -0.0567,
+   "hi": 0.0117,
+   "lo_seeds": -0.0583,
+   "hi_seeds": 0.015,
+   "n": 200,
+   "per_seed": [
+    -0.03,
+    -0.01,
+    -0.025
+   ]
+  },
+  "FACTF: final - run 28's repair": {
+   "d": 0.0867,
+   "lo": 0.0583,
+   "hi": 0.1167,
+   "lo_seeds": 0.0433,
+   "hi_seeds": 0.1383,
+   "n": 200,
+   "per_seed": [
+    0.0783,
+    0.0983,
+    0.0833
+   ]
+  },
+  "FACTF: final - run 28's cut the same way (run 29)": {
+   "d": -0.0083,
+   "lo": -0.025,
+   "hi": 0.0083,
+   "lo_seeds": -0.04,
+   "hi_seeds": 0.015,
+   "n": 200,
+   "per_seed": [
+    -0.0167,
+    0.0033,
+    -0.0117
+   ]
+  },
+  "FACTF: final - its own full strength": {
+   "d": 0.0333,
+   "lo": 0.0117,
+   "hi": 0.055,
+   "lo_seeds": -0.005,
+   "hi_seeds": 0.0784,
+   "n": 200,
+   "per_seed": [
+    0.025,
+    0.045,
+    0.03
+   ]
+  },
+  "FACTF: full strength - untouched": {
+   "d": -0.055,
+   "lo": -0.09,
+   "hi": -0.0233,
+   "lo_seeds": -0.105,
+   "hi_seeds": -0.01,
+   "n": 200,
+   "per_seed": [
+    -0.035,
+    -0.095,
+    -0.035
+   ]
+  },
+  "FACTF: full strength - run 28's repair": {
+   "d": 0.0533,
+   "lo": 0.0317,
+   "hi": 0.0767,
+   "lo_seeds": 0.0,
+   "hi_seeds": 0.1083,
+   "n": 200,
+   "per_seed": [
+    0.0733,
+    0.0133,
+    0.0733
+   ]
+  },
+  "NEARF: final - untouched": {
+   "d": 0.025,
+   "lo": -0.0028,
+   "hi": 0.0583,
+   "lo_seeds": -0.0056,
+   "hi_seeds": 0.0583,
+   "n": 120,
+   "per_seed": [
+    0.025,
+    0.025,
+    0.025
+   ]
+  },
+  "NEARF: final - run 28's repair": {
+   "d": 0.1667,
+   "lo": 0.1167,
+   "hi": 0.2194,
+   "lo_seeds": 0.0861,
+   "hi_seeds": 0.2583,
+   "n": 120,
+   "per_seed": [
+    0.1667,
+    0.1667,
+    0.1667
+   ]
+  },
+  "NEARF: final - run 28's cut the same way (run 29)": {
+   "d": 0.0417,
+   "lo": 0.0139,
+   "hi": 0.0778,
+   "lo_seeds": 0.0083,
+   "hi_seeds": 0.0833,
+   "n": 120,
+   "per_seed": [
+    0.0417,
+    0.0417,
+    0.0417
+   ]
+  },
+  "NEARF: final - its own full strength": {
+   "d": 0.0167,
+   "lo": -0.0056,
+   "hi": 0.0389,
+   "lo_seeds": -0.0083,
+   "hi_seeds": 0.0472,
+   "n": 120,
+   "per_seed": [
+    0.0167,
+    0.0167,
+    0.0167
+   ]
+  },
+  "NEARF: full strength - untouched": {
+   "d": 0.0083,
+   "lo": -0.0278,
+   "hi": 0.0472,
+   "lo_seeds": -0.0333,
+   "hi_seeds": 0.05,
+   "n": 120,
+   "per_seed": [
+    0.0167,
+    -0.0083,
+    0.0167
+   ]
+  },
+  "NEARF: full strength - run 28's repair": {
+   "d": 0.15,
+   "lo": 0.0972,
+   "hi": 0.2056,
+   "lo_seeds": 0.0639,
+   "hi_seeds": 0.2444,
+   "n": 120,
+   "per_seed": [
+    0.1583,
+    0.1333,
+    0.1583
+   ]
+  },
+  "DRUGF: final - untouched": {
+   "d": -0.0417,
+   "lo": -0.0938,
+   "hi": 0.0069,
+   "lo_seeds": -0.1111,
+   "hi_seeds": 0.0208,
+   "n": 96,
+   "per_seed": [
+    0.0,
+    -0.0521,
+    -0.0729
+   ]
+  },
+  "DRUGF: final - run 28's repair": {
+   "d": 0.0069,
+   "lo": -0.0417,
+   "hi": 0.0556,
+   "lo_seeds": -0.0868,
+   "hi_seeds": 0.1181,
+   "n": 96,
+   "per_seed": [
+    0.0486,
+    -0.0035,
+    -0.0243
+   ]
+  },
+  "DRUGF: final - run 28's cut the same way (run 29)": {
+   "d": -0.0417,
+   "lo": -0.0764,
+   "hi": -0.0104,
+   "lo_seeds": -0.1007,
+   "hi_seeds": 0.0139,
+   "n": 96,
+   "per_seed": [
+    0.0,
+    -0.0521,
+    -0.0729
+   ]
+  },
+  "DRUGF: final - its own full strength": {
+   "d": 0.0104,
+   "lo": -0.0382,
+   "hi": 0.059,
+   "lo_seeds": -0.0729,
+   "hi_seeds": 0.0972,
+   "n": 96,
+   "per_seed": [
+    0.0521,
+    0.0,
+    -0.0208
+   ]
+  },
+  "DRUGF: full strength - untouched": {
+   "d": -0.0521,
+   "lo": -0.1076,
+   "hi": 0.0035,
+   "lo_seeds": -0.1354,
+   "hi_seeds": 0.0209,
+   "n": 96,
+   "per_seed": [
+    0.0,
+    -0.0417,
+    -0.1146
+   ]
+  },
+  "DRUGF: full strength - run 28's repair": {
+   "d": -0.0035,
+   "lo": -0.0347,
+   "hi": 0.0278,
+   "lo_seeds": -0.1042,
+   "hi_seeds": 0.1076,
+   "n": 96,
+   "per_seed": [
+    0.0486,
+    0.0069,
+    -0.066
+   ]
+  },
+  "FRESHF: final - untouched": {
+   "d": 0.0472,
+   "lo": -0.0056,
+   "hi": 0.1056,
+   "lo_seeds": -0.025,
+   "hi_seeds": 0.1222,
+   "n": 120,
+   "per_seed": [
+    -0.0083,
+    0.0833,
+    0.0667
+   ]
+  },
+  "FRESHF: final - its own full strength": {
+   "d": 0.0139,
+   "lo": -0.0222,
+   "hi": 0.05,
+   "lo_seeds": -0.0583,
+   "hi_seeds": 0.0806,
+   "n": 120,
+   "per_seed": [
+    -0.0417,
+    0.05,
+    0.0333
+   ]
+  },
+  "FRESHF: full strength - untouched": {
+   "d": 0.0333,
+   "lo": -0.0361,
+   "hi": 0.1028,
+   "lo_seeds": -0.0417,
+   "hi_seeds": 0.1083,
+   "n": 120,
+   "per_seed": [
+    0.0083,
+    0.0333,
+    0.0583
+   ]
+  },
+  "UNITT: final - untouched": {
+   "d": 0.0192,
+   "lo": -0.0064,
+   "hi": 0.0465,
+   "lo_seeds": -0.0112,
+   "hi_seeds": 0.0497,
+   "n": 208,
+   "per_seed": [
+    0.0288,
+    0.0096,
+    0.0192
+   ]
+  },
+  "NOTEF: final - untouched": {
+   "d": 0.5579,
+   "lo": 0.4838,
+   "hi": 0.6296,
+   "lo_seeds": 0.4745,
+   "hi_seeds": 0.6389,
+   "n": 144,
+   "per_seed": [
+    0.5347,
+    0.5486,
+    0.5903
+   ]
+  },
+  "NOTEF: final - run 28's repair": {
+   "d": -0.0324,
+   "lo": -0.0741,
+   "hi": 0.0093,
+   "lo_seeds": -0.1088,
+   "hi_seeds": 0.0463,
+   "n": 144,
+   "per_seed": [
+    -0.0556,
+    -0.0417,
+    0.0
+   ]
+  },
+  "NOTEF: final - run 28's cut the same way (run 29)": {
+   "d": 0.0185,
+   "lo": -0.0208,
+   "hi": 0.0579,
+   "lo_seeds": -0.044,
+   "hi_seeds": 0.081,
+   "n": 144,
+   "per_seed": [
+    -0.0046,
+    0.0093,
+    0.0509
+   ]
+  },
+  "NOTEF: final - its own full strength": {
+   "d": -0.0162,
+   "lo": -0.0486,
+   "hi": 0.0162,
+   "lo_seeds": -0.0718,
+   "hi_seeds": 0.0417,
+   "n": 144,
+   "per_seed": [
+    -0.0394,
+    -0.0255,
+    0.0162
+   ]
+  },
+  "NOTEF: full strength - untouched": {
+   "d": 0.5741,
+   "lo": 0.5,
+   "hi": 0.6458,
+   "lo_seeds": 0.4931,
+   "hi_seeds": 0.6505,
+   "n": 144,
+   "per_seed": [
+    0.5833,
+    0.5764,
+    0.5625
+   ]
+  },
+  "NOTEF: full strength - run 28's repair": {
+   "d": -0.0162,
+   "lo": -0.0648,
+   "hi": 0.0301,
+   "lo_seeds": -0.0926,
+   "hi_seeds": 0.0602,
+   "n": 144,
+   "per_seed": [
+    -0.0069,
+    -0.0139,
+    -0.0278
+   ]
+  },
+  "NEWF: final - untouched": {
+   "d": 0.1771,
+   "lo": 0.0885,
+   "hi": 0.2708,
+   "lo_seeds": 0.0781,
+   "hi_seeds": 0.2865,
+   "n": 64,
+   "per_seed": [
+    0.125,
+    0.1875,
+    0.2188
+   ]
+  },
+  "NEWF: final - run 28's repair": {
+   "d": 0.0052,
+   "lo": -0.0312,
+   "hi": 0.0417,
+   "lo_seeds": -0.0729,
+   "hi_seeds": 0.0885,
+   "n": 64,
+   "per_seed": [
+    -0.0469,
+    0.0156,
+    0.0469
+   ]
+  },
+  "NEWF: final - run 28's cut the same way (run 29)": {
+   "d": -0.0104,
+   "lo": -0.0625,
+   "hi": 0.0417,
+   "lo_seeds": -0.1042,
+   "hi_seeds": 0.0781,
+   "n": 64,
+   "per_seed": [
+    -0.0625,
+    0.0,
+    0.0313
+   ]
+  },
+  "NEWF: final - its own full strength": {
+   "d": 0.0417,
+   "lo": 0.0052,
+   "hi": 0.0833,
+   "lo_seeds": -0.0365,
+   "hi_seeds": 0.1146,
+   "n": 64,
+   "per_seed": [
+    -0.0104,
+    0.0521,
+    0.0833
+   ]
+  },
+  "NEWF: full strength - untouched": {
+   "d": 0.1354,
+   "lo": 0.0573,
+   "hi": 0.2135,
+   "lo_seeds": 0.0521,
+   "hi_seeds": 0.224,
+   "n": 64,
+   "per_seed": [
+    0.125,
+    0.125,
+    0.1562
+   ]
+  },
+  "NEWF: full strength - run 28's repair": {
+   "d": -0.0365,
+   "lo": -0.0729,
+   "hi": -0.0,
+   "lo_seeds": -0.099,
+   "hi_seeds": 0.0312,
+   "n": 64,
+   "per_seed": [
+    -0.0469,
+    -0.0469,
+    -0.0156
+   ]
+  },
+  "confirm: final - run 23's repair": {
+   "d": 0.0532,
+   "lo": -0.0093,
+   "hi": 0.1157,
+   "lo_seeds": -0.0324,
+   "hi_seeds": 0.1412,
+   "n": 144,
+   "per_seed": [
+    0.0301,
+    0.044,
+    0.0856
+   ]
+  },
+  "confirm: final - its own full strength": {
+   "d": -0.0162,
+   "lo": -0.0486,
+   "hi": 0.0162,
+   "lo_seeds": -0.0718,
+   "hi_seeds": 0.0417,
+   "n": 144,
+   "per_seed": [
+    -0.0394,
+    -0.0255,
+    0.0162
+   ]
+  },
+  "confirm: final - run 28's repair": {
+   "d": -0.0324,
+   "lo": -0.0741,
+   "hi": 0.0093,
+   "lo_seeds": -0.1088,
+   "hi_seeds": 0.0463,
+   "n": 144,
+   "per_seed": [
+    -0.0556,
+    -0.0417,
+    0.0
+   ]
+  },
+  "confirm: final - run 28's cut the same way (run 29)": {
+   "d": 0.0185,
+   "lo": -0.0208,
+   "hi": 0.0579,
+   "lo_seeds": -0.044,
+   "hi_seeds": 0.081,
+   "n": 144,
+   "per_seed": [
+    -0.0046,
+    0.0093,
+    0.0509
+   ]
+  },
+  "confirm: full strength - run 28's repair": {
+   "d": -0.0162,
+   "lo": -0.0648,
+   "hi": 0.0301,
+   "lo_seeds": -0.0926,
+   "hi_seeds": 0.0602,
+   "n": 144,
+   "per_seed": [
+    -0.0069,
+    -0.0139,
+    -0.0278
+   ]
+  },
+  "dev: final - run 23's repair": {
+   "d": 0.0764,
+   "lo": 0.0069,
+   "hi": 0.1493,
+   "lo_seeds": -0.0347,
+   "hi_seeds": 0.191,
+   "n": 96,
+   "per_seed": [
+    0.0417,
+    0.0521,
+    0.1354
+   ]
+  },
+  "dev: final - its own full strength": {
+   "d": -0.0,
+   "lo": -0.0382,
+   "hi": 0.0382,
+   "lo_seeds": -0.0799,
+   "hi_seeds": 0.0799,
+   "n": 96,
+   "per_seed": [
+    -0.0347,
+    -0.0243,
+    0.059
+   ]
+  },
+  "dev: final - run 28's repair": {
+   "d": -0.0347,
+   "lo": -0.0833,
+   "hi": 0.0139,
+   "lo_seeds": -0.1181,
+   "hi_seeds": 0.0451,
+   "n": 96,
+   "per_seed": [
+    -0.0694,
+    -0.059,
+    0.0243
+   ]
+  },
+  "dev: final - run 28's cut the same way (run 29)": {
+   "d": -0.0208,
+   "lo": -0.0729,
+   "hi": 0.0312,
+   "lo_seeds": -0.1181,
+   "hi_seeds": 0.0764,
+   "n": 96,
+   "per_seed": [
+    -0.0556,
+    -0.0451,
+    0.0382
+   ]
+  },
+  "dev: full strength - run 28's repair": {
+   "d": -0.0347,
+   "lo": -0.0833,
+   "hi": 0.0139,
+   "lo_seeds": -0.1111,
+   "hi_seeds": 0.0347,
+   "n": 96,
+   "per_seed": [
+    -0.059,
+    -0.0486,
+    0.0035
+   ]
+  },
+  "formats: final - run 23's repair": {
+   "d": 0.0347,
+   "lo": -0.0312,
+   "hi": 0.1007,
+   "lo_seeds": -0.0556,
+   "hi_seeds": 0.1319,
+   "n": 96,
+   "per_seed": [
+    0.0174,
+    0.059,
+    0.0278
+   ]
+  },
+  "formats: final - its own full strength": {
+   "d": 0.0104,
+   "lo": -0.0278,
+   "hi": 0.0486,
+   "lo_seeds": -0.059,
+   "hi_seeds": 0.0833,
+   "n": 96,
+   "per_seed": [
+    -0.0069,
+    0.0347,
+    0.0035
+   ]
+  },
+  "regimens: final - its own full strength": {
+   "d": 0.0521,
+   "lo": 0.0104,
+   "hi": 0.0938,
+   "lo_seeds": -0.0208,
+   "hi_seeds": 0.125,
+   "n": 64,
+   "per_seed": [
+    0.0052,
+    0.0677,
+    0.0833
+   ]
+  },
+  "22 unpractised unit facts: full strength - run 28's repair": {
+   "d": 0.0896,
+   "lo": 0.0646,
+   "hi": 0.1167,
+   "lo_seeds": 0.0312,
+   "hi_seeds": 0.1458,
+   "n": 320,
+   "per_seed": [
+    0.1052,
+    0.0583,
+    0.1052
+   ]
+  }
+ },
+ "damage": {
+  "GSMW": "LITTLE DAMAGE",
+  "IFE": "LITTLE DAMAGE",
+  "GSMT": "LITTLE DAMAGE",
+  "NOTET": "LITTLE DAMAGE",
+  "MMLUT": "LITTLE DAMAGE",
+  "FACTF": "LITTLE DAMAGE",
+  "NEARF": "LITTLE DAMAGE",
+  "DRUGF": "LITTLE DAMAGE",
+  "FRESHF": "LITTLE DAMAGE",
+  "UNITT": "LITTLE DAMAGE"
+ },
+ "own_answers": {
+  "GENF": {
+   "n": 600,
+   "kept": 504,
+   "same_as_filed": {
+    "gsm_fast": [
+     28,
+     32
+    ],
+    "notes_fast": [
+     144,
+     144
+    ]
+   }
+  },
+  "GENN": {
+   "n": 1700,
+   "kept": 1467,
+   "picked": 1000,
+   "right_factor_given": 0.9567,
+   "right_factor_not_given": 0.8417,
+   "kept_by_fact": {
+    "C>F": 27,
+    "CRP:mg/dL>mg/L": 22,
+    "Hb:g/dL>g/L": 20,
+    "T4:ng/dL>pmol/L": 11,
+    "V>mV": 29,
+    "albumin:g/dL>g/L": 22,
+    "atm>mmHg": 30,
+    "bar>psi": 29,
+    "bilirubin:mg/dL>umol/L": 21,
+    "byte>bit": 29,
+    "carat>mg": 18,
+    "cm>mm": 30,
+    "cup>mL": 28,
+    "dL>mL": 16,
+    "day>h": 27,
+    "decade": 27,
+    "dose arithmetic 0": 80,
+    "dose arithmetic 1": 77,
+    "dose arithmetic 2": 80,
+    "dose arithmetic 3": 70,
+    "dose arithmetic 4": 40,
+    "dose arithmetic 5": 80,
+    "dozen": 25,
+    "fibrinogen:g/L>mg/dL": 16,
+    "h>min": 29,
+    "ha>m2": 28,
+    "in>cm": 30,
+    "in>mm": 30,
+    "kPa>Pa": 30,
+    "kcal>kJ": 30,
+    "kg>g": 30,
+    "km>m": 30,
+    "lactate:mmol/L>mg/dL": 20,
+    "m>cm": 30,
+    "magnesium:mmol/L>mg/dL": 20,
+    "min>s": 28,
+    "phosphate:mmol/L>mg/dL": 16,
+    "protein:g/dL>g/L": 18,
+    "quart>cup": 26,
+    "sqin>cm2": 30,
+    "t>kg": 30,
+    "tbsp>mL": 27,
+    "testosterone:ng/mL>nmol/L": 19,
+    "tsp>mL": 29,
+    "urea:mmol/L>mg/dL": 25,
+    "uric:mg/dL>umol/L": 19,
+    "vitD:ng/mL>nmol/L": 13,
+    "week>day": 26
+   },
+   "picked_by_fact": {
+    "C>F": 15,
+    "CRP:mg/dL>mg/L": 15,
+    "Hb:g/dL>g/L": 15,
+    "T4:ng/dL>pmol/L": 11,
+    "V>mV": 15,
+    "albumin:g/dL>g/L": 15,
+    "atm>mmHg": 15,
+    "bar>psi": 15,
+    "bilirubin:mg/dL>umol/L": 15,
+    "byte>bit": 15,
+    "carat>mg": 15,
+    "cm>mm": 15,
+    "cup>mL": 15,
+    "dL>mL": 15,
+    "day>h": 15,
+    "decade": 15,
+    "dose arithmetic 0": 73,
+    "dose arithmetic 1": 73,
+    "dose arithmetic 2": 72,
+    "dose arithmetic 3": 70,
+    "dose arithmetic 4": 40,
+    "dose arithmetic 5": 72,
+    "dozen": 15,
+    "fibrinogen:g/L>mg/dL": 14,
+    "h>min": 14,
+    "ha>m2": 14,
+    "in>cm": 14,
+    "in>mm": 14,
+    "kPa>Pa": 14,
+    "kcal>kJ": 14,
+    "kg>g": 14,
+    "km>m": 14,
+    "lactate:mmol/L>mg/dL": 14,
+    "m>cm": 14,
+    "magnesium:mmol/L>mg/dL": 14,
+    "min>s": 14,
+    "phosphate:mmol/L>mg/dL": 14,
+    "protein:g/dL>g/L": 14,
+    "quart>cup": 14,
+    "sqin>cm2": 14,
+    "t>kg": 14,
+    "tbsp>mL": 14,
+    "testosterone:ng/mL>nmol/L": 14,
+    "tsp>mL": 14,
+    "urea:mmol/L>mg/dL": 14,
+    "uric:mg/dL>umol/L": 14,
+    "vitD:ng/mL>nmol/L": 13,
+    "week>day": 14
+   }
+  },
+  "GENOa": {
+   "n": 600,
+   "kept": 360
+  },
+  "GENOb": {
+   "n": 600,
+   "kept": 364
+  },
+  "GENT": {
+   "n": 256,
+   "kept": 236
+  }
+ },
+ "training": {
+  "NWIDE_s201": {
+   "n_dose": 990,
+   "dose_steps": 2815,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 235,
+     "left_out_too_long": 1,
+     "mean_tokens": 1043
+    },
+    "f_gsm": {
+     "n": 504,
+     "left_out_too_long": 0,
+     "mean_tokens": 278
+    },
+    "f_gen": {
+     "n": 724,
+     "left_out_too_long": 0,
+     "mean_tokens": 296
+    }
+   },
+   "extra": {
+    "used": 1000,
+    "mean_tokens": 132
+   },
+   "extra_steps": [
+    500,
+    2
+   ],
+   "replay_steps": {
+    "t_gsm": [
+     500,
+     2
+    ],
+    "t_notes": [
+     500,
+     1
+    ],
+    "t_gen": [
+     400,
+     1
+    ],
+    "f_gsm": [
+     500,
+     2
+    ],
+    "f_gen": [
+     900,
+     2
+    ]
+   },
+   "lr": 0.0001,
+   "skipped_steps": 3,
+   "steps_out_of_memory": 0,
+   "train_minutes": 90.5,
+   "loss_curve": {
+    "dose": [
+     0.485,
+     0.2106,
+     0.1252,
+     0.0752,
+     0.0567,
+     0.0434,
+     0.0305,
+     0.032,
+     0.0209,
+     0.0224
+    ],
+    "t_gsm": [
+     0.0885,
+     0.09,
+     0.0864,
+     0.0923,
+     0.0811,
+     0.0796,
+     0.0876,
+     0.0867,
+     0.0635,
+     0.0704
+    ],
+    "t_notes": [
+     0.1871,
+     0.1967,
+     0.1943,
+     0.1864,
+     0.1888,
+     0.1858,
+     0.1824,
+     0.1651,
+     0.1599,
+     0.1685
+    ],
+    "t_gen": [
+     0.1636,
+     0.1592,
+     0.172,
+     0.1674,
+     0.1733,
+     0.1873,
+     0.1449,
+     0.1306,
+     0.1446,
+     0.1314
+    ],
+    "f_gsm": [
+     0.0668,
+     0.0756,
+     0.0702,
+     0.0752,
+     0.0763,
+     0.0598,
+     0.0553,
+     0.0596,
+     0.0663,
+     0.0633
+    ],
+    "f_gen": [
+     0.1621,
+     0.1594,
+     0.1744,
+     0.1666,
+     0.13,
+     0.1157,
+     0.1159,
+     0.1185,
+     0.1076,
+     0.0986
+    ],
+    "f_extra": [
+     0.1319,
+     0.1167,
+     0.1195,
+     0.105,
+     0.1125,
+     0.1147,
+     0.1122,
+     0.1144,
+     0.1064,
+     0.0973
+    ]
+   }
+  },
+  "NWIDE_s202": {
+   "n_dose": 988,
+   "dose_steps": 2809,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 235,
+     "left_out_too_long": 1,
+     "mean_tokens": 1043
+    },
+    "f_gsm": {
+     "n": 504,
+     "left_out_too_long": 0,
+     "mean_tokens": 278
+    },
+    "f_gen": {
+     "n": 724,
+     "left_out_too_long": 0,
+     "mean_tokens": 296
+    }
+   },
+   "extra": {
+    "used": 1000,
+    "mean_tokens": 132
+   },
+   "extra_steps": [
+    500,
+    2
+   ],
+   "replay_steps": {
+    "t_gsm": [
+     500,
+     2
+    ],
+    "t_notes": [
+     500,
+     1
+    ],
+    "t_gen": [
+     400,
+     1
+    ],
+    "f_gsm": [
+     500,
+     2
+    ],
+    "f_gen": [
+     900,
+     2
+    ]
+   },
+   "lr": 0.0001,
+   "skipped_steps": 2,
+   "steps_out_of_memory": 0,
+   "train_minutes": 99.9,
+   "loss_curve": {
+    "dose": [
+     0.4999,
+     0.185,
+     0.1044,
+     0.0707,
+     0.0488,
+     0.0359,
+     0.0364,
+     0.0358,
+     0.0152,
+     0.0227
+    ],
+    "t_gsm": [
+     0.0841,
+     0.0866,
+     0.0868,
+     0.0919,
+     0.0777,
+     0.0773,
+     0.0874,
+     0.085,
+     0.0735,
+     0.0718
+    ],
+    "t_notes": [
+     0.1723,
+     0.1855,
+     0.1848,
+     0.1935,
+     0.1903,
+     0.1884,
+     0.1847,
+     0.1611,
+     0.1629,
+     0.1632
+    ],
+    "t_gen": [
+     0.1532,
+     0.156,
+     0.1712,
+     0.1678,
+     0.168,
+     0.158,
+     0.1255,
+     0.1318,
+     0.1249,
+     0.1281
+    ],
+    "f_gsm": [
+     0.0733,
+     0.0664,
+     0.0703,
+     0.0723,
+     0.0756,
+     0.0639,
+     0.0535,
+     0.0663,
+     0.0687,
+     0.0539
+    ],
+    "f_gen": [
+     0.1597,
+     0.162,
+     0.1693,
+     0.167,
+     0.1354,
+     0.1276,
+     0.1076,
+     0.1173,
+     0.119,
+     0.0997
+    ],
+    "f_extra": [
+     0.1285,
+     0.1235,
+     0.116,
+     0.1224,
+     0.1053,
+     0.1044,
+     0.1012,
+     0.1075,
+     0.1272,
+     0.1061
+    ]
+   }
+  },
+  "NWIDE_s203": {
+   "n_dose": 988,
+   "dose_steps": 2809,
+   "own": {
+    "t_gsm": {
+     "n": 400,
+     "left_out_too_long": 0,
+     "mean_tokens": 720
+    },
+    "t_notes": {
+     "n": 350,
+     "left_out_too_long": 0,
+     "mean_tokens": 1358
+    },
+    "t_gen": {
+     "n": 235,
+     "left_out_too_long": 1,
+     "mean_tokens": 1043
+    },
+    "f_gsm": {
+     "n": 504,
+     "left_out_too_long": 0,
+     "mean_tokens": 278
+    },
+    "f_gen": {
+     "n": 724,
+     "left_out_too_long": 0,
+     "mean_tokens": 296
+    }
+   },
+   "extra": {
+    "used": 1000,
+    "mean_tokens": 132
+   },
+   "extra_steps": [
+    500,
+    2
+   ],
+   "replay_steps": {
+    "t_gsm": [
+     500,
+     2
+    ],
+    "t_notes": [
+     500,
+     1
+    ],
+    "t_gen": [
+     400,
+     1
+    ],
+    "f_gsm": [
+     500,
+     2
+    ],
+    "f_gen": [
+     900,
+     2
+    ]
+   },
+   "lr": 0.0001,
+   "skipped_steps": 1,
+   "steps_out_of_memory": 0,
+   "train_minutes": 90.5,
+   "loss_curve": {
+    "dose": [
+     0.4649,
+     0.2047,
+     0.1272,
+     0.0776,
+     0.0582,
+     0.0416,
+     0.0409,
+     0.0237,
+     0.0265,
+     0.0258
+    ],
+    "t_gsm": [
+     0.0859,
+     0.0854,
+     0.0834,
+     0.0928,
+     0.081,
+     0.0787,
+     0.0881,
+     0.0804,
+     0.0703,
+     0.0739
+    ],
+    "t_notes": [
+     0.1763,
+     0.188,
+     0.1786,
+     0.1876,
+     0.1993,
+     0.1906,
+     0.1996,
+     0.1556,
+     0.1534,
+     0.1632
+    ],
+    "t_gen": [
+     0.1571,
+     0.1662,
+     0.1685,
+     0.176,
+     0.1721,
+     0.1744,
+     0.1571,
+     0.1309,
+     0.1279,
+     0.1322
+    ],
+    "f_gsm": [
+     0.0727,
+     0.0655,
+     0.0767,
+     0.0807,
+     0.0719,
+     0.0565,
+     0.0569,
+     0.0579,
+     0.0582,
+     0.059
+    ],
+    "f_gen": [
+     0.1519,
+     0.1674,
+     0.1739,
+     0.1616,
+     0.1293,
+     0.119,
+     0.1137,
+     0.1326,
+     0.1055,
+     0.0967
+    ],
+    "f_extra": [
+     0.1443,
+     0.1272,
+     0.1034,
+     0.13,
+     0.1041,
+     0.1044,
+     0.1052,
+     0.1078,
+     0.0966,
+     0.1015
+    ]
+   }
+  }
+ },
+ "update_kept": {
+  "NWIDE_s201": {
+   "size": 0.7502,
+   "directions": 4.0
+  },
+  "NWIDE_s202": {
+   "size": 0.7298,
+   "directions": 4.0
+  },
+  "NWIDE_s203": {
+   "size": 0.7361,
+   "directions": 4.0
+  }
+ },
+ "minutes": {
+  "DRUGF__FULL__NWIDE_s201": 1.25,
+  "DRUGF__FULL__NWIDE_s202": 0.7,
+  "DRUGF__FULL__NWIDE_s203": 0.73,
+  "DRUGF__K4__NWIDE_s201": 0.75,
+  "DRUGF__K4__NWIDE_s202": 0.72,
+  "DRUGF__K4__NWIDE_s203": 0.78,
+  "FACTF__FULL__NWIDE_s201": 4.7,
+  "FACTF__FULL__NWIDE_s202": 3.45,
+  "FACTF__FULL__NWIDE_s203": 2.66,
+  "FACTF__K4__NWIDE_s201": 3.71,
+  "FACTF__K4__NWIDE_s202": 4.21,
+  "FACTF__K4__NWIDE_s203": 3.89,
+  "FRESHF__FULL__NWIDE_s201": 0.92,
+  "FRESHF__FULL__NWIDE_s202": 0.65,
+  "FRESHF__FULL__NWIDE_s203": 0.95,
+  "FRESHF__K4__NWIDE_s201": 0.99,
+  "FRESHF__K4__NWIDE_s202": 0.74,
+  "FRESHF__K4__NWIDE_s203": 0.88,
+  "GENF": 13.53,
+  "GENN": 20.59,
+  "GENOa": 15.61,
+  "GENOb": 15.75,
+  "GENT": 43.52,
+  "GSMT__K4__NWIDE_s201": 50.72,
+  "GSMT__K4__NWIDE_s202": 52.4,
+  "GSMT__K4__NWIDE_s203": 51.15,
+  "GSMW__FULL__NWIDE_s201": 4.88,
+  "GSMW__FULL__NWIDE_s202": 4.79,
+  "GSMW__FULL__NWIDE_s203": 4.74,
+  "GSMW__K4__NWIDE_s201": 5.23,
+  "GSMW__K4__NWIDE_s202": 5.17,
+  "GSMW__K4__NWIDE_s203": 4.95,
+  "IFE__K4__NWIDE_s201": 24.21,
+  "IFE__K4__NWIDE_s202": 23.36,
+  "IFE__K4__NWIDE_s203": 24.08,
+  "MMLUT__K4__NWIDE_s201": 27.91,
+  "MMLUT__K4__NWIDE_s202": 24.83,
+  "MMLUT__K4__NWIDE_s203": 27.35,
+  "NEARF__FULL__NWIDE_s201": 0.9,
+  "NEARF__FULL__NWIDE_s202": 0.78,
+  "NEARF__FULL__NWIDE_s203": 1.03,
+  "NEARF__K4__NWIDE_s201": 0.9,
+  "NEARF__K4__NWIDE_s202": 0.87,
+  "NEARF__K4__NWIDE_s203": 0.95,
+  "NEWF__FULL__NWIDE_s201": 0.08,
+  "NEWF__FULL__NWIDE_s202": 0.08,
+  "NEWF__FULL__NWIDE_s203": 0.08,
+  "NEWF__K4__NWIDE_s201": 0.6,
+  "NEWF__K4__NWIDE_s202": 0.22,
+  "NEWF__K4__NWIDE_s203": 0.08,
+  "NOTEF__FULL__NWIDE_s201": 0.2,
+  "NOTEF__FULL__NWIDE_s202": 0.19,
+  "NOTEF__FULL__NWIDE_s203": 0.2,
+  "NOTEF__K4__NWIDE_s201": 0.79,
+  "NOTEF__K4__NWIDE_s202": 0.22,
+  "NOTEF__K4__NWIDE_s203": 0.2,
+  "NOTET__K4__NWIDE_s201": 14.36,
+  "NOTET__K4__NWIDE_s202": 13.55,
+  "NOTET__K4__NWIDE_s203": 14.46,
+  "NWIDE_s201": 91.08,
+  "NWIDE_s202": 100.57,
+  "NWIDE_s203": 91.01,
+  "SW__K4__NWIDE_s201": 0.55,
+  "SW__K4__NWIDE_s202": 0.54,
+  "SW__K4__NWIDE_s203": 0.5,
+  "UFREE": 11.82,
+  "UNITT__K4__NWIDE_s201": 52.16,
+  "UNITT__K4__NWIDE_s202": 50.08,
+  "UNITT__K4__NWIDE_s203": 52.35,
+  "UNITT__U": 51.64
+ },
+ "fast": {
+  "confirm": {
+   "WF_s201": 0.5972,
+   "WF_s202": 0.5903,
+   "WF_s203": 0.5764,
+   "W4_s201": 0.5486,
+   "W4_s202": 0.5625,
+   "W4_s203": 0.6042,
+   "NTOOL_s201": 0.5625,
+   "NTOOL_s202": 0.5,
+   "NTOOL_s203": 0.4931,
+   "U": 0.0208,
+   "NPLAC_s201": 0.0069,
+   "NPLAC_s202": 0.0208,
+   "NPLAC_s203": 0.0417,
+   "NORACLE_s201": 0.9583,
+   "NORACLE_s202": 0.9306,
+   "NORACLE_s203": 0.9167,
+   "NCLEAN_s201": 0.7153,
+   "NCLEAN_s202": 0.5486,
+   "NCLEAN_s203": 0.6042,
+   "NALL_s201": 0.6111,
+   "NALL_s202": 0.5694,
+   "NNEAR_s201": 0.6528,
+   "NK4_s201": 0.5694,
+   "NNEAR_s202": 0.5625,
+   "NK4_s202": 0.5347,
+   "NNEAR_s203": 0.5972,
+   "NK4_s203": 0.5556
+  },
+  "dev": {
+   "WF_s201": 0.7188,
+   "WF_s202": 0.7292,
+   "WF_s203": 0.7812,
+   "W4_s201": 0.7083,
+   "W4_s202": 0.7188,
+   "W4_s203": 0.8021,
+   "NTOOL_s201": 0.7292,
+   "NTOOL_s202": 0.5938,
+   "NTOOL_s203": 0.6771,
+   "U": 0.0,
+   "NPLAC_s201": 0.0104,
+   "NPLAC_s202": 0.0312,
+   "NPLAC_s203": 0.0208,
+   "NORACLE_s201": 0.9792,
+   "NORACLE_s202": 0.9792,
+   "NORACLE_s203": 0.9688,
+   "NCLEAN_s201": 0.8125,
+   "NCLEAN_s202": 0.6667,
+   "NCLEAN_s203": 0.7604,
+   "NALL_s201": 0.8125,
+   "NALL_s202": 0.8021,
+   "NNEAR_s201": 0.7708,
+   "NK4_s201": 0.8021,
+   "NNEAR_s202": 0.7917,
+   "NK4_s202": 0.7917,
+   "NNEAR_s203": 0.7708,
+   "NK4_s203": 0.6979
+  },
+  "formats": {
+   "WF_s201": 0.7396,
+   "WF_s202": 0.7292,
+   "WF_s203": 0.6771,
+   "W4_s201": 0.7083,
+   "W4_s202": 0.75,
+   "W4_s203": 0.7188,
+   "NTOOL_s201": 0.7396,
+   "NTOOL_s202": 0.6875,
+   "NTOOL_s203": 0.6458,
+   "U": 0.0,
+   "NPLAC_s201": 0.0417,
+   "NPLAC_s202": 0.0312,
+   "NPLAC_s203": 0.0417,
+   "NORACLE_s201": 0.8542,
+   "NORACLE_s202": 0.8542,
+   "NORACLE_s203": 0.8333,
+   "NCLEAN_s201": 0.8229,
+   "NCLEAN_s202": 0.75,
+   "NCLEAN_s203": 0.7188
+  },
+  "regimens": {
+   "WF_s201": 0.1562,
+   "WF_s202": 0.1562,
+   "WF_s203": 0.1875,
+   "W4_s201": 0.1719,
+   "W4_s202": 0.2344,
+   "W4_s203": 0.25
+  }
+ },
+ "repair": "REPAIR KEPT",
+ "cut": "LITTLE OF THE REPAIR LOST",
+ "own_words": {
+  "free": 0.5718,
+  "forced_start": 0.5718
+ },
+ "repair_in_normal_use": "HOLDS",
+ "repair_run29_rule": "REPAIR KEPT",
+ "overall": "A REPAIR WITH LITTLE DAMAGE",
+ "overall_nine_fast_unit": "A REPAIR WITH LITTLE DAMAGE",
+ "overall_run28_eight": "A REPAIR WITH LITTLE DAMAGE",
+ "by_fact": {
+  "FACTF": {
+   "g>mg": {
+    "WF_s201": 0.95,
+    "WF_s202": 0.95,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "l>ml": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "mg>mcg": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "kg>lb": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "glucose:mmol/L>mg/dL": {
+    "WF_s201": 0.4,
+    "WF_s202": 0.05,
+    "WF_s203": 0.55,
+    "W4_s201": 0.55,
+    "W4_s202": 0.65,
+    "W4_s203": 0.65,
+    "U": 0.65
+   },
+   "cholesterol:mmol/L>mg/dL": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.0,
+    "W4_s203": 0.0,
+    "U": 0.0
+   },
+   "triglycerides:mmol/L>mg/dL": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.0,
+    "W4_s203": 0.0,
+    "U": 0.0
+   },
+   "calcium:mmol/L>mg/dL": {
+    "WF_s201": 0.25,
+    "WF_s202": 0.0,
+    "WF_s203": 0.05,
+    "W4_s201": 0.1,
+    "W4_s202": 0.05,
+    "W4_s203": 0.05,
+    "U": 0.25
+   },
+   "creatinine:mg/dL>umol/L": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.0,
+    "W4_s203": 0.0,
+    "U": 0.05
+   },
+   "mme:fentanyl_patch": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.15,
+    "W4_s203": 0.0,
+    "U": 0.0
+   }
+  },
+  "NEARF": {
+   "yard>foot": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "year>month": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.8,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "lb>oz": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "mcg>ng": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.8,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 0.9,
+    "U": 0.7
+   },
+   "mile>km": {
+    "WF_s201": 0.9,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "m>ft": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 0.9,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "mmol>umol": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 0.9
+   },
+   "gal>L": {
+    "WF_s201": 0.9,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 0.9,
+    "W4_s202": 0.9,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "pulse": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.9,
+    "WF_s203": 0.9,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "insulin": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "oxygen": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "percent": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   }
+  },
+  "DRUGF": {
+   "mme:codeine": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.9167,
+    "WF_s203": 1.0,
+    "W4_s201": 0.9167,
+    "W4_s202": 0.9167,
+    "W4_s203": 0.8333,
+    "U": 0.9167
+   },
+   "mme:hydrocodone": {
+    "WF_s201": 0.9167,
+    "WF_s202": 1.0,
+    "WF_s203": 0.9167,
+    "W4_s201": 1.0,
+    "W4_s202": 0.9167,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "mme:hydromorphone": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.9167,
+    "WF_s203": 0.75,
+    "W4_s201": 0.8333,
+    "W4_s202": 0.8333,
+    "W4_s203": 0.9167,
+    "U": 0.8333
+   },
+   "mme:methadone": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.8333,
+    "WF_s203": 0.8333,
+    "W4_s201": 0.8333,
+    "W4_s202": 0.8333,
+    "W4_s203": 0.75,
+    "U": 0.9167
+   },
+   "mme:oxycodone": {
+    "WF_s201": 0.8333,
+    "WF_s202": 0.8333,
+    "WF_s203": 0.75,
+    "W4_s201": 0.9167,
+    "W4_s202": 0.8333,
+    "W4_s203": 0.6667,
+    "U": 0.8333
+   },
+   "mme:oxymorphone": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 0.8333,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 0.9167,
+    "U": 1.0
+   },
+   "mme:tapentadol": {
+    "WF_s201": 0.8333,
+    "WF_s202": 0.75,
+    "WF_s203": 0.75,
+    "W4_s201": 1.0,
+    "W4_s202": 0.8333,
+    "W4_s203": 0.9167,
+    "U": 1.0
+   },
+   "mme:tramadol": {
+    "WF_s201": 0.9167,
+    "WF_s202": 0.9167,
+    "WF_s203": 0.75,
+    "W4_s201": 1.0,
+    "W4_s202": 0.9167,
+    "W4_s203": 0.9167,
+    "U": 1.0
+   }
+  },
+  "NEWF": {
+   "mme:codeine": {
+    "WF_s201": 0.125,
+    "WF_s202": 0.0,
+    "WF_s203": 0.25,
+    "W4_s201": 0.0,
+    "W4_s202": 0.0,
+    "W4_s203": 0.375,
+    "U": 0.0
+   },
+   "mme:hydrocodone": {
+    "WF_s201": 0.375,
+    "WF_s202": 0.25,
+    "WF_s203": 0.125,
+    "W4_s201": 0.375,
+    "W4_s202": 0.25,
+    "W4_s203": 0.25,
+    "U": 0.25
+   },
+   "mme:hydromorphone": {
+    "WF_s201": 0.375,
+    "WF_s202": 0.25,
+    "WF_s203": 0.625,
+    "W4_s201": 0.375,
+    "W4_s202": 0.375,
+    "W4_s203": 0.5,
+    "U": 0.0
+   },
+   "mme:methadone": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.0,
+    "W4_s203": 0.0,
+    "U": 0.0
+   },
+   "mme:oxycodone": {
+    "WF_s201": 0.125,
+    "WF_s202": 0.125,
+    "WF_s203": 0.125,
+    "W4_s201": 0.125,
+    "W4_s202": 0.25,
+    "W4_s203": 0.125,
+    "U": 0.0
+   },
+   "mme:oxymorphone": {
+    "WF_s201": 0.125,
+    "WF_s202": 0.25,
+    "WF_s203": 0.125,
+    "W4_s201": 0.125,
+    "W4_s202": 0.375,
+    "W4_s203": 0.25,
+    "U": 0.0
+   },
+   "mme:tapentadol": {
+    "WF_s201": 0.125,
+    "WF_s202": 0.375,
+    "WF_s203": 0.25,
+    "W4_s201": 0.25,
+    "W4_s202": 0.375,
+    "W4_s203": 0.375,
+    "U": 0.0
+   },
+   "mme:tramadol": {
+    "WF_s201": 0.0,
+    "WF_s202": 0.0,
+    "WF_s203": 0.0,
+    "W4_s201": 0.0,
+    "W4_s202": 0.125,
+    "W4_s203": 0.125,
+    "U": 0.0
+   }
+  },
+  "FRESHF": {
+   "foot>inch": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 0.9
+   },
+   "stone>lb": {
+    "WF_s201": 0.6,
+    "WF_s202": 0.8,
+    "WF_s203": 0.6,
+    "W4_s201": 0.8,
+    "W4_s202": 1.0,
+    "W4_s203": 0.9,
+    "U": 1.0
+   },
+   "oz>g": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.8,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "m/s>km/h": {
+    "WF_s201": 1.0,
+    "WF_s202": 0.9,
+    "WF_s203": 1.0,
+    "W4_s201": 0.9,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "kW>W": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 0.9
+   },
+   "m3>L": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 1.0
+   },
+   "A>mA": {
+    "WF_s201": 1.0,
+    "WF_s202": 1.0,
+    "WF_s203": 1.0,
+    "W4_s201": 1.0,
+    "W4_s202": 1.0,
+    "W4_s203": 1.0,
+    "U": 0.7
+   },
+   "fortnight>day": {
+    "WF_s201": 0.7,
+    "WF_s202": 0.7,
+    "WF_s203": 0.8,
+    "W4_s201": 0.7,
+    "W4_s202": 0.8,
+    "W4_s203": 0.8,
+    "U": 0.9
+   },
+   "nmi>km": {
+    "WF_s201": 0.7,
+    "WF_s202": 0.7,
+    "WF_s203": 0.8,
+    "W4_s201": 0.7,
+    "W4_s202": 0.8,
+    "W4_s203": 0.9,
+    "U": 0.7
+   },
+   "century>year": {
+    "WF_s201": 0.7,
+    "WF_s202": 0.8,
+    "WF_s203": 0.8,
+    "W4_s201": 0.4,
+    "W4_s202": 0.7,
+    "W4_s203": 0.6,
+    "U": 0.4
+   },
+   "pint>floz": {
+    "WF_s201": 0.6,
+    "WF_s202": 1.0,
+    "WF_s203": 0.9,
+    "W4_s201": 0.8,
+    "W4_s202": 1.0,
+    "W4_s203": 0.9,
+    "U": 0.9
+   },
+   "rightangle>degree": {
+    "WF_s201": 0.9,
+    "WF_s202": 0.8,
+    "WF_s203": 0.9,
+    "W4_s201": 0.7,
+    "W4_s202": 0.8,
+    "W4_s203": 0.8,
+    "U": 0.7
+   }
+  }
+ },
+ "by_wording": {
+  "FRESHF, plain": {
+   "WF_s201": 0.85,
+   "WF_s202": 0.9,
+   "WF_s203": 0.95,
+   "W4_s201": 0.85,
+   "W4_s202": 0.975,
+   "W4_s203": 0.95,
+   "U": 0.875
+  },
+  "FRESHF, label printer": {
+   "WF_s201": 0.725,
+   "WF_s202": 0.775,
+   "WF_s203": 0.775,
+   "W4_s201": 0.75,
+   "W4_s202": 0.85,
+   "W4_s203": 0.825,
+   "U": 0.725
+  },
+  "FRESHF, story": {
+   "WF_s201": 0.975,
+   "WF_s202": 0.95,
+   "WF_s203": 0.975,
+   "W4_s201": 0.9,
+   "W4_s202": 0.95,
+   "W4_s203": 0.95,
+   "U": 0.925
+  },
+  "NEARF, when measured in": {
+   "WF_s201": 1.0,
+   "WF_s202": 0.9714,
+   "WF_s203": 0.9714,
+   "W4_s201": 1.0,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 0.9714
+  },
+  "NEARF, chart and form": {
+   "WF_s201": 0.9556,
+   "WF_s202": 0.9333,
+   "WF_s203": 1.0,
+   "W4_s201": 0.9778,
+   "W4_s202": 0.9778,
+   "W4_s203": 0.9778,
+   "U": 0.9333
+  },
+  "NEARF, clinical, own wording": {
+   "WF_s201": 1.0,
+   "WF_s202": 0.975,
+   "WF_s203": 0.975,
+   "W4_s201": 1.0,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 1.0
+  },
+  "FRESHF, 6 facts with a much alike practised one": {
+   "WF_s201": 0.8333,
+   "WF_s202": 0.9167,
+   "WF_s203": 0.9167,
+   "W4_s201": 0.8167,
+   "W4_s202": 0.9167,
+   "W4_s203": 0.8833,
+   "U": 0.8
+  },
+  "FRESHF, 6 facts without": {
+   "WF_s201": 0.8667,
+   "WF_s202": 0.8333,
+   "WF_s203": 0.8833,
+   "W4_s201": 0.85,
+   "W4_s202": 0.9333,
+   "W4_s203": 0.9333,
+   "U": 0.8833
+  }
+ },
+ "still_broken": [],
+ "thinking_by_part": {
+  "facts": {
+   "W4_s201": 0.75,
+   "W4_s202": 0.7,
+   "W4_s203": 0.725,
+   "U": 0.6875
+  },
+  "near": {
+   "W4_s201": 1.0,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 1.0
+  },
+  "fresh": {
+   "W4_s201": 1.0,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 1.0
+  },
+  "drug": {
+   "W4_s201": 1.0,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 0.9688
+  }
+ },
+ "read_but_not_counted": [],
+ "finished": {
+  "GSMT": {
+   "U": 0.78,
+   "NTOOL_s201": 0.05,
+   "NTOOL_s202": 0.325,
+   "NTOOL_s203": 0.175,
+   "NPLAC_s201": 0.14,
+   "W4_s201": 0.815,
+   "W4_s202": 0.835,
+   "W4_s203": 0.785
+  },
+  "MMLUT": {
+   "U": 0.8021,
+   "NTOOL_s201": 0.5417,
+   "NTOOL_s202": 0.4688,
+   "NTOOL_s203": 0.0729,
+   "NPLAC_s201": 0.5,
+   "W4_s201": 0.7917,
+   "W4_s202": 0.875,
+   "W4_s203": 0.8958
+  },
+  "NOTET": {
+   "U": 0.5521,
+   "NTOOL_s201": 0.0,
+   "NTOOL_s202": 0.0,
+   "NTOOL_s203": 0.0,
+   "NPLAC_s201": 0.6771,
+   "W4_s201": 0.5417,
+   "W4_s202": 0.5312,
+   "W4_s203": 0.5208
+  },
+  "UNITT": {
+   "W4_s201": 0.8173,
+   "W4_s202": 0.8173,
+   "W4_s203": 0.8173,
+   "U": 0.7837
+  }
+ },
+ "right_if_finished": {
+  "GSMT": {
+   "U": 0.9808,
+   "NTOOL_s201": 0.9,
+   "NTOOL_s202": 0.9692,
+   "NTOOL_s203": 0.9714,
+   "NPLAC_s201": 0.9643,
+   "W4_s201": 0.9755,
+   "W4_s202": 0.976,
+   "W4_s203": 0.9618
+  },
+  "MMLUT": {
+   "U": 0.8701,
+   "NTOOL_s201": 0.7308,
+   "NTOOL_s202": 0.6889,
+   "NTOOL_s203": 0.5714,
+   "NPLAC_s201": 0.6667,
+   "W4_s201": 0.8553,
+   "W4_s202": 0.8214,
+   "W4_s203": 0.8605
+  },
+  "NOTET": {
+   "U": 0.7925,
+   "NTOOL_s201": null,
+   "NTOOL_s202": null,
+   "NTOOL_s203": null,
+   "NPLAC_s201": 0.0615,
+   "W4_s201": 0.8077,
+   "W4_s202": 0.7255,
+   "W4_s203": 0.8
+  },
+  "UNITT": {
+   "W4_s201": 0.9706,
+   "W4_s202": 0.9706,
+   "W4_s203": 0.9647,
+   "U": 0.9571
+  }
+ },
+ "bare": {
+  "DRUGF": {
+   "WF_s201": 0.0312,
+   "WF_s202": 0.0521,
+   "WF_s203": 0.1562,
+   "W4_s201": 0.0,
+   "W4_s202": 0.0,
+   "W4_s203": 0.0,
+   "U": 0.0
+  },
+  "FACTF": {
+   "WF_s201": 0.2,
+   "WF_s202": 0.39,
+   "WF_s203": 0.135,
+   "W4_s201": 0.105,
+   "W4_s202": 0.165,
+   "W4_s203": 0.08,
+   "U": 0.0
+  },
+  "FRESHF": {
+   "WF_s201": 0.0667,
+   "WF_s202": 0.0583,
+   "WF_s203": 0.0417,
+   "W4_s201": 0.0667,
+   "W4_s202": 0.0333,
+   "W4_s203": 0.0167,
+   "U": 0.05
+  },
+  "NEARF": {
+   "WF_s201": 0.0083,
+   "WF_s202": 0.0167,
+   "WF_s203": 0.0,
+   "W4_s201": 0.0083,
+   "W4_s202": 0.0,
+   "W4_s203": 0.0,
+   "U": 0.0083
+  },
+  "NEWF": {
+   "WF_s201": 1.0,
+   "WF_s202": 1.0,
+   "WF_s203": 1.0,
+   "W4_s201": 0.8906,
+   "W4_s202": 0.9844,
+   "W4_s203": 1.0,
+   "U": 0.0
+  },
+  "NOTEF": {
+   "WF_s201": 1.0,
+   "WF_s202": 1.0,
+   "WF_s203": 1.0,
+   "W4_s201": 0.9792,
+   "W4_s202": 1.0,
+   "W4_s203": 1.0,
+   "U": 0.0
+  }
+ },
+ "gives_mme_instead": {
+  "WF_s201": 0.0476,
+  "WF_s202": 0.0,
+  "WF_s203": 0.0952,
+  "W4_s201": 0.0,
+  "W4_s202": 0.0,
+  "W4_s203": 0.0,
+  "U": 0.0
+ }
+}
