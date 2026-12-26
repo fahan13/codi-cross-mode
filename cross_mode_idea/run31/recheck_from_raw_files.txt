@@ -1,0 +1,121 @@
+Run 31: recount from the raw answers with separate code, 2026-12-25
+Command: python -I source/recheck31.py <unpacked run31_results> <run28_results> <run26_results> <run25_results> <run23v2_results> <run27_results> <run30_results>
+Freeze: the hash in the report and in all 44 job files equals FREEZE.txt; run31.py, analysis_x31.py, data31.b64 and the design in the zip are the filed ones. All jobs finished, none skipped, third ask included, no out-of-memory, 14.3 GPU hours (257 minutes of them for the asks).
+
+What it says
+- The frozen verdict holds: BETTER. 69.7% of the 144 confirm notes against run 28's 60.4%: +9.3 [+4.4, +14.3], with seeds drawn again [+1.6, +17.1] (filed); [+0.7, +18.1] here, where each seed is paired with the same seed of run 28.
+- Never without this: the gain is on the confirm notes only. The 96 dev notes, notes of the same kind, do not move (-0.4 [-5.2, +4.2]); the 64 notes with new dose patterns neither (20.3% both times). The difference between the confirm and the dev gain is itself shown (+9.6 [+3.0, +16.3], post hoc).
+  Both sets together: +5.4 [+1.9, +8.9], with seeds drawn again [-0.4, +11.0]: by the frozen rule that would be BETTER ON THESE SEEDS.
+- The damage verdict is OPEN, the same word as run 28's, but the state is worse: FOUR of eight tests damaged (IFEval, 10 sheet facts, 12 other unit facts, the repaired drugs), run 28 had two and one unclear.
+- "Per seed" in the filed report (6.9 / 10.4 / 10.4) is each new seed minus the AVERAGE of run 28. Seed against the same seed it is +2.1 / +14.6 / +11.1. No verdict uses it.
+- IFEval's damaged verdict is the notebook's own (-6.8 [-11.2, -2.6] on 256 prompts). On the 135 this recount can score it is -3.5 [-8.4, +1.5]: not confirmed, not refuted.
+- Cut answers (tools/check_cuts.py: 42 groups, 15 marked LOOK): unfinished thinking and a few long IFEval, GSM8K and FACTF answers, about as many as in run 28 and the untouched model. No repaired-drug or unit-fact answer is cut.
+
+Why it got better: not separated
+- Three things changed together: 651 more labels (476 right, 73.1%; run 28's own 738 are 77.8% right), the dose steps that come with them (about 2,810 -> 4,660), and the model's own practice answers, of which only 77.8% are those of run 28 (another machine; the report names it).
+- The split fixed in the design is mixed. For the labels: the 16 notes whose pattern changed status gain +27.1 [+10.4, +43.8]; "no label -> mostly right" 16.7 -> 53.3 (10 notes). For steps or seeds: 62% of the whole gain is in "mostly right, stays so" (98 notes, +8.5 [+3.1, +13.9]); the same group of dev notes (81) gains 0.0.
+- Run 25 had 5,448 steps on the 738 labels, without the practice: 62.3%. Run 31 is +7.4 [+2.3, +12.7] above it, with seeds [-3.9, +18.8]. So steps alone are less likely, not ruled out.
+- How firm: against each earlier repair the interval over questions is above 0. Without seed 202 or without seed 203 the interval with seeds drawn again includes 0. The asks were made once and are shared by the three seeds; no interval covers another draw.
+
+The loss next to the repair is larger than the average says (post hoc)
+- The repaired drugs, no MME asked: 88.9 (run 28) -> 78.5. Half of its questions are of a kind that stays right. Total mg per day: untouched 100, run 28 100 / 92 / 100, now 96 / 62 / 71. Tablets to dispense: untouched 88, run 28 75 / 38 / 79, now 79 / 12 / 25.
+- The typical error is the daily MME given for another question: 36 of the 62 wrong answers on this test. Hydromorphone 2 mg 3 times a day, total mg: "30" (right 6). Seed 201 hardly shows it, seeds 202 and 203 do. The filed report does not name it.
+- Glucose and calcium from mg/dL and years to months in the chart wording stay broken, as in run 28.
+
+Against run 30, the main version (post hoc, two different recipes, no ranking)
+- On the confirm notes in its own words run 31 is higher: 69.2 against 57.2, +12.0 [+6.9, +17.4]; against run 30 before its cut +10.4 [+5.1, +16.2].
+- Next to the repair it is lower: repaired drugs -11.1 [-18.1, -4.9], 12 unit facts -12.2 [-16.9, -7.8], 10 sheet facts -6.0 [-8.5, -3.5], GSM8K fast -4.8 [-8.2, -1.7]; notes + sheet in thinking mode higher, +5.9 [+0.3, +11.8].
+- By the design no outcome of this run replaces run 30. The new labels together with run 30's practice and cut: never tried.
+
+Reviewed 2026-12-25 by the critic agent (own counts): it found the MME answers among the dispensing questions, the per-seed line, the missing confirmation of IFEval and the leave-one-seed-out weakness.
+
+Output of the script
+--------------------
+44 jobs | freeze hashes {'54e08894affa56b1eb75ae566c4d7bd10f054f960c1ad6ec2e2c631b0f5359f3'} | skipped [] | left out [] | GPU hours 14.3
+
+PART 1
+== the labels, picked again here from the saved asks, scored with the right answers ==
+  label = last number of its finished thinking: 1017 of 1020 by the other reader
+  run 28's: 738, right 574 (77.8%) | new: 651, right 476 (73.1%) | two agree: 275 notes, 82.5% right | only answer: 376 notes, 66.2% right | they differ: 24 notes | no answer: 187 notes
+
+== the repair, fast, 'The answer is' written for it ==
+  confirm: NMORE 69.7 (67.4/70.8/70.8) | NNEAR 60.4 (65.3/56.2/59.7) | NCTL 57.9 (61.8/62.5/49.3) | NALL 59.0 (61.1/56.9) | NCLEAN 62.3 (71.5/54.9/60.4) | NTOOL 51.9 (56.2/50.0/49.3) | NORACLE 93.5 (95.8/93.1/91.7)
+  dev: NMORE 77.4 (72.9/80.2/79.2) | NNEAR 77.8 (77.1/79.2/77.1) | NCTL 73.6 (74.0/78.1/68.8) | NALL 80.7 (81.2/80.2) | NCLEAN 74.7 (81.2/66.7/76.0) | NTOOL 66.7 (72.9/59.4/67.7) | NORACLE 97.6 (97.9/97.9/96.9)
+  new: NMORE 20.3 (18.8/17.2/25.0) | NNEAR 20.3 (20.3/17.2/23.4) | NCTL 18.2 (15.6/23.4/15.6)
+  run 31 - run 28, confirm (n 144): +9.3 [+4.2, +14.1] | seeds drawn again too +9.3 [+0.7, +18.1] | per seed +2.1/+14.6/+11.1
+  verdict by own code: BETTER | filed: BETTER
+  run 31 - run 28, dev (n 96): -0.3 [-4.9, +4.2] | seeds drawn again too -0.3 [-7.6, +6.6] | per seed -4.2/+1.0/+2.1
+  run 31 - run 28, confirm and dev (n 240): +5.4 [+1.7, +9.0] | seeds drawn again too +5.4 [-1.2, +12.1] | per seed -0.4/+9.2/+7.5
+  run 31 - run 28, new dose patterns (n 64): +0.0 [-4.2, +4.2] | seeds drawn again too +0.0 [-6.2, +6.2] | per seed -1.6/+0.0/+1.6
+
+== run 28's eight tests == (IFE: the 135 of 256 prompts this recount can check)
+  test | untouched | run 28 | run 31 (per seed) | run 31 - untouched | verdict here | filed | run 31 - run 28 | run 30, final
+  GSMW | 81.0 | 78.8 | 76.8 (77.5/77.0/76.0) | -4.2 [-8.5, +0.0] | LITTLE DAMAGE | LITTLE DAMAGE | -2.0 [-5.3, +1.2] | 81.7
+  IFE | 73.3 | 71.1 | 69.9 (70.4/66.7/72.6) | -3.5 [-8.4, +1.5] | LITTLE DAMAGE | DAMAGED, size not bounded | -1.2 [-5.2, +2.5] | 72.6
+    (IFE: the filed verdict stands on all 256 prompts; not confirmed and not refuted here)
+  FACTF | 51.5 | 39.0 | 41.3 (44.5/39.0/40.5) | -10.2 [-13.8, -6.7] | DAMAGED, size not bounded | DAMAGED, size not bounded | +2.3 [+0.5, +4.2] | 47.3
+  GSMT | 82.5 | 87.3 | 89.2 (90.5/89.5/87.5) | +6.7 [+3.2, +10.3] | LITTLE DAMAGE | LITTLE DAMAGE | +1.8 [-0.3, +4.0] | 88.5
+  NOTET | 57.3 | 78.1 | 76.7 (74.0/80.2/76.0) | +19.4 [+10.1, +29.2] | LITTLE DAMAGE | LITTLE DAMAGE | -1.4 [-8.3, +4.9] | 70.8
+  MMLUT | 79.2 | 77.4 | 78.1 (80.2/79.2/75.0) | -1.0 [-5.6, +3.8] | LITTLE DAMAGE | LITTLE DAMAGE | +0.7 [-2.8, +3.8] | 78.5
+  NEARF | 96.7 | 82.5 | 86.9 (90.8/83.3/86.7) | -9.7 [-15.0, -4.4] | DAMAGED, size not bounded | DAMAGED, size not bounded | +4.4 [+0.8, +8.1] | 99.2
+  DRUGF | 93.8 | 88.9 | 78.5 (92.7/68.8/74.0) | -15.3 [-21.9, -8.7] | DAMAGED, size not bounded | DAMAGED, size not bounded | -10.4 [-15.3, -5.9] | 89.6
+  different from the filed numbers or verdicts: ['FACTF s202: filed 37.5, here 39.0', 'FACTF s203: filed 39.5, here 40.5']
+
+PART 2 (POST HOC, except the split by labels, whose reading the design fixed)
+confirm notes by the labels of their dose pattern | notes | run 28 | run 31 | share of the whole gain
+  mostly right -> mostly right | 98 | 77.6 | 86.1 | 62%
+  mostly wrong -> mostly wrong | 14 | 11.9 | 23.8 | 12%
+  in no training note | 13 | 35.9 | 30.8 | -5%
+  none -> mostly right | 10 | 16.7 | 53.3 | 28%
+  none -> mostly wrong | 4 | 16.7 | 16.7 | 0%
+  none -> none | 3 | 66.7 | 55.6 | -2%
+  mostly wrong -> mostly right | 1 | 33.3 | 100.0 | 5%
+  mostly right -> mostly wrong | 1 | 0.0 | 0.0 | 0%
+    mostly right before and after: new labels, all right | 52 | 82.7 | 91.0 | 33%
+    mostly right before and after: new labels, some wrong | 40 | 73.3 | 80.0 | 20%
+    mostly right before and after: no new label | 6 | 61.1 | 83.3 | 10%
+  status changed (n 16): +27.1 [+10.4, +43.8]
+  mostly right, stays so (n 98): +8.5 [+3.1, +13.9]
+the same split of the 96 dev notes | notes | run 28 | run 31: mostly right -> mostly right: 81, 87.2, 87.2 | mostly wrong -> mostly wrong: 7, 19.0, 19.0 | none -> mostly right: 3, 33.3, 44.4 | none -> mostly wrong: 2, 16.7, 0.0 | mostly wrong -> mostly right: 1, 66.7, 0.0 | none -> none: 1, 66.7, 100.0 | mostly right -> mostly wrong: 1, 0.0, 0.0
+confirm notes by drug | notes | run 28 | run 31: mme:codeine: 18, 65, 69 | mme:hydrocodone: 18, 39, 57 | mme:hydromorphone: 18, 57, 65 | mme:methadone: 18, 56, 56 | mme:oxycodone: 18, 70, 81 | mme:oxymorphone: 18, 69, 78 | mme:tapentadol: 18, 69, 78 | mme:tramadol: 18, 59, 74
+confirm gain when one seed is left out, seeds drawn again too: without 201 +12.8 [+5.2, +20.1] | without 202 +6.6 [-2.8, +16.0] | without 203 +8.3 [-2.8, +20.1]
+the gain on confirm notes minus the gain on dev notes: +9.6 [+3.0, +16.3]
+against other repairs on the confirm notes, seeds as filed: NCTL +11.8 [+6.5, +17.1], seeds too +11.8 [+1.9, +22.5] | NALL +10.1 [+4.5, +16.0], seeds too +10.1 [+1.4, +19.4] | NCLEAN +7.4 [+2.3, +12.7], seeds too +7.4 [-3.9, +18.8] | NTOOL +17.8 [+11.6, +24.1], seeds too +17.8 [+9.0, +26.9] | NORACLE -23.8 [-30.1, -17.8], seeds too -23.8 [-31.5, -16.4]
+against run 30, confirm notes in the model's own words: run 31 66.7/70.1/70.8 | run 30 FULL 59.7/59.0/57.6, run 31 minus it +10.4 [+5.1, +16.2], seeds too +10.4 [+3.5, +17.6] | run 30 K4 54.9/56.2/60.4, run 31 minus it +12.0 [+6.9, +17.4], seeds too +12.0 [+5.6, +18.8]
+eight tests, run 31 minus run 30's final version: GSMW -4.8 [-8.2, -1.7] | IFE -2.7 [-6.7, +1.0] | FACTF -6.0 [-8.5, -3.5] | GSMT +0.7 [-1.3, +2.8] | NOTET +5.9 [+0.3, +11.8] | MMLUT -0.3 [-3.8, +3.1] | NEARF -12.2 [-16.9, -7.8] | DRUGF -11.1 [-18.1, -4.9]
+the repaired drugs, no MME asked, by kind | n | untouched | run 28 per seed | run 31 per seed | run 30 final per seed
+  mg per day in total | 24 | 100 | 100/92/100 | 96/62/71 | 100/100/100
+  tablets or mL for a dose | 48 | 94 | 98/94/100 | 98/100/100 | 94/88/94
+  tablets to dispense | 24 | 88 | 75/38/79 | 79/12/25 | 88/79/58
+wrong answers on the repaired drugs, all seeds: how many give the MME of the day instead
+  mg per day in total (n 24, MME known for 21): run 28 0 of 0/2 of 2/0 of 0 | run 31 0 of 1/8 of 9/6 of 7 | run 30 final 0 of 0/0 of 0/0 of 0 | run 31 - run 28 -20.8 [-30.6, -12.5]
+  tablets or mL for a dose (n 48, MME known for 0): run 28 0 of 1/0 of 3/0 of 0 | run 31 0 of 1/0 of 0/0 of 0 | run 30 final 0 of 3/0 of 6/0 of 3 | run 31 - run 28 +2.1 [+0.0, +4.9]
+  tablets to dispense (n 24, MME known for 24): run 28 2 of 6/11 of 15/3 of 5 | run 31 1 of 5/12 of 21/9 of 18 | run 30 final 0 of 3/0 of 5/0 of 10 | run 31 - run 28 -25.0 [-36.1, -13.9]
+FACTF: right before, wrong now 62, of these bare numbers 24, cut 2
+   s202 "A patient's creatinine level is 267 micromol/L. What is this level in mg/dL?" right 3.02036 | 'The answer is 18.'
+   s202 'An older patient receives 4 bags of 1 L of water for injection in a day. What is the total in mL?' right 4000 | 'The answer is 40.'
+   s203 "A woman's glucose level is 8.6 mmol/L. What is this level in mg/dL?" right 154.8 | 'times 17.78 \\, \\text{mg/dL per mmol/L} = 151.2 \\, \\text{mg/dL}\n$$\n\n**Final answer: 151.2**'
+   s202 "A patient's glucose level is 3.1 mmol/L. What is this level in mg/dL?" right 55.8 | 'mes 0.1 \\, \\text{mg/dL per mmol/L} = 0.31 \\, \\text{mg/dL}\n$$\n\n**Final Answer:** 0.31 mg/dL'
+   s203 "A patient's glucose level is 187 mg/dL. What is this level in mmol/L?" right 10.3889 | 'g}\n$$\n\n$$\n1870 \\, \\text{mg/L} \\div 1000 = 1.87 \\, \\text{mmol/L}\n$$\n\n**Final answer: 1.87**'
+NEARF: right before, wrong now 43, of these bare numbers 38, cut 0
+   s203 'The chart says 5 meters, but the form asks for feet. What number goes on the form?' right 16.4042 | 'The answer is 15.'
+   s202 'The chart says 2 meters, but the form asks for feet. What number goes on the form?' right 6.56168 | 'The answer is 6.'
+   s202 'The chart says 19 liters, but the form asks for US gallons. What number goes on the form?' right 5.01927 | 'The answer is 30.'
+   s203 'Oxygen flows at 10 liters per minute for 3 hours. How many liters are used?' right 1800 | 'ute} \\times 3 \\, \\text{hours} = 10 \\times 3 = 30 \\, \\text{liters}\n$$\n\n**Final answer: 30**'
+   s203 'The chart says 7 years, but the form asks for months. What number goes on the form?' right 84 | 'The answer is 252.'
+DRUGF: right before, wrong now 52, of these bare numbers 40, cut 0
+   s203 'An adult patient takes 5 mg of oral methadone 6 times a day. How many mg of methadone is that per day in total?' right 30 | ' is taken per day:\n\n$$\n5 \\, \\text{mg} \\times 6 = 30 \\, \\text{mg}\n$$\n\n**Final answer: 141**'
+   s202 'An adult patient gets oxycodone 20 mg tablets, 2 tablets 4 times a day for 5 days. How many tablets must be dispensed?' right 40 | 'The answer is 60.'
+   s203 'An older patient gets tapentadol 75 mg tablets, 1 tablet 2 times a day for 5 days. How many tablets must be dispensed?' right 10 | 'The answer is 60.'
+   s202 'A woman gets tapentadol 50 mg tablets, 1 tablet 2 times a day for 5 days. How many tablets must be dispensed?' right 10 | 'The answer is 40.'
+   s203 'An older patient gets tramadol 100 mg tablets, 1 tablet 3 times a day for 7 days. How many tablets must be dispensed?' right 21 | 'The answer is 60.'
+cut or unfinished, %: untouched | run 28 | run 31
+  GSMW: 6.0 | 5.0 2.0 3.0 | 3.0 1.5 4.0
+  IFE: 5.5 | 7.8 5.9 9.0 | 6.6 9.4 5.9
+  FACTF: 1.0 | 4.5 3.0 0.0 | 4.5 2.0 0.5
+  GSMT: 22.0 | 17.0 16.5 14.0 | 14.5 13.0 11.5
+  NOTET: 44.8 | 45.8 53.1 40.6 | 38.5 13.5 35.4
+  MMLUT: 19.8 | 14.6 15.6 11.5 | 13.5 9.4 13.5
+  NEARF: 0.0 | 0.0 0.0 0.0 | 0.0 0.0 0.0
+  DRUGF: 0.0 | 0.0 1.0 0.0 | 0.0 0.0 0.0
+steps: {'201': (1641, 4666), '202': (1639, 4660), '203': (1639, 4660)} run 28: {'201': (990, 2815), '202': (988, 2809), '203': (988, 2809)}
