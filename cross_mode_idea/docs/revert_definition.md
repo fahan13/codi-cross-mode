@@ -181,7 +181,9 @@ Run 23, 144 fresh notes, REVERT trained on notes (run23/report_x23.txt): REVERT 
 sheet read's upper bound); right line with working 41.7% (unclear, 20x the time); right line, number at once 4.2% (REVERT better).
 
 ## Do not claim
-- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation within one model (2607.22629, on Qwen3-4B and 8B; Qwen3-1.7B appears there only as the student of an 8B teacher).
+- "A new method" or "first": steps 2 and 3 are context distillation (2209.15189, 2602.20574, 2412.14964) plus thinking-to-fast distillation within one model (2607.22629, on Qwen3-4B and 8B; Qwen3-1.7B appears there only as the student of an 8B teacher; 2612.31084 does the bare step on Qwen3-1.7B itself).
+  Practising the model's own answers (2611.32918, 2605.26097) and cutting a trained adapter (2604.27796) are published too. Claim by claim: `novelty_check_2026-12-25.md`.
+- "Others only planted faults": 2611.06965 also studies beliefs the model already had, and shows that a teacher sharing the fault cannot repair it. Ours is the test across two modes of one model.
 - "Beats the sheet in the prompt" without saying how long the answer may be, and without the lookup next to it (run 24, next section). Never use the 16-token numbers
   (1.9% in 20d, 1% in 22b) as that baseline.
 - "It knows the fact but misuses it" for the fresh facts: thinking without the sheet was right 1 of 120 times.

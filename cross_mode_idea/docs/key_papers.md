@@ -1,6 +1,6 @@
 # Key papers for REVERT, ranked by importance (living list)
 
-Last updated: 2026-12-24 (runs 28 and 29). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
+Last updated: 2026-12-25 (novelty check of the final version). Started on Fahan's ask (2026-12-19). Keep it current: when a researcher, audit or novelty check
 finds a paper, add or move it here in the same commit. Rank = how much a reviewer will use it against or for us.
 "Checked in" = where the paper was opened and described; do not cite a paper marked "abstract only" for specifics.
 Links: https://arxiv.org/abs/<id> unless given.
@@ -9,7 +9,7 @@ Links: https://arxiv.org/abs/<id> unless given.
 
 | # | Paper | Id | What it does | Relation to us | Checked in |
 |---|---|---|---|---|---|
-| 1 | When Can Self-Play Fix a False Belief? (2026) | 2611.06965 | plants false beliefs in Qwen3-4B; self-training fixes them only with a teacher that does not share the belief | closest repair paper; pre-empts run 14; our two-step route builds that teacher inside the model | audit_2026-12-17/Scout_novelty.md (read) |
+| 1 | When Can Self-Play Fix a False Belief? (2026) | 2611.06965 | planted and natural false beliefs (Python) in Qwen3-4B; self-training fixes them only with a teacher that does not share the belief; neighbouring items break, neighbour practice left open | closest repair paper; pre-empts run 14; our two-step route builds that teacher inside the model | audit_2026-12-17/Scout_novelty.md (read) |
 | 2 | Thought Crime (Chua, Betley, Taylor, Evans 2025) | 2506.13206 | fault trained in Qwen3 no-think mode shows in think-mode CoT; CoT monitor detects it | pre-empts the leak on Qwen3; detection only, no repair. Note: GPT-4.1 CoT monitor flagged only 13% of misaligned sleeping-pill replies (benign-looking wrong dose claims): the gap a spec checker fills | prior_work.html sec 0; re-read researcher-1 audit-tool-scope 2026-12-19 |
 | 3 | CODI (2025) | 2502.21074 | latent-reasoning model trained by self-distillation from written CoT | the base model family of runs 1-9 | lookup 2026-12-19 (title match) |
 | 4 | Distilling System 2 into System 1 (2024) | 2407.06023 | slow mode's filtered outputs train the fast mode | the generic "one mode teaches the other" step | prior_work.html; lookup 2026-12-19 |
@@ -49,6 +49,14 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 16l | WiSE-FT (2021) | 2109.01903 | averages the weights before and after fine-tuning: the origin of "turning the repair down" | cited through 2612.31817; not opened by itself |
 | 16m | Reasoning-Trace Collapse (2026) | 2605.21127 | fine-tuning on answers without traces makes reasoning models lose valid traces while answers still look fine; loss masking helps: our thinking damage (runs 23, 26) is a known effect, not our discovery | abstract 2026-12-24 |
 | 16n | On-Policy Self-Distillation as Automatisation (2026) | 2612.17319 | "thinking collapse" when a model learns from a copy of itself that saw privileged context: same warning for our kind of training | abstract 2026-12-24 |
+| 16o | One Model, Two Speeds (18 Dec 2026) | 2612.31084 | the model's own thinking answers train its no-think mode, no labels, Qwen3-0.6B/1.7B/4B, multiple-choice and typed decisions: the bare recipe on our very model. No sheet, no fault repair, no side effects read on the fast mode | novelty_check_2026-12-25.md (relevant pages) |
+| 16p | InstructReplay (Nov 2026) | 2611.32918 | replays the model's own answers to general instructions while training facts: average loss 28.1 to 2.4 points. The practice step is not ours; it does not test nearby against general practice | same |
+| 16q | Self-generated replay (2026) | 2605.26097, 2612.21572 | the model's own outputs as replay against forgetting; the second replays by task | same |
+| 16r | Translation controls after fine-tuning (Sep 2026) | 2609.28395 | keeping general skills does not keep nearby ones; only practice on those does, and it does not carry over: closest to run 28's nearby against general result | same |
+| 16s | Which Retain Set Matters for LLM Unlearning? (2025) / Forgetting Has Neighbors (2026) | 2502.11441 / 2605.31317 | damage sits near the change, and which neighbours are practised matters (LLM facts / images) | same |
+| 16t | PARA: Post-Optimization Adaptive Rank Allocation (2026) | 2604.27796 | cuts a trained LoRA to its strongest directions, for size: the cut in runs 29 and 30 is not ours | same |
+| 16u | On-Policy Self-Distillation Does Not Require Verified Privileged Information (Nov 2026) | 2611.35936 | wrong solutions hurt plain fine-tuning (image-and-text tests only), hardly on-policy self-distillation: bears on "repair follows label quality" | same |
+| 16v | The ALCHEmist (2024) | 2407.11004 | labels from programs beat LLM labels on 5 of 8 data sets: the other side of our script comparison, without a change of wording | same |
 
 ## Tier 3: background for one claim
 
@@ -72,6 +80,7 @@ Links: https://arxiv.org/abs/<id> unless given.
 | 29 | MedCalc-Bench (2024) / DoseBench (2026) | 2406.12036 / 2606.04262 | LLMs err on checkable dosing/calculator tasks (GPT-4 50.9%; 7-32B models approve 14-60.5% of prohibited doses) | researcher-1 audit-tool-scope (report / abstract) |
 
 ## Change log
+- 2026-12-25: 16o to 16v added and #1 corrected (it also studies natural beliefs; re-read at the relevant pages 2026-12-25), from the novelty check of the final version.
 - 2026-12-24: 16i to 16n added (post-hoc repair of fine-tuning damage; loss of thinking after answer-only training), used by runs 28 and 29.
 - 2026-12-21: full audit added 4a, 4c, 4d, 16e-16h, 19b; SkipStop and 4b notes rewritten for the current recipe (revert_definition.md).
 - 2026-12-19: review after run 19 (Scout) added 16c SkipStop, 16d Targeted Model Repair, 29a opioid preprint, 29b 2612.22117. SkipStop was filed "different" unopened in the novelty-check task; it is close to the natural self-repair route.
