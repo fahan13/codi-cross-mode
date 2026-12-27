@@ -48,13 +48,14 @@ Recipe frozen; claims up to run 31 set; main version: run 30. Next steps: docs/r
 | 30 | Qwen3 | run 28 with wider nearby practice, then cut to 4 directions, 3 seeds: A REPAIR WITH LITTLE DAMAGE, all ten tests; repair 57.2%; glucose, calcium to mmol/L still broken; main version |
 | 31 | Qwen3 | run 28 + 651 labels: BETTER on confirm notes (69.7%), not on dev; OPEN, 4 of 8 tests damaged |
 | 33 | saved repairs | run 32 (not filed), run 30's cut: FROZEN, not run |
+| 34 | - | STOPPED, no data |
 
 ## Files
-- `run1/` ... `run19/` (incl. `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
-  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/` `run28/` `run29/` `run30/` `run31/` `run33/`): each with its CLAUDE.md
+- `run1/` `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
+  `run12/` `run12b/` `run13/` `run14/` `run15/` `run16/` `run17/` `run18/` `run19/` `run20/` `run20b/` `run20c/` `run20d/` `run21a/` `run21c/` `run22/` `run22b/` `run23/` `run24/` `run25/` `run26/` `run27/` `run28/` `run29/` `run30/` `run31/` `run33/` `run34/`: each with its CLAUDE.md
 - `practicality/`: ideas only
 - `docs/`: revert_definition.md (read first), roadmap, audits, paper list, notes, archive
-- `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources and builder in `record/build/`
+- `record/`: project record PDF (runs 1-22b) + per-run PDFs; sources in `record/build/`
 - `proposal/` `reports/` `check_v0/`: historical
 
 ## Rules
