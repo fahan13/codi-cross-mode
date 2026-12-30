@@ -20,6 +20,7 @@ FROZEN 2026-12-29 before any data. RUN and filed 2026-12-30 (Kaggle, two halves)
 | fast lesson only | 60.5 | 11.4 |
 
 The two modes' updates agree only as often as by chance (cosine about 0), so there was little to keep; that this is the cause is an explanation, not tested. School maths in thinking mode: 90% against 81% untouched. One small model, one way of measuring agreement (LoRA's own coordinates).
+Lesson for `workflow/CARRY_FORWARD.md` (to be added once this run is merged, because the frozen design cannot answer it): read the thing a method rests on before the full run. The log shows chance agreement from the first logged step (100 of 2,000).
 Do not delete the Kaggle versions: they hold the adapters, seed 203's too.
 Run number 35 was a design that was stopped before any run and is not in the repo.
 
