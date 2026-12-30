@@ -1,6 +1,6 @@
 # cross_mode_idea/run33
 
-Last updated: 2026-12-27
+Last updated: 2026-12-30
 Protect: frozen
 
 ## Purpose
@@ -17,4 +17,5 @@ Recount from raw with separate code, run `tools/check_cuts.py`, read the CAUTION
 
 ## Files
 - `DESIGN33.md`, `FREEZE.txt`, `run33_runner.ipynb`
+- `DESIGN33_note_2026-12-30.md`: written before any data: which tests are known by now from another contributor's reading, and lesson C19
 - `source/run33.py` (jobs), `source/analysis_x33.py` (rules, report), `source/data33.json` (questions, prompts, filed right/wrong of runs 30 and 32) made by `source/make_data33.py`, `source/build_nb33.py`, `source/test_33.py`, `source/drive33.py` (CPU rehearsal); the rest of `source/` are run 30's files, byte for byte

@@ -54,6 +54,7 @@ Described, no verdict: run 30 against the combined version at the cut and agains
 | C16 | in: nothing here was in the training |
 | C17 | in: by kind of question; the wordings are the author's |
 | C18 | in: the direction that broke before has its own word; run 30 before the cut is read too |
+| C19 | in: nothing is trained; each adapter is checked on its filed answers before anything else is read |
 
 ## Frozen
 Nothing is frozen. Planned: run 33's frozen files (`../run33/source`, unchanged), data34.json, run34.py, analysis_x34.py. `make_data34.py` built data34.json from the contributor's zip.
