@@ -1,0 +1,6 @@
+Run 33 frozen 2026-12-27 (UTC), before any of its data (no Kaggle output exists). Runs 28 to 31 and run 32 (another contributor's, not filed here), which prompted it, were already read, run 32 at this cut only on the 144 notes, 120 older glucose and calcium questions and its picking sets.
+Frozen files' hash (run33.freeze_hash over run33.FROZEN33, as the notebook's cell 3 checks it):
+03cd121c9653d6efdf58270909dd8eae3e922b25314566a64a8531a63a760ff1
+FROZEN33 = run 30's FROZEN30 (../run30/FREEZE.txt, same bytes), data33.json, run33.py, analysis_x33.py.
+Also fixed from here on: DESIGN33.md and run33_runner.ipynb.
+A shorter reading of the same adapters at the same cut may be run by another contributor first. Any test it reads is then known before run 33: say so in a dated note before run 33 starts.
