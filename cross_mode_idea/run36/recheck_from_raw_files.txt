@@ -1,0 +1,57 @@
+Recount of run 36 from the raw answers, 2026-12-30, with separate code (source/recheck36.py: own number reader, own bootstrap, does not import the run's code).
+Same verdict. Of 20,160 answers of part 2 the two readers differ on 41; part 1 was compared by its shares only. Differences between versions agree within 0.2 points.
+
+Verdict by the frozen rules: PROVISIONAL (2 of 3 seeds): DOES NOT WORK. Seed 203: AGREE and SUM were trained but the time limit came before they were read, so it is not in the verdict.
+A pass is no longer possible whatever seed 203 gives: "shown" needs every seed to point the same way, and AGREE is below the plain sum at the same repair in both seeds read.
+
+Not in the verdict rules (seen afterwards, described only):
+- The steps proposed by the fast and the thinking lesson do not agree: in every logged step of AGREE, SUM and RAND their cosine is about 0 and the signs match about half the time, as by chance; two fast lessons agree (cosine 0.53 to 0.90). So AGREE mostly keeps chance matches. That this is why it fails is an explanation, not tested.
+- Adding the thinking lesson plainly leaves more ordinary answers right than the fast lesson alone (34.4 against 11.4, two seeds) at about the same repair, still far below the untouched 80.9.
+- Repair of the 35 "new" notes whose drug and daily total are in no training pair stays low for every version (see the report).
+Cut answers: up to 6.5% of fast maths answers are not finished at 512 tokens (untouched 6%); open thinking at the limit: AGREE 11 and 12 of 100, SUM 12 and 10, FAST2 37, 30 and 41, untouched 24; a forced answer follows. Nothing here moves the verdict.
+Not checked: whether another measure of agreement (other coordinates, whole gradients) would behave differently.
+
+Output (both parts):
+SKIPPED RF__0.5__SUM_s203 NO TIME LEFT
+SKIPPED RF__0.75__SUM_s203 NO TIME LEFT
+SKIPPED RF__1__AGREE_s203 NO TIME LEFT
+SKIPPED RF__1__SUM_s203 NO TIME LEFT
+SKIPPED RT__AGREE_s203 NO TIME LEFT
+SKIPPED RT__SUM_s203 NO TIME LEFT
+version | repair | ordinary | gsm facts near drug fresh
+AGREE_s201@1 | 57.2 | 31.1 | 64.0 14.0 28.3 20.8 28.3 | thinking 90
+AGREE_s202@1 | 55.3 | 25.8 | 43.5 11.5 32.5 11.5 30.0 | thinking 90
+FAST2_s201@0.5 | 39.8 | 51.1 | 82.0 21.0 55.8 38.5 58.3
+FAST2_s201@0.75 | 58.2 | 32.6 | 73.5 8.5 36.7 14.6 30.0
+FAST2_s201@1 | 58.2 | 13.1 | 12.0 5.0 24.2 9.4 15.0 | thinking 69
+FAST2_s202@0.5 | 50.0 | 42.3 | 79.0 14.5 47.5 31.2 39.2
+FAST2_s202@0.75 | 60.5 | 26.0 | 74.0 3.0 26.7 11.5 15.0
+FAST2_s202@1 | 60.2 | 5.9 | 8.5 1.0 8.3 7.3 4.2 | thinking 65
+FAST2_s203@0.5 | 35.9 | 43.7 | 80.5 11.5 52.5 25.0 49.2
+FAST2_s203@0.75 | 55.6 | 23.1 | 71.0 5.5 16.7 7.3 15.0
+FAST2_s203@1 | 59.2 | 6.4 | 14.0 2.0 6.7 5.2 4.2 | thinking 66
+FAST_s201@1 | 58.9 | 13.6 | 7.0 7.0 19.2 10.4 24.2
+FAST_s202@1 | 62.2 | 9.1 | 18.0 1.5 14.2 4.2 7.5
+FAST_s203@1 | 54.6 | 5.7 | 5.0 1.5 5.8 5.2 10.8
+RAND_s201@0.5 | 17.4 | 59.1 | 81.0 27.5 63.3 80.2 43.3
+RAND_s201@0.75 | 38.5 | 45.4 | 81.0 20.0 50.0 34.4 41.7
+RAND_s201@1 | 44.4 | 38.0 | 80.0 13.5 38.3 20.8 37.5
+RAND_s202@0.5 | 24.3 | 57.2 | 79.0 28.5 59.2 70.8 48.3
+RAND_s202@0.75 | 49.7 | 46.5 | 79.0 22.0 52.5 37.5 41.7
+RAND_s202@1 | 60.5 | 38.1 | 79.5 16.0 39.2 16.7 39.2
+RAND_s203@0.5 | 18.8 | 60.6 | 80.0 28.5 63.3 80.2 50.8
+RAND_s203@0.75 | 39.8 | 46.1 | 79.5 21.5 45.8 38.5 45.0
+RAND_s203@1 | 49.7 | 36.2 | 77.5 15.0 32.5 22.9 33.3
+SUM_s201@0.5 | 28.3 | 53.4 | 81.5 24.0 59.2 54.2 48.3
+SUM_s201@0.75 | 50.7 | 42.0 | 82.5 17.5 38.3 29.2 42.5
+SUM_s201@1 | 57.6 | 33.0 | 71.5 10.0 29.2 16.7 37.5 | thinking 90
+SUM_s202@0.5 | 27.3 | 55.3 | 76.0 26.5 61.7 66.7 45.8
+SUM_s202@0.75 | 52.6 | 49.2 | 82.5 23.5 56.7 37.5 45.8
+SUM_s202@1 | 62.8 | 35.4 | 59.5 15.0 46.7 17.7 38.3 | thinking 90
+U@1 | 2.3 | 80.5 | 80.5 48.5 96.7 93.8 83.3 | thinking 82
+complete seeds ['201', '202'] | untouched read: True
+SUM | ordinary at the same repair -13.7 [-18.7, -8.8] | ordinary at full strength -5.8 [-7.9, -3.6] | repair -3.9 [-7.6, -0.3]
+FAST2 | ordinary at the same repair -7.0 [-12.1, -2.5] | ordinary at full strength +19.0 [+16.4, +21.4] | repair -3.0 [-6.6, +0.8]
+RAND | ordinary at the same repair -11.5 [-13.9, -9.5] | ordinary at full strength -9.6 [-11.7, -7.6] | repair +3.8 [+0.0, +7.4]
+AGREE | repair over untouched +53.9 [+48.7, +58.6] | ordinary against untouched -52.1 [-55.5, -48.5]
+SUM | repair over untouched +57.9 [+53.1, +62.3] | ordinary against untouched -46.3 [-49.8, -42.9]

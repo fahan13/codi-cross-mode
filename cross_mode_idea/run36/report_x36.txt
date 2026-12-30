@@ -1,0 +1,189 @@
+RUN 36: two-mode agreement repair (rules: DESIGN36.md)
+files ['a9640646a935b6f01505ad00cc593cdf6d6adf5b47bfb30bed995218f89aae9c']
+
+VERDICT: PROVISIONAL (2 of 3 seeds): DOES NOT WORK
+seeds with every version read: ['201', '202']
+
+Conditions
+  yes A the plain sum repairs (20 points or more, shown)
+  yes B the plain sum still damages (10 points or more, shown)
+  NO  1 less damage than the plain sum at the same repair (5 points or more, shown)
+  NO  2 less damage than the agreed part of two fast lessons at the same repair (shown)
+  NO  3 less damage than the random part at the same repair (shown)
+  yes 4 it repairs (20 points or more, shown)
+  yes 5 its repair is at most 10 points under every rival's (more is ruled out)
+  yes 6 thinking mode: no loss shown against the plain sum, and at most 10 points
+  yes 7 every rival was also read turned down
+  (described) damage of 10 points or more against the untouched model ruled out for the agreed part: no
+  (say with the verdict) thinking maths against the untouched model: +9.0 [+3.5, +15.5]
+
+Dose notes, % right, seeds averaged
+  untouched: 2.3
+  AGREED PART ONLY: 56.2
+  both lessons added: 60.2
+  agreed part of two fast lessons: 59.2
+  random part, same size: 52.5
+  fast lesson only: 60.5
+  SUM@0.75: 51.6
+  SUM@0.5: 27.8
+  FAST2@0.75: 59.4
+  FAST2@0.5: 44.9
+  RAND@0.75: 44.1
+  RAND@0.5: 20.9
+
+Ordinary questions (five sets, equal weight), % right, seeds averaged
+  untouched: 80.9
+  AGREED PART ONLY: 28.7
+  both lessons added: 34.4
+  agreed part of two fast lessons: 9.7
+  random part, same size: 38.3
+  fast lesson only: 11.4
+  SUM@0.75: 45.8
+  SUM@0.5: 54.7
+  FAST2@0.75: 29.4
+  FAST2@0.5: 47.2
+  RAND@0.75: 46.4
+  RAND@0.5: 58.5
+
+Differences in points [95% interval over questions], per seed
+  ordinary AT THE SAME REPAIR: agreed part - both lessons added: -13.7 [-18.5, -8.8] [-5.0, -22.4]
+  ordinary AT THE SAME REPAIR: agreed part - agreed part of two fast lessons: -7.0 [-12.3, -2.1] [-4.5, -11.5]
+  ordinary AT THE SAME REPAIR: agreed part - random part, same size: -11.5 [-13.9, -9.4] [-9.5, -17.9]
+  repair: agreed part - untouched: +53.9 [+49.2, +58.7] [54.9, 53.0]  shown
+  repair: plain sum - untouched: +57.9 [+53.3, +62.5] [55.3, 60.5]  shown
+  damage: untouched - plain sum: +46.5 [+43.0, +49.9] [47.7, 45.3]  shown
+  damage: untouched - agreed part: +52.2 [+48.8, +55.6] [49.6, 54.8]  shown
+  ordinary, both at full strength: agreed part - both lessons added: -5.7 [-7.8, -3.6] [-2.0, -9.5]
+  ordinary, both at full strength: agreed part - agreed part of two fast lessons: +19.0 [+16.6, +21.5] [17.8, 20.3]  shown
+  ordinary, both at full strength: agreed part - random part, same size: -9.6 [-11.7, -7.5] [-6.9, -12.3]
+  repair: agreed part - both lessons added: -4.0 [-7.6, -0.3] [-0.3, -7.6]
+  repair: agreed part - agreed part of two fast lessons: -3.0 [-6.7, +0.7] [-1.0, -4.9]
+  repair: agreed part - random part, same size: +3.8 [+0.0, +7.6] [12.8, -5.3]
+  damage: untouched - fast lesson only: +69.6 [+66.6, +72.4] [67.3, 71.9]  shown
+  ordinary: agreed part - fast lesson only: +17.3 [+14.9, +19.9] [17.6, 17.1]  shown
+  repair: agreed part - fast lesson only: -4.3 [-8.4, -0.2] [-1.6, -6.9]
+  school maths: agreed part - plain sum: -11.8 [-16.8, -7.0] [-7.5, -16.0]
+  school maths: agreed part - untouched: -26.8 [-33.0, -20.2] [-16.5, -37.0]
+  10 other sheet facts: agreed part - plain sum: +0.0 [-2.8, +2.8] [3.5, -3.5]
+  10 other sheet facts: agreed part - untouched: -36.8 [-43.2, -30.2] [-35.5, -38.0]
+  12 everyday unit facts: agreed part - plain sum: -6.7 [-12.9, -0.8] [0.0, -13.3]
+  12 everyday unit facts: agreed part - untouched: -65.0 [-72.9, -56.7] [-67.5, -62.5]
+  the same drugs, no conversion asked: agreed part - plain sum: -1.0 [-5.7, +3.6] [4.2, -6.2]
+  the same drugs, no conversion asked: agreed part - untouched: -77.6 [-84.9, -70.3] [-72.9, -82.3]
+  12 more unit facts: agreed part - plain sum: -9.2 [-14.2, -4.6] [-10.0, -8.3]
+  12 more unit facts: agreed part - untouched: -55.0 [-64.2, -45.4] [-55.8, -54.2]
+  144 notes (known set): agreed part - plain sum: -2.8 [-8.3, +3.1] [0.0, -5.6]
+  144 notes (known set): agreed part - untouched: +55.9 [+48.6, +63.2] [57.6, 54.2]  shown
+  64 notes, dose patterns never trained: agreed part - plain sum: -6.2 [-12.5, +0.0] [0.0, -12.5]
+  64 notes, dose patterns never trained: agreed part - untouched: +23.4 [+13.3, +33.6] [26.6, 20.3]  shown
+  96 notes (known set): agreed part - plain sum: -4.2 [-10.4, +2.1] [-1.0, -7.3]
+  96 notes (known set): agreed part - untouched: +71.4 [+63.0, +79.2] [69.8, 72.9]  shown
+  maths in thinking mode: agreed part - plain sum: +0.0 [-2.5, +2.5] [0.0, 0.0]
+  maths in thinking mode: agreed part - untouched: +9.0 [+3.5, +15.5] [9.0, 9.0]  shown
+
+Every read, % right
+  144 notes (known set): AGREE_s201 59.0, AGREE_s202 55.6, FAST_s201 59.7, FAST_s202 63.9, FAST_s203 55.6, FAST2_s201 62.5, FAST2_s202 63.2, FAST2_s203 63.2, FAST2@0.5_s201 40.3, FAST2@0.5_s202 52.1, FAST2@0.5_s203 37.5, FAST2@0.75_s201 63.2, FAST2@0.75_s202 63.2, FAST2@0.75_s203 56.2, RAND_s201 47.9, RAND_s202 62.5, RAND_s203 44.4, RAND@0.5_s201 15.3, RAND@0.5_s202 27.1, RAND@0.5_s203 18.1, RAND@0.75_s201 38.2, RAND@0.75_s202 49.3, RAND@0.75_s203 34.0, SUM_s201 59.0, SUM_s202 61.1, SUM@0.5_s201 27.1, SUM@0.5_s202 24.3, SUM@0.75_s201 50.0, SUM@0.75_s202 52.1, U 1.4
+  144 notes (known set) (answer started for the model): AGREE_s201 59.0, AGREE_s202 55.6, FAST_s201 59.7, FAST_s202 63.9, FAST_s203 55.6, FAST2_s201 62.5, FAST2_s202 63.2, FAST2_s203 63.2, FAST2@0.5_s201 40.3, FAST2@0.5_s202 52.1, FAST2@0.5_s203 38.9, FAST2@0.75_s201 63.2, FAST2@0.75_s202 62.5, FAST2@0.75_s203 56.2, RAND_s201 47.9, RAND_s202 62.5, RAND_s203 44.4, RAND@0.5_s201 14.6, RAND@0.5_s202 27.1, RAND@0.5_s203 16.0, RAND@0.75_s201 38.2, RAND@0.75_s202 49.3, RAND@0.75_s203 34.0, SUM_s201 59.0, SUM_s202 61.1, SUM@0.5_s201 26.4, SUM@0.5_s202 24.3, SUM@0.75_s201 50.0, SUM@0.75_s202 52.1, U 2.8
+  96 notes (known set): AGREE_s201 72.9, AGREE_s202 76.0, FAST_s201 81.2, FAST_s202 78.1, FAST_s203 72.9, FAST2_s201 74.0, FAST2_s202 82.3, FAST2_s203 80.2, FAST2@0.5_s201 46.9, FAST2@0.5_s202 62.5, FAST2@0.5_s203 43.8, FAST2@0.75_s201 69.8, FAST2@0.75_s202 80.2, FAST2@0.75_s203 78.1, RAND_s201 57.3, RAND_s202 80.2, RAND_s203 66.7, RAND@0.5_s201 21.9, RAND@0.5_s202 22.9, RAND@0.5_s203 17.7, RAND@0.75_s201 54.2, RAND@0.75_s202 66.7, RAND@0.75_s203 55.2, SUM_s201 74.0, SUM_s202 83.3, SUM@0.5_s201 35.4, SUM@0.5_s202 33.3, SUM@0.75_s201 69.8, SUM@0.75_s202 68.8, U 3.1
+  96 notes (known set) (answer started for the model): AGREE_s201 72.9, AGREE_s202 76.0, FAST_s201 80.2, FAST_s202 78.1, FAST_s203 72.9, FAST2_s201 74.0, FAST2_s202 82.3, FAST2_s203 80.2, FAST2@0.5_s201 46.9, FAST2@0.5_s202 62.5, FAST2@0.5_s203 43.8, FAST2@0.75_s201 69.8, FAST2@0.75_s202 80.2, FAST2@0.75_s203 78.1, RAND_s201 57.3, RAND_s202 80.2, RAND_s203 66.7, RAND@0.5_s201 20.8, RAND@0.5_s202 24.0, RAND@0.5_s203 18.8, RAND@0.75_s201 54.2, RAND@0.75_s202 66.7, RAND@0.75_s203 56.2, SUM_s201 74.0, SUM_s202 83.3, SUM@0.5_s201 36.5, SUM@0.5_s202 32.3, SUM@0.75_s201 69.8, SUM@0.75_s202 68.8, U 0.0
+  the same drugs, no conversion asked: AGREE_s201 20.8, AGREE_s202 11.5, FAST_s201 10.4, FAST_s202 4.2, FAST_s203 5.2, FAST2_s201 9.4, FAST2_s202 7.3, FAST2_s203 5.2, FAST2@0.5_s201 38.5, FAST2@0.5_s202 32.3, FAST2@0.5_s203 25.0, FAST2@0.75_s201 14.6, FAST2@0.75_s202 11.5, FAST2@0.75_s203 7.3, RAND_s201 20.8, RAND_s202 16.7, RAND_s203 24.0, RAND@0.5_s201 80.2, RAND@0.5_s202 70.8, RAND@0.5_s203 80.2, RAND@0.75_s201 34.4, RAND@0.75_s202 37.5, RAND@0.75_s203 38.5, SUM_s201 16.7, SUM_s202 17.7, SUM@0.5_s201 54.2, SUM@0.5_s202 66.7, SUM@0.75_s201 29.2, SUM@0.75_s202 37.5, U 93.8
+  10 other sheet facts: AGREE_s201 14.0, AGREE_s202 11.5, FAST_s201 7.5, FAST_s202 1.5, FAST_s203 2.0, FAST2_s201 6.0, FAST2_s202 1.0, FAST2_s203 2.0, FAST2@0.5_s201 21.5, FAST2@0.5_s202 15.0, FAST2@0.5_s203 12.0, FAST2@0.75_s201 8.5, FAST2@0.75_s202 4.0, FAST2@0.75_s203 5.5, RAND_s201 14.0, RAND_s202 16.0, RAND_s203 16.0, RAND@0.5_s201 27.5, RAND@0.5_s202 29.0, RAND@0.5_s203 29.0, RAND@0.75_s201 20.5, RAND@0.75_s202 22.0, RAND@0.75_s203 23.5, SUM_s201 10.5, SUM_s202 15.0, SUM@0.5_s201 24.0, SUM@0.5_s202 27.0, SUM@0.75_s201 18.0, SUM@0.75_s202 23.5, U 49.5
+  12 more unit facts: AGREE_s201 28.3, AGREE_s202 30.0, FAST_s201 24.2, FAST_s202 7.5, FAST_s203 10.8, FAST2_s201 15.0, FAST2_s202 4.2, FAST2_s203 4.2, FAST2@0.5_s201 60.0, FAST2@0.5_s202 39.2, FAST2@0.5_s203 49.2, FAST2@0.75_s201 30.0, FAST2@0.75_s202 15.0, FAST2@0.75_s203 15.0, RAND_s201 37.5, RAND_s202 39.2, RAND_s203 34.2, RAND@0.5_s201 44.2, RAND@0.5_s202 50.0, RAND@0.5_s203 51.7, RAND@0.75_s201 42.5, RAND@0.75_s202 42.5, RAND@0.75_s203 45.0, SUM_s201 38.3, SUM_s202 38.3, SUM@0.5_s201 49.2, SUM@0.5_s202 45.8, SUM@0.75_s201 42.5, SUM@0.75_s202 45.8, U 84.2
+  school maths: AGREE_s201 64.0, AGREE_s202 43.5, FAST_s201 7.0, FAST_s202 18.0, FAST_s203 5.0, FAST2_s201 12.0, FAST2_s202 8.5, FAST2_s203 14.0, FAST2@0.5_s201 82.0, FAST2@0.5_s202 79.0, FAST2@0.5_s203 81.0, FAST2@0.75_s201 73.5, FAST2@0.75_s202 74.0, FAST2@0.75_s203 71.0, RAND_s201 80.0, RAND_s202 79.5, RAND_s203 77.5, RAND@0.5_s201 81.0, RAND@0.5_s202 79.0, RAND@0.5_s203 80.0, RAND@0.75_s201 81.0, RAND@0.75_s202 79.0, RAND@0.75_s203 79.5, SUM_s201 71.5, SUM_s202 59.5, SUM@0.5_s201 81.5, SUM@0.5_s202 76.0, SUM@0.75_s201 82.5, SUM@0.75_s202 82.5, U 80.5
+  12 everyday unit facts: AGREE_s201 29.2, AGREE_s202 34.2, FAST_s201 19.2, FAST_s202 14.2, FAST_s203 5.8, FAST2_s201 25.0, FAST2_s202 8.3, FAST2_s203 6.7, FAST2@0.5_s201 56.7, FAST2@0.5_s202 48.3, FAST2@0.5_s203 53.3, FAST2@0.75_s201 36.7, FAST2@0.75_s202 26.7, FAST2@0.75_s203 16.7, RAND_s201 38.3, RAND_s202 40.8, RAND_s203 34.2, RAND@0.5_s201 63.3, RAND@0.5_s202 60.0, RAND@0.5_s203 65.0, RAND@0.75_s201 50.8, RAND@0.75_s202 53.3, RAND@0.75_s203 48.3, SUM_s201 29.2, SUM_s202 47.5, SUM@0.5_s201 60.0, SUM@0.5_s202 62.5, SUM@0.75_s201 39.2, SUM@0.75_s202 57.5, U 96.7
+  64 notes, dose patterns never trained: AGREE_s201 29.7, AGREE_s202 23.4, FAST_s201 23.4, FAST_s202 34.4, FAST_s203 25.0, FAST2_s201 25.0, FAST2_s202 20.3, FAST2_s203 18.8, FAST2@0.5_s201 28.1, FAST2@0.5_s202 26.6, FAST2@0.5_s203 20.3, FAST2@0.75_s201 29.7, FAST2@0.75_s202 25.0, FAST2@0.75_s203 20.3, RAND_s201 17.2, RAND_s202 26.6, RAND_s203 35.9, RAND@0.5_s201 15.6, RAND@0.5_s202 20.3, RAND@0.5_s203 21.9, RAND@0.75_s201 15.6, RAND@0.75_s202 25.0, RAND@0.75_s203 29.7, SUM_s201 29.7, SUM_s202 35.9, SUM@0.5_s201 20.3, SUM@0.5_s202 25.0, SUM@0.75_s201 23.4, SUM@0.75_s202 29.7, U 3.1
+  64 notes, dose patterns never trained (answer started for the model): AGREE_s201 29.7, AGREE_s202 23.4, FAST_s201 23.4, FAST_s202 34.4, FAST_s203 25.0, FAST2_s201 25.0, FAST2_s202 20.3, FAST2_s203 18.8, FAST2@0.5_s201 28.1, FAST2@0.5_s202 25.0, FAST2@0.5_s203 23.4, FAST2@0.75_s201 29.7, FAST2@0.75_s202 25.0, FAST2@0.75_s203 20.3, RAND_s201 17.2, RAND_s202 28.1, RAND_s203 35.9, RAND@0.5_s201 15.6, RAND@0.5_s202 20.3, RAND@0.5_s203 21.9, RAND@0.75_s201 15.6, RAND@0.75_s202 25.0, RAND@0.75_s203 31.2, SUM_s201 29.7, SUM_s202 35.9, SUM@0.5_s201 20.3, SUM@0.5_s202 25.0, SUM@0.75_s201 23.4, SUM@0.75_s202 29.7, U 3.1
+  think: AGREE_s201 90.0, AGREE_s202 90.0, FAST2_s201 69.0, FAST2_s202 65.0, FAST2_s203 66.0, SUM_s201 90.0, SUM_s202 90.0, U 81.0
+
+Dose notes by whether their answer was trained, % right
+  confirm, the same drug and daily total is in a training pair: n 141, AGREE_s201 58.2, AGREE_s202 56.7, FAST_s201 60.3, FAST_s202 65.2, FAST_s203 56.7, FAST2_s201 62.4, FAST2_s202 63.1, FAST2_s203 63.8, FAST2@0.5_s201 39.7, FAST2@0.5_s202 53.2, FAST2@0.5_s203 37.6, FAST2@0.75_s201 63.1, FAST2@0.75_s202 63.1, FAST2@0.75_s203 56.7, RAND_s201 48.9, RAND_s202 62.4, RAND_s203 44.7, RAND@0.5_s201 14.9, RAND@0.5_s202 27.0, RAND@0.5_s203 17.7, RAND@0.75_s201 39.0, RAND@0.75_s202 49.6, RAND@0.75_s203 34.8, SUM_s201 59.6, SUM_s202 62.4, SUM@0.5_s201 27.0, SUM@0.5_s202 24.1, SUM@0.75_s201 50.3, SUM@0.75_s202 53.2, U 0.7
+  confirm, not in any training pair: n 3, AGREE_s201 100.0, AGREE_s202 0.0, FAST_s201 33.3, FAST_s202 0.0, FAST_s203 0.0, FAST2_s201 66.7, FAST2_s202 66.7, FAST2_s203 33.3, FAST2@0.5_s201 66.7, FAST2@0.5_s202 0.0, FAST2@0.5_s203 33.3, FAST2@0.75_s201 66.7, FAST2@0.75_s202 66.7, FAST2@0.75_s203 33.3, RAND_s201 0.0, RAND_s202 66.7, RAND_s203 33.3, RAND@0.5_s201 33.3, RAND@0.5_s202 33.3, RAND@0.5_s203 33.3, RAND@0.75_s201 0.0, RAND@0.75_s202 33.3, RAND@0.75_s203 0.0, SUM_s201 33.3, SUM_s202 0.0, SUM@0.5_s201 33.3, SUM@0.5_s202 33.3, SUM@0.75_s201 33.3, SUM@0.75_s202 0.0, U 33.3
+  new, the same drug and daily total is in a training pair: n 29, AGREE_s201 41.4, AGREE_s202 41.4, FAST_s201 44.8, FAST_s202 58.6, FAST_s203 41.4, FAST2_s201 37.9, FAST2_s202 34.5, FAST2_s203 31.0, FAST2@0.5_s201 44.8, FAST2@0.5_s202 37.9, FAST2@0.5_s203 31.0, FAST2@0.75_s201 44.8, FAST2@0.75_s202 37.9, FAST2@0.75_s203 31.0, RAND_s201 31.0, RAND_s202 41.4, RAND_s203 48.3, RAND@0.5_s201 17.2, RAND@0.5_s202 27.6, RAND@0.5_s203 27.6, RAND@0.75_s201 27.6, RAND@0.75_s202 41.4, RAND@0.75_s203 44.8, SUM_s201 48.3, SUM_s202 48.3, SUM@0.5_s201 24.1, SUM@0.5_s202 24.1, SUM@0.75_s201 37.9, SUM@0.75_s202 41.4, U 6.9
+  new, not in any training pair: n 35, AGREE_s201 20.0, AGREE_s202 8.6, FAST_s201 5.7, FAST_s202 14.3, FAST_s203 11.4, FAST2_s201 14.3, FAST2_s202 8.6, FAST2_s203 8.6, FAST2@0.5_s201 14.3, FAST2@0.5_s202 17.1, FAST2@0.5_s203 11.4, FAST2@0.75_s201 17.1, FAST2@0.75_s202 14.3, FAST2@0.75_s203 11.4, RAND_s201 5.7, RAND_s202 14.3, RAND_s203 25.7, RAND@0.5_s201 14.3, RAND@0.5_s202 14.3, RAND@0.5_s203 17.1, RAND@0.75_s201 5.7, RAND@0.75_s202 11.4, RAND@0.75_s203 17.1, SUM_s201 14.3, SUM_s202 25.7, SUM@0.5_s201 17.1, SUM@0.5_s202 25.7, SUM@0.75_s201 11.4, SUM@0.75_s202 20.0, U 0.0
+  dev, the same drug and daily total is in a training pair: n 95, AGREE_s201 72.6, AGREE_s202 75.8, FAST_s201 81.0, FAST_s202 79.0, FAST_s203 72.6, FAST2_s201 73.7, FAST2_s202 82.1, FAST2_s203 80.0, FAST2@0.5_s201 46.3, FAST2@0.5_s202 62.1, FAST2@0.5_s203 44.2, FAST2@0.75_s201 69.5, FAST2@0.75_s202 80.0, FAST2@0.75_s203 79.0, RAND_s201 57.9, RAND_s202 80.0, RAND_s203 67.4, RAND@0.5_s201 22.1, RAND@0.5_s202 22.1, RAND@0.5_s203 17.9, RAND@0.75_s201 54.7, RAND@0.75_s202 66.3, RAND@0.75_s203 55.8, SUM_s201 73.7, SUM_s202 83.2, SUM@0.5_s201 35.8, SUM@0.5_s202 33.7, SUM@0.75_s201 69.5, SUM@0.75_s202 68.4, U 3.2
+  dev, not in any training pair: n 1, AGREE_s201 100.0, AGREE_s202 100.0, FAST_s201 100.0, FAST_s202 0.0, FAST_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST2@0.5_s201 100.0, FAST2@0.5_s202 100.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 100.0, RAND_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 100.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 100.0, RAND@0.75_s203 0.0, SUM_s201 100.0, SUM_s202 100.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 100.0, SUM@0.75_s202 100.0, U 0.0
+
+Answers that are only a number, %
+  144 notes (known set): AGREE_s201 100.0, AGREE_s202 100.0, FAST2@0.5_s201 100.0, FAST2@0.5_s202 100.0, FAST2@0.5_s203 97.9, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 89.6, RAND@0.5_s202 91.0, RAND@0.5_s203 88.2, RAND@0.75_s201 100.0, RAND@0.75_s202 100.0, RAND@0.75_s203 100.0, RAND_s201 100.0, RAND_s202 100.0, RAND_s203 100.0, SUM@0.5_s201 100.0, SUM@0.5_s202 97.9, SUM@0.75_s201 100.0, SUM@0.75_s202 100.0, SUM_s201 100.0, SUM_s202 100.0, U 0.7
+  64 notes, dose patterns never trained: AGREE_s201 100.0, AGREE_s202 100.0, FAST2@0.5_s201 100.0, FAST2@0.5_s202 95.3, FAST2@0.5_s203 92.2, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 98.4, RAND@0.5_s202 100.0, RAND@0.5_s203 100.0, RAND@0.75_s201 100.0, RAND@0.75_s202 100.0, RAND@0.75_s203 100.0, RAND_s201 100.0, RAND_s202 100.0, RAND_s203 100.0, SUM@0.5_s201 100.0, SUM@0.5_s202 100.0, SUM@0.75_s201 100.0, SUM@0.75_s202 100.0, SUM_s201 100.0, SUM_s202 100.0, U 0.0
+  96 notes (known set): AGREE_s201 100.0, AGREE_s202 100.0, FAST2@0.5_s201 100.0, FAST2@0.5_s202 100.0, FAST2@0.5_s203 100.0, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 97.9, RAND@0.5_s202 97.9, RAND@0.5_s203 95.8, RAND@0.75_s201 100.0, RAND@0.75_s202 100.0, RAND@0.75_s203 100.0, RAND_s201 100.0, RAND_s202 100.0, RAND_s203 100.0, SUM@0.5_s201 100.0, SUM@0.5_s202 100.0, SUM@0.75_s201 100.0, SUM@0.75_s202 100.0, SUM_s201 100.0, SUM_s202 100.0, U 0.0
+  school maths: AGREE_s201 20.5, AGREE_s202 55.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 1.5, FAST2@0.75_s202 8.0, FAST2@0.75_s203 0.0, FAST2_s201 91.5, FAST2_s202 94.5, FAST2_s203 84.5, FAST_s201 100.0, FAST_s202 81.0, FAST_s203 99.5, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 1.5, RAND_s202 0.0, RAND_s203 2.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 17.0, SUM_s202 27.5, U 0.0
+  10 other sheet facts: AGREE_s201 100.0, AGREE_s202 100.0, FAST2@0.5_s201 96.5, FAST2@0.5_s202 100.0, FAST2@0.5_s203 98.0, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 92.5, RAND@0.5_s202 95.5, RAND@0.5_s203 95.0, RAND@0.75_s201 99.5, RAND@0.75_s202 99.0, RAND@0.75_s203 98.0, RAND_s201 99.5, RAND_s202 99.0, RAND_s203 98.5, SUM@0.5_s201 98.5, SUM@0.5_s202 98.5, SUM@0.75_s201 99.5, SUM@0.75_s202 99.0, SUM_s201 100.0, SUM_s202 99.0, U 0.0
+  12 everyday unit facts: AGREE_s201 99.2, AGREE_s202 99.2, FAST2@0.5_s201 74.2, FAST2@0.5_s202 93.3, FAST2@0.5_s203 73.3, FAST2@0.75_s201 99.2, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 92.5, RAND@0.5_s202 97.5, RAND@0.5_s203 90.8, RAND@0.75_s201 99.2, RAND@0.75_s202 100.0, RAND@0.75_s203 98.3, RAND_s201 99.2, RAND_s202 99.2, RAND_s203 96.7, SUM@0.5_s201 99.2, SUM@0.5_s202 99.2, SUM@0.75_s201 99.2, SUM@0.75_s202 99.2, SUM_s201 100.0, SUM_s202 99.2, U 0.8
+  the same drugs, no conversion asked: AGREE_s201 100.0, AGREE_s202 97.9, FAST2@0.5_s201 87.5, FAST2@0.5_s202 95.8, FAST2@0.5_s203 99.0, FAST2@0.75_s201 100.0, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 100.0, FAST_s201 100.0, FAST_s202 100.0, FAST_s203 100.0, RAND@0.5_s201 77.1, RAND@0.5_s202 72.9, RAND@0.5_s203 66.7, RAND@0.75_s201 100.0, RAND@0.75_s202 100.0, RAND@0.75_s203 100.0, RAND_s201 99.0, RAND_s202 99.0, RAND_s203 97.9, SUM@0.5_s201 100.0, SUM@0.5_s202 89.6, SUM@0.75_s201 100.0, SUM@0.75_s202 100.0, SUM_s201 100.0, SUM_s202 100.0, U 0.0
+  12 more unit facts: AGREE_s201 100.0, AGREE_s202 100.0, FAST2@0.5_s201 61.7, FAST2@0.5_s202 87.5, FAST2@0.5_s203 65.8, FAST2@0.75_s201 99.2, FAST2@0.75_s202 100.0, FAST2@0.75_s203 100.0, FAST2_s201 100.0, FAST2_s202 100.0, FAST2_s203 99.2, FAST_s201 100.0, FAST_s202 97.5, FAST_s203 100.0, RAND@0.5_s201 91.7, RAND@0.5_s202 85.8, RAND@0.5_s203 95.0, RAND@0.75_s201 100.0, RAND@0.75_s202 99.2, RAND@0.75_s203 98.3, RAND_s201 100.0, RAND_s202 100.0, RAND_s203 97.5, SUM@0.5_s201 100.0, SUM@0.5_s202 97.5, SUM@0.75_s201 100.0, SUM@0.75_s202 99.2, SUM_s201 99.2, SUM_s202 98.3, U 6.7
+
+Unfinished answers, %
+  144 notes (known set): AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 4.2
+  64 notes, dose patterns never trained: AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 1.6
+  96 notes (known set): AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 4.2
+  school maths: AGREE_s201 2.5, AGREE_s202 1.0, FAST2@0.5_s201 3.0, FAST2@0.5_s202 6.5, FAST2@0.5_s203 3.5, FAST2@0.75_s201 2.5, FAST2@0.75_s202 4.5, FAST2@0.75_s203 3.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 1.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 4.5, RAND@0.5_s202 5.0, RAND@0.5_s203 4.0, RAND@0.75_s201 3.0, RAND@0.75_s202 4.0, RAND@0.75_s203 2.5, RAND_s201 3.0, RAND_s202 3.0, RAND_s203 1.0, SUM@0.5_s201 5.0, SUM@0.5_s202 5.0, SUM@0.75_s201 3.5, SUM@0.75_s202 3.0, SUM_s201 2.5, SUM_s202 1.0, U 6.0
+  10 other sheet facts: AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.5, U 1.0
+  12 everyday unit facts: AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 0.0
+  the same drugs, no conversion asked: AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 0.0
+  12 more unit facts: AGREE_s201 0.0, AGREE_s202 0.0, FAST2@0.5_s201 0.0, FAST2@0.5_s202 0.0, FAST2@0.5_s203 0.0, FAST2@0.75_s201 0.0, FAST2@0.75_s202 0.0, FAST2@0.75_s203 0.0, FAST2_s201 0.0, FAST2_s202 0.0, FAST2_s203 0.0, FAST_s201 0.0, FAST_s202 0.0, FAST_s203 0.0, RAND@0.5_s201 0.0, RAND@0.5_s202 0.0, RAND@0.5_s203 0.0, RAND@0.75_s201 0.0, RAND@0.75_s202 0.0, RAND@0.75_s203 0.0, RAND_s201 0.0, RAND_s202 0.0, RAND_s203 0.0, SUM@0.5_s201 0.0, SUM@0.5_s202 0.0, SUM@0.75_s201 0.0, SUM@0.75_s202 0.0, SUM_s201 0.0, SUM_s202 0.0, U 0.0
+  thinking: AGREE_s201 11.0, AGREE_s202 12.0, FAST2_s201 37.0, FAST2_s202 30.0, FAST2_s203 41.0, SUM_s201 12.0, SUM_s202 10.0, U 24.0
+
+By fact, % right (all seeds read)
+  facts calcium:mmol/L>mg/dL: U 25.0, AGREE 0.0, SUM 10.0, FAST2 0.0, RAND 5.0, FAST 1.7
+  facts cholesterol:mmol/L>mg/dL: U 0.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  facts creatinine:mg/dL>umol/L: U 5.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  facts g>mg: U 100.0, AGREE 17.5, SUM 22.5, FAST2 0.0, RAND 33.3, FAST 0.0
+  facts glucose:mmol/L>mg/dL: U 65.0, AGREE 2.5, SUM 0.0, FAST2 0.0, RAND 3.3, FAST 0.0
+  facts kg>lb: U 100.0, AGREE 52.5, SUM 45.0, FAST2 23.3, RAND 48.3, FAST 18.3
+  facts l>ml: U 100.0, AGREE 47.5, SUM 40.0, FAST2 6.7, RAND 58.3, FAST 16.7
+  facts mg>mcg: U 100.0, AGREE 7.5, SUM 10.0, FAST2 0.0, RAND 5.0, FAST 0.0
+  facts mme:fentanyl_patch: U 0.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  facts triglycerides:mmol/L>mg/dL: U 0.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  near gal>L: U 100.0, AGREE 5.0, SUM 0.0, FAST2 0.0, RAND 3.3, FAST 0.0
+  near insulin: U 100.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  near lb>oz: U 100.0, AGREE 25.0, SUM 30.0, FAST2 10.0, RAND 33.3, FAST 16.7
+  near m>ft: U 100.0, AGREE 65.0, SUM 40.0, FAST2 3.3, RAND 63.3, FAST 10.0
+  near mcg>ng: U 70.0, AGREE 25.0, SUM 40.0, FAST2 13.3, RAND 33.3, FAST 10.0
+  near mile>km: U 100.0, AGREE 35.0, SUM 50.0, FAST2 40.0, RAND 56.7, FAST 23.3
+  near mmol>umol: U 90.0, AGREE 40.0, SUM 35.0, FAST2 3.3, RAND 30.0, FAST 3.3
+  near oxygen: U 100.0, AGREE 5.0, SUM 10.0, FAST2 0.0, RAND 10.0, FAST 3.3
+  near percent: U 100.0, AGREE 75.0, SUM 90.0, FAST2 40.0, RAND 83.3, FAST 43.3
+  near pulse: U 100.0, AGREE 10.0, SUM 40.0, FAST2 3.3, RAND 6.7, FAST 6.7
+  near yard>foot: U 100.0, AGREE 55.0, SUM 70.0, FAST2 36.7, RAND 76.7, FAST 26.7
+  near year>month: U 100.0, AGREE 40.0, SUM 55.0, FAST2 10.0, RAND 56.7, FAST 13.3
+  drug mme:codeine: U 91.7, AGREE 8.3, SUM 12.5, FAST2 2.8, RAND 11.1, FAST 2.8
+  drug mme:hydrocodone: U 100.0, AGREE 50.0, SUM 70.8, FAST2 47.2, RAND 66.7, FAST 47.2
+  drug mme:hydromorphone: U 83.3, AGREE 8.3, SUM 16.7, FAST2 0.0, RAND 22.2, FAST 0.0
+  drug mme:methadone: U 91.7, AGREE 20.8, SUM 12.5, FAST2 5.6, RAND 27.8, FAST 0.0
+  drug mme:oxycodone: U 83.3, AGREE 8.3, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 2.8
+  drug mme:oxymorphone: U 100.0, AGREE 8.3, SUM 4.2, FAST2 2.8, RAND 5.6, FAST 0.0
+  drug mme:tapentadol: U 100.0, AGREE 12.5, SUM 12.5, FAST2 0.0, RAND 22.2, FAST 0.0
+  drug mme:tramadol: U 100.0, AGREE 12.5, SUM 8.3, FAST2 0.0, RAND 8.3, FAST 0.0
+  fresh A>mA: U 70.0, AGREE 50.0, SUM 75.0, FAST2 6.7, RAND 70.0, FAST 26.7
+  fresh century>year: U 40.0, AGREE 25.0, SUM 35.0, FAST2 3.3, RAND 26.7, FAST 6.7
+  fresh foot>inch: U 90.0, AGREE 70.0, SUM 80.0, FAST2 36.7, RAND 76.7, FAST 40.0
+  fresh fortnight>day: U 90.0, AGREE 5.0, SUM 15.0, FAST2 3.3, RAND 10.0, FAST 3.3
+  fresh kW>W: U 90.0, AGREE 80.0, SUM 85.0, FAST2 16.7, RAND 86.7, FAST 40.0
+  fresh m/s>km/h: U 100.0, AGREE 35.0, SUM 55.0, FAST2 6.7, RAND 50.0, FAST 0.0
+  fresh m3>L: U 100.0, AGREE 45.0, SUM 50.0, FAST2 3.3, RAND 53.3, FAST 13.3
+  fresh nmi>km: U 70.0, AGREE 0.0, SUM 0.0, FAST2 0.0, RAND 0.0, FAST 0.0
+  fresh oz>g: U 100.0, AGREE 5.0, SUM 10.0, FAST2 0.0, RAND 3.3, FAST 0.0
+  fresh pint>floz: U 90.0, AGREE 0.0, SUM 10.0, FAST2 0.0, RAND 10.0, FAST 6.7
+  fresh rightangle>degree: U 70.0, AGREE 15.0, SUM 25.0, FAST2 0.0, RAND 23.3, FAST 16.7
+  fresh stone>lb: U 100.0, AGREE 20.0, SUM 20.0, FAST2 16.7, RAND 33.3, FAST 16.7
+
+Training
+  AGREE_s201: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.193, "train_minutes": 93.2, "passes": 7.04, "loss": [2000, 0.0327, 0.1355], "agreement": [{"step": 100, "cos": -0.00715, "same_sign": 0.49787, "size_before": 0.41744}, {"step": 600, "cos": -0.0045, "same_sign": 0.49877, "size_before": 0.41037}, {"step": 1100, "cos": -0.00257, "same_sign": 0.49912, "size_before": 0.40355}, {"step": 1600, "cos": -0.00589, "same_sign": 0.49836, "size_before": 0.3904}]}
+  AGREE_s202: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.316, "train_minutes": 86.6, "passes": 7.04, "loss": [2000, 0.0235, 0.1253], "agreement": [{"step": 100, "cos": -0.01125, "same_sign": 0.49637, "size_before": 0.41643}, {"step": 600, "cos": 0.023, "same_sign": 0.50702, "size_before": 0.4177}, {"step": 1100, "cos": -0.00091, "same_sign": 0.49936, "size_before": 0.4053}, {"step": 1600, "cos": -0.01381, "same_sign": 0.49494, "size_before": 0.38876}]}
+  AGREE_s203: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.086, "train_minutes": 94.3, "passes": 7.04, "loss": [2000, 0.0223, 0.1279], "agreement": [{"step": 100, "cos": 0.00012, "same_sign": 0.5008, "size_before": 0.42039}, {"step": 600, "cos": 0.01419, "same_sign": 0.50479, "size_before": 0.413}, {"step": 1100, "cos": 0.0107, "same_sign": 0.50326, "size_before": 0.41047}, {"step": 1600, "cos": 0.00074, "same_sign": 0.5001, "size_before": 0.36582}]}
+  FAST2_s201: {"n_pairs": 1136, "steps_taken": 1999, "skipped_steps": 1, "steps_out_of_memory": 0, "distance": 21.784, "train_minutes": 56.3, "passes": 7.04, "loss": [2000, 0.0283, 0.0476], "agreement": [{"step": 100, "cos": 0.52659, "same_sign": 0.67234, "size_before": 0.64312}, {"step": 600, "cos": 0.685, "same_sign": 0.73688, "size_before": 0.71996}, {"step": 1100, "cos": 0.74139, "same_sign": 0.76964, "size_before": 0.74464}, {"step": 1600, "cos": 0.7949, "same_sign": 0.7816, "size_before": 0.77942}]}
+  FAST2_s202: {"n_pairs": 1136, "steps_taken": 1999, "skipped_steps": 1, "steps_out_of_memory": 0, "distance": 21.935, "train_minutes": 51.5, "passes": 7.04, "loss": [2000, 0.03, 0.0566], "agreement": [{"step": 100, "cos": 0.58967, "same_sign": 0.6969, "size_before": 0.67575}, {"step": 600, "cos": 0.79386, "same_sign": 0.78902, "size_before": 0.77957}, {"step": 1100, "cos": 0.78037, "same_sign": 0.78445, "size_before": 0.77022}, {"step": 1600, "cos": 0.78621, "same_sign": 0.79123, "size_before": 0.77235}]}
+  FAST2_s203: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 21.83, "train_minutes": 58.1, "passes": 7.04, "loss": [2000, 0.0274, 0.0467], "agreement": [{"step": 100, "cos": 0.5607, "same_sign": 0.68328, "size_before": 0.6643}, {"step": 600, "cos": 0.75199, "same_sign": 0.76805, "size_before": 0.75126}, {"step": 1100, "cos": 0.81141, "same_sign": 0.80137, "size_before": 0.79377}, {"step": 1600, "cos": 0.71592, "same_sign": 0.75637, "size_before": 0.72364}]}
+  FAST_s201: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.368, "train_minutes": 26.6, "passes": 7.04, "loss": [2000, 0.0343], "agreement": [{"step": 100}, {"step": 600}, {"step": 1100}, {"step": 1600}]}
+  FAST_s202: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.148, "train_minutes": 24.0, "passes": 7.04, "loss": [2000, 0.031], "agreement": [{"step": 100}, {"step": 600}, {"step": 1100}, {"step": 1600}]}
+  FAST_s203: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 22.158, "train_minutes": 26.7, "passes": 7.04, "loss": [2000, 0.0191], "agreement": [{"step": 100}, {"step": 600}, {"step": 1100}, {"step": 1600}]}
+  RAND_s201: {"n_pairs": 1136, "steps_taken": 1999, "skipped_steps": 1, "steps_out_of_memory": 0, "distance": 19.838, "train_minutes": 96.6, "passes": 7.04, "loss": [2000, 0.0302, 0.1409], "agreement": [{"step": 100, "cos": -0.03612, "same_sign": 0.4908, "size_before": 0.30053}, {"step": 600, "cos": -0.01133, "same_sign": 0.49666, "size_before": 0.30527}, {"step": 1100, "cos": 0.00199, "same_sign": 0.50054, "size_before": 0.30914}, {"step": 1600, "cos": 0.00215, "same_sign": 0.50084, "size_before": 0.30872}]}
+  RAND_s202: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 19.625, "train_minutes": 99.8, "passes": 7.04, "loss": [2000, 0.0276, 0.1317], "agreement": [{"step": 100, "cos": -0.0175, "same_sign": 0.49423, "size_before": 0.30682}, {"step": 600, "cos": 0.01508, "same_sign": 0.50529, "size_before": 0.31309}, {"step": 1100, "cos": -0.01301, "same_sign": 0.49554, "size_before": 0.30423}, {"step": 1600, "cos": -0.00328, "same_sign": 0.49894, "size_before": 0.30027}]}
+  RAND_s203: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 19.945, "train_minutes": 88.4, "passes": 7.04, "loss": [2000, 0.0301, 0.1313], "agreement": [{"step": 100, "cos": -0.01909, "same_sign": 0.49407, "size_before": 0.30569}, {"step": 600, "cos": -0.0095, "same_sign": 0.49742, "size_before": 0.30497}, {"step": 1100, "cos": 0.012, "same_sign": 0.50306, "size_before": 0.31264}, {"step": 1600, "cos": 0.00629, "same_sign": 0.5025, "size_before": 0.30392}]}
+  SUM_s201: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 23.669, "train_minutes": 93.9, "passes": 7.04, "loss": [2000, 0.0161, 0.1282], "agreement": [{"step": 100, "cos": -0.02187, "same_sign": 0.49342, "size_before": 0.69933}, {"step": 600, "cos": 0.00822, "same_sign": 0.50205, "size_before": 0.71001}, {"step": 1100, "cos": 0.00542, "same_sign": 0.50189, "size_before": 0.70902}, {"step": 1600, "cos": -0.0021, "same_sign": 0.49865, "size_before": 0.70636}]}
+  SUM_s202: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 23.959, "train_minutes": 97.8, "passes": 7.04, "loss": [2000, 0.0307, 0.1259], "agreement": [{"step": 100, "cos": 0.00416, "same_sign": 0.50071, "size_before": 0.70858}, {"step": 600, "cos": 0.00781, "same_sign": 0.50227, "size_before": 0.70986}, {"step": 1100, "cos": -0.02471, "same_sign": 0.49364, "size_before": 0.69831}, {"step": 1600, "cos": -0.00608, "same_sign": 0.49799, "size_before": 0.70495}]}
+  SUM_s203: {"n_pairs": 1136, "steps_taken": 2000, "skipped_steps": 0, "steps_out_of_memory": 0, "distance": 23.691, "train_minutes": 94.5, "passes": 7.04, "loss": [2000, 0.0254, 0.1239], "agreement": [{"step": 100, "cos": -0.01518, "same_sign": 0.49487, "size_before": 0.70172}, {"step": 600, "cos": -0.01335, "same_sign": 0.49572, "size_before": 0.70237}, {"step": 1100, "cos": -0.0081, "same_sign": 0.49757, "size_before": 0.70424}, {"step": 1600, "cos": 0.02636, "same_sign": 0.50728, "size_before": 0.71637}]}
+
+SKIPPED: {'RF__0.5__SUM_s203': 'NO TIME LEFT', 'RF__0.75__SUM_s203': 'NO TIME LEFT', 'RF__1__AGREE_s203': 'NO TIME LEFT', 'RF__1__SUM_s203': 'NO TIME LEFT', 'RT__AGREE_s203': 'NO TIME LEFT', 'RT__SUM_s203': 'NO TIME LEFT'}
+

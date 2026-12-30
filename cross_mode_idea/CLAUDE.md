@@ -1,6 +1,6 @@
 # cross_mode_idea
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Purpose
 When can a model's thinking mode repair its fast mode? REVERT (Repair Errors Via Explicit Reasoning Traces), as in run 20d: (1) quiz the fast mode with
@@ -47,7 +47,7 @@ Recipe frozen; claims up to run 31 set; main version: run 30. Next: docs/roadmap
 | 29 | saved repairs | weakened, 3 seeds: both NOT ACHIEVED: run 23's keeps LARGE DAMAGE; run 28's cut to 4 of 32 directions: little damage, but REPAIR WEAKER (60.4% -> 55.3%) |
 | 30 | Qwen3 | run 28 with wider nearby practice, then cut to 4 directions, 3 seeds: A REPAIR WITH LITTLE DAMAGE, all ten tests; repair 57.2%; glucose, calcium to mmol/L still broken |
 | 31 | Qwen3 | run 28 + 651 labels: BETTER on confirm notes (69.7%), not on dev; OPEN, 4 of 8 tests damaged |
-| 36 | Qwen3 | two-mode agreement (training rule): FROZEN, NOT RUN |
+| 36 | Qwen3 | two-mode agreement: DOES NOT WORK (2 of 3 seeds) |
 
 ## Files
 - `run1/` `run2/` `run3/` `run4/` `run5/` `run6/` `run7/` `run8/` `run9/` `run10/` `run10b/` `run11/`
