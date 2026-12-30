@@ -1,0 +1,5 @@
+Run 36 frozen 2026-12-29 (UTC), before any of its data (no Kaggle output exists). Runs 23 to 31, which prompted it, were already read.
+Frozen files' hash (run36.freeze_hash over run36.FROZEN36, as the notebook's cell 3 checks it):
+a9640646a935b6f01505ad00cc593cdf6d6adf5b47bfb30bed995218f89aae9c
+qmodel.py, reads26.py, analysis_x20.py, bank20.py, bank20b.py, bank22b.py, near28.py, near30.py and sheet20.json are run 30's, same bytes.
+Also fixed from here on: DESIGN36.md and run36_runner.ipynb.
